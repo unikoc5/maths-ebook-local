@@ -364,16 +364,12 @@ body:not([data-mode="read"]) .abox.bare.stack-at .ln.table.pin-step.hid.next::af
   outline: 1.5px solid var(--red);
   border: none;
 }
-/* JM07 (A) writes the working straight on the page, without the red frame. */
+/* JM07 (A): a hidden step keeps the dashed tap box. Once the step is shown, the working sits on the page with no red frame. */
 body[data-book="jm07a"] .tbo.pin .tc > span {
   outline: none;
   background: transparent;
   border-radius: 0;
   padding: 0;
-}
-body[data-book="jm07a"] .abox.bare.stack-at .ln.table.pin-step.hid.next::before {
-  outline: none;
-  background: none;
 }
 .tc { position: absolute; display: grid; place-items: center; white-space: nowrap; }
 .lx { min-width: 0; }
