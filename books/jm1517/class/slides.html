@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JM15 + JM17 intensive class</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #1c1c1c; color: #f4f4f4; font-family: "Segoe UI", Calibri, sans-serif; }
+  body { display: flex; flex-direction: column; }
+  header {
+    display: flex; align-items: center; gap: 12px;
+    padding: 8px 14px; background: #111; flex: none;
+  }
+  header h1 { margin: 0; font-size: 15px; font-weight: 650; white-space: nowrap; }
+  header .name { opacity: 0.85; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  header .count { margin-left: auto; font-variant-numeric: tabular-nums; opacity: 0.8; white-space: nowrap; }
+  button {
+    font: inherit; color: inherit; background: #2a2a2a; border: 0;
+    border-radius: 8px; padding: 6px 12px; cursor: pointer;
+  }
+  button:hover { background: #3a3a3a; }
+  main { flex: 1; min-height: 0; display: grid; place-items: center; padding: 12px; }
+  .stage {
+    width: min(100%, calc((100vh - 120px) * 16 / 9));
+    aspect-ratio: 16 / 9;
+    background: #000; border-radius: 4px; overflow: hidden;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  }
+  .stage:fullscreen { width: 100vw; height: 100vh; aspect-ratio: auto; border-radius: 0; }
+  .stage:-webkit-full-screen { width: 100vw; height: 100vh; border-radius: 0; }
+  .stage iframe { display: block; width: 100%; height: 100%; border: 0; background: #000; }
+  footer {
+    flex: none; display: flex; gap: 6px; overflow-x: auto;
+    padding: 8px 12px 12px; background: #111;
+  }
+  footer button {
+    flex: none; width: 92px; padding: 0; background: transparent; border-radius: 4px;
+    outline: 2px solid transparent;
+  }
+  footer button.on { outline-color: #e0a020; }
+  footer img { display: block; width: 100%; height: 52px; object-fit: cover; background: #000; border-radius: 3px; }
+</style>
+</head>
+<body>
+<header>
+  <a href="../../../index.html" title="Back to the library" style="color: inherit; background: #2a2a2a; border-radius: 8px; padding: 6px 12px; text-decoration: none;">Library</a>
+  <button type="button" id="prev" title="Previous step (←)">‹</button>
+  <button type="button" id="next" title="Next step (→ or space)">›</button>
+  <h1>JM15 + JM17 intensive class</h1>
+  <span class="name" id="name"></span>
+  <span class="count" id="count"></span>
+  <button type="button" id="full" title="Full screen (F)">Full screen</button>
+</header>
+<main><div class="stage" id="stage"><iframe id="deck" title="JM15 + JM17 intensive class" allow="autoplay; fullscreen" allowfullscreen></iframe></div></main>
+<footer id="strip"></footer>
+<script>
+const TITLES = [
+  "Title",
+  "Outline",
+  "Properties of congruent figures",
+  "Prove of congruent triangles",
+  "MC question 4",
+  "MC question 10",
+  "MC question 13",
+  "Short question 14 (a)",
+  "Short question 14 (b)",
+  "Short question 15 (a)",
+  "Short question 15 (b)",
+  "Short question 17",
+  "MC question 21",
+  "Practice: congruence",
+  "Properties of similar figures",
+  "Prove of similar triangles",
+  "MC question 25",
+  "Short question 29 (a)",
+  "Short question 29 (b)",
+  "Short question 35 (a)",
+  "Short question 35 (b)",
+  "Short question 41 (a)",
+  "Short question 41 (b)",
+  "Short question 41 (c)",
+  "MC question 45",
+  "Practice: similarity",
+  "Summary",
+];
+const frame = document.getElementById("deck");
+const stage = document.getElementById("stage");
+const name = document.getElementById("name");
+const count = document.getElementById("count");
+const strip = document.getElementById("strip");
+let reveal = null;
+// First deck step of each slide, and its step count, read from the deck's speaker notes ("Slide 6/27: ...").
+let starts = [];
+let steps = [];
+
+function fromHash() {
+  const [s, k] = location.hash.slice(1).split(".");
+  const slide = Math.max(1, Math.min(TITLES.length, parseInt(s, 10) || 1)) - 1;
+  return { slide, step: Math.max(0, parseInt(k, 10) || 0) };
+}
+
+const buttons = TITLES.map((title, i) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.title = `${i + 1}. ${title}`;
+  const img = document.createElement("img");
+  img.src = `thumbs/S${String(i + 1).padStart(2, "0")}.jpg`;
+  img.alt = title;
+  img.loading = "lazy";
+  b.append(img);
+  b.addEventListener("click", () => go(i, 0));
+  strip.append(b);
+  return b;
+});
+
+function go(slide, step) {
+  if (!reveal) return;
+  slide = Math.max(0, Math.min(TITLES.length - 1, slide));
+  reveal.slide(starts[slide] + Math.min(step, steps[slide] - 1));
+}
+
+function sync() {
+  const h = reveal.getIndices().h;
+  let slide = 0;
+  while (slide + 1 < starts.length && starts[slide + 1] <= h) slide++;
+  const step = h - starts[slide];
+  name.textContent = TITLES[slide];
+  count.textContent = `Slide ${slide + 1} / ${TITLES.length} · step ${step + 1} / ${steps[slide]}`;
+  buttons.forEach((b, i) => b.classList.toggle("on", i === slide));
+  buttons[slide].scrollIntoView({ inline: "center", block: "nearest" });
+  history.replaceState(null, "", step ? `#${slide + 1}.${step}` : `#${slide + 1}`);
+}
+
+frame.addEventListener("load", () => {
+  const w = frame.contentWindow;
+  const ready = () => {
+    reveal = w.Reveal;
+    starts = [];
+    steps = [];
+    w.document.querySelectorAll(".slides > section").forEach((section, h) => {
+      const n = /Slide (\d+)\//.exec(section.querySelector("aside.notes")?.textContent || "");
+      if (!n) return;
+      const i = Number(n[1]) - 1;
+      if (starts[i] === undefined) { starts[i] = h; steps[i] = 0; }
+      steps[i]++;
+    });
+    reveal.on("slidechanged", sync);
+    const { slide, step } = fromHash();
+    go(slide, step);
+    sync();
+  };
+  if (w.Reveal.isReady()) ready(); else w.Reveal.on("ready", ready);
+});
+frame.src = "deck/index.html";
+
+function full() {
+  if (document.fullscreenElement || document.webkitFullscreenElement) {
+    (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+  } else {
+    (stage.requestFullscreen || stage.webkitRequestFullscreen).call(stage);
+  }
+}
+
+document.getElementById("prev").addEventListener("click", () => reveal?.prev());
+document.getElementById("next").addEventListener("click", () => reveal?.next());
+document.getElementById("full").addEventListener("click", full);
+document.addEventListener("keydown", (e) => {
+  if (!reveal) return;
+  if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); reveal.next(); }
+  if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); reveal.prev(); }
+  if (e.key === "Home") go(0, 0);
+  if (e.key === "End") go(TITLES.length - 1, 0);
+  if (e.key === "f" || e.key === "F") full();
+});
+addEventListener("hashchange", () => { const { slide, step } = fromHash(); go(slide, step); });
+</script>
+</body>
+</html>

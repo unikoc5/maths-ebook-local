@@ -1,0 +1,22 @@
+Maths Solution Ebooks — local copy
+
+This folder is a complete copy of the reader and the books. Extract it, open it on your own computer, and change it to make your own version.
+
+It is not connected to a published website. There is no link back, and edits you make cannot change anyone else's copy.
+
+How to open it
+1. Install Python 3 if you do not already have it.
+2. Open a terminal in this folder (the folder that contains index.html).
+3. Run:  python -m http.server 8090
+4. In a browser, open:  http://127.0.0.1:8090/
+
+Double-clicking the HTML files does not work. The reader needs that local server.
+
+How to make your own book
+Read README.md, then docs/01-workflow.md.
+A blank book starts from books/_template/, or from:
+  python tools/new_book.py <id> --form S3 --code "..." --title "..." --que "...QUE.pdf" --ans "...ANS.pdf"
+
+Needs
+- Python 3, and PyMuPDF (pip install pymupdf), to build a new chapter from PDFs.
+- Node 18+ and Google Chrome only if you run the checks in tools/qa.
