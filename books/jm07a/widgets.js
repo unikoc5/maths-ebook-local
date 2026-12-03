@@ -1,8 +1,7 @@
 /**
  * Interactive graphics for JM07 (A) Areas and Volumes I: the diamond questions
- * Q2 (splitting), Q4 (filling), Q6 (base and height), Q19 (overlap taken away),
- * Q23 (folded sheet) and Q24 (three triangles). Each picture is drawn
- * to the printed lengths; the slider changes one length and the readout keeps
+ * Q2, Q4, Q6, Q11, Q14, Q17, Q18, Q19, Q23 and Q24. Each picture follows
+ * the printed lengths; a slider changes one length and the readout keeps
  * the answer's method.
  */
 
@@ -73,11 +72,11 @@ function panel(svg, x, y, rows) {
 
 function q2(root) {
   const svg = scene(640, 320);
-  const s = slider({ label: "Length ED (book: 11 cm)", min: 8, max: 14, step: 1, value: 11, fmt: (v) => `${v} cm` });
+  const s = slider({ label: "Horizontal width from E to D (book: 11 cm)", min: 8, max: 14, step: 1, value: 11, fmt: (v) => `${v} cm` });
   const r = roomyReadout();
   root.append(
     question("Find the area of polygon $ABCDEF$ in (a) using the splitting method.", [
-      "Cut along the dashed line $BE$: parallelogram $ABEF$ and trapezium $BCDE$.",
+      "Cut along $BE$: parallelogram $ABEF$ (the printed letters) and trapezium $BCDE$.",
       "$AF = BE = 8$ cm, $CD = 12$ cm; $F$ to $E$ is 7 cm across, $E$ to $D$ is 11 cm across.",
     ]),
     svg, s.el, r.el,
@@ -176,8 +175,8 @@ function q4(root) {
   const r = roomyReadout();
   root.append(
     question("Find the area of the shaded region in (a) using the filling method.", [
-      "Fill in the corner: the whole triangle $ABD$ has top $11 + 3 = 14$ cm and height 8 cm.",
-      "Then take away the unshaded corner $\\triangle CDE$ (top 3 cm, height 4 cm).",
+      "Part (a) prints no letters. $ABD$ and $CDE$ are names for the whole triangle and the unshaded corner.",
+      "Whole triangle: top $11 + 3 = 14$ cm, height 8 cm. Unshaded corner: top 3 cm, height 4 cm.",
     ]),
     svg, s.el, r.el,
     buttonRow([["Book value: 4 cm", () => s.set(4)]]),
@@ -667,7 +666,180 @@ function q24(root) {
   draw(s.get());
 }
 
-const REGISTRY = { q2, q4, q6, q19, q23, q24 };
+/* ---------------------------------------------------------------- Q11 common height */
+
+function q11(root) {
+  const svg = scene(640, 280);
+  const s = slider({ label: "Common height h", min: 2, max: 8, step: 0.5, value: 5, fmt: (v) => `${fmt(v)} cm` });
+  const r = roomyReadout();
+  root.append(
+    question("BCD is a straight line. CD = x cm, BC = 3x cm and the area of triangle ACD is 5 cm². Find the areas of triangles ABC and ABD.", [
+      "The three triangles share the height from A to BD.",
+      "Half of x times h is 5, so xh = 10. Triangle ABC is half of 3x times h, which is 15 cm² either way.",
+    ]),
+    svg, s.el, r.el,
+    buttonRow([["Example height: 5 cm", () => s.set(5)]]),
+  );
+  const draw = (h) => {
+    clear(svg);
+    const x = 10 / h;
+    const k = Math.min(14, 300 / (4 * x));
+    const ox = 70;
+    const oy = 36;
+    const B = [ox, oy + h * k];
+    const Cc = [ox + x * k, oy + h * k];
+    const D = [ox + 4 * x * k, oy + h * k];
+    const A = [ox + 2 * x * k, oy];
+    poly(svg, [A, B, Cc], { fill: C.blueSoft, stroke: C.line, "stroke-width": 2 });
+    poly(svg, [A, Cc, D], { fill: C.greenSoft, stroke: C.line, "stroke-width": 2 });
+    line(svg, A, [A[0], B[1]], { stroke: C.red, "stroke-width": 1.6, "stroke-dasharray": "5 4" });
+    letter(svg, A[0], A[1] - 8, "A");
+    letter(svg, B[0] - 12, B[1] + 16, "B", "end");
+    letter(svg, Cc[0], Cc[1] + 18, "C");
+    letter(svg, D[0] + 12, D[1] + 16, "D", "start");
+    len(svg, (B[0] + Cc[0]) / 2, B[1] + 34, "3x", "middle", C.blue);
+    len(svg, (Cc[0] + D[0]) / 2, D[1] + 34, "x", "middle", C.green);
+    len(svg, A[0] + 14, (A[1] + B[1]) / 2, `${fmt(h)} cm`, "start", C.red);
+    panel(svg, 400, 48, [
+      ["xh = 10", C.ink, 16, true],
+      [`x = ${fmt(x)} cm`, C.green, 15],
+      [`BC = 3x = ${fmt(3 * x)} cm`, C.blue, 15, false, 32],
+      ["Triangle ABC", C.blue, 15, true],
+      ["½ × 3 × 10 = 15 cm²", C.blue, 14, false, 30],
+      ["Triangle ABD", C.ink, 15, true],
+      ["5 + 15 = 20 cm²", C.green, 16, true],
+    ]);
+    r.set(
+      `\\tfrac12\\times 3x\\times ${fmt(h)} = \\tfrac12\\times 3\\times 10 = 15\\text{ cm}^2`,
+      true,
+      `At h = ${fmt(h)} cm the areas do not change: triangle ABC is 15 cm² and triangle ABD is 20 cm².`,
+      { yes: "areas stay 15 and 20" },
+    );
+  };
+  s.on(draw);
+  draw(s.get());
+}
+
+/* ---------------------------------------------------------------- Q14 courtyard and garage */
+
+function q14(root) {
+  const svg = scene(680, 260);
+  const s = slider({ label: "Cement price per m² (book: $320)", min: 280, max: 360, step: 10, value: 320, fmt: (v) => `$${v}` });
+  const r = roomyReadout();
+  root.append(
+    question("Brian's courtyard and garage. Cement is \\$320 per m² and he has \\$28 000. Does he have enough?", [
+      "Courtyard: the lower rectangle is 10 m by 3 m, and the part above it is a trapezium of height 8 − 3 = 5 m with parallel sides 4 m and 10 − 4 = 6 m.",
+      "Garage: the main piece is 6 m by 4 m, and the lower step is a trapezium of height 2 m with parallel sides 3 m and 2 m.",
+    ]),
+    svg, s.el, r.el,
+    buttonRow([["Book price: $320", () => s.set(320)]]),
+  );
+  const draw = (price) => {
+    clear(svg);
+    const book = price === 320;
+    const court = 55;
+    const garage = 29;
+    const total = court + garage;
+    const cost = price * total;
+    const enough = cost < 28000;
+    poly(svg, [[40, 40], [120, 40], [180, 110], [220, 110], [220, 160], [40, 160]], { fill: C.blueSoft, stroke: C.line, "stroke-width": 2 });
+    T(svg, 110, 130, "courtyard 55 m²", { "text-anchor": "middle", "font-size": 14, "font-weight": 700, fill: C.blue });
+    poly(svg, [[280, 70], [420, 40], [460, 150], [360, 170], [340, 150], [300, 170]], { fill: C.amberSoft, stroke: C.line, "stroke-width": 2 });
+    T(svg, 370, 120, "garage 29 m²", { "text-anchor": "middle", "font-size": 14, "font-weight": 700, fill: "#b36b00" });
+    panel(svg, 40, 200, [
+      [`55 + 29 = ${total} m²`, C.ink, 16, true],
+      [`$${price} × ${total} = $${cost.toLocaleString("en-US")}`, enough ? C.green : C.red, 16, true],
+      [enough ? "less than $28 000: enough" : "not less than $28 000", enough ? C.green : C.red, 15, true],
+    ]);
+    r.set(
+      `\\$ ${price}\\times 84 = \\$ ${cost}`,
+      enough,
+      book
+        ? "The book's price: $26 880 is less than $28 000, so he has enough."
+        : `At $${price} per m² the bill is $${cost.toLocaleString("en-US")}.`,
+      { yes: "enough", no: "not enough" },
+    );
+  };
+  s.on(draw);
+  draw(s.get());
+}
+
+/* ---------------------------------------------------------------- Q17 square plus rectangle, minus two triangles */
+
+function q17(root) {
+  const svg = scene(680, 280);
+  const r = roomyReadout();
+  root.append(
+    question("AHD, BCD and CHGF are straight lines. Find the area of the shaded region.", [
+      "Square ABCG is 9 cm by 9 cm. Rectangle CDEF is 14 cm by 20 cm.",
+      "Take away triangle ABD and triangle DEF. Both are drawn on the straight lines in the figure.",
+    ]),
+    svg, r.el,
+  );
+  clear(svg);
+  poly(svg, [[40, 40], [160, 40], [160, 160], [40, 160]], { fill: C.blueSoft, stroke: C.line, "stroke-width": 2 });
+  poly(svg, [[160, 40], [360, 40], [360, 200], [160, 200]], { fill: C.amberSoft, stroke: C.line, "stroke-width": 2 });
+  poly(svg, [[40, 40], [360, 200], [40, 160]], { fill: C.redSoft, stroke: C.red, "stroke-width": 1.5, opacity: 0.85 });
+  T(svg, 90, 110, "81", { "text-anchor": "middle", "font-size": 16, "font-weight": 700, fill: C.blue });
+  T(svg, 260, 80, "280", { "text-anchor": "middle", "font-size": 16, "font-weight": 700, fill: "#b36b00" });
+  panel(svg, 400, 48, [
+    ["Square ABCG = 81 cm²", C.blue, 15, true],
+    ["Rectangle CDEF = 280 cm²", "#b36b00", 15, true, 30],
+    ["Triangle ABD = 103.5 cm²", C.red, 15],
+    ["Triangle DEF = 140 cm²", C.red, 15, false, 30],
+    ["Shaded", C.green, 16, true],
+    ["81 + 280 − 103.5 − 140", C.line, 14],
+    ["= 117.5 cm²", C.green, 18, true],
+  ]);
+  r.set(
+    "81 + 280 - 103.5 - 140 = 117.5\\text{ cm}^2",
+    true,
+    "The book's figure: the shaded area is 117.5 cm².",
+    { yes: "book's answer" },
+  );
+}
+
+/* ---------------------------------------------------------------- Q18 length of AC and polygon ADFGH */
+
+function q18(root) {
+  const svg = scene(680, 280);
+  const r = roomyReadout();
+  root.append(
+    question("ABC and CDE are straight lines. (a) Find AC. (b) Find the area of polygon ADFGH.", [
+      "AB = HG = 6 m, and BC = FE = DE = half of 16 m = 8 m, so AC = 14 m.",
+      "Square 36 m² plus rectangle 128 m², then take away the two triangles 56 m² and 32 m².",
+    ]),
+    svg, r.el,
+  );
+  clear(svg);
+  poly(svg, [[60, 30], [180, 30], [180, 150], [60, 150]], { fill: C.blueSoft, stroke: C.line, "stroke-width": 2 });
+  poly(svg, [[180, 70], [400, 70], [400, 230], [180, 230]], { fill: C.amberSoft, stroke: C.line, "stroke-width": 2 });
+  line(svg, [60, 30], [400, 230], { stroke: C.red, "stroke-width": 2, "stroke-dasharray": "6 4" });
+  letter(svg, 52, 28, "A", "end");
+  letter(svg, 52, 158, "B", "end");
+  letter(svg, 172, 238, "C");
+  letter(svg, 408, 238, "E", "start");
+  letter(svg, 408, 68, "F", "start");
+  letter(svg, 172, 22, "H");
+  len(svg, 36, 95, "6 m", "end");
+  len(svg, 120, 20, "AC = 14 m", "middle", C.red);
+  panel(svg, 430, 40, [
+    ["(a) AC = 6 + 8 = 14 m", C.red, 15, true, 36],
+    ["Square = 36 m²", C.blue, 15],
+    ["Rectangle = 128 m²", "#b36b00", 15],
+    ["Triangles = 56 + 32", C.red, 15, false, 30],
+    ["(b) Polygon", C.green, 16, true],
+    ["36 + 128 − 56 − 32 = 76 m²", C.green, 15, true],
+  ]);
+  r.set(
+    "AC = 14\\text{ m},\\quad \\text{polygon} = 76\\text{ m}^2",
+    true,
+    "The book's figure: AC is 14 m and polygon ADFGH is 76 m².",
+    { yes: "book's answer" },
+  );
+}
+
+const REGISTRY = { q2, q4, q6, q11, q14, q17, q18, q19, q23, q24 };
 
 export function hasGraphic(id) {
   return Boolean(REGISTRY[id]);

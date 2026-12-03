@@ -321,7 +321,13 @@ function placeChrome() {
   document.documentElement.style.setProperty("--top", `${h}px`);
 }
 
+/** Minimised Electron / Cursor webviews report 0×0; fitting then sticks the page off-screen. */
+function viewportReady() {
+  return viewport.clientWidth >= 80 && viewport.clientHeight >= 80;
+}
+
 function fitWidth() {
+  if (!viewportReady()) return;
   placeChrome();
   const keyTop = currentSheet();
   const avail = viewport.clientWidth - reservedLeft() - reservedRight();
@@ -416,12 +422,13 @@ function presentZoomed() {
 /** In presentation mode: the whole page (or its width) centred on the screen. */
 function showPage(sheet = currentSheet()) {
   if (!sheet) return;
+  if (!viewportReady()) return;
   stopInertia();
   placeChrome();
   const vw = viewport.clientWidth;
   const vh = viewport.clientHeight;
   const availW = vw - reservedLeft() - reservedRight();
-  const h = sheet.offsetHeight;
+  const h = sheet.offsetHeight || PAGE_H;
   const top = parseFloat(sheet.style.top) || 0;
   state.scale = present.fit === "page" ? Math.min(availW / PAGE_W, (vh - 20) / h) : Math.min(2.4, availW / PAGE_W);
   state.scale = Math.max(0.3, state.scale);
@@ -1279,12 +1286,25 @@ function bindChrome() {
   });
   // Safari fires resize when its bars slide in and out; keep a pinch zoom unless the width really changed.
   let lastWidth = window.innerWidth;
-  window.addEventListener("resize", () => {
-    const rotated = window.innerWidth !== lastWidth;
-    lastWidth = window.innerWidth;
-    if (!presenting()) fitWidth();
-    else if (rotated || !presentZoomed()) showPage();
+  let lastHeight = window.innerHeight;
+  const onViewportChange = () => {
+    if (!viewportReady()) return;
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const rotated = w !== lastWidth;
+    const resized = rotated || h !== lastHeight;
+    lastWidth = w;
+    lastHeight = h;
+    if (!resized && presenting() && presentZoomed()) return;
+    refit();
+  };
+  window.addEventListener("resize", onViewportChange);
+  // Cursor / Electron often skip resize after minimise→restore; wake and re-fit then.
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") requestAnimationFrame(refit);
   });
+  window.addEventListener("focus", () => requestAnimationFrame(refit));
+  window.addEventListener("pageshow", () => requestAnimationFrame(refit));
 }
 
 /* ---------- start ---------- */
