@@ -11,6 +11,8 @@ import { addInfographics } from "../infographic/infographic.js";
 import { END_PAGES, mountEndPage } from "./endpages.js";
 import { FRONT_PAGES, mountFrontPage } from "./frontpages.js";
 
+document.body.dataset.book = BOOK_ID;
+
 const PAGE_W = 595.32;
 const PAGE_H = 841.92;
 const GAP = 22;
