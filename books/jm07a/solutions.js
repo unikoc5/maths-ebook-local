@@ -16,14 +16,15 @@ export const SOLUTIONS = [
         pin(78.0, 560.0, 188.0, 580.0, "Area", { left: true }),
         pin(78.0, 582.5, 188.0, 602.5, "$= 5 \\times 7 + 13 \\times 13$", { left: true }),
         pin(78.0, 605.0, 188.0, 625.0, "$= 204$ cm$^2$", { left: true }),
-        // (b) red box 339.3,536.8–451.1,615.4. Figure (b) starts at x=458, so this line is scriptstyle. Double line under 45 only.
-        pin(330.0, 540.0, 456.0, 576.0, "$={\\scriptstyle[\\frac{1}{2}\\times(4+6)\\times 3+5\\times 6]\\,\\text{m}^2}$", { left: true }),
-        pin(342.0, 578.5, 450.0, 598.5, "$=(15+30)$ m$^2$", { left: true }),
-        pin(342.0, 601.0, 450.0, 625.0, "$=\\underline{\\underline{45}}$ m$^2$", { left: true }),
-        // (c) red box 78.5,695.6–183.3,773.2. The figure starts at x=197. Double line under 54 only.
-        pin(78.0, 698.0, 194.0, 732.0, "$={\\scriptstyle(8\\times 6+\\frac{1}{2}\\times 4\\times 3)\\,\\text{cm}^2}$", { left: true }),
-        pin(80.0, 734.5, 182.0, 754.5, "$=(48+6)$ cm$^2$", { left: true }),
-        pin(80.0, 757.0, 182.0, 777.0, "$=\\underline{\\underline{54}}$ cm$^2$", { left: true }),
+        // (b) figure starts at x=458. The bracket is two lines so it stays full size.
+        pin(330.0, 540.0, 456.0, 558.0, "$=\\tfrac{1}{2}\\times(4+6)\\times 3$", { left: true }),
+        pin(342.0, 558.0, 456.0, 576.0, "$+5\\times 6$ m$^2$", { left: true }),
+        pin(342.0, 578.0, 450.0, 596.0, "$=(15+30)$ m$^2$", { left: true }),
+        pin(342.0, 598.0, 450.0, 616.0, "$=\\underline{\\underline{45}}$ m$^2$", { left: true }),
+        // (c) figure starts at x=197. Split so the fraction stays full size.
+        pin(78.0, 698.0, 194.0, 716.0, "$=8\\times 6+\\tfrac{1}{2}\\times 4\\times 3$", { left: true }),
+        pin(80.0, 720.0, 182.0, 738.0, "$=(48+6)$ cm$^2$", { left: true }),
+        pin(80.0, 742.0, 182.0, 760.0, "$=\\underline{\\underline{54}}$ cm$^2$", { left: true }),
         // (d) red box 356.1,718.2–462.2,768.2, blank underneath. No underline on 120.
         pin(358.0, 718.0, 540.0, 734.0, "Area", { left: true }),
         pin(358.0, 736.5, 540.0, 768.5, "$=\\tfrac{5\\times 12}{2}+\\tfrac{(13+7)\\times 9}{2}$", { left: true }),
@@ -37,35 +38,22 @@ export const SOLUTIONS = [
     boxes: [{
       bare: true,
       steps: [
-        // (a) 91.5,96–326,166. Figure starts at x=442. Double line under 166.
-        // Printed vertices: parallelogram ABEF (8 by 7) and trapezium BCDE (parallel sides 8 and 12, width 11).
-        pin(98.0, 100.0, 400.0, 124.0, "Area of the figure = area of $ABEF$ + area of $BCDE$", { left: true }),
-        pin(98.0, 126.5, 360.0, 154.5, "$=\\left[8\\times 7+\\tfrac{1}{2}\\times(8+12)\\times 11\\right]$ cm$^2$", { left: true }),
-        pin(98.0, 157.5, 220.0, 175.5, "$=\\underline{\\underline{166}}$ cm$^2$", { left: true }),
-        // (b) 94,185–256,272. Figure starts at x=452. Double line under 144.
-        pin(98.0, 188.0, 280.0, 210.0, "Area of the figure", { left: true }),
-        pin(98.0, 212.5, 360.0, 234.5, "= area of $FABE$ + area of $CDEB$", { left: true }),
-        pin(98.0, 237.0, 420.0, 265.0, "$=\\left[\\tfrac{1}{2}\\times(6+15)\\times 8+\\tfrac{1}{2}\\times(15+9)\\times 5\\right]$ cm$^2$", { left: true }),
-        pin(98.0, 268.0, 230.0, 286.0, "$=\\underline{\\underline{144}}$ cm$^2$", { left: true }),
-        // (c) three columns in 94,300–436,358. Figure starts at x=459.
-        pin(98.0, 303.0, 210.0, 321.0, "$\\scriptstyle\\text{Area of rectangle }ABCD$", { left: true }),
-        pin(98.0, 323.5, 210.0, 343.5, "$=2\\times 7$ cm$^2$", { left: true }),
-        pin(98.0, 346.0, 210.0, 365.0, "$=14$ cm$^2$", { left: true }),
-        pin(214.0, 303.0, 330.0, 321.0, "$\\scriptstyle\\text{Area of trapezium }DEFG$", { left: true }),
-        pin(214.0, 323.5, 330.0, 351.5, "$={\\scriptstyle\\tfrac{1}{2}(2+4)\\times 5\\,\\text{cm}^2}$", { left: true }),
-        pin(214.0, 354.0, 330.0, 372.0, "$=15$ cm$^2$", { left: true }),
-        pin(334.0, 303.0, 452.0, 321.0, "$\\scriptstyle\\text{Area of polygon }ABCDEFG$", { left: true }),
-        pin(334.0, 323.5, 452.0, 343.5, "$=(14+15)$ cm$^2$", { left: true }),
-        pin(334.0, 346.0, 452.0, 365.0, "$=\\underline{29}$ cm$^2$", { left: true }),
-        // (d) two columns in 98,389–440,461. Figure starts at x=459.
-        pin(98.0, 392.0, 272.0, 414.0, "$\\tiny\\text{Area of }\\triangle ABC=\\tfrac{1}{2}\\times 4\\times 10\\,\\text{cm}^2$", { left: true }),
-        pin(98.0, 416.5, 200.0, 432.5, "$=20$ cm$^2$", { left: true }),
-        pin(276.0, 392.0, 456.0, 414.0, "$\\tiny\\text{Area of }\\triangle DEF=\\tfrac{1}{2}\\times 8\\times 6\\,\\text{cm}^2$", { left: true }),
-        pin(276.0, 416.5, 400.0, 432.5, "$=24$ cm$^2$", { left: true }),
-        pin(98.0, 435.0, 272.0, 457.0, "$\\tiny\\text{Area of trapezium }ACDF=\\tfrac{1}{2}\\times(6+10)\\times 4\\,\\text{cm}^2$", { left: true }),
-        pin(98.0, 459.5, 200.0, 477.5, "$=32$ cm$^2$", { left: true }),
-        pin(276.0, 435.0, 456.0, 457.0, "$\\tiny\\therefore\\ \\text{Area of quadrilateral }ABEF=(20+32+24)\\,\\text{cm}^2$", { left: true }),
-        pin(276.0, 459.5, 400.0, 477.5, "$=\\underline{\\underline{76}}$ cm$^2$", { left: true }),
+        // Full-size working in the blank left of each figure. (a) figure x>=442,
+        // (b) x>=452, (c) and (d) x>=459. (c) label y=276, (d) y=366, Q3 at y=486.
+        pin(98.0, 98.0, 440.0, 116.0, "Area of the figure = area of $ABEF$ + area of $BCDE$", { left: true }),
+        pin(98.0, 118.0, 440.0, 136.0, "$=\\left[8\\times 7+\\tfrac{1}{2}\\times(8+12)\\times 11\\right]$ cm$^2$", { left: true }),
+        pin(98.0, 140.0, 240.0, 158.0, "$=\\underline{\\underline{166}}$ cm$^2$", { left: true }),
+        pin(98.0, 186.0, 440.0, 204.0, "Area of the figure = area of $FABE$ + area of $CDEB$", { left: true }),
+        pin(98.0, 206.0, 450.0, 224.0, "$=\\left[\\tfrac{1}{2}\\times(6+15)\\times 8+\\tfrac{1}{2}\\times(15+9)\\times 5\\right]$ cm$^2$", { left: true }),
+        pin(98.0, 228.0, 240.0, 246.0, "$=\\underline{\\underline{144}}$ cm$^2$", { left: true }),
+        pin(98.0, 278.0, 450.0, 296.0, "Area of rectangle $ABCD=2\\times 7=14$ cm$^2$", { left: true }),
+        pin(98.0, 300.0, 450.0, 318.0, "Area of trapezium $DEFG=\\tfrac{1}{2}(2+4)\\times 5=15$ cm$^2$", { left: true }),
+        pin(98.0, 322.0, 450.0, 340.0, "Area of polygon $ABCDEFG=(14+15)=\\underline{\\underline{29}}$ cm$^2$", { left: true }),
+        pin(98.0, 368.0, 450.0, 386.0, "Area of $\\triangle ABC=\\tfrac{1}{2}\\times 4\\times 10=20$ cm$^2$", { left: true }),
+        pin(98.0, 390.0, 450.0, 408.0, "Area of $\\triangle DEF=\\tfrac{1}{2}\\times 8\\times 6=24$ cm$^2$", { left: true }),
+        pin(98.0, 412.0, 450.0, 430.0, "Area of trapezium $ACDF=\\tfrac{1}{2}\\times(6+10)\\times 4=32$ cm$^2$", { left: true }),
+        pin(98.0, 434.0, 450.0, 452.0, "$\\therefore$ Area of quadrilateral $ABEF=(20+32+24)$", { left: true }),
+        pin(98.0, 454.0, 280.0, 472.0, "$=\\underline{\\underline{76}}$ cm$^2$", { left: true }),
       ],
     }],
   },
@@ -77,19 +65,19 @@ export const SOLUTIONS = [
       steps: [
         // (a) 90,563–192,613. The figure ends at y=580, so the fraction line sits below it.
         pin(92.0, 566.0, 190.0, 584.0, "Area", { left: true }),
-        pin(92.0, 586.5, 250.0, 622.5, "$={\\scriptstyle\\tfrac{(12+20)\\times 8}{2}-\\tfrac{4\\times 8}{2}}$", { left: true }),
+        pin(92.0, 586.5, 250.0, 622.5, "$=\\tfrac{(12+20)\\times 8}{2}-\\tfrac{4\\times 8}{2}$", { left: true }),
         pin(92.0, 625.0, 190.0, 645.0, "$=112$ cm$^2$", { left: true }),
         // (b) 348,531–455,610. Figure starts at x=460.
         pin(350.0, 534.0, 450.0, 550.0, "Area", { left: true }),
-        pin(350.0, 552.5, 452.0, 586.5, "$={\\scriptstyle 7\\times 10-\\tfrac{5\\times 4}{2}}$", { left: true }),
+        pin(350.0, 552.5, 452.0, 586.5, "$=7\\times 10-\\tfrac{5\\times 4}{2}$", { left: true }),
         pin(350.0, 589.0, 450.0, 611.0, "$=60$ cm$^2$", { left: true }),
         // (c) 93,690–202,752. Figure starts at x=211.
         pin(96.0, 694.0, 200.0, 714.0, "Area", { left: true }),
-        pin(96.0, 716.5, 206.0, 750.5, "$={\\scriptstyle 18\\times 10-\\tfrac{7\\times 12}{2}}$", { left: true }),
+        pin(96.0, 716.5, 206.0, 750.5, "$=18\\times 10-\\tfrac{7\\times 12}{2}$", { left: true }),
         pin(96.0, 753.0, 200.0, 771.0, "$=138$ cm$^2$", { left: true }),
         // (d) 360,692–460,752. Figure starts at x=470.
         pin(362.0, 694.0, 456.0, 714.0, "Area", { left: true }),
-        pin(362.0, 716.5, 458.0, 750.5, "$={\\scriptstyle\\tfrac{20\\times 13}{2}-8\\times 6}$", { left: true }),
+        pin(362.0, 716.5, 458.0, 750.5, "$=\\tfrac{20\\times 13}{2}-8\\times 6$", { left: true }),
         pin(362.0, 753.0, 456.0, 771.0, "$=82$ cm$^2$", { left: true }),
       ],
     }],
@@ -100,37 +88,28 @@ export const SOLUTIONS = [
     boxes: [{
       bare: true,
       steps: [
-        // (a) three columns, 102,114–393,169. Figure starts at x=455.
-        // (a) has no vertex letters on the question. Same filling: whole triangle minus the corner.
-        pin(104.0, 116.0, 210.0, 136.0, "$\\scriptstyle\\text{Whole }=\\frac{1}{2}(11+3)\\times 8$", { left: true }),
-        pin(104.0, 138.5, 210.0, 156.5, "$=56$ cm$^2$", { left: true }),
-        pin(218.0, 116.0, 328.0, 136.0, "$\\scriptstyle\\text{Corner }=\\frac{1}{2}\\times 3\\times 4$", { left: true }),
-        pin(218.0, 138.5, 328.0, 156.5, "$=6$ cm$^2$", { left: true }),
-        pin(336.0, 116.0, 448.0, 136.0, "$\\scriptstyle\\text{Shaded }=56-6$", { left: true }),
-        pin(336.0, 138.5, 448.0, 156.5, "$=\\underline{\\underline{50}}$ cm$^2$", { left: true }),
-        // (b) 102,197–434,272. Figure starts at x=465.
-        pin(104.0, 200.0, 300.0, 222.0, "$\\scriptstyle\\text{Area of trapezium }ABCD=\\frac{1}{2}\\times(6+13)\\times 10\\,\\text{cm}^2$", { left: true }),
-        pin(104.0, 224.5, 220.0, 242.5, "$=95$ cm$^2$", { left: true }),
-        pin(104.0, 245.0, 308.0, 267.0, "$\\scriptstyle\\text{Area of trapezium }EFGH=\\frac{1}{2}\\times(5+9)\\times(10-1-1)\\,\\text{cm}^2$", { left: true }),
-        pin(104.0, 269.5, 220.0, 287.5, "$=56$ cm$^2$", { left: true }),
-        pin(312.0, 228.0, 458.0, 252.0, "$\\scriptstyle\\therefore\\ \\text{Area of the shaded region}=(95-56)\\,\\text{cm}^2$", { left: true }),
-        pin(312.0, 254.5, 430.0, 276.5, "$=\\underline{\\underline{39}}$ cm$^2$", { left: true }),
-        // (c) 102,290–428,366. Figure starts at x=466.
-        pin(104.0, 294.0, 300.0, 316.0, "$\\scriptstyle\\text{Area of trapezium }ABDE=\\frac{1}{2}\\times(5+13)\\times(6+6)\\,\\text{cm}^2$", { left: true }),
-        pin(104.0, 318.5, 220.0, 336.5, "$=108$ cm$^2$", { left: true }),
-        pin(104.0, 339.0, 300.0, 361.0, "$\\scriptstyle\\text{Area of }\\triangle CDE=\\frac{1}{2}\\times 6\\times 13\\,\\text{cm}^2$", { left: true }),
-        pin(104.0, 363.5, 220.0, 381.5, "$=39$ cm$^2$", { left: true }),
-        pin(312.0, 324.0, 460.0, 348.0, "$\\scriptstyle\\therefore\\ \\text{Area of the shaded region}=(108-39)\\,\\text{cm}^2$", { left: true }),
-        pin(312.0, 350.5, 430.0, 372.5, "$=\\underline{\\underline{69}}$ cm$^2$", { left: true }),
-        // (d) 98,390–448,467. Figure starts at x=457.
-        pin(100.0, 392.0, 248.0, 414.0, "$\\scriptstyle\\text{Area of rectangle }ABCD=18\\times 24\\,\\text{cm}^2$", { left: true }),
-        pin(100.0, 416.5, 200.0, 434.5, "$=432$ cm$^2$", { left: true }),
-        pin(252.0, 392.0, 448.0, 414.0, "$\\scriptstyle\\text{Area of }\\triangle ABE=\\frac{1}{2}\\times 24\\times(18-10)\\,\\text{cm}^2$", { left: true }),
-        pin(252.0, 416.5, 360.0, 434.5, "$=96$ cm$^2$", { left: true }),
-        pin(100.0, 437.0, 248.0, 459.0, "$\\scriptstyle\\text{Area of }\\triangle CDE=\\frac{1}{2}\\times 24\\times 10\\,\\text{cm}^2$", { left: true }),
-        pin(100.0, 461.5, 200.0, 479.5, "$=120$ cm$^2$", { left: true }),
-        pin(252.0, 437.0, 448.0, 459.0, "$\\scriptstyle\\therefore\\ \\text{Area of the shaded region}=(432-120-96)\\,\\text{cm}^2$", { left: true }),
-        pin(252.0, 461.5, 380.0, 479.5, "$=\\underline{\\underline{216}}$ cm$^2$", { left: true }),
+        // Full-size working in the blank left of each figure. Long lines are split
+        // so a fraction stays the normal answer size. Figures start near x=455.
+        pin(100.0, 116.0, 250.0, 142.0, "Whole $=\\tfrac{1}{2}(11+3)\\times 8$", { left: true }),
+        pin(100.0, 146.0, 190.0, 164.0, "$=56$ cm$^2$", { left: true }),
+        pin(230.0, 116.0, 370.0, 142.0, "Corner $=\\tfrac{1}{2}\\times 3\\times 4$", { left: true }),
+        pin(230.0, 146.0, 320.0, 164.0, "$=6$ cm$^2$", { left: true }),
+        pin(360.0, 116.0, 450.0, 142.0, "Shaded $=56-6$", { left: true }),
+        pin(360.0, 146.0, 450.0, 164.0, "$=\\underline{\\underline{50}}$ cm$^2$", { left: true }),
+        pin(100.0, 186.0, 320.0, 204.0, "Area of trapezium $ABCD$", { left: true }),
+        pin(100.0, 204.0, 360.0, 222.0, "$=\\tfrac{1}{2}\\times(6+13)\\times 10=95$ cm$^2$", { left: true }),
+        pin(100.0, 222.0, 320.0, 240.0, "Area of trapezium $EFGH$", { left: true }),
+        pin(100.0, 240.0, 430.0, 258.0, "$=\\tfrac{1}{2}\\times(5+9)\\times(10-1-1)=56$ cm$^2$", { left: true }),
+        pin(100.0, 258.0, 450.0, 276.0, "$\\therefore$ Shaded $=(95-56)=\\underline{\\underline{39}}$ cm$^2$", { left: true }),
+        pin(100.0, 278.0, 280.0, 296.0, "Area of trapezium $ABDE$", { left: true }),
+        pin(320.0, 278.0, 460.0, 296.0, "Area of $\\triangle CDE$", { left: true }),
+        pin(100.0, 296.0, 320.0, 314.0, "$=\\tfrac{1}{2}\\times(5+13)\\times(6+6)=108$ cm$^2$", { left: true }),
+        pin(320.0, 296.0, 460.0, 314.0, "$=\\tfrac{1}{2}\\times 6\\times 13=39$ cm$^2$", { left: true }),
+        pin(100.0, 314.0, 450.0, 332.0, "$\\therefore$ Shaded $=(108-39)=\\underline{\\underline{69}}$ cm$^2$", { left: true }),
+        pin(100.0, 366.0, 450.0, 384.0, "Rectangle $ABCD=18\\times 24=432$ cm$^2$", { left: true }),
+        pin(100.0, 386.0, 450.0, 404.0, "Area of $\\triangle ABE=\\tfrac{1}{2}\\times 24\\times(18-10)=96$ cm$^2$", { left: true }),
+        pin(100.0, 406.0, 450.0, 424.0, "Area of $\\triangle CDE=\\tfrac{1}{2}\\times 24\\times 10=120$ cm$^2$", { left: true }),
+        pin(100.0, 426.0, 450.0, 444.0, "$\\therefore$ Shaded $=(432-120-96)=\\underline{\\underline{216}}$ cm$^2$", { left: true }),
       ],
     }],
   },
@@ -155,12 +134,12 @@ export const SOLUTIONS = [
     boxes: [{
       bare: true,
       steps: [
-        // 253,653–413,775. Figure starts at x=430.
-        pin(256.0, 656.0, 424.0, 680.0, "$\\scriptstyle\\text{(a) Area of }\\triangle ABC=\\frac{1}{2}\\times 10\\times 4.8\\,\\text{cm}^2$", { left: true }),
-        pin(300.0, 682.5, 420.0, 702.5, "$=\\underline{\\underline{24}}$ cm$^2$", { left: true }),
-        pin(256.0, 705.0, 424.0, 725.0, "$\\scriptstyle\\text{(b) }\\because\\ \\text{Area of }\\triangle ABC=24\\,\\text{cm}^2$", { left: true }),
-        pin(300.0, 727.5, 424.0, 749.5, "$\\scriptstyle\\therefore\\ \\frac{1}{2}\\times 8\\times x=24$", { left: true }),
-        pin(320.0, 752.0, 400.0, 772.0, "$x=\\underline{\\underline{6}}$", { left: true }),
+        // Below the question, left of the figure (figure from x≈434, y≈694–758).
+        pin(72.0, 708.0, 420.0, 726.0, "(a) Area of $\\triangle ABC=\\tfrac{1}{2}\\times 10\\times 4.8$ cm$^2$", { left: true }),
+        pin(200.0, 730.0, 360.0, 748.0, "$=\\underline{\\underline{24}}$ cm$^2$", { left: true }),
+        pin(72.0, 752.0, 400.0, 770.0, "(b) $\\because$ Area of $\\triangle ABC=24$ cm$^2$", { left: true }),
+        pin(200.0, 774.0, 380.0, 792.0, "$\\therefore\\ \\tfrac{1}{2}\\times 8\\times x=24$", { left: true }),
+        pin(250.0, 796.0, 360.0, 814.0, "$x=\\underline{\\underline{6}}$", { left: true }),
       ],
     }],
   },
@@ -174,9 +153,9 @@ export const SOLUTIONS = [
       bare: true,
       steps: [
         pin(68.0, 100.0, 188.0, 118.0, "Trapezium $ABFG$", { left: true }),
-        pin(68.0, 120.5, 188.0, 144.5, "$\\scriptstyle=\\tfrac{1}{2}[6+(3+4+3)]\\times 4$", { left: true }),
-        pin(68.0, 152.5, 188.0, 170.5, "$=32$ cm$^2$", { left: true }),
-        pin(68.0, 172.5, 188.0, 196.5, "$\\scriptstyle\\triangle CDE=2z$ cm$^2$", { left: true }),
+        pin(68.0, 120.0, 190.0, 138.0, "$=\\tfrac{1}{2}[6+(3+4+3)]$", { left: true }),
+        pin(68.0, 142.0, 190.0, 160.0, "$\\times 4=32$ cm$^2$", { left: true }),
+        pin(68.0, 172.0, 190.0, 190.0, "$\\triangle CDE=2z$ cm$^2$", { left: true }),
         pin(196.0, 100.0, 390.0, 118.0, "Polygon $ABCDEFG=38$ cm$^2$", { left: true }),
         pin(200.0, 120.5, 360.0, 138.5, "$32+2z=38$", { left: true }),
         pin(200.0, 141.0, 320.0, 159.0, "$2z=6$", { left: true }),
@@ -429,7 +408,7 @@ export const SOLUTIONS = [
         pin(74.0, 354.5, 240.0, 374.5, "$=\\tfrac{1}{2}\\times 6\\times(3+6)=27$ cm$^2$", { left: true }),
         pin(74.0, 384.5, 240.0, 404.5, "Area of $\\triangle ABE$", { left: true }),
         pin(74.0, 404.5, 230.0, 424.5, "$=\\tfrac{1}{2}\\times 6\\times 7=21$ cm$^2$", { left: true }),
-        pin(74.0, 434.5, 236.0, 454.5, "$\\scriptstyle\\triangle ABD=\\tfrac{1}{2}\\times 6\\times 3=9$ cm$^2$", { left: true }),
+        pin(74.0, 434.5, 236.0, 454.5, "$\\triangle ABD=\\tfrac{1}{2}\\times 6\\times 3=9$ cm$^2$", { left: true }),
         pin(248.0, 364.0, 450.0, 386.0, "Shaded region", { left: true }),
         pin(248.0, 388.5, 450.0, 410.5, "$=\\triangle ABC+\\triangle ABE-\\triangle ABD$", { left: true }),
         pin(240.0, 413.0, 430.0, 433.0, "$=(27+21-9)=\\underline{\\underline{39}}$ cm$^2$", { left: true }),
@@ -446,7 +425,7 @@ export const SOLUTIONS = [
         pin(74.0, 500.0, 260.0, 526.0, "$=\\tfrac{1}{2}\\times(10+4)\\times 11=77$ cm$^2$", { left: true }),
         pin(74.0, 530.0, 260.0, 548.0, "Area of $\\triangle DEH$", { left: true }),
         pin(74.0, 550.0, 242.0, 576.0, "$=\\tfrac{1}{2}(4+9)\\times 14=91$ cm$^2$", { left: true }),
-        pin(74.0, 580.0, 240.0, 598.0, "$\\scriptstyle\\triangle CFH=\\tfrac{1}{2}\\times 4\\times 3=6$ cm$^2$", { left: true }),
+        pin(74.0, 580.0, 240.0, 598.0, "$\\triangle CFH=\\tfrac{1}{2}\\times 4\\times 3=6$ cm$^2$", { left: true }),
         pin(252.0, 544.0, 450.0, 566.0, "Shaded $=\\triangle ABF+\\triangle DEH-\\triangle CFH$", { left: true }),
         pin(250.0, 568.5, 430.0, 590.5, "$=(77+91-6)=\\underline{\\underline{162}}$ cm$^2$", { left: true }),
       ],
@@ -555,7 +534,7 @@ const UNDER = {
 };
 const GRAPHIC = new Set(["q2", "q4", "q6", "q11", "q14", "q17", "q18", "q19", "q23", "q24"]);
 const GUIDE = new Set(["q19", "q23", "q24"]);
-const SCALE = { q2: 0.86, q4: 0.78, q6: 0.94 };
+const SCALE = {};
 
 for (const s of SOLUTIONS) {
   s.ctlAt = UNDER[s.id];
