@@ -480,8 +480,9 @@ function inkWidth(el) {
   return right;
 }
 
-function graphicButton(id) {
-  return `<button type="button" data-act="graphic" data-q="${id}" title="Open the interactive graphic"><svg viewBox="0 0 20 20"><path d="M3 16h14M5 13l4-5 3 3 4-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+function graphicButton(id, part) {
+  const p = part ? ` data-part="${part}"` : "";
+  return `<button type="button" data-act="graphic" data-q="${id}"${p} title="Open the interactive graphic"><svg viewBox="0 0 20 20"><path d="M3 16h14M5 13l4-5 3 3 4-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
 }
 
 /** The control grid for a region `h` tall: the buttons wrap into columns when it is short. */
@@ -659,12 +660,15 @@ function freeSpot(qa, q, ctl) {
 }
 
 function ctlHTML(id) {
+  const sol = SOLUTION_BY_ID[id];
+  // A part that has its own graphic button does not also get one in the main stack.
+  const inStack = hasGraphic(id) && !sol?.graphicAt?.length;
   return `<div class="ctl">
     <button type="button" data-act="next" data-q="${id}" title="Show the next step">▸</button>
     <button type="button" data-act="all" data-q="${id}" title="Show every step">»</button>
     <button type="button" data-act="back" data-q="${id}" title="Hide the last step">◂</button>
     <button type="button" data-act="reset" data-q="${id}" title="Hide all steps">↺</button>
-    ${hasGraphic(id) ? graphicButton(id) : ""}
+    ${inStack ? graphicButton(id) : ""}
     ${hasGuide(id) ? guideButton(id) : ""}
     <span class="prog" data-q="${id}"></span>
   </div>`;
@@ -791,6 +795,15 @@ export function buildOverlay(page, overlay) {
     }, { passive: true });
     bindBar(qa);
     overlay.append(qa);
+    for (const spot of sol.graphicAt || []) {
+      const chip = document.createElement("div");
+      chip.className = "ctl printed";
+      chip.style.left = `${spot.at[0]}px`;
+      chip.style.top = `${spot.at[1]}px`;
+      chip.style.setProperty("--rows", "1");
+      chip.innerHTML = graphicButton(q.id, spot.part);
+      overlay.append(chip);
+    }
     if (q.square && sol.letter) {
       const [a, b, c, d] = q.square;
       const sq = document.createElement("div");

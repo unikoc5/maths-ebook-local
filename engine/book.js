@@ -37,9 +37,9 @@ export function hasGraphic(id) {
   return Boolean(widgets.hasGraphic?.(id));
 }
 
-export function mountGraphic(id, root) {
+export function mountGraphic(id, root, part) {
   root.replaceChildren();
-  widgets.mountGraphic?.(id, root);
+  widgets.mountGraphic?.(id, root, part);
 }
 
 /** Solution-guide videos (book.json "guides"), keyed by question id. */

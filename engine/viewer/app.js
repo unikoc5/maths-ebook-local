@@ -166,12 +166,12 @@ function setHints(on) {
   saveUI();
 }
 
-function act(name, id) {
+function act(name, id, part) {
   if (name === "next") setReveal(id, revealed(id) + 1);
   else if (name === "back") setReveal(id, revealed(id) - 1);
   else if (name === "all") setReveal(id, totalSteps(id));
   else if (name === "reset") setReveal(id, 0);
-  else if (name === "graphic") openGraphic(id);
+  else if (name === "graphic") openGraphic(id, part);
   else if (name === "guide") openGuide(id, questionLabel(id));
 }
 
@@ -978,7 +978,7 @@ function bindViewport() {
     const button = event.target.closest("[data-act]");
     if (button) {
       event.stopPropagation();
-      act(button.dataset.act, button.dataset.q);
+      act(button.dataset.act, button.dataset.q, button.dataset.part);
       return;
     }
     const tapOK = ink.getTool().type === "read" || lastPointer === "touch";
@@ -1053,10 +1053,10 @@ function questionLabel(id) {
   return item ? (/^\d/.test(item.label) ? `Q${item.label}` : item.label) : "";
 }
 
-function openGraphic(id) {
+function openGraphic(id, part) {
   const drawer = document.getElementById("graphic");
   document.getElementById("graphic-title").textContent = `${questionLabel(id)}: interactive graphic`;
-  mountGraphic(id, document.getElementById("graphic-body"));
+  mountGraphic(id, document.getElementById("graphic-body"), part);
   drawer.classList.add("open");
   drawer.setAttribute("aria-hidden", "false");
   document.body.classList.add("drawer-open");
@@ -1286,27 +1286,36 @@ function bindChrome() {
     else if (key === "end") scrollToY(state.worldH);
     else if (key === "delete" || key === "backspace") ink.deleteSelection();
   });
-  // Safari fires resize when its bars slide in and out; keep a pinch zoom unless the width really changed.
+  // A screenshot (Win+Shift+S) steals focus and the snipping bar can nudge the
+  // window by a few pixels. That used to call refit() and throw away a zoom.
+  // Refit only when the window really changed size.
   let lastWidth = window.innerWidth;
   let lastHeight = window.innerHeight;
-  const onViewportChange = () => {
-    if (!viewportReady()) return;
+  const sizeMoved = () => {
     const w = window.innerWidth;
     const h = window.innerHeight;
-    const rotated = w !== lastWidth;
-    const resized = rotated || h !== lastHeight;
+    if (Math.abs(w - lastWidth) < 32 && Math.abs(h - lastHeight) < 32) return false;
     lastWidth = w;
     lastHeight = h;
-    if (!resized && presenting() && presentZoomed()) return;
+    return true;
+  };
+  const onViewportChange = () => {
+    if (!viewportReady() || !sizeMoved()) return;
     refit();
   };
   window.addEventListener("resize", onViewportChange);
-  // Cursor / Electron often skip resize after minimise→restore; wake and re-fit then.
-  document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible") requestAnimationFrame(refit);
-  });
-  window.addEventListener("focus", () => requestAnimationFrame(refit));
-  window.addEventListener("pageshow", () => requestAnimationFrame(refit));
+  // Cursor / Electron often skip resize after minimise→restore. Wake then,
+  // but keep the teacher's zoom when the window is the same size as before.
+  const wake = () => {
+    if (document.visibilityState === "hidden") return;
+    requestAnimationFrame(() => {
+      if (!viewportReady() || !sizeMoved()) return;
+      refit();
+    });
+  };
+  document.addEventListener("visibilitychange", wake);
+  window.addEventListener("focus", wake);
+  window.addEventListener("pageshow", wake);
 }
 
 /* ---------- start ---------- */
