@@ -225,7 +225,7 @@ export const SOLUTIONS = [
         pin(90.0, 508.0, 400.0, 524.0, "$=\\left[(9+12+6)\\times(8+6+4)-\\tfrac{1}{2}\\times 12\\times 5-6\\times 4\\right]$ cm$^2$", { left: true }),
         pin(90.0, 524.0, 400.0, 540.0, "$=432$ cm$^2$", { left: true }),
         pin(90.0, 540.0, 350.0, 556.0, "$=[(9+12+6)+(4+6+8)+9+5+13$", { left: true }),
-        pin(90.0, 556.0, 400.0, 572.0, "$+6+8+4+6+4+4+4]\\times 7$ cm$^2$", { left: true }),
+        pin(90.0, 556.0, 400.0, 572.0, "$+6+8+4+6+4+4]\\times 7$ cm$^2$", { left: true }),
         pin(90.0, 572.0, 400.0, 588.0, "$=104\\times 7=728$ cm$^2$", { left: true }),
         pin(90.0, 588.0, 400.0, 604.0, "Total surface area $=(728+432\\times 2)$ cm$^2$", { left: true }),
         pin(90.0, 604.0, 400.0, 620.0, "$=\\underline{\\underline{1592}}$ cm$^2$", { left: true }),

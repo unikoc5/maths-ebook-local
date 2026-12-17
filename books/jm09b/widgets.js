@@ -105,7 +105,7 @@ function q6a(root) {
     const F = [175, 114];
     let deg = 90 - ang(F, p);
     if (deg < -90) deg += 360;
-    deg = Math.max(35, Math.min(85, round(snapTo(deg, 65, 2.5))));
+    deg = Math.max(42, Math.min(85, round(snapTo(deg, 65, 2.5))));
     th = deg;
     sld.set(th);
   });
@@ -519,7 +519,7 @@ function q10(root) {
     const a = ang(D, p);
     const val = 180 - a;
     if (val > 80 && val < 150) {
-      th = Math.max(96, Math.min(132, round(snapTo(val, 112, 2.5))));
+      th = Math.max(96, Math.min(124, round(snapTo(val, 112, 2.5))));
       sld.set(th);
     }
   });
@@ -996,8 +996,8 @@ function q19(root) {
 
   dragPoint(svg, () => knobPos, (p) => {
     // Project E along line through C in direction 276°
-    const B = [278, 44];
-    const D = polar(B, 276, 68);
+    const B = [278, 36];
+    const D = polar(B, 276, 88);
     const Cpt = [152, D[1]];
     const u = [Math.cos(276 * RAD_LOCAL), -Math.sin(276 * RAD_LOCAL)];
     const len = Math.max(60, Math.min(165, (p[0] - Cpt[0]) * u[0] + (p[1] - Cpt[1]) * u[1]));
@@ -1007,7 +1007,7 @@ function q19(root) {
     let diff = angEC - angED;
     if (diff < 0) diff += 360;
     if (diff > 180) diff = 360 - diff;
-    const val = Math.max(30, Math.min(66, round(snapTo(diff, 36, 2.5))));
+    const val = Math.max(30, Math.min(54, round(snapTo(diff, 36, 2.5))));
     ced = val;
     sld.set(ced);
   });

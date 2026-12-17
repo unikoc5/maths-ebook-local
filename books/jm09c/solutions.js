@@ -353,7 +353,7 @@ export const SOLUTIONS = [
   q("q25", 0, [
     { steps: [
       h("(a)"),
-      m("\\angle HCG + 152^\\circ = 180^\\circ", st),
+      m("\\angle HCG + 152^\\circ = 180^\\circ", inn("HI // CG")),
       m("\\angle HCG = 28^\\circ"),
       m("\\angle BCF = \\angle HCG + 56^\\circ"),
       m("= 28^\\circ + 56^\\circ"),

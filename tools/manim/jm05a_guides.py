@@ -420,7 +420,7 @@ class Q30(Guide):
     """(a) SW is a side of both polygons: 120 ÷ 5 = 24, 24 × 6 = 144. (b) 120° + 108° = 228°."""
 
     PAGE = 10
-    REGION = (400, 128, 592, 236)
+    REGION = (394, 126, 606, 245.25)
 
     def construct(self):
         W, S = (507.0, 171.1), (488.0, 204.0)
@@ -468,7 +468,7 @@ class Q30(Guide):
         a2 = self.label("540° ÷ 5 = 108°", (436, 232), PINK, 6.5, True)
         self.play(FadeIn(wst), FadeIn(a2), run_time=0.7)
         self.hold(1.0)
-        ans = self.label("reflex ∠RST = 120° + 108° = 228°", (540, 136), RED, 6.5, True)
+        ans = self.label("reflex ∠RST = 120° + 108° = 228°", (554, 136), RED, 5.8, True)
         self.play(FadeIn(ans), self.flash_anim(rsw, wst), run_time=1.0)
         self.hold(2.5)
 

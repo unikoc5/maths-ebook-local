@@ -704,9 +704,9 @@ function q12(root) {
     // Base ACE horizontal at y = 250; two congruent tilted triangles ABC and CDE with apex angle x!
     // Let base leg AB slant up-right at 70° from A; CD // AB also at 70° from C!
     // Then ∠ABC = x means BC goes down-right from B at 250 + x! And DE goes down-right from D at 250 + x!
-    const A = [56, 248];
+    const A = [44, 248];
     const slant = 70;
-    const len = 176;
+    const len = 158;
     const B = polar(A, slant, len);
     const dirBC = slant + 180 + x;
     const Cpt = meet(B, polar(B, dirBC, 280), A, [400, 248]) || [194, 248];

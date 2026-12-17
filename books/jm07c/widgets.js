@@ -785,7 +785,7 @@ function q17(root) {
       [0, 1, 2].forEach((i) => tRow.children[i].classList.add("on"));
 
       host.append(
-        question("Q17 (b). Isolated 3D view of the inner cross-tunnel (`①`, `②`, `③`). Rotate it to see why centre `③` has ONLY 2 painted walls!"),
+        question("Q17 (b). Isolated 3D view of the inner cross-tunnel (①, ②, ③). Rotate it to see why centre ③ has ONLY 2 painted walls!"),
         svg, tRow, r.el,
       );
       draw();

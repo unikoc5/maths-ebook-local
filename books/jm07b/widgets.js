@@ -623,10 +623,10 @@ function q12(root) {
     label(svg, [x0 + wallPx / 2, y0 + sz / 2], `${fmt(t)}`, C.ink, 11.5);
     label(svg, [x0 + sz - wallPx / 2, y0 + sz / 2], `${fmt(t)}`, C.ink, 11.5);
     label(svg, [x0 + sz / 2, y0 + sz - wallPx / 2], `${fmt(t)} cm base`, C.ink, 11.5);
-    label(svg, [x0 + sz / 2, y0 + sz + 22], `Capacity = ${fmt(cap, 0)} cm³  |  Weight = ${fmt(wt, 0)} g`, C.ink, 13.5);
+    label(svg, [x0 + sz / 2, y0 + sz + 22], `Capacity = ${fmt(cap)} cm³  |  Weight = ${fmt(wt)} g`, C.ink, 13.5);
 
     r.set(
-      `\\text{(a) } ${fmt(inner)}^2\\times ${fmt(innerH)} = ${fmt(cap, 0)}\\text{ cm}^3,\\quad \\text{(b) } (32^3 - ${fmt(cap, 0)})\\times 2.5 = ${fmt(wt, 0)}\\text{ g}`,
+      `\\text{(a) } ${fmt(inner)}^2\\times ${fmt(innerH)} = ${fmt(cap)}\\text{ cm}^3,\\quad \\text{(b) } (32^3 - ${fmt(cap)})\\times 2.5 = ${fmt(wt)}\\text{ g}`,
       Math.abs(t - 1) < 0.01 ? true : null,
       Math.abs(t - 1) < 0.01
         ? "Key trap: width subtracts 2 walls (32−1−1 = 30), but height only subtracts 1 base (32−1 = 31) because there is NO lid!"
@@ -849,7 +849,9 @@ function q15(root) {
     tag(svg, [px + ps / 2, py + ps + 48], `Depth = ${fmt(depth, 1)} cm  (Rise = +${fmt(rise, 1)} cm)`, dip === 1 ? C.green : C.ink, 14);
 
     r.set(
-      `(60\\times 60 - \\tfrac{1}{2}\\times 30\\times 40)(h + 30) = 108000 \\implies h = ${fmt(rise, 1)}\\text{ cm}`,
+      dip === 1
+        ? `(60\\times 60 - \\tfrac{1}{2}\\times 30\\times 40)(h + 30) = 108000 \\implies h = ${fmt(rise, 1)}\\text{ cm}`
+        : `\\text{Submerged } ${Math.round(dip * 100)}\\%:\\quad \\text{depth} = ${fmt(depth, 1)}\\text{ cm}\\;(\\text{rise} = +${fmt(rise, 1)}\\text{ cm})`,
       dip === 1 ? true : null,
       dip === 1
         ? "Notice the rod sticks OUT of the water! The 108 000 cm³ of water squeezes into the 3000 cm² ring around the rod → depth 36 cm (rise = 6 cm)."
@@ -1031,7 +1033,7 @@ function q17(root) {
     );
   };
   orbit(svg, cam, draw);
-  const s = slider({ label: "Volume of water in container (0 – 5000 cm³)", min: 0, max: 5000, step: 12, value: 1344, fmt: (v) => `${v} cm³` });
+  const s = slider({ label: "Volume of water in container (0 – 5000 cm³)", min: 0, max: 5000, step: 4, value: 1344, fmt: (v) => `${v} cm³` });
   s.on((v) => { V = v; draw(); });
   root.append(
     question("Q17 (Challenge). Pour water into the hopper container ($5000\\text{ cm}^3$). Notice the cross-section switches from trapezium to rectangle at plane $EFGH$ ($1800\\text{ cm}^3$)!"),
