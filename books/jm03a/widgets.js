@@ -213,14 +213,33 @@ function q8(root) {
   ];
   const COLS = ["Chicken", "Sausages", "Fries"];
   const ROWS = ["Boys", "Girls"];
-  let mode = "a";
+  let mode = "a", baseGuess = null, revealAns = false, wrongBase = "";
   const svg = scene(W, HH);
 
   const modes = modeBar([
     { id: "a", label: "(a) Fries → Boys" },
     { id: "b", label: "(b) Girls → Chicken" },
     { id: "c", label: "(c) All → Sausages" },
-  ], mode, (m) => { mode = m; draw(); });
+  ], mode, (m) => { mode = m; baseGuess = null; revealAns = false; wrongBase = ""; draw(); });
+
+  const baseBar = tools([
+    ["Base: Fries (160)", () => pickBase(160)],
+    ["Base: Girls (144)", () => pickBase(144)],
+    ["Base: All (360)", () => pickBase(360)],
+    ["Reveal answer", () => { baseGuess = CFG[mode].baseVal; revealAns = true; wrongBase = ""; draw(); }],
+  ]);
+
+  function pickBase(val) {
+    const cfg = CFG[mode];
+    if (val === cfg.baseVal) {
+      baseGuess = val;
+      revealAns = true;
+      wrongBase = "";
+    } else {
+      wrongBase = `Not ${val}! Read "percentage of ..." carefully to find the denominator.`;
+    }
+    draw();
+  }
 
   const CFG = {
     a: {
@@ -286,8 +305,8 @@ function q8(root) {
       COLS.forEach((_, c) => {
         const v = DATA[r][c];
         rSum += v;
-        const isPart = hasCell(cfg.partCells, r, c);
-        const isBase = hasCell(cfg.baseCells, r, c);
+        const isPart = revealAns && hasCell(cfg.partCells, r, c);
+        const isBase = revealAns && hasCell(cfg.baseCells, r, c);
         rect(svg, tx + rowW + c * colW, y, colW, rowH, {
           fill: isPart ? C.amberSoft : isBase ? C.blueSoft : "#ffffff",
           stroke: isPart ? C.amber : isBase ? C.blue : "#c9c0b0",
@@ -299,7 +318,7 @@ function q8(root) {
           fill: isPart ? "#9a5d00" : isBase ? C.ink : C.line,
         });
       });
-      const hiRow = mode === "b" && r === 1;
+      const hiRow = revealAns && mode === "b" && r === 1;
       rect(svg, tx + rowW + 3 * colW, y, 74, rowH, {
         fill: hiRow ? C.blueSoft : "#f4f7fc",
         stroke: hiRow ? C.blue : "#c9c0b0",
@@ -315,7 +334,7 @@ function q8(root) {
     rect(svg, tx, yTot, rowW, 32, { fill: "#e2ebf8", stroke: "#c9c0b0" });
     txt(svg, tx + rowW / 2, yTot + 16, "Total", { "font-weight": 700, "font-size": 12, fill: C.ink });
     [134, 66, 160].forEach((s, c) => {
-      const hiCol = mode === "a" && c === 2;
+      const hiCol = revealAns && mode === "a" && c === 2;
       rect(svg, tx + rowW + c * colW, yTot, colW, 32, {
         fill: hiCol ? C.blueSoft : "#f4f7fc",
         stroke: hiCol ? C.blue : "#c9c0b0",
@@ -325,7 +344,7 @@ function q8(root) {
         "font-weight": 700, "font-size": 13, fill: C.ink,
       });
     });
-    const hiAll = mode === "c";
+    const hiAll = revealAns && mode === "c";
     rect(svg, tx + rowW + 3 * colW, yTot, 74, 32, {
       fill: hiAll ? C.blueSoft : "#d8e5f9",
       stroke: hiAll ? C.blue : "#c9c0b0",
@@ -335,39 +354,57 @@ function q8(root) {
 
     // Proportional Part / Whole bar underneath (y = 224..264)
     const bx = 26, by = 226, bw = 374, bh = 36;
-    const ratio = cfg.partVal / cfg.baseVal;
-    rect(svg, bx, by, bw, bh, { rx: 8, fill: C.blueSoft, stroke: C.blue, "stroke-width": 1.8 });
-    rect(svg, bx, by, bw * ratio, bh, { rx: 8, fill: C.amberSoft, stroke: C.amber, "stroke-width": 2.2 });
-    txt(svg, bx + Math.max(36, (bw * ratio) / 2), by + bh / 2, `${cfg.partVal} (${cfg.pctText})`, {
-      "font-weight": 700, "font-size": 13, fill: "#9a5d00",
-    });
-    txt(svg, bx + bw - 48, by + bh / 2, `Whole = ${cfg.baseVal}`, {
-      "font-weight": 700, "font-size": 12, fill: C.ink,
-    });
-    txt(svg, bx + bw / 2, by + bh + 18, `${cfg.partName}  ÷  ${cfg.baseName}`, {
-      "font-size": 11.8, "font-weight": 600, fill: "#4a5568",
-    });
+    if (revealAns) {
+      const ratio = cfg.partVal / cfg.baseVal;
+      rect(svg, bx, by, bw, bh, { rx: 8, fill: C.blueSoft, stroke: C.blue, "stroke-width": 1.8 });
+      rect(svg, bx, by, bw * ratio, bh, { rx: 8, fill: C.amberSoft, stroke: C.amber, "stroke-width": 2.2 });
+      txt(svg, bx + Math.max(36, (bw * ratio) / 2), by + bh / 2, `${cfg.partVal} (${cfg.pctText})`, {
+        "font-weight": 700, "font-size": 13, fill: "#9a5d00",
+      });
+      txt(svg, bx + bw - 48, by + bh / 2, `Whole = ${cfg.baseVal}`, {
+        "font-weight": 700, "font-size": 12, fill: C.ink,
+      });
+      txt(svg, bx + bw / 2, by + bh + 18, `${cfg.partName}  ÷  ${cfg.baseName}`, {
+        "font-size": 11.8, "font-weight": 600, fill: "#4a5568",
+      });
+    } else {
+      rect(svg, bx, by, bw, bh, { rx: 8, fill: wrongBase ? C.redSoft : "#f4f0e7", stroke: wrongBase ? C.red : "#c9c0b0", "stroke-width": 1.8 });
+      txt(svg, bx + bw / 2, by + bh / 2, wrongBase || "First pick the right Base (Denominator) below!", {
+        "font-weight": 700, "font-size": wrongBase ? 11.3 : 12.6, fill: wrongBase ? C.red : C.ink,
+      });
+      txt(svg, bx + bw / 2, by + bh + 18, "Which total is the 100% base for this question?", {
+        "font-size": 11.8, "font-weight": 600, fill: "#4a5568",
+      });
+    }
 
     calcCard(svg, {
-      title: cfg.title,
-      accent: C.green,
-      lines: [
-        { text: "1. Identify Whole (of whom?):", bold: true, color: C.ink, size: 12.2 },
-        { text: `Whole = ${cfg.baseVal}`, color: C.ink, bold: true },
-        { text: "2. Identify Part:", bold: true, rule: true, color: "#9a5d00", size: 12.2 },
-        { text: `Part = ${cfg.partVal}`, color: "#9a5d00", bold: true },
-        { text: "3. Percentage:", bold: true, rule: true },
-        { text: `(${cfg.partVal} / ${cfg.baseVal}) × 100%`, color: C.line },
-        { text: `= ${cfg.pctText}`, color: C.green, bold: true, size: 15 },
-      ],
-      badge: { text: `✓ Answer (${mode}): ${cfg.pctText}`, tone: "ok" },
+      title: revealAns ? cfg.title : `Q8 (${mode}) — Find the Base`,
+      accent: revealAns ? C.green : C.ink,
+      lines: revealAns
+        ? [
+            { text: "1. Identify Whole (of whom?):", bold: true, color: C.ink, size: 12.2 },
+            { text: `Whole = ${cfg.baseVal}`, color: C.ink, bold: true },
+            { text: "2. Identify Part:", bold: true, rule: true, color: "#9a5d00", size: 12.2 },
+            { text: `Part = ${cfg.partVal}`, color: "#9a5d00", bold: true },
+            { text: "3. Percentage:", bold: true, rule: true },
+            { text: `(${cfg.partVal} / ${cfg.baseVal}) × 100%`, color: C.line },
+            { text: `= ${cfg.pctText}`, color: C.green, bold: true, size: 15 },
+          ]
+        : [
+            { text: "Read the question carefully:", bold: true, color: C.ink, size: 12.2 },
+            { text: mode === "a" ? "Of Fries students, % Boys?" : mode === "b" ? "Of Girls, % Chicken?" : "Of ALL students, % Sausages?", color: C.ink },
+            { text: "Pick the 100% Base below!", bold: true, rule: true, color: C.amber },
+          ],
+      badge: revealAns
+        ? { text: `✓ Answer (${mode}): ${cfg.pctText}`, tone: "ok" }
+        : { text: "Choose Base: 160, 144, or 360", tone: "info" },
     });
   }
 
   draw();
   root.append(
-    question("In Q8, switch between parts (a), (b), and (c) to see how the wording changes which row, column, or grand total becomes the denominator (100% base)!"),
-    svg, modes.el,
+    question("In Q8, first pick the correct 100% Base (Denominator) — Fries (160), Girls (144), or All (360) — to highlight the table and reveal the percentage!"),
+    svg, modes.el, baseBar,
   );
 }
 

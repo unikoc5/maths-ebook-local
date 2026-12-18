@@ -338,7 +338,8 @@ i.baseline { display: inline-block; width: 0; height: 0; }
   border-radius: 2px;
   background: repeating-linear-gradient(135deg, #fde3df 0 6px, #fbd2cc 6px 12px);
   outline: 1px dashed #e7867b;
-  pointer-events: none;
+  pointer-events: auto;
+  cursor: pointer;
 }
 .abox.bare.stack-at .ln.table.pin-step.hid.next::after {
   content: "tap";
@@ -349,7 +350,8 @@ i.baseline { display: inline-block; width: 0; height: 0; }
   font: 600 calc(8.5px * var(--k)) var(--font-ui);
   color: #c0392b;
   letter-spacing: 0.04em;
-  pointer-events: none;
+  pointer-events: auto;
+  cursor: pointer;
 }
 body:not([data-mode="read"]) .abox.bare.stack-at .ln.table.pin-step.hid.next::after { content: "▸"; }
 .tbo { position: relative; }
@@ -391,6 +393,7 @@ body[data-book="jm10c"] .tbo.pin .tc > span {
   border-radius: 0;
   padding: 0;
 }
+body[data-book="jm10a"] .ctl button svg,
 body[data-book="jm10b"] .ctl button svg,
 body[data-book^="jm05"] .ctl button svg {
   width: 65%;

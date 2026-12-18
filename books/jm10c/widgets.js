@@ -42,6 +42,24 @@ function ensureCss() {
 .jm10c-badge .katex{font-size:0.98em}
 .jm10c-bar-math{margin:4px 0 2px;padding:6px 12px;background:#fff;border:1px solid #e6dfd1;border-radius:9px;text-align:center;font-size:13.4px;color:#2b2b2b}
 .jm10c-bar-math .katex{font-size:1.02em}
+.jm10c-board{flex:1 1 ${W}px;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:8px;background:#fcfaf4;border:1px solid #e9e1d2;border-radius:10px;padding:12px;font-family:var(--font-ui,system-ui,sans-serif);user-select:none}
+.jm10c-bhd{text-align:center;font-size:12.6px;font-weight:700;color:${C.ink}}
+.jm10c-status{min-height:17px;text-align:center;font-size:11.6px;font-weight:700;color:${C.red}}
+.jm10c-status.ok{color:#126836}.jm10c-status.info{color:${C.ink}}
+.jm10c-row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.jm10c-chip{position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:68px;padding:8px 10px;border-radius:10px;border:1.8px solid ${C.ink};background:${C.blueSoft};color:${C.ink};font-weight:700;font-size:14.5px;cursor:pointer;transition:transform .14s ease,box-shadow .14s ease,background .16s ease,border-color .16s ease}
+.jm10c-chip:hover:not(.dead){transform:translateY(-2px);box-shadow:0 3px 8px rgba(22,58,134,.14)}
+.jm10c-chip.sel{transform:scale(1.08);border-color:#d97706!important;background:#fef3c7!important;color:#92400e!important;box-shadow:0 0 0 3px rgba(245,158,11,.35)!important;z-index:2}
+.jm10c-chip.pink{border-color:${C.pink};background:${C.pinkSoft};color:${C.pink}}
+.jm10c-chip.amber{border-color:#c97d10;background:${C.amberSoft};color:#8a5200}
+.jm10c-chip.red{border-color:${C.red};background:${C.redSoft};color:#b42318}
+.jm10c-chip.green{border-color:${C.green};background:${C.greenSoft};color:#126836}
+.jm10c-chip.dead{background:#f0ece3!important;border-color:#cec7b8!important;color:#a39d90!important;opacity:.68;cursor:default;transform:none;box-shadow:none}
+.jm10c-chip.dead::after{content:"";position:absolute;left:5px;right:5px;top:50%;height:2.4px;background:${C.red};border-radius:2px;transform:rotate(-20deg)}
+@keyframes jm10cShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.jm10c-shake{animation:jm10cShake .22s ease 2}
+.jm10c-res{background:#fff;border:1.6px solid #d5cec0;border-radius:10px;padding:8px 12px;text-align:center;font-weight:700;font-size:14px;color:${C.ink}}
+.jm10c-res.ok{border-color:${C.green};background:#eef8f1;color:#126836}
 @media (max-width:660px){.jm10c-stage{flex-direction:column}.jm10c-card{flex:none;width:100%}}`;
   document.head.append(st);
 }
@@ -125,60 +143,84 @@ function pill(svg, cx, cy, label, color = C.blue, size = 11.4) {
   return g;
 }
 
-/* ======================================================================== Q5 */
+/* ======================================================================== Q5 — Click-to-Match Like Terms */
 function q5Part(root, cfg) {
-  let grouped = true;
-  const svg = scene(W, HH);
-  const { stage, card } = makeStage(svg);
-  const modes = modeBar([
-    { id: 0, label: "Original terms" },
-    { id: 1, label: "Group like terms" },
-  ], 1, (m) => { grouped = m === 1; draw(); });
+  let sel = null, mergedGroups = new Set(), msg = "Tap two LIKE terms to fuse them together!", msgTone = "info";
+  const board = H("div", { class: "jm10c-board" });
+  const { stage, card } = makeStage(board);
+  const bar = tools([
+    ["Combine all", () => { cfg.sums.forEach((s) => mergedGroups.add(s.g)); sel = null; msg = "All like terms combined!"; msgTone = "ok"; draw(); }],
+    ["Reset", () => { mergedGroups.clear(); sel = null; msg = "Tap two LIKE terms to fuse them together!"; msgTone = "info"; draw(); }],
+  ]);
+
+  function clickTerm(i) {
+    const tk = cfg.grouped[i];
+    if (mergedGroups.has(tk.g)) return;
+    if (sel === null) { sel = i; msg = `Selected ${tk.t} (${tk.tag}) — tap another like term!`; msgTone = "info"; draw(); return; }
+    if (sel === i) { sel = null; msg = "Selection cleared."; draw(); return; }
+    const other = cfg.grouped[sel];
+    if (other.g !== tk.g) {
+      msg = `Can't combine ${other.t} (${other.tag}) with ${tk.t} (${tk.tag}) — unlike terms!`;
+      msgTone = "bad";
+      sel = null;
+      draw();
+      const rEl = board.querySelector(".jm10c-row");
+      if (rEl) { rEl.classList.remove("jm10c-shake"); void rEl.offsetWidth; rEl.classList.add("jm10c-shake"); }
+      return;
+    }
+    mergedGroups.add(tk.g);
+    sel = null;
+    msg = `Matched & combined ${tk.tag} terms!`;
+    msgTone = "ok";
+    draw();
+  }
 
   function draw() {
-    clear(svg);
-    canvasBg(svg, W, HH);
-    txt(svg, 211, 24, cfg.title, { fill: C.ink, "font-weight": 700, "font-size": 12.6 });
+    ensureCss();
+    const pairable = cfg.sums.filter((s) => cfg.grouped.filter((o) => o.g === s.g).length >= 2).map((s) => s.g);
+    const ok = pairable.every((g) => mergedGroups.has(g));
+    board.innerHTML = "";
+    board.append(
+      H("div", { class: "jm10c-bhd" }, [cfg.title]),
+      H("div", { class: `jm10c-status ${msgTone === "ok" ? "ok" : msgTone === "info" ? "info" : ""}` }, [msg]),
+    );
 
-    const list = grouped ? cfg.grouped : cfg.orig;
-    const n = list.length;
-    const cw = Math.min(76, Math.floor(356 / n) - 8);
-    const gap = 8;
-    const totalW = n * cw + (n - 1) * gap;
-    const sx = 211 - totalW / 2;
-    list.forEach((tk, i) => {
-      const col = tk.g === 0 ? C.blue : tk.g === 1 ? C.pink : C.amber;
-      const bg = tk.g === 0 ? C.blueSoft : tk.g === 1 ? C.pinkSoft : C.amberSoft;
-      rect(svg, sx + i * (cw + gap), 58, cw, 46, { rx: 9, fill: bg, stroke: col, "stroke-width": 1.8 });
-      txt(svg, sx + i * (cw + gap) + cw / 2, 81, tk.t, { fill: col, "font-weight": 700, "font-size": 14.5 });
-      txt(svg, sx + i * (cw + gap) + cw / 2, 118, tk.tag, { fill: "#5b6474", "font-size": 10.5, "font-weight": 600 });
+    const row = H("div", { class: "jm10c-row", style: "margin:8px 0" });
+    cfg.grouped.forEach((tk, i) => {
+      const done = mergedGroups.has(tk.g);
+      const isSel = sel === i;
+      const cls = done ? "dead" : isSel ? "sel" : tk.g === 0 ? "" : tk.g === 1 ? "pink" : "amber";
+      const btn = H("button", { type: "button", class: `jm10c-chip ${cls}` });
+      btn.append(H("span", {}, [tk.t]), H("span", { style: "font-size:10.5px;opacity:.78;margin-top:2px" }, [tk.tag]));
+      btn.addEventListener("click", () => clickTerm(i));
+      row.append(btn);
     });
+    board.append(row);
 
-    const gn = cfg.sums.length;
-    const gw = gn === 1 ? 260 : 172;
-    const ggap = 20;
-    const gx0 = 211 - (gn * gw + (gn - 1) * ggap) / 2;
-    cfg.sums.forEach((sm, i) => {
-      const col = sm.g === 0 ? C.blue : sm.g === 1 ? C.pink : C.amber;
-      const bg = sm.g === 0 ? C.blueSoft : sm.g === 1 ? C.pinkSoft : C.amberSoft;
-      rect(svg, gx0 + i * (gw + ggap), 148, gw, 64, { rx: 10, fill: grouped ? bg : "#f3efe6", stroke: grouped ? col : "#c8c0b0", "stroke-width": 1.7 });
-      txt(svg, gx0 + i * (gw + ggap) + gw / 2, 169, sm.coeff, { fill: "#525866", "font-size": 12, "font-weight": 600 });
-      txt(svg, gx0 + i * (gw + ggap) + gw / 2, 194, grouped ? sm.res : "?", { fill: grouped ? col : "#9aa3b2", "font-size": 16, "font-weight": 700 });
+    const outRow = H("div", { class: "jm10c-row" });
+    cfg.sums.forEach((sm) => {
+      const show = mergedGroups.has(sm.g) || cfg.grouped.filter((o) => o.g === sm.g).length === 1;
+      const cls = show ? (sm.g === 0 ? "" : sm.g === 1 ? "pink" : "amber") : "";
+      const box = H("div", { class: `jm10c-chip ${cls}`, style: `cursor:default;min-width:110px;${show ? "" : "opacity:.4;border-style:dashed"}` });
+      box.append(H("span", { style: "font-size:10.5px;color:#5b6474" }, [sm.coeff]), H("span", { style: "font-size:15px" }, [show ? sm.res : "?"]));
+      outRow.append(box);
     });
+    board.append(outRow);
 
-    rect(svg, 45, 238, 332, 42, { rx: 10, fill: C.greenSoft, stroke: C.green, "stroke-width": 1.8 });
-    txt(svg, 211, 259, grouped ? `Simplified = ${cfg.ansPlain}` : "Click 'Group like terms' to combine!", { fill: C.green, "font-weight": 700, "font-size": 14.5 });
+    const resEl = H("div", { class: `jm10c-res${ok ? " ok" : ""}` });
+    resEl.append(ok ? tex(`= ${cfg.ansTex}`) : document.createTextNode("Match all like-term pairs above!"));
+    board.append(resEl);
 
     renderCard(card, {
       title: `Q5 (${cfg.part}) — Like Terms`,
-      accent: grouped ? C.green : C.ink,
+      accent: ok ? C.green : C.ink,
       lines: cfg.lines,
-      badge: { tex: cfg.ansTex, tone: "ok" },
+      badge: ok ? { tex: cfg.ansTex, tone: "ok" } : { text: "Tap two matching terms!", tone: "info" },
     });
   }
 
   draw();
-  root.append(question(cfg.q), stage, modes.el);
+  root.append(question(cfg.q), stage, bar);
 }
 
 function q5(root) {
@@ -238,55 +280,68 @@ function q5(root) {
   ]);
 }
 
-/* ======================================================================== Q8 */
+/* ======================================================================== Q8 — Click-to-Flip Sign & Combine */
 function q8(root) {
-  let part = 0, flipped = true;
-  const svg = scene(W, HH);
-  const { stage, card } = makeStage(svg);
+  let part = 0, flipped = [false, false, false], combined = [false, false, false];
+  const board = H("div", { class: "jm10c-board" });
+  const { stage, card } = makeStage(board);
   const modes = modeBar([
     { id: 0, label: "(a) Add to (5p−2q−2r)" },
     { id: 1, label: "(b) Subtract from (−5a+6b−9)" },
-  ], 0, (m) => { part = m; flipped = true; draw(); });
+  ], 0, (m) => { part = m; flipped = [false, false, false]; combined = [false, false, false]; draw(); });
   const bar = tools([
-    ["Toggle Remove Brackets", () => { flipped = !flipped; draw(); }],
+    ["Remove ALL brackets", () => { flipped = [true, true, true]; draw(); }],
+    ["Combine all", () => { flipped = [true, true, true]; combined = [true, true, true]; draw(); }],
+    ["Reset", () => { flipped = [false, false, false]; combined = [false, false, false]; draw(); }],
   ]);
 
   function draw() {
-    clear(svg);
-    canvasBg(svg, W, HH);
+    ensureCss();
     const cols = part === 0
-      ? [{ n: "p", a: -3, b: 5, c: C.blue, bg: C.blueSoft }, { n: "q", a: 8, b: -2, c: C.pink, bg: C.pinkSoft }, { n: "r", a: -4, b: -2, c: C.amber, bg: C.amberSoft }]
-      : [{ n: "a", a: -5, b: 2, c: C.blue, bg: C.blueSoft }, { n: "b", a: 6, b: 7, c: C.pink, bg: C.pinkSoft }, { n: "1", a: -9, b: -3, c: C.amber, bg: C.amberSoft }];
+      ? [{ n: "p", a: -3, b: 5, c: C.blue }, { n: "q", a: 8, b: -2, c: C.pink }, { n: "r", a: -4, b: -2, c: C.amber }]
+      : [{ n: "a", a: -5, b: 2, c: C.blue }, { n: "b", a: 6, b: 7, c: C.pink }, { n: "1", a: -9, b: -3, c: C.amber }];
+    const allDone = combined.every(Boolean);
+    const fmtT = (v, n) => (v >= 0 ? `+${v}` : `−${Math.abs(v)}`) + (n === "1" ? "" : n);
 
-    txt(svg, 211, 22, part === 0 ? "Adding: signs inside second bracket STAY" : "Subtracting: EVERY sign in (−2a−7b+3) FLIPS!", {
-      fill: part === 0 ? C.blue : C.red, "font-weight": 700, "font-size": 12.1,
-    });
+    board.innerHTML = "";
+    board.append(
+      H("div", { class: "jm10c-bhd" }, [part === 0 ? "Tap each +( ) card (signs STAY) then Combine!" : "Tap each −( ) card to FLIP its sign, then Combine!"]),
+      H("div", { class: `jm10c-status ${allDone ? "ok" : "info"}` }, [allDone ? "All columns combined!" : `${flipped.filter(Boolean).length}/3 brackets opened · ${combined.filter(Boolean).length}/3 combined`]),
+    );
 
-    const sx = 31, cw = 112, gap = 12;
+    const grid = H("div", { style: "display:grid;grid-template-columns:repeat(3,1fr);gap:10px" });
     cols.forEach((cl, i) => {
-      const x = sx + i * (cw + gap);
-      rect(svg, x, 46, cw, 174, { rx: 10, fill: "#ffffff", stroke: cl.c, "stroke-width": 1.6 });
-      rect(svg, x, 46, cw, 28, { rx: 10, fill: cl.bg, stroke: "none" });
-      txt(svg, x + cw / 2, 60, cl.n === "1" ? "Constant" : `${cl.n}-column`, { fill: cl.c, "font-weight": 700, "font-size": 12 });
-      const fmtT = (v) => (v >= 0 ? `+${v}` : `−${Math.abs(v)}`) + (cl.n === "1" ? "" : cl.n);
-      const rawB = part === 0 ? cl.b : -cl.b;
-      txt(svg, x + cw / 2, 98, fmtT(cl.a), { fill: C.ink, "font-weight": 700, "font-size": 15 });
-      txt(svg, x + cw / 2, 132, flipped ? fmtT(cl.b) : (part === 0 ? `+(${fmtT(rawB)})` : `−(${fmtT(rawB)})`), {
-        fill: part === 1 && flipped ? C.red : C.ink, "font-weight": 700, "font-size": 14.5,
-      });
-      seg(svg, [x + 16, 158], [x + cw - 16, 158], { stroke: "#dfd7c8", "stroke-width": 1.6 });
-      const sum = cl.a + cl.b;
-      txt(svg, x + cw / 2, 188, flipped ? fmtT(sum) : "?", { fill: flipped ? cl.c : "#9aa3b2", "font-weight": 700, "font-size": 17 });
-    });
+      const col = H("div", { style: `display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 6px;border-radius:10px;border:1.6px solid ${cl.c};background:#fff` });
+      col.append(H("div", { style: `font-size:11.5px;font-weight:700;color:${cl.c}` }, [cl.n === "1" ? "Constant" : `${cl.n}-column`]));
+      col.append(H("div", { style: `font-size:15px;font-weight:700;color:${C.ink}` }, [fmtT(cl.a, cl.n)]));
 
-    const ansPlain = part === 0 ? "2p + 6q − 6r" : "−3a + 13b − 12";
+      const rawB = part === 0 ? cl.b : -cl.b;
+      const flipBtn = H("button", { type: "button", class: `jm10c-chip ${flipped[i] ? (part === 1 ? "red" : "") : "amber"}`, style: "min-width:86px;padding:6px 8px;font-size:13px" });
+      flipBtn.textContent = flipped[i] ? fmtT(cl.b, cl.n) : (part === 0 ? `+(${fmtT(rawB, cl.n)})` : `−(${fmtT(rawB, cl.n)})`);
+      flipBtn.addEventListener("click", () => { flipped[i] = true; draw(); });
+      col.append(flipBtn);
+
+      const sum = cl.a + cl.b;
+      const resBtn = H("button", { type: "button", class: `jm10c-chip ${combined[i] ? "green" : ""}`, style: `min-width:86px;padding:6px 8px;font-size:14px;${flipped[i] ? "" : "opacity:.35;border-style:dashed"}` });
+      resBtn.textContent = combined[i] ? fmtT(sum, cl.n) : (flipped[i] ? "Combine!" : "?");
+      resBtn.addEventListener("click", () => {
+        if (!flipped[i]) flipped[i] = true;
+        else combined[i] = true;
+        draw();
+      });
+      col.append(resBtn);
+      grid.append(col);
+    });
+    board.append(grid);
+
     const ansTex = part === 0 ? "2p + 6q - 6r" : "-3a + 13b - 12";
-    rect(svg, 45, 240, 332, 42, { rx: 10, fill: C.greenSoft, stroke: C.green, "stroke-width": 1.8 });
-    txt(svg, 211, 261, `Result = ${ansPlain}`, { fill: C.green, "font-weight": 700, "font-size": 15 });
+    const resEl = H("div", { class: `jm10c-res${allDone ? " ok" : ""}` });
+    resEl.append(allDone ? tex(`= ${ansTex}`) : document.createTextNode("Open & combine every column above!"));
+    board.append(resEl);
 
     renderCard(card, {
       title: part === 0 ? "Q8 (a) — Add Polynomials" : "Q8 (b) — Subtract Polynomials",
-      accent: C.green,
+      accent: allDone ? C.green : C.ink,
       lines: part === 0
         ? [
             { tex: "(-3p+8q-4r)", bold: true },
@@ -301,12 +356,12 @@ function q8(root) {
             { tex: "= (-5+2)a+(6+7)b+(-9-3)", color: C.blue, size: 11.2 },
             { tex: "= -3a + 13b - 12", color: C.green, bold: true, big: true, rule: true },
           ],
-      badge: { tex: ansTex, tone: "ok" },
+      badge: allDone ? { tex: ansTex, tone: "ok" } : { text: part === 0 ? "Tap +( ) & combine!" : "Flip −( ) signs & combine!", tone: "info" },
     });
   }
 
   draw();
-  root.append(question("In Q8, add or subtract polynomials column-by-column. Watch the sign-flip rule when removing a minus bracket!"), stage, modes.el, bar);
+  root.append(question("In Q8, tap each bracket card to remove it (signs flip in part (b)!) then click Combine in each column!"), stage, modes.el, bar);
 }
 
 /* ======================================================================= Q10 */
