@@ -31,7 +31,7 @@ export const BOOK_NAME = [BOOK.form, BOOK.code, BOOK.title].filter(Boolean).join
 const { SOLUTIONS } = await import(new URL("solutions.js", moduleDir).href);
 export const SOLUTION_BY_ID = Object.fromEntries(SOLUTIONS.map((s) => [s.id, s]));
 
-const widgets = BOOK.widgets === false ? {} : await import(new URL("widgets.js", moduleDir).href);
+const widgets = BOOK.widgets === false ? {} : await import(new URL("widgets.js?v=drag", moduleDir).href);
 
 export function hasGraphic(id) {
   return Boolean(widgets.hasGraphic?.(id));

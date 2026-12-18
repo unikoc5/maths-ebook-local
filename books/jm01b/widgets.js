@@ -938,51 +938,153 @@ function q46a(root) {
 }
 
 function q46b(root) {
-  const svg = scene(W, HH);
+  let step = 0, swapped = false;
+  if (!document.getElementById("jm01b-katex-css")) {
+    const st = document.createElement("style");
+    st.id = "jm01b-katex-css";
+    st.textContent = `
+.jm01b-stage{display:flex;gap:10px;align-items:stretch;background:${C.paper};border:1px solid #ece4d6;border-radius:12px;padding:8px;margin:6px 0 8px}
+.jm01b-stage .g-svg{flex:1 1 420px;min-width:0;border:none;border-radius:8px;margin:0;background:transparent}
+.jm01b-card{flex:0 0 242px;display:flex;flex-direction:column;background:#fff;border:1.3px solid #dfd7c8;border-radius:11px;overflow:hidden;font-family:var(--font-ui,system-ui,sans-serif)}
+.jm01b-card-hd{padding:8px 12px;font-size:13px;font-weight:700;border-bottom:1px solid #e4ddd0}
+.jm01b-card-bd{flex:1;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:12.6px;line-height:1.38;color:#2b2b2b}
+.jm01b-line.rule{border-top:1px solid #ebe5d8;padding-top:6px;margin-top:2px}
+.jm01b-badge{margin:0 10px 10px;padding:6px 10px;border-radius:8px;border:1.2px solid #9cd9b3;background:${C.greenSoft};color:#126836;text-align:center;font-size:12.2px;font-weight:700}
+.jm01b-note{margin:4px 0 2px;padding:6px 12px;background:#fff;border:1px solid #e6dfd1;border-radius:9px;text-align:center;font-size:13.4px;color:#2b2b2b}
+@media (max-width:660px){.jm01b-stage{flex-direction:column}.jm01b-card{flex:none;width:100%}}`;
+    document.head.append(st);
+  }
+  const renderTex = (latex) => {
+    const sp = document.createElement("span");
+    if (window.katex) window.katex.render(latex, sp, { throwOnError: false });
+    else sp.textContent = latex;
+    return sp;
+  };
+  const svg = scene(422, HH);
+  const card = document.createElement("div"); card.className = "jm01b-card";
+  const stage = document.createElement("div"); stage.className = "jm01b-stage";
+  stage.append(svg, card);
+  const note = document.createElement("div"); note.className = "jm01b-note";
+
+  const modes = modeBar([
+    { id: 0, label: "1. Difference" },
+    { id: 1, label: "2. Sum" },
+    { id: 2, label: "3. Product" },
+  ], 0, (m) => { step = m; draw(); });
+  const bar = tools([
+    ["Swap Difference Order", () => { swapped = !swapped; step = 0; modes.set(0); draw(); }],
+    ["Reset to Textbook Order", () => { swapped = false; step = 2; modes.set(2); draw(); }],
+  ]);
+
+  function numLine(y, minV, maxV, ticks, a, b, res, colorA, colorRes, labelJump) {
+    const gx = 36, gw = 350;
+    const X = (v) => gx + ((v - minV) / (maxV - minV)) * gw;
+    seg(svg, [gx, y], [gx + gw, y], { stroke: C.ink, "stroke-width": 1.6 });
+    for (const tv of ticks) {
+      seg(svg, [X(tv.v), y - 5], [X(tv.v), y + 5], { stroke: C.ink, "stroke-width": 1.2 });
+      txt(svg, X(tv.v), y + 18, tv.lbl, { fill: "#5b6474", "font-size": 10.6, "font-weight": 600 });
+    }
+    const midX = (X(a) + X(res)) / 2;
+    const arcY = y - 42;
+    S("path", { d: `M${X(a)},${y - 6} Q${midX},${arcY} ${X(res)},${y - 6}`, fill: "none", stroke: colorRes, "stroke-width": 2.4 }, svg);
+    txt(svg, midX, arcY + 4, labelJump, { fill: colorRes, "font-weight": 700, "font-size": 12 });
+    S("circle", { cx: X(a), cy: y, r: 5.5, fill: colorA, stroke: "#fff", "stroke-width": 1.5 }, svg);
+    S("circle", { cx: X(res), cy: y, r: 6.5, fill: colorRes, stroke: "#fff", "stroke-width": 1.8 }, svg);
+    txt(svg, X(a), y - 16, b, { fill: colorA, "font-weight": 700, "font-size": 11 });
+  }
+
   function draw() {
     clear(svg);
-    canvasBg(svg, W, HH);
-    txt(svg, 212, 24, "Translate Words into Two Brackets, Then Multiply!", { fill: C.ink, "font-weight": 700, "font-size": 13 });
+    canvasBg(svg, 422, HH);
+    const diffVal = swapped ? -0.75 : 0.75;
+    const prodVal = swapped ? 3 / 16 : -3 / 16;
 
-    // Left bracket: Difference between 5/12 and -1/3
-    rect(svg, 22, 50, 178, 122, { rx: 10, fill: C.greenSoft, stroke: C.green, "stroke-width": 2 });
-    txt(svg, 111, 70, "Difference (5/12 & −1/3)", { fill: C.green, "font-weight": 700, "font-size": 12 });
-    txt(svg, 111, 98, "5/12 − (−1/3)", { fill: C.ink, "font-weight": 700, "font-size": 14 });
-    txt(svg, 111, 124, "= 5/12 + 4/12 = 9/12", { fill: "#4a5568", "font-size": 12.5 });
-    txt(svg, 111, 150, "= +3/4", { fill: C.green, "font-weight": 700, "font-size": 16 });
+    if (step === 0) {
+      txt(svg, 211, 24, swapped ? "Swapped Order: (−1/3) − 5/12 = −3/4" : "Textbook Order: 5/12 − (−1/3) = +3/4", {
+        fill: swapped ? C.amber : C.green, "font-weight": 700, "font-size": 13,
+      });
+      numLine(
+        142, -1, 1,
+        [{ v: -1, lbl: "−1" }, { v: -0.75, lbl: "−3/4" }, { v: -1 / 3, lbl: "−1/3" }, { v: 0, lbl: "0" }, { v: 5 / 12, lbl: "5/12" }, { v: 0.75, lbl: "+3/4" }, { v: 1, lbl: "1" }],
+        swapped ? -1 / 3 : 5 / 12,
+        swapped ? "Start" : "Start",
+        diffVal, C.blue, swapped ? C.amber : C.green,
+        swapped ? "− 5/12" : "+ 4/12 (= +1/3)",
+      );
+      rect(svg, 36, 212, 350, 68, { rx: 10, fill: swapped ? C.amberSoft : C.greenSoft, stroke: swapped ? C.amber : C.green, "stroke-width": 1.8 });
+      txt(svg, 211, 236, swapped ? "Order matters! Subtraction flips the sign." : "Subtracting (−1/3) adds +4/12 to 5/12!", { fill: C.ink, "font-weight": 700, "font-size": 12.6 });
+      txt(svg, 211, 260, swapped ? "−4/12 − 5/12 = −9/12 = −3/4" : "5/12 + 4/12 = 9/12 = +3/4", { fill: swapped ? "#9a5d00" : C.green, "font-weight": 700, "font-size": 14.8 });
+    } else if (step === 1) {
+      txt(svg, 211, 24, "Step 2: Sum of −1/2 and +1/4 on the Number Line", { fill: C.red, "font-weight": 700, "font-size": 13 });
+      numLine(
+        142, -0.75, 0.25,
+        [{ v: -0.75, lbl: "−3/4" }, { v: -0.5, lbl: "−1/2" }, { v: -0.25, lbl: "−1/4" }, { v: 0, lbl: "0" }, { v: 0.25, lbl: "+1/4" }],
+        -0.5, "Start", -0.25, C.red, C.blue, "+ 1/4",
+      );
+      rect(svg, 36, 212, 350, 68, { rx: 10, fill: C.redSoft, stroke: C.red, "stroke-width": 1.8 });
+      txt(svg, 211, 236, "Convert to quarters: −1/2 = −2/4", { fill: C.ink, "font-weight": 700, "font-size": 12.6 });
+      txt(svg, 211, 260, "−2/4 + 1/4 = −1/4", { fill: C.red, "font-weight": 700, "font-size": 15.5 });
+    } else {
+      txt(svg, 211, 24, "Step 3: Multiply Difference × Sum", { fill: C.green, "font-weight": 700, "font-size": 13 });
+      rect(svg, 24, 62, 168, 108, { rx: 10, fill: swapped ? C.amberSoft : C.greenSoft, stroke: swapped ? C.amber : C.green, "stroke-width": 2 });
+      txt(svg, 108, 86, "Difference", { fill: swapped ? "#9a5d00" : C.green, "font-weight": 700, "font-size": 12.5 });
+      txt(svg, 108, 122, swapped ? "−3/4" : "+3/4", { fill: swapped ? "#9a5d00" : C.green, "font-weight": 700, "font-size": 24 });
+      txt(svg, 108, 152, swapped ? "(swapped)" : "(textbook)", { fill: "#5b6474", "font-size": 11 });
 
-    txt(svg, 212, 111, "×", { fill: C.ink, "font-weight": 700, "font-size": 22 });
+      txt(svg, 211, 116, "×", { fill: C.ink, "font-weight": 700, "font-size": 24 });
 
-    // Right bracket: Sum of -1/2 and 1/4
-    rect(svg, 224, 50, 178, 122, { rx: 10, fill: C.redSoft, stroke: C.red, "stroke-width": 2 });
-    txt(svg, 313, 70, "Sum (−1/2 & 1/4)", { fill: C.red, "font-weight": 700, "font-size": 12 });
-    txt(svg, 313, 98, "−1/2 + 1/4", { fill: C.ink, "font-weight": 700, "font-size": 14 });
-    txt(svg, 313, 124, "= −2/4 + 1/4", { fill: "#4a5568", "font-size": 12.5 });
-    txt(svg, 313, 150, "= −1/4", { fill: C.red, "font-weight": 700, "font-size": 16 });
+      rect(svg, 230, 62, 168, 108, { rx: 10, fill: C.redSoft, stroke: C.red, "stroke-width": 2 });
+      txt(svg, 314, 86, "Sum", { fill: C.red, "font-weight": 700, "font-size": 12.5 });
+      txt(svg, 314, 122, "−1/4", { fill: C.red, "font-weight": 700, "font-size": 24 });
+      txt(svg, 314, 152, "(−1/2 + 1/4)", { fill: "#5b6474", "font-size": 11 });
 
-    // Product banner
-    rect(svg, 56, 204, 312, 74, { rx: 12, fill: "#ffffff", stroke: C.ink, "stroke-width": 2 });
-    txt(svg, 212, 229, "(+3/4) × (−1/4)  =  −3/16", { fill: C.ink, "font-weight": 700, "font-size": 17 });
-    txt(svg, 212, 257, "Positive × Negative = Negative!", { fill: C.red, "font-weight": 700, "font-size": 12.2 });
+      rect(svg, 46, 206, 330, 74, { rx: 12, fill: swapped ? C.amberSoft : C.greenSoft, stroke: swapped ? C.amber : C.green, "stroke-width": 2 });
+      txt(svg, 211, 232, swapped ? "(−3/4) × (−1/4)  =  +3/16" : "(+3/4) × (−1/4)  =  −3/16", { fill: swapped ? "#9a5d00" : C.green, "font-weight": 700, "font-size": 17 });
+      txt(svg, 211, 260, swapped ? "(−) × (−) = (+) because order was swapped!" : "(+) × (−) = (−) — matches textbook!", { fill: C.ink, "font-weight": 600, "font-size": 12.2 });
+    }
 
-    calcCard(svg, {
-      title: "Q46 (b) — Word to Math",
-      accent: C.green,
-      lines: [
-        { text: "1. Difference:", bold: true, color: C.green },
-        { text: "5/12 − (−1/3) = 9/12 = 3/4", color: C.ink, size: 12 },
-        { text: "2. Sum:", bold: true, rule: true, color: C.red },
-        { text: "−1/2 + 1/4 = −1/4", color: C.ink },
-        { text: "3. Multiply:", bold: true, rule: true },
-        { text: "(3/4) × (−1/4) = −3/16", color: C.green, bold: true, size: 14.5 },
-      ],
-      badge: { text: "✓ Textbook: −3/16", tone: "ok" },
-    });
+    card.innerHTML = "";
+    const hd = document.createElement("div");
+    hd.className = "jm01b-card-hd";
+    hd.style.background = "#e7f6ec"; hd.style.color = C.green;
+    hd.textContent = "Q46 (b) — Word to Math";
+    const bd = document.createElement("div");
+    bd.className = "jm01b-card-bd";
+    const addLine = (label, latex, col = C.ink, rule = false) => {
+      const d = document.createElement("div");
+      d.className = `jm01b-line${rule ? " rule" : ""}`;
+      d.style.color = col;
+      if (label) {
+        const sp = document.createElement("span");
+        sp.style.fontWeight = "700";
+        sp.textContent = label;
+        d.append(sp);
+      }
+      if (latex) d.append(renderTex(latex));
+      bd.append(d);
+    };
+    addLine("1. Difference:", "", C.green);
+    addLine("", swapped ? "-\\frac{1}{3} - \\frac{5}{12} = -\\frac{9}{12} = -\\frac{3}{4}" : "\\frac{5}{12} - \\left(-\\frac{1}{3}\\right) = \\frac{9}{12} = \\frac{3}{4}", swapped ? "#9a5d00" : C.ink);
+    addLine("2. Sum:", "", C.red, true);
+    addLine("", "-\\frac{1}{2} + \\frac{1}{4} = -\\frac{2}{4} + \\frac{1}{4} = -\\frac{1}{4}", C.ink);
+    addLine("3. Product:", "", C.green, true);
+    addLine("", swapped ? "\\left(-\\frac{3}{4}\\right)\\!\\left(-\\frac{1}{4}\\right) = +\\frac{3}{16}" : "\\left(\\frac{3}{4}\\right)\\!\\left(-\\frac{1}{4}\\right) = -\\frac{3}{16}", swapped ? "#9a5d00" : C.green);
+    const badge = document.createElement("div");
+    badge.className = "jm01b-badge";
+    badge.append(document.createTextNode("✓ "), renderTex(swapped ? "\\text{Swapped: } +\\frac{3}{16}" : "\\text{Textbook: } -\\frac{3}{16}"));
+    card.append(hd, bd, badge);
+
+    note.innerHTML = "";
+    note.append(renderTex(swapped
+      ? "\\left(-\\frac{1}{3} - \\frac{5}{12}\\right) \\times \\left(-\\frac{1}{2} + \\frac{1}{4}\\right) = \\left(-\\frac{3}{4}\\right)\\left(-\\frac{1}{4}\\right) = \\frac{3}{16}"
+      : "\\left[\\frac{5}{12} - \\left(-\\frac{1}{3}\\right)\\right] \\times \\left(-\\frac{1}{2} + \\frac{1}{4}\\right) = \\left(\\frac{3}{4}\\right)\\left(-\\frac{1}{4}\\right) = -\\frac{3}{16}"));
+    void prodVal;
   }
+
   draw();
   root.append(
-    question("In Q46(b), multiply the difference between $\\frac{5}{12}$ and $-\\frac{1}{3}$ by the sum of $-\\frac{1}{2}$ and $\\frac{1}{4}$."),
-    svg,
+    question("In Q46(b), step through the Difference, Sum, and Product — and try swapping the subtraction order to see why order changes the sign!"),
+    stage, note, modes.el, bar,
   );
 }
 

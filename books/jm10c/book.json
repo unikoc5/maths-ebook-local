@@ -1,0 +1,567 @@
+{
+  "id": "jm10c",
+  "form": "S1",
+  "code": "JM10 (C)",
+  "title": "Simple Polynomials",
+  "topic": "Polynomials",
+  "year": 2026,
+  "status": "draft",
+  "storage": "jm10c",
+  "source": {
+    "que": "source/S1 JM10 (C) Simple Polynomials[QUE].pdf",
+    "ans": "source/S1 JM10 (C) Simple Polynomials[ANS].pdf",
+    "ansPageOffset": 0
+  },
+  "sections": [
+    {
+      "id": "level1",
+      "label": "Level 1"
+    },
+    {
+      "id": "level2",
+      "label": "Level 2"
+    },
+    {
+      "id": "challenge",
+      "label": "Challenge"
+    }
+  ],
+  "continuation": {
+    "top": 96,
+    "x": 48,
+    "width": 499,
+    "bottom": 812
+  },
+  "extract": {
+    "zoom": 3,
+    "regionX": [
+      66,
+      546
+    ],
+    "footer": 822,
+    "questions": [
+      {
+        "id": "q1",
+        "page": 1,
+        "label": "1",
+        "section": "level1"
+      },
+      {
+        "id": "q2",
+        "page": 1,
+        "label": "2",
+        "section": "level1"
+      },
+      {
+        "id": "q3",
+        "page": 2,
+        "label": "3",
+        "section": "level1"
+      },
+      {
+        "id": "q4",
+        "page": 2,
+        "label": "4",
+        "section": "level1"
+      },
+      {
+        "id": "q5",
+        "page": 2,
+        "label": "5",
+        "section": "level1"
+      },
+      {
+        "id": "q6",
+        "page": 2,
+        "label": "6",
+        "section": "level1"
+      },
+      {
+        "id": "q7",
+        "page": 3,
+        "label": "7",
+        "section": "level1"
+      },
+      {
+        "id": "q8",
+        "page": 3,
+        "label": "8",
+        "section": "level1"
+      },
+      {
+        "id": "q9",
+        "page": 3,
+        "label": "9",
+        "section": "level1"
+      },
+      {
+        "id": "q10",
+        "page": 4,
+        "label": "10",
+        "section": "level2"
+      },
+      {
+        "id": "q11",
+        "page": 4,
+        "label": "11",
+        "section": "level2"
+      },
+      {
+        "id": "q12",
+        "page": 4,
+        "label": "12",
+        "section": "level2"
+      },
+      {
+        "id": "q13",
+        "page": 5,
+        "label": "13",
+        "section": "level2"
+      },
+      {
+        "id": "q14",
+        "page": 5,
+        "label": "14",
+        "section": "level2"
+      },
+      {
+        "id": "q15",
+        "page": 5,
+        "label": "15",
+        "section": "level2"
+      },
+      {
+        "id": "q16",
+        "page": 6,
+        "label": "16",
+        "section": "level2"
+      },
+      {
+        "id": "q17",
+        "page": 6,
+        "label": "17",
+        "section": "level2"
+      },
+      {
+        "id": "q18",
+        "page": 6,
+        "label": "18",
+        "section": "level2"
+      },
+      {
+        "id": "q19",
+        "page": 7,
+        "label": "19",
+        "section": "level2"
+      },
+      {
+        "id": "q20",
+        "page": 7,
+        "label": "20",
+        "section": "level2"
+      },
+      {
+        "id": "q21",
+        "page": 7,
+        "label": "21",
+        "section": "level2"
+      },
+      {
+        "id": "q22",
+        "page": 7,
+        "label": "22",
+        "section": "level2"
+      },
+      {
+        "id": "q23",
+        "page": 8,
+        "label": "23",
+        "section": "level2"
+      },
+      {
+        "id": "q24",
+        "page": 8,
+        "label": "24",
+        "section": "level2"
+      },
+      {
+        "id": "q25",
+        "page": 8,
+        "label": "25",
+        "section": "level2"
+      },
+      {
+        "id": "q26",
+        "page": 9,
+        "label": "26",
+        "section": "level2"
+      },
+      {
+        "id": "q27",
+        "page": 9,
+        "label": "27",
+        "section": "level2"
+      },
+      {
+        "id": "q28",
+        "page": 9,
+        "label": "28",
+        "section": "level2"
+      },
+      {
+        "id": "q29",
+        "page": 10,
+        "label": "29",
+        "section": "level2"
+      },
+      {
+        "id": "q30",
+        "page": 10,
+        "label": "30",
+        "section": "level2"
+      },
+      {
+        "id": "q31",
+        "page": 11,
+        "label": "31",
+        "section": "challenge"
+      },
+      {
+        "id": "q32",
+        "page": 12,
+        "label": "32",
+        "section": "challenge"
+      }
+    ],
+    "anchors": {},
+    "fixedAnchors": {},
+    "overrides": {
+      "q1": {
+        "region": [
+          83.5,
+          300.9,
+          492.8,
+          449.8
+        ]
+      },
+      "q2": {
+        "region": [
+          85.2,
+          505.0,
+          500.3,
+          743.2
+        ]
+      },
+      "q3": {
+        "region": [
+          78.7,
+          120.0,
+          545.0,
+          202.0
+        ]
+      },
+      "q4": {
+        "region": [
+          75.5,
+          256.0,
+          545.0,
+          316.0
+        ]
+      },
+      "q5": {
+        "region": [
+          78.7,
+          386.0,
+          545.0,
+          544.0
+        ]
+      },
+      "q6": {
+        "region": [
+          73.5,
+          598.0,
+          545.0,
+          756.0
+        ]
+      },
+      "q7": {
+        "region": [
+          81.7,
+          123.0,
+          545.0,
+          238.0
+        ]
+      },
+      "q8": {
+        "region": [
+          76.2,
+          294.0,
+          545.0,
+          520.0
+        ]
+      },
+      "q9": {
+        "region": [
+          77.2,
+          578.0,
+          545.0,
+          760.0
+        ]
+      },
+      "q10": {
+        "region": [
+          77.7,
+          166.0,
+          318.0,
+          292.0
+        ]
+      },
+      "q11": {
+        "region": [
+          73.7,
+          366.0,
+          545.0,
+          530.0
+        ]
+      },
+      "q12": {
+        "region": [
+          74.3,
+          588.0,
+          545.0,
+          738.0
+        ]
+      },
+      "q13": {
+        "region": [
+          74.4,
+          128.0,
+          545.0,
+          266.0
+        ]
+      },
+      "q14": {
+        "region": [
+          79.6,
+          322.0,
+          545.0,
+          598.0
+        ]
+      },
+      "q15": {
+        "region": [
+          77.2,
+          672.0,
+          545.0,
+          768.0
+        ]
+      },
+      "q16": {
+        "region": [
+          73.1,
+          138.0,
+          545.0,
+          348.0
+        ]
+      },
+      "q17": {
+        "region": [
+          73.8,
+          405.0,
+          545.0,
+          536.0
+        ]
+      },
+      "q18": {
+        "region": [
+          78.9,
+          630.0,
+          328.0,
+          758.0
+        ]
+      },
+      "q19": {
+        "region": [
+          73.2,
+          140.0,
+          545.0,
+          270.0
+        ]
+      },
+      "q20": {
+        "region": [
+          75.0,
+          312.0,
+          342.0,
+          448.0
+        ]
+      },
+      "q21": {
+        "region": [
+          75.0,
+          496.0,
+          545.0,
+          596.0
+        ]
+      },
+      "q22": {
+        "region": [
+          75.0,
+          642.0,
+          545.0,
+          760.0
+        ]
+      },
+      "q23": {
+        "region": [
+          74.0,
+          118.0,
+          545.0,
+          260.0
+        ]
+      },
+      "q24": {
+        "region": [
+          74.0,
+          300.0,
+          545.0,
+          442.0
+        ]
+      },
+      "q25": {
+        "region": [
+          76.1,
+          538.0,
+          545.0,
+          760.0
+        ]
+      },
+      "q26": {
+        "region": [
+          72.5,
+          120.0,
+          545.0,
+          232.0
+        ]
+      },
+      "q27": {
+        "region": [
+          74.1,
+          309.0,
+          545.0,
+          464.0
+        ]
+      },
+      "q28": {
+        "region": [
+          77.5,
+          520.0,
+          336.0,
+          760.0
+        ]
+      },
+      "q29": {
+        "region": [
+          78.7,
+          200.0,
+          545.0,
+          480.0
+        ]
+      },
+      "q30": {
+        "region": [
+          78.0,
+          594.0,
+          434.0,
+          768.0
+        ]
+      },
+      "q31": {
+        "region": [
+          81.7,
+          378.0,
+          545.0,
+          760.0
+        ]
+      },
+      "q32": {
+        "region": [
+          78.7,
+          354.0,
+          545.0,
+          760.0
+        ]
+      }
+    }
+  },
+  "guides": [
+    {
+      "q": "q10",
+      "scene": "jm10c_guides:Q10",
+      "src": "media/guide-q10.mp4",
+      "poster": "media/guide-q10.jpg",
+      "stops": [
+        1.2,
+        2.93,
+        4.73,
+        6.53
+      ]
+    },
+    {
+      "q": "q14",
+      "scene": "jm10c_guides:Q14",
+      "src": "media/guide-q14.mp4",
+      "poster": "media/guide-q14.jpg",
+      "stops": [
+        1.2,
+        2.93,
+        4.93
+      ]
+    },
+    {
+      "q": "q22",
+      "scene": "jm10c_guides:Q22",
+      "src": "media/guide-q22.mp4",
+      "poster": "media/guide-q22.jpg",
+      "stops": [
+        1.2,
+        3.83,
+        5.43
+      ]
+    },
+    {
+      "q": "q29",
+      "scene": "jm10c_guides:Q29",
+      "src": "media/guide-q29.mp4",
+      "poster": "media/guide-q29.jpg",
+      "stops": [
+        3.0,
+        4.63,
+        6.93
+      ]
+    },
+    {
+      "q": "q30",
+      "scene": "jm10c_guides:Q30",
+      "src": "media/guide-q30.mp4",
+      "poster": "media/guide-q30.jpg",
+      "stops": [
+        0.8,
+        2.53,
+        4.27,
+        6.07
+      ]
+    },
+    {
+      "q": "q31",
+      "scene": "jm10c_guides:Q31",
+      "src": "media/guide-q31.mp4",
+      "poster": "media/guide-q31.jpg",
+      "stops": [
+        1.6,
+        4.2,
+        6.0
+      ]
+    }
+  ]
+}

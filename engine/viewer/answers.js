@@ -866,6 +866,8 @@ function split(plan, els, H) {
 function fit(page, q, qa) {
   const sol = SOLUTION_BY_ID[q.id];
   qa.classList.toggle("pack", !!sol.pack);
+  qa.classList.toggle("air", !!sol.air);
+  qa.classList.toggle("spread", !!sol.spread);
   const full = META[q.id].boxes.map((items, k) => ({ box: sol.boxes[k], items }));
   const parts = partColumns(page, q, full);
   if (parts) {
@@ -882,7 +884,15 @@ function fit(page, q, qa) {
     inner.style.width = `${q.region[2] - x0}px`;
     inner.style.setProperty("--k", k);
     qa.classList.remove("tight");
-    finish(q, qa, renderPlan(inner, full, q.id), 0, "scroll");
+    const drawn = renderPlan(inner, full, q.id);
+    // A line wider than its blank is shrunk until it stays inside that blank.
+    for (const span of inner.querySelectorAll(".tbo.pin .tc > span")) {
+      const w = span.clientWidth;
+      if (w > 8 && span.scrollWidth > w + 2) {
+        span.style.fontSize = `${Math.max(0.85, w / span.scrollWidth) * 12.5}px`;
+      }
+    }
+    finish(q, qa, drawn, 0, "scroll");
     return;
   }
   // One control column stays clear. The width also stops a margin short of a
@@ -891,6 +901,27 @@ function fit(page, q, qa) {
   const inner = qa.querySelector(".qa-in");
   inner.style.width = `${W}px`;
   inner.style.setProperty("--k", k);
+  // One-line questions: the steps start under the question and open up a
+  // little, instead of sitting in a tight block at the top of the blank.
+  if (sol.spread && full.length === 1 && !full[0].box.bare) {
+    const box = renderPlan(inner, full, q.id)[0];
+    box.style.left = "0px";
+    box.style.top = "0px";
+    box.style.width = "max-content";
+    box.style.maxWidth = `${W}px`;
+    const lines = [...box.querySelectorAll(":scope > .ln")];
+    const used = lines.reduce((sum, ln) => sum + ln.offsetHeight, 0);
+    const wide = lines.some((ln) => ln.scrollWidth > ln.clientWidth + 3);
+    const gaps = Math.max(0, lines.length - 1);
+    const room = H - used;
+    if (lines.length > 1 && !wide && room >= 0) {
+      const fractions = lines.some((ln) => ln.querySelector(".mfrac"));
+      box.style.rowGap = `${Math.min(fractions ? 32 : 20, room / gaps)}px`;
+      placeCtl(qa, [box], q);
+      return;
+    }
+    qa.classList.remove("spread");
+  }
   const fractions = full.some((b) => b.items.some((e) => /\\[dt]?frac/.test(e.step.m ?? "")));
   const attempt = (tight) => {
     qa.classList.toggle("tight", tight);
@@ -977,13 +1008,27 @@ function answerRight(q, qa, bar, wide) {
   // Buttons parked on the page (ctlAt) sit outside this region, so the answer
   // keeps the full width instead of leaving an empty strip for them.
   const parked = Array.isArray(sol?.ctlAt);
+  // The buttons are outside the region. The step uses the whole box, so a line
+  // that fits is not shrunk and the "=" stays with its working.
+  if (parked && String(BOOK.id || "").startsWith("jm10")) {
+    const ink = figureLeft(qa, q.region[1], q.region[3], x0);
+    let limit = ink == null || ink >= q.region[2] - 2 ? q.region[2] : ink - FIG_MARGIN;
+    // Another column of the same question is not a figure. Keep a readable width.
+    if (limit - x0 < 180 && q.region[2] - x0 > 400) limit = x0 + 240;
+    return Math.max(40, limit - x0);
+  }
   const reserve = parked ? 4 : CTL + 2;
   const right = q.region[2] - x0 - reserve;
   const { width, side } = ctlGrid(qa, regionHeight(q));
   const buttons = parked ? 0 : width + (side ? 24 : 0);
   const pageEdge = PAGE_W - 4 - buttons - 6 - x0;
   const ink = figureLeft(qa, q.region[1], q.region[3], x0);
-  const clear = ink == null ? pageEdge : ink - FIG_MARGIN - buttons - 6 - x0;
+  // The region was already stopped before a figure. Don't shrink the column
+  // again for that same ink, or a step wraps and the "=" sits on its own line.
+  const alreadyClear = ink != null && ink >= q.region[2] - 2;
+  const clear = ink == null || (String(BOOK.id || "").startsWith("jm10") && alreadyClear)
+    ? pageEdge
+    : ink - FIG_MARGIN - buttons - 6 - x0;
   const room = Math.min(pageEdge, clear);
   if (!wide) return Math.min(right, room) - bar;
   return room - bar;
@@ -996,6 +1041,8 @@ function answerRight(q, qa, bar, wide) {
  * fraction, table or tree) gives the box a smaller type of its own.
  */
 function fitInWidth(el, W, k) {
+  // A narrower attempt must not leave the type shrunk once a wider one fits.
+  el.style.setProperty("--k", k);
   el.classList.add("wrap");
   el.style.width = "max-content";
   el.style.maxWidth = "none";
@@ -1018,7 +1065,16 @@ function fitInWidth(el, W, k) {
   }
   const w = wide();
   if (w <= W + 0.5) return cost;
-  el.style.setProperty("--k", Math.max(0.5, k * (W / w)).toFixed(3));
+  const floor = String(BOOK.id || "").startsWith("jm10") ? 0.85 : 0.5;
+  let next = Math.max(floor, k * (W / w));
+  el.style.setProperty("--k", next.toFixed(3));
+  // Katex does not shrink in one step. Repeat until the line fits the box.
+  if (String(BOOK.id || "").startsWith("jm10")) {
+    for (let i = 0; i < 4 && wide() > W + 0.5 && next > floor + 0.001; i++) {
+      next = Math.max(floor, next * (W / wide()));
+      el.style.setProperty("--k", next.toFixed(3));
+    }
+  }
   return 3;
 }
 

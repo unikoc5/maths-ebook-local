@@ -101,7 +101,7 @@
     const q = qs.get("q");
     const nav = document.getElementById("nav");
     const qIds = [];
-    for (let i = 1; i <= 30; i++) if (w.hasGraphic(`q${i}`)) {
+    for (let i = 1; i <= 60; i++) if (w.hasGraphic(`q${i}`)) {
       qIds.push(`q${i}`);
       nav.insertAdjacentHTML("beforeend", `<a href="?book=${book}&q=q${i}">q${i}</a>`);
     }

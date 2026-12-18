@@ -1,0 +1,759 @@
+{
+  "id": "jm10b",
+  "form": "S1",
+  "code": "JM10 (B)",
+  "title": "Simple Polynomials",
+  "topic": "Polynomials",
+  "year": 2026,
+  "status": "draft",
+  "storage": "jm10b",
+  "source": {
+    "que": "source/S1 JM10 (B) Simple Polynomials[QUE].pdf",
+    "ans": "source/S1 JM10 (B) Simple Polynomials[ANS].pdf",
+    "ansPageOffset": 0
+  },
+  "sections": [
+    {
+      "id": "terms",
+      "label": "Terms"
+    },
+    {
+      "id": "polynomials",
+      "label": "Polynomials"
+    }
+  ],
+  "continuation": {
+    "top": 96,
+    "x": 48,
+    "width": 499,
+    "bottom": 812
+  },
+  "extract": {
+    "zoom": 3,
+    "regionX": [
+      66,
+      546
+    ],
+    "footer": 822,
+    "questions": [
+      {
+        "id": "q1",
+        "page": 2,
+        "label": "1",
+        "section": "terms"
+      },
+      {
+        "id": "q2",
+        "page": 2,
+        "label": "2",
+        "section": "terms"
+      },
+      {
+        "id": "q3",
+        "page": 3,
+        "label": "3",
+        "section": "terms"
+      },
+      {
+        "id": "q4",
+        "page": 3,
+        "label": "4",
+        "section": "terms"
+      },
+      {
+        "id": "q5",
+        "page": 3,
+        "label": "5",
+        "section": "terms"
+      },
+      {
+        "id": "q6",
+        "page": 3,
+        "label": "6",
+        "section": "terms"
+      },
+      {
+        "id": "q7",
+        "page": 4,
+        "label": "7",
+        "section": "terms"
+      },
+      {
+        "id": "q8",
+        "page": 4,
+        "label": "8",
+        "section": "terms"
+      },
+      {
+        "id": "q9",
+        "page": 5,
+        "label": "9",
+        "section": "polynomials"
+      },
+      {
+        "id": "q10",
+        "page": 5,
+        "label": "10",
+        "section": "polynomials"
+      },
+      {
+        "id": "q11",
+        "page": 5,
+        "label": "11",
+        "section": "polynomials"
+      },
+      {
+        "id": "q12",
+        "page": 5,
+        "label": "12",
+        "section": "polynomials"
+      },
+      {
+        "id": "q13",
+        "page": 5,
+        "label": "13",
+        "section": "polynomials"
+      },
+      {
+        "id": "q14",
+        "page": 6,
+        "label": "14",
+        "section": "polynomials"
+      },
+      {
+        "id": "q15",
+        "page": 6,
+        "label": "15",
+        "section": "polynomials"
+      },
+      {
+        "id": "q16",
+        "page": 6,
+        "label": "16",
+        "section": "polynomials"
+      },
+      {
+        "id": "q17",
+        "page": 6,
+        "label": "17",
+        "section": "polynomials"
+      },
+      {
+        "id": "q18",
+        "page": 6,
+        "label": "18",
+        "section": "polynomials"
+      },
+      {
+        "id": "q19",
+        "page": 6,
+        "label": "19",
+        "section": "polynomials"
+      },
+      {
+        "id": "q20",
+        "page": 6,
+        "label": "20",
+        "section": "polynomials"
+      },
+      {
+        "id": "q21",
+        "page": 7,
+        "label": "21",
+        "section": "polynomials"
+      },
+      {
+        "id": "q22",
+        "page": 7,
+        "label": "22",
+        "section": "polynomials"
+      },
+      {
+        "id": "q23",
+        "page": 7,
+        "label": "23",
+        "section": "polynomials"
+      },
+      {
+        "id": "q24",
+        "page": 7,
+        "label": "24",
+        "section": "polynomials"
+      },
+      {
+        "id": "q25",
+        "page": 7,
+        "label": "25",
+        "section": "polynomials"
+      },
+      {
+        "id": "q26",
+        "page": 7,
+        "label": "26",
+        "section": "polynomials"
+      },
+      {
+        "id": "q27",
+        "page": 7,
+        "label": "27",
+        "section": "polynomials"
+      },
+      {
+        "id": "q28",
+        "page": 7,
+        "label": "28",
+        "section": "polynomials"
+      },
+      {
+        "id": "q29",
+        "page": 7,
+        "label": "29",
+        "section": "polynomials"
+      },
+      {
+        "id": "q30",
+        "page": 7,
+        "label": "30",
+        "section": "polynomials"
+      },
+      {
+        "id": "q31",
+        "page": 7,
+        "label": "31",
+        "section": "polynomials"
+      },
+      {
+        "id": "q32",
+        "page": 7,
+        "label": "32",
+        "section": "polynomials"
+      },
+      {
+        "id": "q33",
+        "page": 8,
+        "label": "33",
+        "section": "polynomials"
+      },
+      {
+        "id": "q34",
+        "page": 8,
+        "label": "34",
+        "section": "polynomials"
+      },
+      {
+        "id": "q35",
+        "page": 8,
+        "label": "35",
+        "section": "polynomials"
+      },
+      {
+        "id": "q36",
+        "page": 8,
+        "label": "36",
+        "section": "polynomials"
+      },
+      {
+        "id": "q37",
+        "page": 8,
+        "label": "37",
+        "section": "polynomials"
+      },
+      {
+        "id": "q38",
+        "page": 8,
+        "label": "38",
+        "section": "polynomials"
+      },
+      {
+        "id": "q39",
+        "page": 8,
+        "label": "39",
+        "section": "polynomials"
+      },
+      {
+        "id": "q40",
+        "page": 8,
+        "label": "40",
+        "section": "polynomials"
+      },
+      {
+        "id": "q41",
+        "page": 8,
+        "label": "41",
+        "section": "polynomials"
+      },
+      {
+        "id": "q42",
+        "page": 8,
+        "label": "42",
+        "section": "polynomials"
+      }
+    ],
+    "anchors": {},
+    "fixedAnchors": {
+      "q16": [
+        352.4,
+        365.6
+      ],
+      "q18": [
+        498.4,
+        511.7
+      ],
+      "q20": [
+        619.4,
+        632.7
+      ],
+      "q22": [
+        84.6,
+        97.9
+      ],
+      "q24": [
+        201.6,
+        214.9
+      ],
+      "q26": [
+        316.2,
+        329.5
+      ],
+      "q28": [
+        431.9,
+        445.2
+      ],
+      "q30": [
+        558.7,
+        571.9
+      ],
+      "q32": [
+        691.5,
+        704.8
+      ],
+      "q34": [
+        88.9,
+        102.2
+      ],
+      "q36": [
+        209.3,
+        222.6
+      ],
+      "q38": [
+        325.5,
+        338.8
+      ],
+      "q40": [
+        474.9,
+        488.2
+      ],
+      "q42": [
+        620.7,
+        634.0
+      ]
+    },
+    "overrides": {
+      "q1": {
+        "region": [
+          4,
+          349,
+          30,
+          427
+        ]
+      },
+      "q2": {
+        "region": [
+          6,
+          613,
+          32,
+          691
+        ]
+      },
+      "q3": {
+        "region": [
+          11,
+          100,
+          37,
+          178
+        ]
+      },
+      "q4": {
+        "region": [
+          6,
+          365,
+          32,
+          443
+        ]
+      },
+      "q5": {
+        "region": [
+          6,
+          468,
+          32,
+          546
+        ]
+      },
+      "q6": {
+        "region": [
+          4,
+          568,
+          30,
+          646
+        ]
+      },
+      "q7": {
+        "region": [
+          6,
+          552,
+          32,
+          630
+        ]
+      },
+      "q8": {
+        "region": [
+          6,
+          711,
+          32,
+          789
+        ]
+      },
+      "q9": {
+        "region": [
+          23,
+          100,
+          49,
+          178
+        ]
+      },
+      "q10": {
+        "region": [
+          6,
+          200,
+          32,
+          278
+        ]
+      },
+      "q11": {
+        "region": [
+          6,
+          303,
+          32,
+          381
+        ]
+      },
+      "q12": {
+        "region": [
+          24,
+          436,
+          50,
+          514
+        ]
+      },
+      "q13": {
+        "region": [
+          21,
+          547,
+          47,
+          625
+        ]
+      },
+      "q14": {
+        "region": [
+          6,
+          96,
+          32,
+          174
+        ]
+      },
+      "q15": {
+        "region": [
+          6,
+          364,
+          32,
+          442
+        ]
+      },
+      "q16": {
+        "region": [
+          288,
+          369,
+          314,
+          447
+        ]
+      },
+      "q17": {
+        "region": [
+          16,
+          515,
+          42,
+          593
+        ]
+      },
+      "q18": {
+        "region": [
+          304,
+          516,
+          330,
+          594
+        ]
+      },
+      "q19": {
+        "region": [
+          5,
+          636,
+          31,
+          714
+        ]
+      },
+      "q20": {
+        "region": [
+          278,
+          637,
+          304,
+          715
+        ]
+      },
+      "q21": {
+        "region": [
+          6,
+          99,
+          32,
+          177
+        ]
+      },
+      "q22": {
+        "region": [
+          265,
+          102,
+          291,
+          180
+        ]
+      },
+      "q23": {
+        "region": [
+          21,
+          217,
+          47,
+          295
+        ]
+      },
+      "q24": {
+        "region": [
+          264,
+          219,
+          290,
+          297
+        ]
+      },
+      "q25": {
+        "region": [
+          20,
+          332,
+          46,
+          410
+        ]
+      },
+      "q26": {
+        "region": [
+          264,
+          334,
+          290,
+          412
+        ]
+      },
+      "q27": {
+        "region": [
+          18,
+          448,
+          44,
+          526
+        ]
+      },
+      "q28": {
+        "region": [
+          264,
+          449,
+          290,
+          527
+        ]
+      },
+      "q29": {
+        "region": [
+          26,
+          574,
+          52,
+          652
+        ]
+      },
+      "q30": {
+        "region": [
+          263,
+          576,
+          289,
+          654
+        ]
+      },
+      "q31": {
+        "region": [
+          25,
+          706,
+          51,
+          784
+        ]
+      },
+      "q32": {
+        "region": [
+          264,
+          709,
+          290,
+          787
+        ]
+      },
+      "q33": {
+        "region": [
+          6,
+          105,
+          32,
+          183
+        ]
+      },
+      "q34": {
+        "region": [
+          264,
+          106,
+          290,
+          184
+        ]
+      },
+      "q35": {
+        "region": [
+          6,
+          233,
+          32,
+          311
+        ]
+      },
+      "q36": {
+        "region": [
+          263,
+          227,
+          289,
+          305
+        ]
+      },
+      "q37": {
+        "region": [
+          13,
+          342,
+          39,
+          420
+        ]
+      },
+      "q38": {
+        "region": [
+          264,
+          343,
+          290,
+          421
+        ]
+      },
+      "q39": {
+        "region": [
+          14,
+          493,
+          40,
+          571
+        ]
+      },
+      "q40": {
+        "region": [
+          262,
+          492,
+          288,
+          570
+        ]
+      },
+      "q41": {
+        "region": [
+          6,
+          639,
+          32,
+          717
+        ]
+      },
+      "q42": {
+        "region": [
+          263,
+          638,
+          289,
+          716
+        ]
+      }
+    }
+  },
+  "widgets": true,
+  "guides": [
+    {
+      "q": "q1",
+      "scene": "jm10b_guides:Q1",
+      "src": "media/guide-q1.mp4",
+      "poster": "media/guide-q1.jpg",
+      "stops": [
+        2.0,
+        4.13,
+        6.53
+      ]
+    },
+    {
+      "q": "q9",
+      "scene": "jm10b_guides:Q9",
+      "src": "media/guide-q9.mp4",
+      "poster": "media/guide-q9.jpg",
+      "stops": [
+        1.2,
+        3.0,
+        5.4
+      ]
+    },
+    {
+      "q": "q12",
+      "scene": "jm10b_guides:Q12",
+      "src": "media/guide-q12.mp4",
+      "poster": "media/guide-q12.jpg",
+      "stops": [
+        0.8,
+        4.03,
+        5.83
+      ]
+    },
+    {
+      "q": "q19",
+      "scene": "jm10b_guides:Q19",
+      "src": "media/guide-q19.mp4",
+      "poster": "media/guide-q19.jpg",
+      "stops": [
+        1.2,
+        3.83,
+        5.43
+      ]
+    },
+    {
+      "q": "q29",
+      "scene": "jm10b_guides:Q29",
+      "src": "media/guide-q29.mp4",
+      "poster": "media/guide-q29.jpg",
+      "stops": [
+        1.87,
+        3.27,
+        5.07
+      ]
+    },
+    {
+      "q": "q39",
+      "scene": "jm10b_guides:Q39",
+      "src": "media/guide-q39.mp4",
+      "poster": "media/guide-q39.jpg",
+      "stops": [
+        1.87,
+        3.27,
+        5.47
+      ]
+    }
+  ]
+}

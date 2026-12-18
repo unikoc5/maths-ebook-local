@@ -364,12 +364,37 @@ body:not([data-mode="read"]) .abox.bare.stack-at .ln.table.pin-step.hid.next::af
   outline: 1.5px solid var(--red);
   border: none;
 }
-/* JM07: a hidden step keeps the dashed tap box. Once the step is shown, the working sits on the page with no red frame. */
-body[data-book^="jm07"] .tbo.pin .tc > span {
+/* The tap hatch and the revealed frame are the same pin rectangle. */
+body[data-book^="jm01"] .tbo.pin .tc > span,
+body[data-book^="jm10"] .tbo.pin .tc > span {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  min-width: 0;
+  min-height: 0;
+  padding: 0 2px;
+}
+body[data-book^="jm01"] .tbo.pin.left .tc > span,
+body[data-book^="jm10"] .tbo.pin.left .tc > span {
+  justify-content: flex-start;
+}
+/* JM07 & JM10(C): a hidden step keeps the dashed tap box. Once the step is shown, the working sits on the page with no red frame. */
+body[data-book^="jm07"] .tbo.pin .tc > span,
+body[data-book="jm10c"] .tbo.pin .tc > span {
   outline: none;
   background: transparent;
   border-radius: 0;
   padding: 0;
+}
+body[data-book="jm10b"] .ctl button svg,
+body[data-book^="jm05"] .ctl button svg {
+  width: 65%;
+  height: 65%;
 }
 .tc { position: absolute; display: grid; place-items: center; white-space: nowrap; }
 .lx { min-width: 0; }
@@ -441,6 +466,24 @@ body:not([data-mode="read"]) .ln.hid.next::after { content: "▸"; }
 .ctl.printed { right: auto; }
 .qa.pack .abox { padding-top: 1px; padding-bottom: 2px; }
 .qa.pack .ln { padding-top: 0; padding-bottom: 0.1em; }
+/* Steps sit in the blank under a one-line question, with a short gap between
+   them. The gap is capped in the viewer so two lines are not thrown apart. */
+/* A step stays on one line. A wrapped "=" sitting alone is not a new step. */
+body[data-book^="jm10"] .qa .ln { white-space: nowrap; }
+body[data-book^="jm10"] .qa .abox { padding-right: 0; }
+body[data-book^="jm01"] .qa.spread .abox,
+body[data-book^="jm10"] .qa.spread .abox {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  box-sizing: border-box;
+}
+/* A little more room once a fraction is on the line. A few pixels, not a finger. */
+body[data-book="jm03a"] .qa.air .ln { padding-top: 0.06em; padding-bottom: 0.42em; }
+body[data-book="jm03a"] .qa.air .ln:has(.mfrac) { padding-bottom: 0.62em; }
+/* Only the next step is marked. Later steps stay blank, the same as a pin. */
+body[data-book="jm03a"] .ln.hid:not(.next)::before { display: none; }
 .ctl { z-index: 4; }
 .ctl button {
   width: var(--bw, 24px);

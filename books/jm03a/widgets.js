@@ -594,11 +594,11 @@ function q16(root) {
       lines: [
         { text: "(a) Green = 800 × 85% = 680", color: C.green, bold: true, size: 12.3 },
         { text: "(b)(i) Total = 800 + 680 = 1480", color: C.ink, gap: 3, size: 12.2 },
-        { text: "China % = 1036/1480 = 70%", color: C.ink, bold: true, size: 12.2 },
+        { text: "China % = 1036 ÷ 1480 = 70%", color: C.ink, bold: true, size: 12.2 },
         { text: "(b)(ii) Split 1036 China apples:", bold: true, rule: true, size: 12.2 },
         { text: `Red China = 800 × ${redChinaPct}% = ${redChina}`, color: C.red, size: 12.2 },
         { text: `Green China = 1036 − ${redChina} = ${greenChina}`, color: C.green, size: 12.2 },
-        { text: `Green % = ${greenChina}/680 = ${fmt(greenChinaPct, 1)}%`, color: C.green, bold: true, size: 12.5 },
+        { text: `Green % = ${greenChina} ÷ 680 = ${fmt(greenChinaPct, 1)}%`, color: C.green, bold: true, size: 12.5 },
       ],
       badge: exact
         ? { text: "✓ Textbook: 680, 70%, 50%", tone: "ok" }

@@ -1,0 +1,474 @@
+{
+  "id": "jm09a",
+  "form": "S1",
+  "code": "JM09 (A)",
+  "title": "Angles related to Lines",
+  "topic": "Angles and Lines",
+  "year": 2026,
+  "status": "draft",
+  "answerScale": 1.2,
+  "storage": "jm09a",
+  "source": {
+    "que": "source/S1 JM09 (A) Angles related to Lines[QUE].pdf",
+    "ans": "source/S1 JM09 (A) Angles related to Lines[ANS].pdf",
+    "ansPageOffset": 0
+  },
+  "sections": [
+    {
+      "id": "line",
+      "label": "Straight line"
+    },
+    {
+      "id": "point",
+      "label": "At a point"
+    },
+    {
+      "id": "intersect",
+      "label": "Intersect"
+    },
+    {
+      "id": "level2",
+      "label": "Level 2"
+    }
+  ],
+  "continuation": {
+    "top": 96,
+    "x": 48,
+    "width": 499,
+    "bottom": 812
+  },
+  "extract": {
+    "zoom": 3,
+    "regionX": [
+      66,
+      546
+    ],
+    "footer": 822,
+    "questions": [
+      {
+        "id": "q1",
+        "page": 1,
+        "label": "1",
+        "section": "line"
+      },
+      {
+        "id": "q2",
+        "page": 1,
+        "label": "2",
+        "section": "line"
+      },
+      {
+        "id": "q3",
+        "page": 2,
+        "label": "3",
+        "section": "line"
+      },
+      {
+        "id": "q4",
+        "page": 2,
+        "label": "4",
+        "section": "point"
+      },
+      {
+        "id": "q5",
+        "page": 2,
+        "label": "5",
+        "section": "point"
+      },
+      {
+        "id": "q6",
+        "page": 3,
+        "label": "6",
+        "section": "intersect"
+      },
+      {
+        "id": "q7",
+        "page": 3,
+        "label": "7",
+        "section": "intersect"
+      },
+      {
+        "id": "q8",
+        "page": 3,
+        "label": "8",
+        "section": "intersect"
+      },
+      {
+        "id": "q9",
+        "page": 4,
+        "label": "9",
+        "section": "intersect"
+      },
+      {
+        "id": "q10",
+        "page": 4,
+        "label": "10",
+        "section": "intersect"
+      },
+      {
+        "id": "q11",
+        "page": 4,
+        "label": "11",
+        "section": "intersect"
+      },
+      {
+        "id": "q12",
+        "page": 4,
+        "label": "12",
+        "section": "intersect"
+      },
+      {
+        "id": "q13",
+        "page": 5,
+        "label": "13",
+        "section": "level2"
+      },
+      {
+        "id": "q14",
+        "page": 5,
+        "label": "14",
+        "section": "level2"
+      },
+      {
+        "id": "q15",
+        "page": 5,
+        "label": "15",
+        "section": "level2"
+      },
+      {
+        "id": "q16",
+        "page": 5,
+        "label": "16",
+        "section": "level2"
+      },
+      {
+        "id": "q17",
+        "page": 5,
+        "label": "17",
+        "section": "level2"
+      },
+      {
+        "id": "q18",
+        "page": 6,
+        "label": "18",
+        "section": "level2"
+      },
+      {
+        "id": "q19",
+        "page": 6,
+        "label": "19",
+        "section": "level2"
+      },
+      {
+        "id": "q20",
+        "page": 6,
+        "label": "20",
+        "section": "level2"
+      },
+      {
+        "id": "q21",
+        "page": 6,
+        "label": "21",
+        "section": "level2"
+      },
+      {
+        "id": "q22",
+        "page": 7,
+        "label": "22",
+        "section": "level2"
+      },
+      {
+        "id": "q23",
+        "page": 7,
+        "label": "23",
+        "section": "level2"
+      },
+      {
+        "id": "q24",
+        "page": 7,
+        "label": "24",
+        "section": "level2"
+      },
+      {
+        "id": "q25",
+        "page": 7,
+        "label": "25",
+        "section": "level2"
+      },
+      {
+        "id": "q26",
+        "page": 8,
+        "label": "26",
+        "section": "level2"
+      },
+      {
+        "id": "q27",
+        "page": 8,
+        "label": "27",
+        "section": "level2"
+      },
+      {
+        "id": "q28",
+        "page": 8,
+        "label": "28",
+        "section": "level2"
+      }
+    ],
+    "anchors": {},
+    "fixedAnchors": {},
+    "overrides": {
+      "q1": {
+        "region": [
+          60,
+          498,
+          540,
+          568
+        ],
+        "space": 69
+      },
+      "q2": {
+        "region": [
+          60,
+          698,
+          540,
+          798
+        ],
+        "space": 61
+      },
+      "q3": {
+        "region": [
+          60,
+          184,
+          540,
+          236
+        ],
+        "space": 109
+      },
+      "q4": {
+        "region": [
+          60,
+          578,
+          540,
+          622
+        ],
+        "space": 134
+      },
+      "q5": {
+        "region": [
+          60,
+          756,
+          540,
+          796
+        ],
+        "space": 340
+      },
+      "q6": {
+        "region": [
+          60,
+          384,
+          540,
+          430
+        ],
+        "space": 110
+      },
+      "q7": {
+        "region": [
+          60,
+          584,
+          540,
+          636
+        ],
+        "space": 132
+      },
+      "q8": {
+        "region": [
+          60,
+          708,
+          420,
+          788
+        ],
+        "space": 197
+      },
+      "q9": {
+        "region": [
+          60,
+          100,
+          420,
+          268
+        ],
+        "space": 62
+      },
+      "q10": {
+        "region": [
+          60,
+          302,
+          370,
+          484
+        ],
+        "space": 74
+      },
+      "q11": {
+        "region": [
+          60,
+          536,
+          400,
+          628
+        ],
+        "space": 16
+      },
+      "q12": {
+        "region": [
+          60,
+          698,
+          400,
+          798
+        ],
+        "space": 153
+      },
+      "q13": {
+        "region": [
+          60,
+          142,
+          420,
+          230
+        ],
+        "space": 36
+      },
+      "q14": {
+        "region": [
+          60,
+          270,
+          420,
+          354
+        ],
+        "space": 40
+      },
+      "q15": {
+        "region": [
+          60,
+          392,
+          430,
+          466
+        ],
+        "space": 12
+      },
+      "q16": {
+        "region": [
+          60,
+          538,
+          410,
+          658
+        ],
+        "space": 177
+      },
+      "q17": {
+        "region": [
+          60,
+          732,
+          420,
+          798
+        ],
+        "space": 193
+      },
+      "q18": {
+        "region": [
+          60,
+          102,
+          400,
+          194
+        ],
+        "space": 70
+      },
+      "q19": {
+        "region": [
+          60,
+          256,
+          450,
+          396
+        ],
+        "space": 80
+      },
+      "q20": {
+        "region": [
+          60,
+          460,
+          470,
+          596
+        ],
+        "space": 80
+      },
+      "q21": {
+        "region": [
+          60,
+          662,
+          450,
+          794
+        ],
+        "space": 140
+      },
+      "q22": {
+        "region": [
+          60,
+          102,
+          410,
+          194
+        ],
+        "space": 48
+      },
+      "q23": {
+        "region": [
+          60,
+          230,
+          430,
+          380
+        ],
+        "space": 70
+      },
+      "q24": {
+        "region": [
+          60,
+          418,
+          400,
+          572
+        ],
+        "space": 16
+      },
+      "q25": {
+        "region": [
+          60,
+          606,
+          400,
+          794
+        ],
+        "space": 24
+      },
+      "q26": {
+        "region": [
+          60,
+          102,
+          380,
+          238
+        ],
+        "space": 76
+      },
+      "q27": {
+        "region": [
+          60,
+          282,
+          440,
+          410
+        ],
+        "space": 183
+      },
+      "q28": {
+        "region": [
+          60,
+          524,
+          540,
+          798
+        ],
+        "space": 391
+      }
+    }
+  }
+}
