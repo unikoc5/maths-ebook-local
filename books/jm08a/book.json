@@ -1,0 +1,123 @@
+{
+  "id": "jm08a",
+  "form": "S1",
+  "code": "JM08 (A)",
+  "title": "Intro. to Coordinates",
+  "topic": "Intro. to Coordinates",
+  "year": 2026,
+  "status": "live",
+  "storage": "jm08a",
+  "source": {
+    "ansPageOffset": 0,
+    "que": "source/S1 JM08 (A) Intro. to Coordinates[QUE].pdf",
+    "ans": "source/S1 JM08 (A) Intro. to Coordinates[ANS].pdf"
+  },
+  "sections": [
+    {
+      "id": "s1",
+      "label": "Reading coordinates"
+    },
+    {
+      "id": "s5",
+      "label": "Quadrants"
+    },
+    {
+      "id": "s13",
+      "label": "Distances"
+    },
+    {
+      "id": "s22",
+      "label": "Level 2"
+    },
+    {
+      "id": "s27",
+      "label": "Challenge"
+    }
+  ],
+  "continuation": {
+    "top": 96,
+    "x": 48,
+    "width": 499,
+    "bottom": 812
+  },
+  "widgets": true,
+  "guides": [
+    {
+      "q": "q8",
+      "scene": "jm08_guides:A8",
+      "src": "media/guide-q8.mp4",
+      "poster": "media/guide-q8.jpg",
+      "stops": [
+        1.708,
+        4.375,
+        6.542
+      ]
+    },
+    {
+      "q": "q17",
+      "scene": "jm08_guides:A17",
+      "src": "media/guide-q17.mp4",
+      "poster": "media/guide-q17.jpg",
+      "stops": [
+        2.25,
+        5.375,
+        8.5
+      ]
+    },
+    {
+      "q": "q21",
+      "scene": "jm08_guides:A21",
+      "src": "media/guide-q21.mp4",
+      "poster": "media/guide-q21.jpg",
+      "stops": [
+        2.667,
+        5.792,
+        7.458
+      ]
+    },
+    {
+      "q": "q23",
+      "scene": "jm08_guides:A23",
+      "src": "media/guide-q23.mp4",
+      "poster": "media/guide-q23.jpg",
+      "stops": [
+        2.208,
+        4.875,
+        7.542
+      ]
+    },
+    {
+      "q": "q25",
+      "scene": "jm08_guides:A25",
+      "src": "media/guide-q25.mp4",
+      "poster": "media/guide-q25.jpg",
+      "stops": [
+        2.125,
+        4.708,
+        7.292
+      ]
+    },
+    {
+      "q": "q26",
+      "scene": "jm08_guides:A26",
+      "src": "media/guide-q26.mp4",
+      "poster": "media/guide-q26.jpg",
+      "stops": [
+        1.75,
+        4.958,
+        8.167
+      ]
+    },
+    {
+      "q": "q27",
+      "scene": "jm08_guides:A27",
+      "src": "media/guide-q27.mp4",
+      "poster": "media/guide-q27.jpg",
+      "stops": [
+        3.083,
+        5.667,
+        7.875
+      ]
+    }
+  ]
+}

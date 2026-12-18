@@ -1,0 +1,127 @@
+{
+  "id": "jm08b",
+  "form": "S1",
+  "code": "JM08 (B)",
+  "title": "Intro. to Coordinates",
+  "topic": "Intro. to Coordinates",
+  "year": 2026,
+  "status": "live",
+  "storage": "jm08b",
+  "source": {
+    "ansPageOffset": 0,
+    "que": "source/S1 JM08 (B) Intro. to Coordinates[QUE].pdf",
+    "ans": "source/S1 JM08 (B) Intro. to Coordinates[ANS].pdf"
+  },
+  "sections": [
+    {
+      "id": "s1",
+      "label": "Perimeter and area"
+    },
+    {
+      "id": "s9",
+      "label": "Translation"
+    },
+    {
+      "id": "s14",
+      "label": "Reflection"
+    },
+    {
+      "id": "s17",
+      "label": "Rotation"
+    },
+    {
+      "id": "s20",
+      "label": "Level 2"
+    },
+    {
+      "id": "s30",
+      "label": "Challenge"
+    }
+  ],
+  "continuation": {
+    "top": 96,
+    "x": 48,
+    "width": 499,
+    "bottom": 812
+  },
+  "widgets": true,
+  "guides": [
+    {
+      "q": "q8",
+      "scene": "jm08_guides:B8",
+      "src": "media/guide-q8.mp4",
+      "poster": "media/guide-q8.jpg",
+      "stops": [
+        3.083,
+        5.708,
+        9.292
+      ]
+    },
+    {
+      "q": "q22",
+      "scene": "jm08_guides:B22",
+      "src": "media/guide-q22.mp4",
+      "poster": "media/guide-q22.jpg",
+      "stops": [
+        3.208,
+        5.875,
+        8.542
+      ]
+    },
+    {
+      "q": "q23",
+      "scene": "jm08_guides:B23",
+      "src": "media/guide-q23.mp4",
+      "poster": "media/guide-q23.jpg",
+      "stops": [
+        3.625,
+        6.208,
+        7.875
+      ]
+    },
+    {
+      "q": "q28",
+      "scene": "jm08_guides:B28",
+      "src": "media/guide-q28.mp4",
+      "poster": "media/guide-q28.jpg",
+      "stops": [
+        2.708,
+        5.875,
+        9.667
+      ]
+    },
+    {
+      "q": "q29",
+      "scene": "jm08_guides:B29",
+      "src": "media/guide-q29.mp4",
+      "poster": "media/guide-q29.jpg",
+      "stops": [
+        3.708,
+        7.25,
+        11.75
+      ]
+    },
+    {
+      "q": "q30",
+      "scene": "jm08_guides:B30",
+      "src": "media/guide-q30.mp4",
+      "poster": "media/guide-q30.jpg",
+      "stops": [
+        2.167,
+        4.792,
+        7.417
+      ]
+    },
+    {
+      "q": "q31",
+      "scene": "jm08_guides:B31",
+      "src": "media/guide-q31.mp4",
+      "poster": "media/guide-q31.jpg",
+      "stops": [
+        2.667,
+        5.833,
+        8.458
+      ]
+    }
+  ]
+}

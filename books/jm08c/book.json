@@ -1,0 +1,93 @@
+{
+  "id": "jm08c",
+  "form": "S1",
+  "code": "JM08 (C)",
+  "title": "Intro. to Coordinates",
+  "topic": "Intro. to Coordinates",
+  "year": 2026,
+  "status": "live",
+  "storage": "jm08c",
+  "source": {
+    "ansPageOffset": 0,
+    "que": "source/S1 JM08 (C) Intro. to Coordinates[QUE].pdf",
+    "ans": "source/S1 JM08 (C) Intro. to Coordinates[ANS].pdf"
+  },
+  "sections": [
+    {
+      "id": "s1",
+      "label": "Multiple choice"
+    },
+    {
+      "id": "s12",
+      "label": "Coordinate geometry"
+    },
+    {
+      "id": "s18",
+      "label": "Level 2"
+    }
+  ],
+  "continuation": {
+    "top": 96,
+    "x": 48,
+    "width": 499,
+    "bottom": 812
+  },
+  "widgets": true,
+  "guides": [
+    {
+      "q": "q18",
+      "scene": "jm08_guides:C18",
+      "src": "media/guide-q18.mp4",
+      "poster": "media/guide-q18.jpg",
+      "stops": [
+        3.625,
+        6.208,
+        8.417
+      ]
+    },
+    {
+      "q": "q28",
+      "scene": "jm08_guides:C28",
+      "src": "media/guide-q28.mp4",
+      "poster": "media/guide-q28.jpg",
+      "stops": [
+        3.167,
+        6.792,
+        10.417
+      ]
+    },
+    {
+      "q": "q30",
+      "scene": "jm08_guides:C30",
+      "src": "media/guide-q30.mp4",
+      "poster": "media/guide-q30.jpg",
+      "stops": [
+        2.208,
+        4.875,
+        7.542
+      ]
+    },
+    {
+      "q": "q32",
+      "scene": "jm08_guides:C32",
+      "src": "media/guide-q32.mp4",
+      "poster": "media/guide-q32.jpg",
+      "stops": [
+        2.208,
+        4.875,
+        9.875
+      ]
+    },
+    {
+      "q": "q33",
+      "scene": "jm08_guides:C33",
+      "src": "media/guide-q33.mp4",
+      "poster": "media/guide-q33.jpg",
+      "stops": [
+        2.667,
+        5.792,
+        8.958
+      ]
+    }
+  ]
+}
