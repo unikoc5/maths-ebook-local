@@ -998,9 +998,7 @@ function bindViewport() {
     const qa = event.target.closest(".abox") && event.target.closest(".qa");
     if (!qa) return;
     const id = qa.dataset.q;
-    const hidden = event.target.closest(".ln.hid");
-    if (hidden) setReveal(id, Number(hidden.dataset.i) + 1);
-    else if (revealed(id) < totalSteps(id)) setReveal(id, revealed(id) + 1);
+    if (revealed(id) < totalSteps(id)) setReveal(id, revealed(id) + 1);
   });
 }
 

@@ -1,0 +1,94 @@
+{
+  "id": "jm00b",
+  "form": "S1",
+  "code": "JM00 (B)",
+  "title": "Basic Computation",
+  "topic": "Basic Computation",
+  "year": 2026,
+  "status": "ready",
+  "storage": "jm00b",
+  "source": {
+    "que": "source/media_1797646770924_2af76484.pdf",
+    "ans": "source/media_1797646770926_ed1ffe41.pdf",
+    "ansPageOffset": 0
+  },
+  "sections": [
+    {
+      "id": "tests",
+      "label": "Divisibility Tests"
+    },
+    {
+      "id": "level2",
+      "label": "Level 2"
+    },
+    {
+      "id": "mc",
+      "label": "Multiple Choice"
+    }
+  ],
+  "continuation": {
+    "top": 96,
+    "x": 48,
+    "width": 499,
+    "bottom": 812
+  },
+  "extract": {
+    "zoom": 3,
+    "regionX": [
+      66,
+      546
+    ],
+    "footer": 822,
+    "questions": [],
+    "anchors": {},
+    "fixedAnchors": {},
+    "overrides": {}
+  },
+  "widgets": true,
+  "guides": [
+    {
+      "q": "q11",
+      "scene": "jm00b_guides:Q11",
+      "src": "media/guide-q11.mp4",
+      "poster": "media/guide-q11.jpg",
+      "stops": [
+        2.03,
+        5.5,
+        8.2
+      ]
+    },
+    {
+      "q": "q16",
+      "scene": "jm00b_guides:Q16",
+      "src": "media/guide-q16.mp4",
+      "poster": "media/guide-q16.jpg",
+      "stops": [
+        2.1,
+        4.63,
+        6.4,
+        7.8
+      ]
+    },
+    {
+      "q": "q22",
+      "scene": "jm00b_guides:Q22",
+      "src": "media/guide-q22.mp4",
+      "poster": "media/guide-q22.jpg",
+      "stops": [
+        0.73,
+        3.7,
+        7.5
+      ]
+    },
+    {
+      "q": "q25",
+      "scene": "jm00b_guides:Q25",
+      "src": "media/guide-q25.mp4",
+      "poster": "media/guide-q25.jpg",
+      "stops": [
+        3.03,
+        8.3
+      ]
+    }
+  ]
+}

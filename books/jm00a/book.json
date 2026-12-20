@@ -1,0 +1,98 @@
+{
+  "id": "jm00a",
+  "form": "S1",
+  "code": "JM00 (A)",
+  "title": "Basic Computation",
+  "topic": "Basic Computation",
+  "year": 2026,
+  "status": "ready",
+  "storage": "jm00a",
+  "source": {
+    "que": "source/media_1797646770924_0c556c7b.pdf",
+    "ans": "source/media_1797646770924_06b5cd05.pdf",
+    "ansPageOffset": 0
+  },
+  "sections": [
+    {
+      "id": "basics",
+      "label": "Basics & HCF/LCM"
+    },
+    {
+      "id": "level2",
+      "label": "Level 2"
+    },
+    {
+      "id": "challenge",
+      "label": "Challenge"
+    }
+  ],
+  "continuation": {
+    "top": 96,
+    "x": 48,
+    "width": 499,
+    "bottom": 812
+  },
+  "extract": {
+    "zoom": 3,
+    "regionX": [
+      66,
+      546
+    ],
+    "footer": 822,
+    "questions": [],
+    "anchors": {},
+    "fixedAnchors": {},
+    "overrides": {}
+  },
+  "widgets": true,
+  "guides": [
+    {
+      "q": "q11",
+      "scene": "jm00a_guides:Q11",
+      "src": "media/guide-q11.mp4",
+      "poster": "media/guide-q11.jpg",
+      "stops": [
+        4.83,
+        6.77,
+        8.37,
+        10.27
+      ]
+    },
+    {
+      "q": "q12",
+      "scene": "jm00a_guides:Q12",
+      "src": "media/guide-q12.mp4",
+      "poster": "media/guide-q12.jpg",
+      "stops": [
+        0.73,
+        2.17,
+        6.23,
+        9.73
+      ]
+    },
+    {
+      "q": "q21",
+      "scene": "jm00a_guides:Q21",
+      "src": "media/guide-q21.mp4",
+      "poster": "media/guide-q21.jpg",
+      "stops": [
+        4.13,
+        8.27,
+        10.17
+      ]
+    },
+    {
+      "q": "q25",
+      "scene": "jm00a_guides:Q25",
+      "src": "media/guide-q25.mp4",
+      "poster": "media/guide-q25.jpg",
+      "stops": [
+        0.73,
+        3.13,
+        5.53,
+        7.93,
+        9.5
+      ]
+    }
+  ]
+}

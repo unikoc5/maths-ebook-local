@@ -367,7 +367,9 @@ body:not([data-mode="read"]) .abox.bare.stack-at .ln.table.pin-step.hid.next::af
   border: none;
 }
 /* The tap hatch and the revealed frame are the same pin rectangle. */
+body[data-book^="jm00"] .tbo.pin .tc > span,
 body[data-book^="jm01"] .tbo.pin .tc > span,
+body[data-book^="jm02"] .tbo.pin .tc > span,
 body[data-book^="jm10"] .tbo.pin .tc > span {
   width: 100%;
   height: 100%;
@@ -381,18 +383,24 @@ body[data-book^="jm10"] .tbo.pin .tc > span {
   min-height: 0;
   padding: 0 2px;
 }
+body[data-book^="jm00"] .tbo.pin.left .tc > span,
 body[data-book^="jm01"] .tbo.pin.left .tc > span,
+body[data-book^="jm02"] .tbo.pin.left .tc > span,
 body[data-book^="jm10"] .tbo.pin.left .tc > span {
   justify-content: flex-start;
 }
 /* JM07 & JM10(C): a hidden step keeps the dashed tap box. Once the step is shown, the working sits on the page with no red frame. */
+body[data-book^="jm00"] .tbo.pin .tc > span,
 body[data-book^="jm07"] .tbo.pin .tc > span,
+body[data-book^="jm02"] .tbo.pin .tc > span,
 body[data-book="jm10c"] .tbo.pin .tc > span {
   outline: none;
   background: transparent;
   border-radius: 0;
   padding: 0;
 }
+body[data-book^="jm00"] .ctl button svg,
+body[data-book^="jm02"] .ctl button svg,
 body[data-book="jm10a"] .ctl button svg,
 body[data-book="jm10b"] .ctl button svg,
 body[data-book^="jm05"] .ctl button svg {
@@ -472,9 +480,15 @@ body:not([data-mode="read"]) .ln.hid.next::after { content: "▸"; }
 /* Steps sit in the blank under a one-line question, with a short gap between
    them. The gap is capped in the viewer so two lines are not thrown apart. */
 /* A step stays on one line. A wrapped "=" sitting alone is not a new step. */
+body[data-book^="jm00"] .qa .ln,
+body[data-book^="jm02"] .qa .ln,
 body[data-book^="jm10"] .qa .ln { white-space: nowrap; }
+body[data-book^="jm00"] .qa .abox,
+body[data-book^="jm02"] .qa .abox,
 body[data-book^="jm10"] .qa .abox { padding-right: 0; }
+body[data-book^="jm00"] .qa.spread .abox,
 body[data-book^="jm01"] .qa.spread .abox,
+body[data-book^="jm02"] .qa.spread .abox,
 body[data-book^="jm10"] .qa.spread .abox {
   display: flex;
   flex-direction: column;

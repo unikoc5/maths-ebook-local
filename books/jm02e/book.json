@@ -1,0 +1,98 @@
+{
+  "id": "jm02e",
+  "form": "S1",
+  "code": "JM02 (E)",
+  "title": "Algebraic Equations",
+  "topic": "Algebraic Equations",
+  "year": 2026,
+  "status": "ready",
+  "storage": "jm02e",
+  "source": {
+    "que": "source/S1 JM02 (E) - Algebraic Equations[QUE].pdf",
+    "ans": "source/S1 JM02 (E) - Algebraic Equations[ANS].pdf",
+    "ansPageOffset": -1
+  },
+  "sections": [
+    {
+      "id": "word",
+      "label": "Applications"
+    },
+    {
+      "id": "level2",
+      "label": "Level 2"
+    },
+    {
+      "id": "challenge",
+      "label": "Challenge"
+    }
+  ],
+  "continuation": {
+    "top": 96,
+    "x": 48,
+    "width": 499,
+    "bottom": 812
+  },
+  "extract": {
+    "zoom": 3,
+    "regionX": [
+      66,
+      546
+    ],
+    "footer": 822,
+    "questions": [],
+    "anchors": {},
+    "fixedAnchors": {},
+    "overrides": {}
+  },
+  "widgets": true,
+  "media": [],
+  "guides": [
+    {
+      "q": "q5",
+      "scene": "jm02e_guides:Q5",
+      "src": "media/guide-q5.mp4",
+      "poster": "media/guide-q5.jpg",
+      "stops": [
+        0.73,
+        2.73,
+        6.8,
+        8.37
+      ]
+    },
+    {
+      "q": "q13",
+      "scene": "jm02e_guides:Q13",
+      "src": "media/guide-q13.mp4",
+      "poster": "media/guide-q13.jpg",
+      "stops": [
+        2.87,
+        8.37,
+        11.3
+      ]
+    },
+    {
+      "q": "q17",
+      "scene": "jm02e_guides:Q17",
+      "src": "media/guide-q17.mp4",
+      "poster": "media/guide-q17.jpg",
+      "stops": [
+        2.97,
+        6.2,
+        7.67
+      ]
+    },
+    {
+      "q": "q20",
+      "scene": "jm02e_guides:Q20",
+      "src": "media/guide-q20.mp4",
+      "poster": "media/guide-q20.jpg",
+      "stops": [
+        4.0,
+        9.33,
+        17.03,
+        18.23,
+        20.3
+      ]
+    }
+  ]
+}
