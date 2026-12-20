@@ -6,12 +6,35 @@ from manim import *
 import numpy as np
 import os
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
+from functools import lru_cache
 INK='#123056'
 BLUE='#255BB2'
 JADE='#007565'
 CORAL='#CA4028'
 LINE='#D5E1EC'
+@lru_cache(maxsize=32)
+def label_font(px):
+ # Use a single font for the entire line, including punctuation and spaces.
+ for family in ('segoeui.ttf', 'DejaVuSans.ttf', 'Arial.ttf'):
+  try:
+   return ImageFont.truetype(family, px)
+  except OSError:
+   continue
+ raise OSError('JM13 needs Segoe UI, DejaVu Sans or Arial')
+
+def label_image(text, px, colour, available):
+ # Keep fractional advances until the whole line has been laid out. Rounding
+ # one glyph at a time makes the spacing uneven at classroom video sizes.
+ oversample=6
+ font=label_font(round(px*oversample))
+ l,t,r,b=font.getbbox(text)
+ pad=2*oversample
+ layer=Image.new('RGBA',(r-l+2*pad,b-t+2*pad))
+ ImageDraw.Draw(layer).text((pad-l,pad-t),text,font=font,fill=colour)
+ scale=min(1/oversample,available/layer.width)
+ return layer.resize((round(layer.width*scale),round(layer.height*scale)),Image.Resampling.LANCZOS)
+
 class Algebra(Scene):
  def glyph(self,s,col):
   if 'JM13_PICS' not in os.environ:return MathTex(s,color=col,font_size=34)
@@ -20,10 +43,13 @@ class Algebra(Scene):
   m=ImageMobject(a)
   m.height=a.shape[0]*.0078
   return m
- def words(self,s,size,col,x,y,w):
-  t=Text(s,font='Segoe UI',font_size=size,color=col)
-  if t.width>w:t.width=w
-  t.move_to([x+t.width/2,y,0]);return t
+ def words(self,s,px,col,x,y,w):
+  ppu=config.pixel_width/config.frame_width
+  line=label_image(s,px*config.pixel_width/1280,col,w*ppu)
+  t=ImageMobject(np.asarray(line))
+  t.width=line.width/ppu
+  return t.move_to([(round((x+config.frame_width/2)*ppu)+line.width/2)/ppu-config.frame_width/2,
+                    (round(y*ppu-line.height/2)+line.height/2)/ppu,0])
  def expression(self,eq,clr):
   factors=[];rules=[];pieces=Group()
   for part in eq.split(';'):
@@ -42,8 +68,8 @@ class Algebra(Scene):
  def construct(self):
   self.stops=[]
   self.camera.background_color='#FBFDFF'
-  self.add(self.words('JM13   /   '+self.__class__.__name__,19,JADE,-6.6,3.44,2.2),
-           self.words(self.nameplate,30,INK,-3.86,3.44,10.36),
+  self.add(self.words('JM13  /  '+self.__class__.__name__,23,JADE,-6.6,3.44,2.2),
+           self.words(self.nameplate,36,INK,-3.86,3.44,10.36),
            Line([-6.6,2.96,0],[6.6,2.96,0],color=LINE,stroke_width=2))
   score=self.score
   dy=6.52/len(score)
@@ -55,10 +81,10 @@ class Algebra(Scene):
    group,atoms,bars=self.expression(eq,col)
    group.scale(min(1,9.15/group.width,(dy-.32)/group.height)).move_to([1.97,y,0])
    mark=Circle(radius=.17,color=col,fill_opacity=1,stroke_width=0).move_to([-6.39,y,0])
-   num=Text(str(j+1),font='Segoe UI',font_size=15,color=WHITE).move_to(mark)
-   caption=self.words(label,17.8,col,-6.05,y,3.22)
+   num=self.words(str(j+1),18,'#FFFFFF',0,0,.30).move_to(mark)
+   caption=self.words(label,22,col,-6.05,y,3.22)
    if j:self.add(Line([-6.56,y+dy/2,0],[6.56,y+dy/2,0],color=LINE,stroke_width=1.4))
-   self.play(FadeIn(VGroup(mark,num,caption),shift=.1*RIGHT),run_time=.36)
+   self.play(FadeIn(Group(mark,num,caption)),run_time=.36)
    if not extra:
     self.play(FadeIn(group,shift=.12*DOWN),run_time=.68)
    else:
