@@ -1,0 +1,135 @@
+@A2 Reduce the coefficient and the powers
+Start with the quotient :: 15x^2y|40xy^4
+Split off common factors :: 3 \cdot 5 x x y|8 \cdot 5 x y y^3 :: 0 0 0 0 0 0 1 1 1 1 1 1 :: 2,8 3,9 5,10
+Keep unpaired factors :: 3 x|8 y^3 :: 0 4 6 11
+
+@A3 Count copies of each letter
+Multiply across :: p^2|q^2;\times;q|p^3
+Expand the powers :: p p q|q q p p p :: 0 0 3 1 1 4 4 4 :: 0,5 1,6 2,3
+Empty product = one :: 1|q p :: - 4 7
+Write in order :: 1|p q :: 0 2 1
+
+@A13 Flip only the divisor
+Locate the division sign :: 2x^3|7y^2;\times;6x^2y|4xy;\div;10x|y^3
+Invert the last fraction :: 2x^3|7y^2;\times;6x^2y|4xy;\times;y^3|10x :: 0 1 2 3 4 5 7 6
+Group the powers :: 12 x^3 x^2 y^3 y|280 x^2 y^3 :: 0 0 3 6 3 1 7 4 :: 2,6 3,7
+Divide both by four :: 3 x^3 y|70 :: 0 1 4 5
+
+@A17 A whole bracket is one factor
+Look for a shared factor :: 3x^2 +9x|x+3
+Take out three x :: 3x (x+3)|(x+3) :: 0 1 2 :: 1,2
+Bring down what remains :: 3x :: 0
+
+@A20 Two common factors
+Inspect both polynomials :: 7x^2 +14x|2x^2 +4x
+Factor each row :: 7 x (x+2)|2 x (x+2) :: 0 0 1 2 2 3 :: 1,4 2,5
+Keep the coefficients :: 7|2 :: 0 3
+Convert to a mixed number :: 3;1|2 :: 0 0 1
+
+@A25 Match two pairs of brackets
+Find the common factors :: 2a-4b|3a+6b;\times;10b+5a|3a-6b
+Factor the four parts :: 2 (a-2b)|3 (a+2b);\times;5 (2b+a)|3 (a-2b) :: 0 0 1 1 2 3 3 4 4
+Reverse the addends :: 2 (a-2b) \cdot 5 (a+2b)|3 (a+2b) \cdot 3 (a-2b) :: 0 1 4 5 6 2 3 4 7 8 :: 1,9 4,6
+Multiply the coefficients :: 2 \cdot 5|3 \cdot 3;=;10|9 :: 0 2 3 5 7 8 - - -
+
+@A26 Turn division into multiplication
+Identify the divisor :: 2x-x^2|3y;\div;2-x|5y^2-2y
+Flip the right fraction :: 2x-x^2|3y;\times;5y^2-2y|2-x :: 0 1 2 4 3
+Expose the equal factors :: x (2-x) y (5y-2)|3 y (2-x) :: 0 0 3 3 1 1 4 :: 1,6 2,5
+Read the survivors :: x (5y-2)|3 :: 0 3 4
+
+@A28 Opposite brackets
+Compare the order :: m^2-n^2|n-m
+Difference of squares :: (m+n) (m-n)|n-m :: 0 0 1
+Pull out a minus sign :: (m+n) (m-n)|-1 \cdot (m-n) :: 0 1 2 - 2 :: 1,4
+Keep the minus sign :: -;(m+n);=;-m-n :: 2 0 - -
+
+@A32 Three cancellations in one product
+Identify the last divisor :: x^2-1|3x+3;\times;x^2-16|x+4;\div;x^2-y^2|xy-y^2
+Take its reciprocal :: x^2-1|3x+3;\times;x^2-16|x+4;\times;xy-y^2|x^2-y^2 :: 0 1 2 3 4 5 7 6
+Factor and pair :: (x+1) (x-1) (x+4) (x-4) y (x-y)|3 (x+1) (x+4) (x+y) (x-y) :: 0 0 3 3 6 6 1 1 4 7 7 :: 0,7 2,8 5,10
+Gather the survivors :: y (x-1) (x-4)|3 (x+y) :: 4 1 3 6 9
+
+@B11 Build a common denominator
+Compare the denominators :: 5|p;+;3|q
+Copy the missing factors :: 5 \cdot q|p \cdot q;+;3 \cdot p|q \cdot p :: 0 - 4 1 - 4 2 3 - 1 4 - 1
+Write equal denominators :: 5q|pq;+;3p|pq :: 0 3 6 7 10
+Combine the numerators :: 5q + 3p|pq :: 0 2 3 1
+
+@B31 Subtract the entire numerator
+Find the missing factors :: 5|x-2;-;4|x
+Scale both fractions :: 5 x|x (x-2);-;4 (x-2)|x (x-2) :: 0 4 4 1 2 3 1 4 1
+Distribute the minus :: 5x -4x +8|x (x-2) :: 0 5 6 2 3
+Collect like terms :: x +8|x (x-2) :: 0 2 3 4
+
+@B36 Use the other denominator
+Inspect the two fractions :: 1|5(x+3);-;1|2(x-4)
+Cross-copy both factors :: 2(x-4)|5(x+3) 2(x-4);-;5(x+3)|5(x+3) 2(x-4) :: 4 1 4 2 1 1 4
+Expand both brackets :: 2x -8 -5x -15|10 (x+3) (x-4) :: 0 0 4 4 1 1 2
+Collect letters and numbers :: -3x -23|10 (x+3) (x-4) :: 0 1 4 5 6
+
+@B41 Simplify the product first
+Separate the subtraction :: x^2-1|(x+3)(x+4);\times;3x+9|x+1;-;5|x+4
+Cancel within the product :: (x+1) (x-1) 3 (x+3)|(x+3) (x+4) (x+1);-;5|x+4 :: 0 0 3 3 1 1 4 5 6 7 :: 0,6 3,4
+Match denominators :: 3 (x-1)|x+4;-;5|x+4 :: 2 1 5 7 8 9
+Subtract five :: 3x -3 -5|x+4;=;3x-8|x+4 :: 0 1 4 2 - - -
+
+@B45 Track the negative sign
+Work on the product :: 1-x|x+1;\times;3x+3|x^2-x;-;1|3x^2
+Reverse the subtraction :: -;(x-1) 3 (x+1)|(x+1) x (x-1);-;1|3x^2 :: 0 0 3 3 1 4 4 5 6 7 :: 1,6 3,4
+Scale the first fraction :: -;3 \cdot 3x|x \cdot 3x;-;1|3x^2 :: 0 2 - 9 5 - 9 7 8 9
+Combine both negatives :: -9x -1|3x^2 :: 1 8 9
+
+@C15 Undo the operations in reverse
+Isolate the letter a :: D;=;a +b|f
+Multiply both sides by f :: D;f;=;(a+b) f|f :: 0 4 1 2 4 4 :: 4,5
+Remove the denominator :: Df;-b;=;a;+b;-b :: 0 - 2 3 3 - :: 4,5
+Read from right to left :: a;=;Df;-b :: 3 2 0 1
+
+@C31 Collect all copies of x
+Find the three x terms :: v;-u^2x;=;bx;-cx
+Add the same term twice :: v;-u^2x;+u^2x;=;bx;-cx;+u^2x :: 0 1 1 2 3 4 1 :: 1,2
+Pull out the common x :: v;=;x;(b;-c;+u^2) :: 0 3 4 4 5 6
+Divide by the bracket :: x;=;v|b-c+u^2 :: 2 1 0 3
+
+@C44 Gather the terms in n
+Clear the denominator :: r;=;2 (b+n)|n-a
+Distribute both products :: r;(n-a);=;2;(b+n) :: 0 4 1 2 3
+Expand the brackets :: rn;-ra;=;2b;+2n :: 0 1 2 3 4
+Subtract 2n and add ra :: rn;-2n;=;2b;+ra :: 0 4 2 3 1
+Take n outside :: n;(r-2);=;2b;+ra :: 0 1 2 3 4
+Divide by the bracket :: n;=;2b +ra|r-2 :: 0 2 3 4 1
+
+@C48 Clear both denominators
+Find a common multiplier :: p|t;+;q|r;=;1
+Multiply every term by tr :: p t r|t;+;q t r|r;=;t;r :: 0 1 4 1 2 3 1 4 4 5 1 4 :: 1,3 7,8
+Subtract qt and factor :: pr;=;tr;-qt;=;t;(r-q) :: 0 9 10 5 - 6 11
+Divide both sides :: t;=;pr|r-q :: 5 1 0 6
+
+@C51 Opposite denominators
+Watch the sign :: y;=;3|x-y;-;4|2(y-x)
+Make the order agree :: y;=;3 \cdot 2|2 (x-y);+;4|2 (x-y) :: 0 1 2 - 6 6 3 4 5 6 6
+Collect the constants :: y;=;6 +4|2 (x-y);=;5|x-y :: 0 1 2 8 5 6 - - -
+Multiply through :: y;(x-y);=;5 :: 0 8 6 7
+Divide by y and add y :: x;=;y;+;5|y :: 1 2 0 - 3 0
+
+@D6 Substitute into the correct slots
+Locate a and c :: P;=;3 (a-b)|2 c
+Insert the given values :: 4;=;3 (8-b)|2 \cdot 3 :: 0 1 2 3 4 - 5 :: 2,6
+Double both sides :: 4;\cdot;2;=;8;-b :: 0 - 4 1 3 3
+Subtract eight :: 8;-8;=;8;-8;-b :: 0 - 3 4 - 5 :: 0,1 3,4
+Check the sign :: 0;=;-b;\Rightarrow;b;=;0 :: - 2 5 - - - -
+
+@D17 Use the printed rule for this exercise
+Printed relation only :: M;=;3.28;F
+Divide both sides :: M|3.28;=;3.28 F|3.28 :: 0 2 1 2 3 2 :: 3,5
+Keep unrounded inputs :: 3.28;\times;10;=;32.80;,\quad;3.28;\times;8;=;26.24 :: 1 - - - - - 1 - - - -
+Multiply the two lengths :: 32.80;\times;26.24;\approx;860.67 :: 4 - 10 - -
+Actual conversion :: 1\,\mathrm{ft};=;0.3048\,\mathrm{m}
+
+@D22 Preserve the total volume
+One pyramid :: V;=;1|3;\times;3;\times;4;\times;6
+Cancel a factor of three :: V;=;3 \cdot 4 \cdot 6|3 :: 0 1 5 6 7 8 9 3 :: 2,7
+Combine forty copies :: 40;\times;24;=;960\,\mathrm{cm}^3 :: - - 4 - -
+Change the base :: 960;=;12 \cdot 12 \cdot h|3;=;48;h :: 4 3 - - - - - - - - -
+Divide by the base factor :: h;=;960|48;=;20\,\mathrm{cm} :: 10 1 0 9 - -

@@ -1,0 +1,74 @@
+{
+  "id": "jm13d",
+  "form": "S2",
+  "code": "JM13 (D)",
+  "title": "Algebraic Fractions and Formulae",
+  "topic": "Algebraic Fractions and Formulae",
+  "year": 2024,
+  "status": "live",
+  "storage": "jm13d",
+  "source": {
+    "ansPageOffset": 0,
+    "que": "source/S2 JM13 (D) - Algebraic Fractions and Formulae - 2024 (QUE).pdf",
+    "ans": "source/S2 JM13 (D) - Algebraic Fractions and Formulae - 2024 (ANS).pdf"
+  },
+  "sections": [
+    {
+      "id": "s1",
+      "label": "Substitution"
+    },
+    {
+      "id": "s9",
+      "label": "Equations with fractions"
+    },
+    {
+      "id": "s17",
+      "label": "Applications"
+    }
+  ],
+  "continuation": {
+    "top": 96,
+    "x": 48,
+    "width": 499,
+    "bottom": 812
+  },
+  "widgets": true,
+  "guides": [
+    {
+      "q": "q6",
+      "scene": "jm13_guides:D6",
+      "src": "media/guide-q6.mp4",
+      "poster": "media/guide-q6.jpg",
+      "stops": [
+        1.792,
+        6.75,
+        10.0,
+        16.25
+      ]
+    },
+    {
+      "q": "q17",
+      "scene": "jm13_guides:D17",
+      "src": "media/guide-q17.mp4",
+      "poster": "media/guide-q17.jpg",
+      "stops": [
+        1.792,
+        6.75,
+        10.0,
+        13.25
+      ]
+    },
+    {
+      "q": "q22",
+      "scene": "jm13_guides:D22",
+      "src": "media/guide-q22.mp4",
+      "poster": "media/guide-q22.jpg",
+      "stops": [
+        1.792,
+        6.75,
+        10.0,
+        13.25
+      ]
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "id": "jm13a",
+  "form": "S2",
+  "code": "JM13 (A)",
+  "title": "Algebraic Fractions and Formulae",
+  "topic": "Algebraic Fractions and Formulae",
+  "year": 2024,
+  "status": "live",
+  "storage": "jm13a",
+  "source": {
+    "ansPageOffset": 0,
+    "que": "source/S2 JM13 (A) - Algebraic Fractions and Formulae - 2024 (QUE).pdf",
+    "ans": "source/S2 JM13 (A) - Algebraic Fractions and Formulae - 2024 (ANS).pdf"
+  },
+  "sections": [
+    {
+      "id": "s1",
+      "label": "Common factors"
+    },
+    {
+      "id": "s3",
+      "label": "Products"
+    },
+    {
+      "id": "s8",
+      "label": "Quotients"
+    },
+    {
+      "id": "s15",
+      "label": "Factorising"
+    },
+    {
+      "id": "s27",
+      "label": "Difference of squares"
+    }
+  ],
+  "continuation": {
+    "top": 96,
+    "x": 48,
+    "width": 499,
+    "bottom": 812
+  },
+  "widgets": true,
+  "guides": [
+    {
+      "q": "q2",
+      "scene": "jm13_guides:A2",
+      "src": "media/guide-q2.mp4",
+      "poster": "media/guide-q2.jpg",
+      "stops": [
+        1.792,
+        9.333
+      ]
+    },
+    {
+      "q": "q3",
+      "scene": "jm13_guides:A3",
+      "src": "media/guide-q3.mp4",
+      "poster": "media/guide-q3.jpg",
+      "stops": [
+        1.792,
+        9.333,
+        12.583
+      ]
+    },
+    {
+      "q": "q13",
+      "scene": "jm13_guides:A13",
+      "src": "media/guide-q13.mp4",
+      "poster": "media/guide-q13.jpg",
+      "stops": [
+        1.792,
+        5.042,
+        11.292
+      ]
+    },
+    {
+      "q": "q17",
+      "scene": "jm13_guides:A17",
+      "src": "media/guide-q17.mp4",
+      "poster": "media/guide-q17.jpg",
+      "stops": [
+        1.792,
+        6.75
+      ]
+    },
+    {
+      "q": "q20",
+      "scene": "jm13_guides:A20",
+      "src": "media/guide-q20.mp4",
+      "poster": "media/guide-q20.jpg",
+      "stops": [
+        1.792,
+        8.042,
+        11.292
+      ]
+    },
+    {
+      "q": "q25",
+      "scene": "jm13_guides:A25",
+      "src": "media/guide-q25.mp4",
+      "poster": "media/guide-q25.jpg",
+      "stops": [
+        1.792,
+        5.042,
+        11.292
+      ]
+    },
+    {
+      "q": "q26",
+      "scene": "jm13_guides:A26",
+      "src": "media/guide-q26.mp4",
+      "poster": "media/guide-q26.jpg",
+      "stops": [
+        1.792,
+        5.042,
+        11.292
+      ]
+    },
+    {
+      "q": "q28",
+      "scene": "jm13_guides:A28",
+      "src": "media/guide-q28.mp4",
+      "poster": "media/guide-q28.jpg",
+      "stops": [
+        1.792,
+        5.042,
+        10.0
+      ]
+    },
+    {
+      "q": "q32",
+      "scene": "jm13_guides:A32",
+      "src": "media/guide-q32.mp4",
+      "poster": "media/guide-q32.jpg",
+      "stops": [
+        1.792,
+        5.042,
+        12.583
+      ]
+    }
+  ]
+}

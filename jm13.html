@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#163a86">
+  <title>S2 JM13 — Algebraic Fractions and Formulae</title>
+
+  <style>
+    :root { --navy: #163a86; --paper: #f3efe6; --ink: #1c1c1c; --muted: #5b6170; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 15px/1.4 -apple-system, "Segoe UI", Calibri, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) 32px env(safe-area-inset-left);
+    }
+    header { background: var(--navy); color: #fff; padding: 18px 24px 16px; }
+    header h1 { margin: 0; font-size: 22px; }
+    header p { margin: 4px 0 0; opacity: 0.82; font-size: 13px; }
+    .bar { display: flex; gap: 10px; align-items: center; padding: 14px 24px 0; flex-wrap: wrap; max-width: 960px; }
+    .bar input {
+      flex: 1; min-width: 200px; max-width: 380px; font: inherit; padding: 9px 12px;
+      border: 1px solid #cfc8b8; border-radius: 10px; background: #fff;
+    }
+    .pill {
+      color: var(--navy); font-weight: 600; text-decoration: none; padding: 8px 13px;
+      border-radius: 10px; background: #fff; border: 1px solid #d8d1c2; font-size: 13.5px;
+    }
+    .pill:hover { background: #edf3fc; border-color: #b4cef5; }
+    .pill[hidden] { display: none; }
+    main { padding: 4px 24px; max-width: 960px; }
+    h2 { font-size: 15px; color: var(--muted); margin: 20px 0 12px; letter-spacing: 0.02em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 18px; }
+    .card {
+      display: flex; flex-direction: column; text-decoration: none; color: inherit; background: #fff;
+      border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+      transition: transform 0.12s, box-shadow 0.12s;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(22, 58, 134, 0.14); }
+    .card:active { transform: scale(0.98); }
+    .card img { width: 100%; aspect-ratio: 595 / 842; object-fit: cover; background: #eee; display: block; border-bottom: 1px solid #efe9dd; }
+    .card .meta { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 4px; }
+    .card strong { display: block; font-size: 14.5px; color: var(--ink); }
+    .card .sub { font-size: 12.5px; color: var(--muted); }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+    .badge { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; border: 1px solid; }
+    .badge.tool { background: #fff4e0; color: #9a5b00; border-color: #f0c27a; }
+    .badge.manim { background: #e3f5e9; color: #12703a; border-color: #9cd9b3; }
+    .badge.steps { background: #edf3fc; color: #163a86; border-color: #b4cef5; }
+    .empty { color: var(--muted); padding: 20px 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>S2 JM13 — Algebraic Fractions and Formulae</h1>
+    <p>Books A, B, C & D · Worked solutions, algebra puzzles & Manim animations.</p>
+  </header>
+  <div class="bar">
+    <input id="filter" type="search" placeholder="Find Book A, B or C…" autocomplete="off">
+    <a id="continue" class="pill" hidden></a>
+    <a class="pill" href="./">All chapters</a>
+  </div>
+  <main>
+    <h2 id="heading">S2 · 4 Ebooks</h2>
+    <div class="grid" id="shelf"></div>
+  </main>
+  <script type="module">
+    const ENTRIES = [{"id": "jm13a", "label": "Book A", "tools": 25, "manim": 9}, {"id": "jm13b", "label": "Book B", "tools": 38, "manim": 5}, {"id": "jm13c", "label": "Book C", "tools": 34, "manim": 5}, {"id": "jm13d", "label": "Book D", "tools": 7, "manim": 3}];
+    const shelf = document.getElementById("shelf");
+    const filter = document.getElementById("filter");
+    const books = (await Promise.all(ENTRIES.map(async (e) => {
+      const meta = {id:e.id, code:"JM13 ("+e.id.slice(-1).toUpperCase()+")", title:"Algebraic Fractions and Formulae", year:2024};
+      return meta ? { ...meta, _tools: e.tools, _manim: e.manim, _label: e.label } : null;
+    }))).filter(Boolean);
+
+    const href = (b) => "books/" + b.id + "/" + b.id.toUpperCase() + ".html";
+    let last = null;
+    try { last = localStorage.getItem("library-last"); } catch {}
+    const lastBook = books.find((b) => b.id === last);
+    if (lastBook) {
+      const link = document.getElementById("continue");
+      link.href = href(lastBook);
+      link.textContent = `Continue: ${lastBook.code || lastBook._label}`;
+      link.hidden = false;
+    }
+
+    function makeCard(b) {
+      const a = document.createElement("a");
+      a.className = "card";
+      a.href = href(b);
+      const img = document.createElement("img");
+      img.src = `books/${b.id}/pages/p01.jpg`;
+      img.alt = `${b.code} cover`;
+      img.loading = "lazy";
+      const meta = document.createElement("div");
+      meta.className = "meta";
+      const st = document.createElement("strong");
+      st.textContent = b.title;
+      const sub = document.createElement("span");
+      sub.className = "sub";
+      sub.textContent = [b.code, b.year].filter(Boolean).join(" · ");
+      const badges = document.createElement("div");
+      badges.className = "badges";
+      if (b._tools > 0) {
+        const bt = document.createElement("span");
+        bt.className = "badge tool";
+        bt.textContent = `${b._tools} Interactive`;
+        badges.append(bt);
+      }
+      if (b._manim > 0) {
+        const bm = document.createElement("span");
+        bm.className = "badge manim";
+        bm.textContent = `${b._manim} Manim`;
+        badges.append(bm);
+      }
+      if (b._tools === 0 && b._manim === 0) {
+        const bs = document.createElement("span");
+        bs.className = "badge steps";
+        bs.textContent = "Step-by-step solutions";
+        badges.append(bs);
+      }
+      meta.append(st, sub, badges);
+      a.append(img, meta);
+      return a;
+    }
+
+    function render() {
+      const words = filter.value.toLowerCase().split(/\s+/).filter(Boolean);
+      const shown = books.filter((b) => {
+        const hay = [b._label, b.code, b.title, b.topic, b.id].join(" ").toLowerCase();
+        return words.every((w) => hay.includes(w));
+      });
+      shelf.replaceChildren();
+      if (!shown.length) {
+        shelf.innerHTML = '<p class="empty">No matching ebook.</p>';
+        return;
+      }
+      for (const b of shown) shelf.append(makeCard(b));
+    }
+
+    filter.addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>
