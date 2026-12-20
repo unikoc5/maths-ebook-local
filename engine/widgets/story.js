@@ -11,23 +11,26 @@
 import { H, S, T, C, clear, intro, tex } from "./kit.js";
 
 const CSS = `
-.g-story-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 0 6px}
-.g-story-bar button{font:inherit;font-size:15px;padding:6px 12px;border-radius:9px;border:1px solid #d5d9e2;background:#f2f4f9;color:#1f2a3d;cursor:pointer}
-.g-story-bar button.go{background:#163a86;color:#fff;border-color:#163a86;font-weight:700}
-.g-story-bar button:disabled{opacity:.4;cursor:default}
-.g-story-dots{display:flex;gap:5px;margin:0 6px}
-.g-story-dots i{width:11px;height:11px;border-radius:50%;background:#d8dce6;cursor:pointer}
-.g-story-dots i.on{background:#163a86}
-.g-story-dots i.done{background:#8fa6d6}
-.g-story-cap{margin:4px 0;padding:9px 13px;border-radius:10px;background:#fff8e6;border:1px solid #f0d9a0;font-size:17px;line-height:1.55;color:#3a2a00;min-height:28px}
+.g-story-bar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:6px 0 8px;padding:7px 10px;background:#f1f5f9;border:1.5px solid #e2e8f0;border-radius:12px}
+.g-story-bar button{font:inherit;font-size:13px;font-weight:700;padding:6px 13px;border-radius:9px;border:1.5px solid #cbd5e1;background:#fff;color:#0f172a;cursor:pointer;box-shadow:0 1px 0 rgba(15,23,42,.08);transition:transform .1s,background .12s}
+.g-story-bar button:hover:not(:disabled){background:#f8fafc;transform:translateY(-1px)}
+.g-story-bar button.go{background:#1d4ed8;color:#fff;border-color:#1e40af;font-weight:800;box-shadow:0 2px 0 #1e3a8a}
+.g-story-bar button:disabled{opacity:.38;cursor:default;box-shadow:none}
+.g-story-dots{display:flex;gap:6px;margin:0 8px}
+.g-story-dots i{width:11px;height:11px;border-radius:50%;background:#cbd5e1;cursor:pointer;transition:transform .12s,background .12s}
+.g-story-dots i.on{background:#1d4ed8;transform:scale(1.22)}
+.g-story-dots i.done{background:#34d399}
+.g-story-cap{margin:5px 0;padding:10px 14px;border-radius:11px;background:linear-gradient(135deg,#eff6ff 0%,#dbeafe 100%);border:1.5px solid #93c5fd;font-size:14.5px;line-height:1.5;color:#1e3a8a;font-weight:600;min-height:28px}
 .g-story-cap p{margin:0}
-.g-story-work{margin:6px 0;padding:6px 12px;border-radius:10px;background:#fff;border:1px solid #e4dccd;font-size:16px}
+.g-story-work{margin:6px 0;padding:8px 13px;border-radius:11px;background:#fff;border:1.5px solid #cbd5e1;font-size:14.5px;box-shadow:0 1px 4px rgba(15,23,42,.04)}
 .g-story-work:empty{display:none}
-.g-story-work div{padding:2px 0;color:#5b6474;transition:color .3s}
-.g-story-work div.new{color:#163a86;font-weight:600}
-.g-story-tools{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}
-.g-story-tools button{font:inherit;font-size:14px;padding:5px 11px;border-radius:9px;border:1px solid #f0c27a;background:#fff4e0;color:#7a4800;cursor:pointer}
-.g-story-tools button.on{background:#f0a030;color:#fff}
+.g-story-work div{padding:3px 0;color:#475569;transition:color .25s}
+.g-story-work div.new{color:#047857;font-weight:800}
+.g-story-tools{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0;padding:7px 10px;background:#f8fafc;border:1.5px dashed #cbd5e1;border-radius:11px;align-items:center}
+.g-story-tools button{font:inherit;font-size:12.8px;font-weight:800;padding:6px 12px;border-radius:9px;border:1.8px solid #0f172a;background:#fff;color:#0f172a;cursor:pointer;box-shadow:0 2px 0 rgba(15,23,42,.14);transition:transform .1s,background .12s}
+.g-story-tools button:hover{background:#eff6ff;border-color:#2563eb;color:#1d4ed8;transform:translateY(-1px)}
+.g-story-tools button:active{transform:translateY(1px);box-shadow:none}
+.g-story-tools button.on{background:#059669;border-color:#047857;color:#fff;box-shadow:0 2px 0 #065f46}
 .g-svg.g-drag{touch-action:none;cursor:grab}
 `;
 

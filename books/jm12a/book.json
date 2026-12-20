@@ -1,0 +1,103 @@
+{
+  "id": "jm12a",
+  "form": "S2",
+  "code": "JM12 (A)",
+  "title": "Identities and Factorization (A)",
+  "topic": "Identities and Factorization",
+  "year": 2025,
+  "status": "ready",
+  "storage": "jm12a",
+  "source": {
+    "que": "source/JM12 (A) QUE.pdf",
+    "ans": "source/JM12 (A) ANS.pdf",
+    "ansPageOffset": 0
+  },
+  "sections": [
+    {
+      "id": "common",
+      "label": "Common Factors"
+    },
+    {
+      "id": "bracket",
+      "label": "Common Brackets"
+    },
+    {
+      "id": "grouping",
+      "label": "Grouping Terms"
+    },
+    {
+      "id": "negative",
+      "label": "Negative Factors"
+    },
+    {
+      "id": "level2",
+      "label": "Level 2"
+    }
+  ],
+  "continuation": {
+    "top": 72,
+    "x": 48,
+    "width": 500,
+    "bottom": 810
+  },
+  "extract": {
+    "zoom": 3,
+    "regionX": [
+      66,
+      546
+    ],
+    "footer": 820,
+    "questions": [],
+    "anchors": {},
+    "fixedAnchors": {},
+    "overrides": {}
+  },
+  "widgets": true,
+  "media": [],
+  "guides": [
+    {
+      "q": "q28",
+      "scene": "jm12a_guides:Q28",
+      "src": "media/guide-q28.mp4",
+      "poster": "media/guide-q28.jpg",
+      "stops": [
+        2.17,
+        4.43,
+        7.73
+      ]
+    },
+    {
+      "q": "q32",
+      "scene": "jm12a_guides:Q32",
+      "src": "media/guide-q32.mp4",
+      "poster": "media/guide-q32.jpg",
+      "stops": [
+        1.6,
+        3.3,
+        5.67
+      ]
+    },
+    {
+      "q": "q49",
+      "scene": "jm12a_guides:Q49",
+      "src": "media/guide-q49.mp4",
+      "poster": "media/guide-q49.jpg",
+      "stops": [
+        2.07,
+        4.7,
+        6.6
+      ]
+    },
+    {
+      "q": "q50",
+      "scene": "jm12a_guides:Q50",
+      "src": "media/guide-q50.mp4",
+      "poster": "media/guide-q50.jpg",
+      "stops": [
+        1.6,
+        4.37,
+        6.27
+      ]
+    }
+  ]
+}

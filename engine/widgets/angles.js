@@ -280,12 +280,13 @@ export function modeBar(items, activeId, onChange) {
   if (!document.getElementById("g-angles-css")) {
     const st = document.createElement("style");
     st.id = "g-angles-css";
-    st.textContent = `.g-story-tools{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}
-.g-story-tools button{font:inherit;font-size:14px;padding:5px 11px;border-radius:9px;border:1px solid #f0c27a;background:#fff4e0;color:#7a4800;cursor:pointer}
-.g-story-tools button.on{background:#f0a030;color:#fff;font-weight:700}`;
+    st.textContent = `.g-mode-bar{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0;padding:4px;background:#e2e8f0;border-radius:11px;align-items:center}
+.g-mode-bar button{flex:1;min-width:110px;font:inherit;font-size:12.8px;font-weight:700;padding:7px 11px;border-radius:8px;border:none;background:transparent;color:#334155;cursor:pointer;transition:background .12s,color .12s,box-shadow .12s}
+.g-mode-bar button:hover:not(.on){background:rgba(255,255,255,.55);color:#0f172a}
+.g-mode-bar button.on{background:#1e3a8a;color:#fff;font-weight:800;box-shadow:0 2px 6px rgba(30,58,138,.28)}`;
     document.head.append(st);
   }
-  const row = H("div", { class: "g-story-tools" });
+  const row = H("div", { class: "g-mode-bar" });
   const btns = new Map();
   const set = (id) => {
     for (const [k, b] of btns) b.classList.toggle("on", k === id);

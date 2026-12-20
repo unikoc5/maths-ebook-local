@@ -3,7 +3,8 @@
  * Each one lets the unknown move, and checks the same relation as the ANS.
  */
 
-import { C, S, T, scene, clear, slider, readout, question, buttonRow, tabs } from "../../engine/widgets/kit.js";
+import { C, S, T, H, tex, scene, clear, slider } from "../../engine/widgets/kit.js";
+import { shell, banner } from "../../engine/widgets/studio.js";
 
 const DEG = Math.PI / 180;
 
@@ -48,37 +49,56 @@ function rightAngle(svg, cx, cy, deg, size = 12) {
 }
 
 function mount(root, spec) {
-  const svg = scene(640, 300);
-  const s = slider({ label: spec.slider, min: spec.min, max: spec.max, step: spec.step ?? 1, value: spec.value });
-  const out = readout();
-  const parts = [];
+  const { root: wrap, stage } = shell("Angle Explorer", "lab", [
+    "Slide ", H("b", {}, [spec.slider]), " until the geometric condition balances — then check your exact answer!",
+  ]);
+  const promptEl = H("div", { style: "background:#fff;border:1.5px solid #cbd5e1;border-radius:10px;padding:8px 12px;font-size:13.5px;font-weight:700;color:#0f172a;text-align:center" }, [spec.title.replace(/\$([^$]+)\$/g, "$1")]);
+  const svg = scene(640, 300); svg.classList.add("x2-svg");
+  const canvas = H("div", { class: "x2-canvas" }, [svg]);
+  const s = slider({ label: spec.slider, min: spec.min, max: spec.max, step: spec.step ?? 1, value: spec.value, play: false });
+  const bannerSlot = H("div");
+  const tabSlot = H("div");
+  const actRow = H("div", { style: "display:flex;gap:8px;justify-content:center;flex-wrap:wrap" });
+  const checkBtn = H("button", { class: "x2-btn amb" }, ["Hint: Snap to Solution"]);
+  checkBtn.addEventListener("click", () => { s.set(spec.book); redraw(spec.book); });
+  actRow.append(checkBtn);
+
   const redraw = (v) => {
     clear(svg);
     spec.draw(svg, v);
     const res = spec.check(v);
-    out.set(res.tex, res.ok, res.caption);
+    bannerSlot.replaceChildren(
+      res.ok
+        ? banner("done", res.caption, [tex(res.tex)], tex(`${spec.slider.split(" ")[0]} = ${v}`))
+        : banner("wait", res.caption, [tex(res.tex)], null),
+    );
   };
-  const btnRow = buttonRow([[`Book value: ${spec.book}`, () => s.set(spec.book)]]);
+
   if (spec.parts) {
-    const bar = tabs(spec.parts.map((p) => p.name), (i) => {
-      Object.assign(spec, spec.parts[i]);
-      const inp = s.el.querySelector("input[type='range']");
-      if (inp) { inp.min = String(spec.min); inp.max = String(spec.max); inp.step = String(spec.step ?? 1); }
-      const b0 = btnRow.querySelector("button");
-      if (b0) b0.textContent = `Book value: ${spec.book}`;
-      s.set(spec.value);
-      redraw(s.get());
-    });
-    parts.push(bar);
+    let active = 0;
+    const bar = H("div", { class: "x2-segs" });
+    const drawTabs = () => {
+      bar.replaceChildren(...spec.parts.map((p, i) => {
+        const b = H("button", { class: `x2-seg${i === active ? " on" : ""}` }, [`Part ${p.name}`]);
+        b.addEventListener("click", () => {
+          active = i;
+          Object.assign(spec, spec.parts[i]);
+          promptEl.textContent = spec.title.replace(/\$([^$]+)\$/g, "$1");
+          const inp = s.el.querySelector("input[type='range']");
+          if (inp) { inp.min = String(spec.min); inp.max = String(spec.max); inp.step = String(spec.step ?? 1); }
+          s.set(spec.value);
+          drawTabs();
+          redraw(s.get());
+        });
+        return b;
+      }));
+    };
+    drawTabs();
+    tabSlot.append(bar);
   }
-  root.append(
-    question(spec.title, spec.lets),
-    ...parts,
-    svg,
-    s.el,
-    out.el,
-    btnRow,
-  );
+
+  stage.append(tabSlot, promptEl, canvas, s.el, actRow, bannerSlot);
+  root.append(wrap);
   s.on(redraw);
   redraw(s.get());
   return { setSpec(next) { Object.assign(spec, next); } };

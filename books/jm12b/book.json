@@ -1,0 +1,103 @@
+{
+  "id": "jm12b",
+  "form": "S2",
+  "code": "JM12 (B)",
+  "title": "Identities and Factorization (B)",
+  "topic": "Identities and Factorization",
+  "year": 2025,
+  "status": "ready",
+  "storage": "jm12b",
+  "source": {
+    "que": "source/JM12 (B) QUE.pdf",
+    "ans": "source/JM12 (B) ANS.pdf",
+    "ansPageOffset": 0
+  },
+  "sections": [
+    {
+      "id": "prove",
+      "label": "Prove Identities"
+    },
+    {
+      "id": "determine",
+      "label": "Test Identities"
+    },
+    {
+      "id": "unknowns",
+      "label": "Find Unknowns"
+    },
+    {
+      "id": "level2",
+      "label": "Level 2"
+    },
+    {
+      "id": "challenge",
+      "label": "Challenge"
+    }
+  ],
+  "continuation": {
+    "top": 72,
+    "x": 48,
+    "width": 500,
+    "bottom": 810
+  },
+  "extract": {
+    "zoom": 3,
+    "regionX": [
+      66,
+      546
+    ],
+    "footer": 820,
+    "questions": [],
+    "anchors": {},
+    "fixedAnchors": {},
+    "overrides": {}
+  },
+  "widgets": true,
+  "media": [],
+  "guides": [
+    {
+      "q": "q30",
+      "scene": "jm12b_guides:Q30",
+      "src": "media/guide-q30.mp4",
+      "poster": "media/guide-q30.jpg",
+      "stops": [
+        2.03,
+        4.1,
+        5.93
+      ]
+    },
+    {
+      "q": "q32",
+      "scene": "jm12b_guides:Q32",
+      "src": "media/guide-q32.mp4",
+      "poster": "media/guide-q32.jpg",
+      "stops": [
+        4.63,
+        6.87,
+        8.3
+      ]
+    },
+    {
+      "q": "q34",
+      "scene": "jm12b_guides:Q34",
+      "src": "media/guide-q34.mp4",
+      "poster": "media/guide-q34.jpg",
+      "stops": [
+        1.6,
+        4.23,
+        6.83
+      ]
+    },
+    {
+      "q": "q38",
+      "scene": "jm12b_guides:Q38",
+      "src": "media/guide-q38.mp4",
+      "poster": "media/guide-q38.jpg",
+      "stops": [
+        2.7,
+        4.93,
+        7.23
+      ]
+    }
+  ]
+}

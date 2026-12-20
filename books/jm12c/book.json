@@ -1,0 +1,110 @@
+{
+  "id": "jm12c",
+  "form": "S2",
+  "code": "JM12 (C)",
+  "title": "Identities and Factorization (C)",
+  "topic": "Identities and Factorization",
+  "year": 2025,
+  "status": "ready",
+  "storage": "jm12c",
+  "source": {
+    "que": "source/JM12 (C) QUE.pdf",
+    "ans": "source/JM12 (C) ANS.pdf",
+    "ansPageOffset": 0
+  },
+  "sections": [
+    {
+      "id": "ps_expand_p",
+      "label": "(a+b)² Expand"
+    },
+    {
+      "id": "ps_expand_m",
+      "label": "(a−b)² Expand"
+    },
+    {
+      "id": "ps_fac_p",
+      "label": "a²+2ab+b² Factor"
+    },
+    {
+      "id": "ps_fac_m",
+      "label": "a²−2ab+b² Factor"
+    },
+    {
+      "id": "dos_expand",
+      "label": "Diff of Sq Expand"
+    },
+    {
+      "id": "dos_fac",
+      "label": "Diff of Sq Factor"
+    },
+    {
+      "id": "level2",
+      "label": "Level 2"
+    }
+  ],
+  "continuation": {
+    "top": 72,
+    "x": 48,
+    "width": 500,
+    "bottom": 810
+  },
+  "extract": {
+    "zoom": 3,
+    "regionX": [
+      66,
+      546
+    ],
+    "footer": 820,
+    "questions": [],
+    "anchors": {},
+    "fixedAnchors": {},
+    "overrides": {}
+  },
+  "widgets": true,
+  "media": [],
+  "guides": [
+    {
+      "q": "q22",
+      "scene": "jm12c_guides:Q22",
+      "src": "media/guide-q22.mp4",
+      "poster": "media/guide-q22.jpg",
+      "stops": [
+        1.53,
+        5.13
+      ]
+    },
+    {
+      "q": "q59",
+      "scene": "jm12c_guides:Q59",
+      "src": "media/guide-q59.mp4",
+      "poster": "media/guide-q59.jpg",
+      "stops": [
+        1.2,
+        3.9,
+        6.93
+      ]
+    },
+    {
+      "q": "q76",
+      "scene": "jm12c_guides:Q76",
+      "src": "media/guide-q76.mp4",
+      "poster": "media/guide-q76.jpg",
+      "stops": [
+        1.6,
+        4.27,
+        6.17
+      ]
+    },
+    {
+      "q": "q81",
+      "scene": "jm12c_guides:Q81",
+      "src": "media/guide-q81.mp4",
+      "poster": "media/guide-q81.jpg",
+      "stops": [
+        1.6,
+        3.3,
+        5.2
+      ]
+    }
+  ]
+}

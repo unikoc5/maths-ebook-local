@@ -1,0 +1,75 @@
+{
+  "id": "jm12d",
+  "form": "S2",
+  "code": "JM12 (D)",
+  "title": "Identities and Factorization (D)",
+  "topic": "Identities and Factorization",
+  "year": 2025,
+  "status": "ready",
+  "storage": "jm12d",
+  "source": {
+    "que": "source/JM12 (D) QUE.pdf",
+    "ans": "source/JM12 (D) ANS.pdf",
+    "ansPageOffset": 0
+  },
+  "sections": [
+    {
+      "id": "apps",
+      "label": "Applications"
+    },
+    {
+      "id": "level2",
+      "label": "Level 2"
+    },
+    {
+      "id": "challenge",
+      "label": "Challenge"
+    }
+  ],
+  "continuation": {
+    "top": 72,
+    "x": 48,
+    "width": 500,
+    "bottom": 810
+  },
+  "extract": {
+    "zoom": 3,
+    "regionX": [
+      66,
+      546
+    ],
+    "footer": 820,
+    "questions": [],
+    "anchors": {},
+    "fixedAnchors": {},
+    "overrides": {}
+  },
+  "widgets": true,
+  "media": [],
+  "guides": [
+    {
+      "q": "q17",
+      "scene": "jm12d_guides:Q17",
+      "src": "media/guide-q17.mp4",
+      "poster": "media/guide-q17.jpg",
+      "stops": [
+        1.6,
+        5.9,
+        7.53,
+        9.03
+      ]
+    },
+    {
+      "q": "q18",
+      "scene": "jm12d_guides:Q18",
+      "src": "media/guide-q18.mp4",
+      "poster": "media/guide-q18.jpg",
+      "stops": [
+        4.33,
+        6.3,
+        9.67,
+        11.17
+      ]
+    }
+  ]
+}

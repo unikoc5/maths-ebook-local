@@ -1,5 +1,5 @@
 // Bump on every release so iPads drop the old copy (docs/04-qa-and-release.md).
-const CACHE = "ebooks-v117-all-manim-q20-bar";
+const CACHE = "ebooks-v119-studio-ux";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();

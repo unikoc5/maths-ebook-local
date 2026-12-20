@@ -4,9 +4,10 @@
  * Q4, Q8, Q10, Q15, Q16, Q22, Q28, Q29, Q31, Q33 (Balls), Q34 (Lap Race).
  */
 
-import { S, T, H, C, fmt, scene, clear, slider, question } from "../../engine/widgets/kit.js";
+import { S, T, H, C, tex, fmt, scene, clear, slider, question } from "../../engine/widgets/kit.js";
 import { seg, tabbed, tools, dragPoint, knob } from "../../engine/widgets/story.js";
 import { canvasBg, calcCard, modeBar, dragHint } from "../../engine/widgets/angles.js";
+import { shell, banner } from "../../engine/widgets/studio.js";
 
 const W = 680;
 const HH = 316;
@@ -207,205 +208,162 @@ function q4(root) {
 
 /* ======================================================================== Q8 */
 function q8(root) {
-  const DATA = [
-    [86, 42, 88], // Boys: total 216
-    [48, 24, 72], // Girls: total 144
+  const ROWS = ["Boys", "Girls", "Total"];
+  const COLS = ["Chicken", "Sausages", "Fries", "Total"];
+  const GRID = [
+    [86, 42, 88, 216],
+    [48, 24, 72, 144],
+    [134, 66, 160, 360],
   ];
-  const COLS = ["Chicken", "Sausages", "Fries"];
-  const ROWS = ["Boys", "Girls"];
-  let mode = "a", baseGuess = null, revealAns = false, wrongBase = "";
-  const svg = scene(W, HH);
-
-  const modes = modeBar([
-    { id: "a", label: "(a) Fries → Boys" },
-    { id: "b", label: "(b) Girls → Chicken" },
-    { id: "c", label: "(c) All → Sausages" },
-  ], mode, (m) => { mode = m; baseGuess = null; revealAns = false; wrongBase = ""; draw(); });
-
-  const baseBar = tools([
-    ["Base: Fries (160)", () => pickBase(160)],
-    ["Base: Girls (144)", () => pickBase(144)],
-    ["Base: All (360)", () => pickBase(360)],
-    ["Reveal answer", () => { baseGuess = CFG[mode].baseVal; revealAns = true; wrongBase = ""; draw(); }],
-  ]);
-
-  function pickBase(val) {
-    const cfg = CFG[mode];
-    if (val === cfg.baseVal) {
-      baseGuess = val;
-      revealAns = true;
-      wrongBase = "";
-    } else {
-      wrongBase = `Not ${val}! Read "percentage of ..." carefully to find the denominator.`;
-    }
-    draw();
-  }
-
   const CFG = {
     a: {
-      partCells: [[0, 2]],
-      baseCells: [[0, 2], [1, 2]],
-      partVal: 88, baseVal: 160,
-      baseName: "students choosing Fries (88 + 72)",
-      partName: "Boys choosing Fries",
-      pctText: "55%",
-      title: "Q8 (a) — Base: Fries Column",
+      prompt: "Among students who chose Fries, what percentage are Boys?",
+      baseCell: [2, 2], baseVal: 160, baseLabel: "Fries Total",
+      partCell: [0, 2], partVal: 88, partLabel: "Boys (Fries)",
+      fracTex: "\\dfrac{88}{160} \\times 100\\% = 55\\%", ansTex: "55\\%",
+      ratio: 88 / 160,
     },
     b: {
-      partCells: [[1, 0]],
-      baseCells: [[1, 0], [1, 1], [1, 2]],
-      partVal: 48, baseVal: 144,
-      baseName: "all Girls (48 + 24 + 72)",
-      partName: "Girls choosing Chicken",
-      pctText: "33⅓%",
-      title: "Q8 (b) — Base: Girls Row",
+      prompt: "Among all Girls, what percentage chose Chicken?",
+      baseCell: [1, 3], baseVal: 144, baseLabel: "Girls Total",
+      partCell: [1, 0], partVal: 48, partLabel: "Girls (Chicken)",
+      fracTex: "\\dfrac{48}{144} \\times 100\\% = 33\\dfrac{1}{3}\\%", ansTex: "33\\dfrac{1}{3}\\%",
+      ratio: 48 / 144,
     },
     c: {
-      partCells: [[0, 1], [1, 1]],
-      baseCells: [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2]],
-      partVal: 66, baseVal: 360,
-      baseName: "ALL students (216 + 144)",
-      partName: "All choosing Sausages (42+24)",
-      pctText: "18⅓%",
-      title: "Q8 (c) — Base: Grand Total",
+      prompt: "Among ALL students, what percentage chose Sausages?",
+      baseCell: [2, 3], baseVal: 360, baseLabel: "Grand Total",
+      partCell: [2, 1], partVal: 66, partLabel: "Sausages Total",
+      fracTex: "\\dfrac{66}{360} \\times 100\\% = 18\\dfrac{1}{3}\\%", ansTex: "18\\dfrac{1}{3}\\%",
+      ratio: 66 / 360,
     },
   };
 
-  function hasCell(list, r, c) {
-    return list.some(([rr, cc]) => rr === r && cc === c);
+  let mode = "a", step = 0, wrongMsg = ""; // step 0 = pick base, 1 = pick part, 2 = done
+  const { root: wrap, stage } = shell("Table Clicker", "lab", [
+    "Choose part ", H("b", {}, ["(a), (b), or (c)"]), ", then ",
+    H("b", {}, ["click the cells directly inside the table"]), " — ",
+    H("span", { style: "color:#93c5fd;font-weight:800" }, ["Blue = Total"]), " first, then ",
+    H("span", { style: "color:#fde047;font-weight:800" }, ["Amber = Part"]), "!",
+  ]);
+
+  const tabs = H("div", { class: "x2-segs" });
+  const promptCard = H("div", { style: "background:#fff;border:1.5px solid #cbd5e1;border-radius:10px;padding:9px 12px;display:flex;flex-direction:column;gap:6px" });
+  const tableWrap = H("div", { style: "background:#fff;border:1.5px solid #cbd5e1;border-radius:12px;padding:10px;overflow-x:auto" });
+  const barSlot = H("div");
+  const bannerSlot = H("div");
+  stage.append(tabs, promptCard, tableWrap, barSlot, bannerSlot);
+
+  function renderTabs() {
+    tabs.replaceChildren(...[
+      { id: "a", label: "(a) Fries → Boys" },
+      { id: "b", label: "(b) Girls → Chicken" },
+      { id: "c", label: "(c) All → Sausages" },
+    ].map((t) => {
+      const b = H("button", { class: `x2-seg${mode === t.id ? " on" : ""}` }, [t.label]);
+      b.addEventListener("click", () => { mode = t.id; step = 0; wrongMsg = ""; render(); });
+      return b;
+    }));
   }
 
-  function draw() {
-    clear(svg);
-    canvasBg(svg, W, HH);
+  function render() {
     const cfg = CFG[mode];
+    renderTabs();
 
-    // Table geometry (x = 18..404, y = 40..170)
-    const tx = 18, ty = 42, rowW = 74, colW = 78, rowH = 38;
-    txt(svg, 212, 22, "Orange = Part (Numerator)   |   Blue = Whole (Denominator)", {
-      "font-size": 12, "font-weight": 700, fill: C.ink,
+    // Clear 2-step indicator banner right above the table
+    const stepBadge = step === 0
+      ? H("span", { style: "background:#dbeafe;color:#1d4ed8;border:1px solid #93c5fd;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:800" }, ["STEP 1 OF 2 · CLICK THE BLUE 100% BASE IN THE TABLE"])
+      : step === 1
+      ? H("span", { style: "background:#fef3c7;color:#b45309;border:1px solid #fcd34d;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:800" }, ["STEP 2 OF 2 · CLICK THE AMBER PART CELL IN THE TABLE"])
+      : H("span", { style: "background:#d1fae5;color:#047857;border:1px solid #6ee7b7;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:800" }, ["DONE · PART ÷ BASE × 100%"]);
+
+    promptCard.replaceChildren(
+      H("div", { style: "display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px" }, [
+        H("span", { style: "font-size:13.5px;font-weight:800;color:#0f172a" }, [`Q8 (${mode}): ${cfg.prompt}`]),
+        stepBadge,
+      ]),
+    );
+
+    // Build genuine clickable HTML table
+    const tbl = H("table", { style: "width:100%;border-collapse:separate;border-spacing:5px;text-align:center;font-size:13.5px" });
+    const thead = H("thead");
+    const hr = H("tr", {}, [H("th", { style: "padding:7px;background:#f1f5f9;border-radius:8px;color:#475569;font-size:12px" }, ["Group"])]);
+    COLS.forEach((cn, c) => {
+      hr.append(H("th", { style: `padding:7px;background:${c === 3 ? "#dbeafe" : "#f1f5f9"};border-radius:8px;color:${c === 3 ? "#1d4ed8" : "#334155"};font-size:12px;font-weight:800` }, [cn]));
     });
+    thead.append(hr);
+    tbl.append(thead);
 
-    // Header row
-    rect(svg, tx, ty, rowW, 32, { fill: "#ece6da", stroke: "#c9c0b0" });
-    txt(svg, tx + rowW / 2, ty + 16, "Group", { "font-weight": 700, "font-size": 12 });
-    COLS.forEach((col, c) => {
-      rect(svg, tx + rowW + c * colW, ty, colW, 32, { fill: "#ece6da", stroke: "#c9c0b0" });
-      txt(svg, tx + rowW + c * colW + colW / 2, ty + 16, col, { "font-weight": 700, "font-size": 12 });
-    });
-    rect(svg, tx + rowW + 3 * colW, ty, 74, 32, { fill: "#e2ebf8", stroke: "#c9c0b0" });
-    txt(svg, tx + rowW + 3 * colW + 37, ty + 16, "Total", { "font-weight": 700, "font-size": 12, fill: C.ink });
-
-    // Data rows
+    const tbody = H("tbody");
     ROWS.forEach((rn, r) => {
-      const y = ty + 32 + r * rowH;
-      rect(svg, tx, y, rowW, rowH, { fill: "#f4f0e7", stroke: "#c9c0b0" });
-      txt(svg, tx + rowW / 2, y + rowH / 2, rn, { "font-weight": 700, "font-size": 12.5 });
-      let rSum = 0;
-      COLS.forEach((_, c) => {
-        const v = DATA[r][c];
-        rSum += v;
-        const isPart = revealAns && hasCell(cfg.partCells, r, c);
-        const isBase = revealAns && hasCell(cfg.baseCells, r, c);
-        rect(svg, tx + rowW + c * colW, y, colW, rowH, {
-          fill: isPart ? C.amberSoft : isBase ? C.blueSoft : "#ffffff",
-          stroke: isPart ? C.amber : isBase ? C.blue : "#c9c0b0",
-          "stroke-width": isPart ? 2.4 : isBase ? 1.8 : 1,
-        });
-        txt(svg, tx + rowW + c * colW + colW / 2, y + rowH / 2, String(v), {
-          "font-weight": isPart || isBase ? 700 : 500,
-          "font-size": 14,
-          fill: isPart ? "#9a5d00" : isBase ? C.ink : C.line,
-        });
-      });
-      const hiRow = revealAns && mode === "b" && r === 1;
-      rect(svg, tx + rowW + 3 * colW, y, 74, rowH, {
-        fill: hiRow ? C.blueSoft : "#f4f7fc",
-        stroke: hiRow ? C.blue : "#c9c0b0",
-        "stroke-width": hiRow ? 2.2 : 1,
-      });
-      txt(svg, tx + rowW + 3 * colW + 37, y + rowH / 2, String(rSum), {
-        "font-weight": 700, "font-size": 13, fill: C.ink,
-      });
-    });
+      const tr = H("tr", {}, [
+        H("th", { style: `padding:8px;background:${r === 2 ? "#dbeafe" : "#f8fafc"};border-radius:8px;color:${r === 2 ? "#1d4ed8" : "#0f172a"};font-weight:800;font-size:12.5px` }, [rn]),
+      ]);
+      GRID[r].forEach((val, c) => {
+        const isBase = r === cfg.baseCell[0] && c === cfg.baseCell[1];
+        const isPart = r === cfg.partCell[0] && c === cfg.partCell[1];
+        const isTot = r === 2 || c === 3;
+        const pickedBase = step >= 1 && isBase;
+        const pickedPart = step >= 2 && isPart;
+        const hintBase = step === 0 && isTot && (r === 2 || c === 3);
+        const hintPart = step === 1 && !pickedBase;
 
-    // Column totals row
-    const yTot = ty + 32 + 2 * rowH;
-    rect(svg, tx, yTot, rowW, 32, { fill: "#e2ebf8", stroke: "#c9c0b0" });
-    txt(svg, tx + rowW / 2, yTot + 16, "Total", { "font-weight": 700, "font-size": 12, fill: C.ink });
-    [134, 66, 160].forEach((s, c) => {
-      const hiCol = revealAns && mode === "a" && c === 2;
-      rect(svg, tx + rowW + c * colW, yTot, colW, 32, {
-        fill: hiCol ? C.blueSoft : "#f4f7fc",
-        stroke: hiCol ? C.blue : "#c9c0b0",
-        "stroke-width": hiCol ? 2.2 : 1,
-      });
-      txt(svg, tx + rowW + c * colW + colW / 2, yTot + 16, String(s), {
-        "font-weight": 700, "font-size": 13, fill: C.ink,
-      });
-    });
-    const hiAll = revealAns && mode === "c";
-    rect(svg, tx + rowW + 3 * colW, yTot, 74, 32, {
-      fill: hiAll ? C.blueSoft : "#d8e5f9",
-      stroke: hiAll ? C.blue : "#c9c0b0",
-      "stroke-width": hiAll ? 2.4 : 1,
-    });
-    txt(svg, tx + rowW + 3 * colW + 37, yTot + 16, "360", { "font-weight": 700, "font-size": 13.5, fill: C.ink });
+        let bg = isTot ? "#eff6ff" : "#ffffff";
+        let bd = isTot ? "1.5px solid #93c5fd" : "1.5px solid #cbd5e1";
+        let fg = isTot ? "#1e40af" : "#0f172a";
+        if (hintBase) bd = "2px dashed #2563eb";
+        if (hintPart) bd = "1.8px dashed #d97706";
+        if (pickedBase) { bg = "#2563eb"; bd = "2.2px solid #1d4ed8"; fg = "#fff"; }
+        if (pickedPart) { bg = "#f59e0b"; bd = "2.2px solid #b45309"; fg = "#fff"; }
 
-    // Proportional Part / Whole bar underneath (y = 224..264)
-    const bx = 26, by = 226, bw = 374, bh = 36;
-    if (revealAns) {
-      const ratio = cfg.partVal / cfg.baseVal;
-      rect(svg, bx, by, bw, bh, { rx: 8, fill: C.blueSoft, stroke: C.blue, "stroke-width": 1.8 });
-      rect(svg, bx, by, bw * ratio, bh, { rx: 8, fill: C.amberSoft, stroke: C.amber, "stroke-width": 2.2 });
-      txt(svg, bx + Math.max(36, (bw * ratio) / 2), by + bh / 2, `${cfg.partVal} (${cfg.pctText})`, {
-        "font-weight": 700, "font-size": 13, fill: "#9a5d00",
+        const cellBtn = H("button", {
+          style: `width:100%;padding:9px 6px;border-radius:9px;background:${bg};border:${bd};color:${fg};font-weight:800;font-size:14.5px;cursor:pointer;transition:transform .1s`,
+        }, [String(val)]);
+        cellBtn.addEventListener("mouseenter", () => { if (!pickedBase && !pickedPart) cellBtn.style.transform = "scale(1.04)"; });
+        cellBtn.addEventListener("mouseleave", () => { cellBtn.style.transform = ""; });
+        cellBtn.addEventListener("click", () => {
+          if (step === 0) {
+            if (isBase) { step = 1; wrongMsg = ""; }
+            else { wrongMsg = `Not ${val}! Read "Among ${cfg.baseLabel.replace(" Total", "")}..." — click the matching TOTAL cell.`; }
+            render();
+          } else if (step === 1) {
+            if (isPart) { step = 2; wrongMsg = ""; }
+            else { wrongMsg = `Not ${val}! Now click the cell for ${cfg.partLabel}.`; }
+            render();
+          }
+        });
+        tr.append(H("td", { style: "padding:0" }, [cellBtn]));
       });
-      txt(svg, bx + bw - 48, by + bh / 2, `Whole = ${cfg.baseVal}`, {
-        "font-weight": 700, "font-size": 12, fill: C.ink,
-      });
-      txt(svg, bx + bw / 2, by + bh + 18, `${cfg.partName}  ÷  ${cfg.baseName}`, {
-        "font-size": 11.8, "font-weight": 600, fill: "#4a5568",
-      });
+      tbody.append(tr);
+    });
+    tbl.append(tbody);
+    tableWrap.replaceChildren(tbl);
+
+    // Proportional visual bar after Step 2
+    if (step === 2) {
+      const svg = scene(620, 62); svg.classList.add("x2-svg");
+      S("rect", { x: 16, y: 12, width: 588, height: 32, rx: 9, fill: "#dbeafe", stroke: "#2563eb", "stroke-width": 2 }, svg);
+      S("rect", { x: 16, y: 12, width: Math.max(44, 588 * cfg.ratio), height: 32, rx: 9, fill: "#f59e0b", stroke: "#b45309", "stroke-width": 2 }, svg);
+      T(svg, 16 + Math.max(22, (588 * cfg.ratio) / 2), 29, `${cfg.partVal}`, { "text-anchor": "middle", "font-size": 13.5, "font-weight": 800, fill: "#fff" });
+      T(svg, 594, 29, `Base = ${cfg.baseVal}`, { "text-anchor": "end", "font-size": 12.5, "font-weight": 800, fill: "#1e40af" });
+      barSlot.replaceChildren(H("div", { class: "x2-canvas", style: "padding:6px" }, [svg]));
     } else {
-      rect(svg, bx, by, bw, bh, { rx: 8, fill: wrongBase ? C.redSoft : "#f4f0e7", stroke: wrongBase ? C.red : "#c9c0b0", "stroke-width": 1.8 });
-      txt(svg, bx + bw / 2, by + bh / 2, wrongBase || "First pick the right Base (Denominator) below!", {
-        "font-weight": 700, "font-size": wrongBase ? 11.3 : 12.6, fill: wrongBase ? C.red : C.ink,
-      });
-      txt(svg, bx + bw / 2, by + bh + 18, "Which total is the 100% base for this question?", {
-        "font-size": 11.8, "font-weight": 600, fill: "#4a5568",
-      });
+      barSlot.replaceChildren();
     }
 
-    calcCard(svg, {
-      title: revealAns ? cfg.title : `Q8 (${mode}) — Find the Base`,
-      accent: revealAns ? C.green : C.ink,
-      lines: revealAns
-        ? [
-            { text: "1. Identify Whole (of whom?):", bold: true, color: C.ink, size: 12.2 },
-            { text: `Whole = ${cfg.baseVal}`, color: C.ink, bold: true },
-            { text: "2. Identify Part:", bold: true, rule: true, color: "#9a5d00", size: 12.2 },
-            { text: `Part = ${cfg.partVal}`, color: "#9a5d00", bold: true },
-            { text: "3. Percentage:", bold: true, rule: true },
-            { text: `(${cfg.partVal} / ${cfg.baseVal}) × 100%`, color: C.line },
-            { text: `= ${cfg.pctText}`, color: C.green, bold: true, size: 15 },
-          ]
-        : [
-            { text: "Read the question carefully:", bold: true, color: C.ink, size: 12.2 },
-            { text: mode === "a" ? "Of Fries students, % Boys?" : mode === "b" ? "Of Girls, % Chicken?" : "Of ALL students, % Sausages?", color: C.ink },
-            { text: "Pick the 100% Base below!", bold: true, rule: true, color: C.amber },
-          ],
-      badge: revealAns
-        ? { text: `✓ Answer (${mode}): ${cfg.pctText}`, tone: "ok" }
-        : { text: "Choose Base: 160, 144, or 360", tone: "info" },
-    });
+    bannerSlot.replaceChildren(
+      step === 2
+        ? banner("done", `${cfg.partLabel} out of ${cfg.baseLabel}!`, [tex(cfg.fracTex)], tex(cfg.ansTex))
+        : wrongMsg
+        ? banner("err", wrongMsg, null, null)
+        : step === 0
+        ? banner("wait", `Step 1: Click a dashed BLUE total cell inside the table for the 100% base!`, null, null)
+        : banner("wait", `Nice! Base = ${cfg.baseVal} locked. Step 2: Click the ${cfg.partLabel} cell inside the table!`, null, null),
+    );
   }
 
-  draw();
-  root.append(
-    question("In Q8, first pick the correct 100% Base (Denominator) — Fries (160), Girls (144), or All (360) — to highlight the table and reveal the percentage!"),
-    svg, modes.el, baseBar,
-  );
+  render();
+  root.append(wrap);
 }
 
 /* ======================================================================== Q10 */
