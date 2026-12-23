@@ -1,0 +1,73 @@
+{
+  "id": "jm15d",
+  "form": "S2",
+  "code": "JM15 (D)",
+  "title": "Extra Exercises (Congruence)",
+  "topic": "Congruence",
+  "year": 2025,
+  "status": "ready",
+  "storage": "jm15d",
+  "source": {
+    "que": "source/JM15 (D) QUE.pdf",
+    "ans": "source/JM15 (D) ANS.pdf",
+    "ansPageOffset": 0
+  },
+  "sections": [
+    {
+      "id": "extra",
+      "label": "Extra Exercises"
+    }
+  ],
+  "continuation": {
+    "top": 72,
+    "x": 48,
+    "width": 500,
+    "bottom": 810
+  },
+  "extract": {
+    "zoom": 3,
+    "regionX": [
+      66,
+      546
+    ],
+    "footer": 820,
+    "questions": [],
+    "anchors": {},
+    "fixedAnchors": {},
+    "overrides": {}
+  },
+  "widgets": true,
+  "media": [],
+  "guides": [
+    {
+      "q": "q4",
+      "scene": "jm15d_guides:Q4",
+      "src": "media/guide-q4.mp4",
+      "poster": "media/guide-q4.jpg",
+      "stops": [
+        3.3,
+        5.0
+      ]
+    },
+    {
+      "q": "q8",
+      "scene": "jm15d_guides:Q8",
+      "src": "media/guide-q8.mp4",
+      "poster": "media/guide-q8.jpg",
+      "stops": [
+        2.37,
+        3.97
+      ]
+    },
+    {
+      "q": "q9",
+      "scene": "jm15d_guides:Q9",
+      "src": "media/guide-q9.mp4",
+      "poster": "media/guide-q9.jpg",
+      "stops": [
+        2.53,
+        4.17
+      ]
+    }
+  ]
+}

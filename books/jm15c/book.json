@@ -1,0 +1,89 @@
+{
+  "id": "jm15c",
+  "form": "S2",
+  "code": "JM15 (C)",
+  "title": "Proofs Related to Congruent 2D-Figures",
+  "topic": "Congruence",
+  "year": 2025,
+  "status": "ready",
+  "storage": "jm15c",
+  "source": {
+    "que": "source/JM15 (C) QUE.pdf",
+    "ans": "source/JM15 (C) ANS.pdf",
+    "ansPageOffset": 0
+  },
+  "sections": [
+    {
+      "id": "level1",
+      "label": "Level 1"
+    },
+    {
+      "id": "level2",
+      "label": "Level 2"
+    }
+  ],
+  "continuation": {
+    "top": 72,
+    "x": 48,
+    "width": 500,
+    "bottom": 810
+  },
+  "extract": {
+    "zoom": 3,
+    "regionX": [
+      66,
+      546
+    ],
+    "footer": 820,
+    "questions": [],
+    "anchors": {},
+    "fixedAnchors": {},
+    "overrides": {}
+  },
+  "widgets": true,
+  "media": [],
+  "guides": [
+    {
+      "q": "q5",
+      "scene": "jm15c_guides:Q5",
+      "src": "media/guide-q5.mp4",
+      "poster": "media/guide-q5.jpg",
+      "stops": [
+        3.0,
+        5.97,
+        7.6
+      ]
+    },
+    {
+      "q": "q6",
+      "scene": "jm15c_guides:Q6",
+      "src": "media/guide-q6.mp4",
+      "poster": "media/guide-q6.jpg",
+      "stops": [
+        2.73,
+        4.53,
+        6.27
+      ]
+    },
+    {
+      "q": "q17",
+      "scene": "jm15c_guides:Q17",
+      "src": "media/guide-q17.mp4",
+      "poster": "media/guide-q17.jpg",
+      "stops": [
+        2.67,
+        4.37
+      ]
+    },
+    {
+      "q": "q21",
+      "scene": "jm15c_guides:Q21",
+      "src": "media/guide-q21.mp4",
+      "poster": "media/guide-q21.jpg",
+      "stops": [
+        2.2,
+        4.4
+      ]
+    }
+  ]
+}

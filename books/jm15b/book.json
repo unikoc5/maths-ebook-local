@@ -1,0 +1,88 @@
+{
+  "id": "jm15b",
+  "form": "S2",
+  "code": "JM15 (B)",
+  "title": "Conditions for Congruent Triangles",
+  "topic": "Congruence",
+  "year": 2025,
+  "status": "ready",
+  "storage": "jm15b",
+  "source": {
+    "que": "source/JM15 (B) QUE.pdf",
+    "ans": "source/JM15 (B) ANS.pdf",
+    "ansPageOffset": 0
+  },
+  "sections": [
+    {
+      "id": "level1",
+      "label": "Level 1"
+    },
+    {
+      "id": "level2",
+      "label": "Level 2"
+    }
+  ],
+  "continuation": {
+    "top": 72,
+    "x": 48,
+    "width": 500,
+    "bottom": 810
+  },
+  "extract": {
+    "zoom": 3,
+    "regionX": [
+      66,
+      546
+    ],
+    "footer": 820,
+    "questions": [],
+    "anchors": {},
+    "fixedAnchors": {},
+    "overrides": {}
+  },
+  "widgets": true,
+  "media": [],
+  "guides": [
+    {
+      "q": "q15",
+      "scene": "jm15b_guides:Q15",
+      "src": "media/guide-q15.mp4",
+      "poster": "media/guide-q15.jpg",
+      "stops": [
+        2.57,
+        3.8
+      ]
+    },
+    {
+      "q": "q21",
+      "scene": "jm15b_guides:Q21",
+      "src": "media/guide-q21.mp4",
+      "poster": "media/guide-q21.jpg",
+      "stops": [
+        2.33,
+        4.13
+      ]
+    },
+    {
+      "q": "q23",
+      "scene": "jm15b_guides:Q23",
+      "src": "media/guide-q23.mp4",
+      "poster": "media/guide-q23.jpg",
+      "stops": [
+        2.2,
+        4.8
+      ]
+    },
+    {
+      "q": "q25",
+      "scene": "jm15b_guides:Q25",
+      "src": "media/guide-q25.mp4",
+      "poster": "media/guide-q25.jpg",
+      "stops": [
+        2.7,
+        5.13,
+        6.87
+      ]
+    }
+  ]
+}

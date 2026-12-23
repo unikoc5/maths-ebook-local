@@ -49,6 +49,14 @@ function showTime() {
   }
 }
 
+function canSeek(v, t) {
+  for (let i = 0; i < v.seekable.length; i++) {
+    const s = v.seekable.start(i), e = v.seekable.end(i);
+    if (e > s && t >= s - 0.05 && t <= e + 0.05) return true;
+  }
+  return false;
+}
+
 /** Halts on the armed stop once the video reaches it. */
 function hold() {
   const v = $("video");
@@ -56,7 +64,7 @@ function hold() {
     const at = target;
     target = null;
     v.pause();
-    v.currentTime = at;
+    if (canSeek(v, at)) v.currentTime = at;
   }
   showTime();
 }

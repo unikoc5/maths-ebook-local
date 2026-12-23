@@ -1,0 +1,87 @@
+{
+  "id": "jm15a",
+  "form": "S2",
+  "code": "JM15 (A)",
+  "title": "Properties of Congruence",
+  "topic": "Congruence",
+  "year": 2025,
+  "status": "ready",
+  "storage": "jm15a",
+  "source": {
+    "que": "source/JM15 (A) QUE.pdf",
+    "ans": "source/JM15 (A) ANS.pdf",
+    "ansPageOffset": 0
+  },
+  "sections": [
+    {
+      "id": "level1",
+      "label": "Level 1"
+    },
+    {
+      "id": "level2",
+      "label": "Level 2"
+    }
+  ],
+  "continuation": {
+    "top": 72,
+    "x": 48,
+    "width": 500,
+    "bottom": 810
+  },
+  "extract": {
+    "zoom": 3,
+    "regionX": [
+      66,
+      546
+    ],
+    "footer": 820,
+    "questions": [],
+    "anchors": {},
+    "fixedAnchors": {},
+    "overrides": {}
+  },
+  "widgets": true,
+  "media": [],
+  "guides": [
+    {
+      "q": "q9",
+      "scene": "jm15a_guides:Q9",
+      "src": "media/guide-q9.mp4",
+      "poster": "media/guide-q9.jpg",
+      "stops": [
+        3.9,
+        4.73
+      ]
+    },
+    {
+      "q": "q11",
+      "scene": "jm15a_guides:Q11",
+      "src": "media/guide-q11.mp4",
+      "poster": "media/guide-q11.jpg",
+      "stops": [
+        4.53,
+        6.23
+      ]
+    },
+    {
+      "q": "q18",
+      "scene": "jm15a_guides:Q18",
+      "src": "media/guide-q18.mp4",
+      "poster": "media/guide-q18.jpg",
+      "stops": [
+        3.5,
+        4.73
+      ]
+    },
+    {
+      "q": "q22",
+      "scene": "jm15a_guides:Q22",
+      "src": "media/guide-q22.mp4",
+      "poster": "media/guide-q22.jpg",
+      "stops": [
+        4.0,
+        5.67
+      ]
+    }
+  ]
+}

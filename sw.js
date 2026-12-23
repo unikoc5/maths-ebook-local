@@ -1,5 +1,5 @@
 // Bump on every release so iPads drop the old copy (docs/04-qa-and-release.md).
-const CACHE = "ebooks-v119-studio-ux";
+const CACHE = "ebooks-v131-jm15-dse-reasons";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
@@ -42,6 +42,7 @@ async function media(request) {
 }
 
 self.addEventListener("fetch", (event) => {
+  if (self.location.hostname === "127.0.0.1" || self.location.hostname === "localhost") return;
   const request = event.request;
   if (request.method !== "GET") return;
   if (MEDIA.test(new URL(request.url).pathname)) {
@@ -61,6 +62,14 @@ self.addEventListener("fetch", (event) => {
   }
   // Forward a reload's cache mode. A plain navigation must still revalidate, or a
   // changed layout.json stays stale in the HTTP cache and the old answer box returns.
+  if (request.mode === "navigate") {
+    event.respondWith(
+      fetch(request.url, { cache: "no-cache" })
+        .then(store)
+        .catch(() => caches.match(request).then((hit) => hit || Response.error()))
+    );
+    return;
+  }
   const fresh = new Request(request, { cache: request.cache === "default" ? "no-cache" : request.cache });
-  event.respondWith(fetch(fresh).then(store).catch(() => caches.match(request)));
+  event.respondWith(fetch(fresh).then(store).catch(() => caches.match(request).then((hit) => hit || Response.error())));
 });

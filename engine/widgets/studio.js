@@ -61,6 +61,7 @@ export function ensureStudioCss() {
 .x2-btn.coral{background:var(--coral-s);border-color:var(--coral);color:#9f1239}
 .x2-btn.on{background:var(--ink);color:#fff}
 .x2-btn.sm{padding:5px 10px;font-size:11.8px;border-width:1.6px}
+.x2-btn.spot{box-shadow:0 0 0 3px #0f172a,0 4px 12px rgba(15,23,42,.22);transform:translateY(-1px)}
 .x2-segs{display:flex;gap:4px;background:#e2e8f0;padding:4px;border-radius:10px;justify-content:center}
 .x2-seg{flex:1;padding:6px 10px;border-radius:7px;border:none;background:transparent;color:#334155;
   font-weight:700;font-size:12.2px;cursor:pointer;transition:.12s}
@@ -113,6 +114,10 @@ export function ensureStudioCss() {
 .x2 .g-slider{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;margin:0;flex:1 1 220px}
 .x2-bar-track{height:16px;border-radius:99px;background:#e2e8f0;overflow:hidden;position:relative}
 .x2-bar-fill{height:100%;border-radius:99px;transition:width .18s ease,background .18s ease}
+.x2-hit{cursor:pointer}
+.x2-hit:hover{filter:drop-shadow(0 0 4px rgba(217,119,6,.55))}
+.x2-pulse{animation:x2pulse 1.5s ease-in-out infinite}
+@keyframes x2pulse{0%,100%{stroke-opacity:1}50%{stroke-opacity:.35}}
 @keyframes x2shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 @keyframes x2pop{0%{transform:scale(.96);opacity:.6}100%{transform:scale(1);opacity:1}}
 @keyframes x2flip{0%{transform:rotateX(90deg);opacity:.4}100%{transform:rotateX(0);opacity:1}}
