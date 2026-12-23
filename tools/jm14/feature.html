@@ -1,0 +1,34 @@
+<style>
+#studio14{margin-top:15px;padding:23px 26px;border-radius:18px;color:#eef9ff;background:#0c1d30;display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 300px;gap:10px}
+#studio14 .lesson14{display:flex;flex-wrap:wrap;gap:9px}
+#studio14 b{font-size:13px;letter-spacing:1.6px;color:#70ebce}
+#studio14 h2{margin:5px 0 13px;font-size:25px;letter-spacing:-.6px;color:white}
+#studio14 select{width:100%;max-width:410px;padding:10px 12px;border:1px solid #496578;border-radius:8px;background-color:#183247;color:white;font:inherit;margin-bottom:13px}
+#studio14 a{color:#ecf7ff;padding:9px 16px;border-radius:9px;text-decoration:none;border:1px solid #496578;font-weight:600}
+#studio14 a:first-child{background:#63e7ca;color:#082537;border-color:transparent}
+#studio14 a:hover{outline:2px solid white}
+#studio14 svg{width:100%}
+@media(max-width:760px){#studio14{grid-template-columns:1fr;padding:20px}#studio14 svg{display:none}}
+</style>
+<section id="studio14"><div><b>ANGLE STUDIO</b><h2>Choose a classroom demonstration</h2>
+<select id="jump14" aria-label="Choose a question"></select>
+<div class="lesson14"><a id="try14">Open construction</a><a id="watch14">Watch Manim</a></div></div>
+<svg viewBox="0 0 310 180" aria-label="Two angles combine at the exterior of a triangle">
+<path d="M18 145 171 38 200 145H18M200 145H288" fill="none" stroke="#e1eff5" stroke-width="2.2" stroke-linejoin="round"/>
+<g fill-opacity=".3" stroke-width="2"><path d="M18 145H62A44 44 0 0 0 54 120Z M200 145H249A49 49 0 0 0 240 117Z" fill="#54e4c0" stroke="#54e4c0"/>
+<path d="M171 38 137 62A42 42 0 0 0 182 79Z M200 145 240 117A49 49 0 0 0 187 98Z" fill="#ffca68" stroke="#ffca68"/></g>
+<g fill="#cfe3ed" font-family="Georgia" font-style="italic" font-size="17"><text x="168" y="26">A</text><text x="7" y="164">B</text><text x="198" y="164">C</text><text x="290" y="149">D</text><text x="72" y="135" fill="#54e4c0">y</text><text x="146" y="96" fill="#ffca68">2y</text></g></svg>
+</section>
+<script>
+(()=>{
+ const list=__LESSONS__, select=document.getElementById('jump14');
+ Object.entries(list).forEach(([id,title])=>select.add(new Option(id+'   ·   '+title,id)));
+ const update=()=>{
+  const id=select.value,book='jm14'+id[0].toLowerCase(),n=id.slice(1);
+  const url=location.protocol==='file:'?'books/'+book+'/'+book.toUpperCase()+'.html?':'reader.html?book='+book+'&';
+  document.getElementById('try14').href=url+'demo='+n;
+  document.getElementById('watch14').href=url+'film='+n;
+ };
+ select.onchange=update;update()
+})();
+</script>

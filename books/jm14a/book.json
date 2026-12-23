@@ -1,0 +1,172 @@
+{
+  "id": "jm14a",
+  "form": "S2",
+  "code": "JM14 (A)",
+  "title": "Angles Related to Figures",
+  "topic": "Angles Related to Figures",
+  "year": 2025,
+  "status": "live",
+  "storage": "jm14a",
+  "source": {
+    "ansPageOffset": 0,
+    "que": "source/S2 JM14 (A) Angles related to Figures - 2025 (QUE).pdf",
+    "ans": "source/S2 JM14 (A) Angles related to Figures - 2025 (ANS).pdf"
+  },
+  "sections": [
+    {
+      "id": "s1",
+      "label": "Angles of a triangle"
+    },
+    {
+      "id": "s17",
+      "label": "Parallel lines"
+    },
+    {
+      "id": "s23",
+      "label": "Level 2"
+    },
+    {
+      "id": "s29",
+      "label": "Auxiliary lines"
+    },
+    {
+      "id": "s35",
+      "label": "Proofs"
+    }
+  ],
+  "continuation": {
+    "top": 96,
+    "x": 48,
+    "width": 499,
+    "bottom": 812
+  },
+  "widgets": true,
+  "guides": [
+    {
+      "q": "q3",
+      "scene": "jm14_guides:A3",
+      "src": "media/guide-q3-studio.mp4",
+      "poster": "media/guide-q3-studio.jpg",
+      "stops": [
+        6.0,
+        12.042,
+        19.125
+      ]
+    },
+    {
+      "q": "q7",
+      "scene": "jm14_guides:A7",
+      "src": "media/guide-q7-studio.mp4",
+      "poster": "media/guide-q7-studio.jpg",
+      "stops": [
+        6.0,
+        13.083
+      ]
+    },
+    {
+      "q": "q9",
+      "scene": "jm14_guides:A9",
+      "src": "media/guide-q9-studio.mp4",
+      "poster": "media/guide-q9-studio.jpg",
+      "stops": [
+        6.0,
+        12.042
+      ]
+    },
+    {
+      "q": "q11",
+      "scene": "jm14_guides:A11",
+      "src": "media/guide-q11-studio.mp4",
+      "poster": "media/guide-q11-studio.jpg",
+      "stops": [
+        6.0,
+        13.083
+      ]
+    },
+    {
+      "q": "q15",
+      "scene": "jm14_guides:A15",
+      "src": "media/guide-q15-studio.mp4",
+      "poster": "media/guide-q15-studio.jpg",
+      "stops": [
+        6.0,
+        13.083
+      ]
+    },
+    {
+      "q": "q19",
+      "scene": "jm14_guides:A19",
+      "src": "media/guide-q19-studio.mp4",
+      "poster": "media/guide-q19-studio.jpg",
+      "stops": [
+        6.0,
+        13.083
+      ]
+    },
+    {
+      "q": "q22",
+      "scene": "jm14_guides:A22",
+      "src": "media/guide-q22-studio.mp4",
+      "poster": "media/guide-q22-studio.jpg",
+      "stops": [
+        6.0,
+        13.083
+      ]
+    },
+    {
+      "q": "q24",
+      "scene": "jm14_guides:A24",
+      "src": "media/guide-q24-studio.mp4",
+      "poster": "media/guide-q24-studio.jpg",
+      "stops": [
+        6.0,
+        13.083
+      ]
+    },
+    {
+      "q": "q27",
+      "scene": "jm14_guides:A27",
+      "src": "media/guide-q27-studio.mp4",
+      "poster": "media/guide-q27-studio.jpg",
+      "stops": [
+        6.0,
+        13.083
+      ]
+    },
+    {
+      "q": "q29",
+      "scene": "jm14_guides:A29",
+      "src": "media/guide-q29-studio.mp4",
+      "poster": "media/guide-q29-studio.jpg",
+      "stops": [
+        6.0,
+        12.042,
+        19.125
+      ]
+    },
+    {
+      "q": "q32",
+      "scene": "jm14_guides:A32",
+      "src": "media/guide-q32-studio.mp4",
+      "poster": "media/guide-q32-studio.jpg",
+      "stops": [
+        6.0,
+        12.042,
+        19.125,
+        26.208
+      ]
+    },
+    {
+      "q": "q35",
+      "scene": "jm14_guides:A35",
+      "src": "media/guide-q35-studio.mp4",
+      "poster": "media/guide-q35-studio.jpg",
+      "stops": [
+        6.0,
+        12.042,
+        19.125,
+        26.208
+      ]
+    }
+  ]
+}

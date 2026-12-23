@@ -1,0 +1,2640 @@
+{
+ "A3": {
+  "title": "Assemble the exterior angle",
+  "w": 211,
+  "h": 133,
+  "poly": 0,
+  "p": {
+   "A": [
+    116.0,
+    20.0
+   ],
+   "B": [
+    16.0,
+    111.0
+   ],
+   "C": [
+    140.0,
+    111.0
+   ],
+   "D": [
+    189.0,
+    111.0
+   ]
+  },
+  "steps": [
+   [
+    "Find the two remote corners",
+    [
+     "BAC",
+     "ABC"
+    ],
+    "y+2y=3y",
+    null
+   ],
+   [
+    "Fit both into the outside turn",
+    [
+     ">ACD"
+    ],
+    "3y=105^{\\circ}",
+    null
+   ],
+   [
+    "Divide into three equal parts",
+    [
+     "ABC"
+    ],
+    "y=35^{\\circ}",
+    [
+     "y",
+     "35"
+    ]
+   ]
+  ]
+ },
+ "A7": {
+  "title": "Turn around the crossing",
+  "w": 211,
+  "h": 123,
+  "poly": 0,
+  "p": {
+   "A": [
+    45.0,
+    92.0
+   ],
+   "B": [
+    196.0,
+    110.0
+   ],
+   "C": [
+    51.0,
+    44.0
+   ],
+   "D": [
+    16.0,
+    28.0
+   ],
+   "E": [
+    55.0,
+    14.0
+   ]
+  },
+  "steps": [
+   [
+    "Locate the given wedge",
+    [
+     "DCE"
+    ],
+    "\\angle DCE=68^{\\circ}",
+    null
+   ],
+   [
+    "Rotate it half a turn",
+    [
+     ">ACB"
+    ],
+    "\\angle ACB=68^{\\circ}",
+    [
+     "\\angle ACB",
+     "68"
+    ]
+   ],
+   [
+    "Fill the triangle",
+    [
+     "ABC",
+     "BAC"
+    ],
+    "2x=180^{\\circ}-68^{\\circ}-22^{\\circ}",
+    null
+   ],
+   [
+    "Split the remaining angle",
+    [
+     "BAC"
+    ],
+    "2x=90^{\\circ}\\quad x=45^{\\circ}",
+    [
+     "x",
+     "45"
+    ]
+   ]
+  ]
+ },
+ "A9": {
+  "title": "Recover the reflex angle",
+  "w": 238,
+  "h": 156,
+  "poly": 0,
+  "p": {
+   "A": [
+    16.0,
+    21.0
+   ],
+   "B": [
+    61.0,
+    57.0
+   ],
+   "C": [
+    163.0,
+    134.0
+   ],
+   "D": [
+    209.0,
+    29.0
+   ]
+  },
+  "steps": [
+   [
+    "Locate the exterior angle",
+    [
+     "ABD"
+    ],
+    "\\angle ABD=112^{\\circ}",
+    null
+   ],
+   [
+    "Fit the two remote angles",
+    [
+     "BCD",
+     "BDC"
+    ],
+    "\\angle BDC=112^{\\circ}-63^{\\circ}=49^{\\circ}",
+    [
+     "\\angle BDC",
+     "49"
+    ]
+   ],
+   [
+    "Sweep the rest of the turn",
+    [
+     "!BDC"
+    ],
+    "x=360^{\\circ}-49^{\\circ}=311^{\\circ}",
+    [
+     "x",
+     "311"
+    ]
+   ]
+  ]
+ },
+ "A11": {
+  "title": "One corner, two triangles",
+  "w": 215,
+  "h": 128,
+  "poly": 0,
+  "p": {
+   "A": [
+    49.0,
+    16.0
+   ],
+   "B": [
+    29.0,
+    61.0
+   ],
+   "C": [
+    10.0,
+    107.0
+   ],
+   "D": [
+    194.0,
+    112.0
+   ],
+   "E": [
+    109.0,
+    85.0
+   ]
+  },
+  "steps": [
+   [
+    "Start in the upper triangle",
+    [
+     "BAE",
+     "AEB"
+    ],
+    "70^{\\circ}+24^{\\circ}=94^{\\circ}",
+    null
+   ],
+   [
+    "Complete the third corner",
+    [
+     "ABE"
+    ],
+    "x=180^{\\circ}-94^{\\circ}=86^{\\circ}",
+    [
+     "x",
+     "86"
+    ]
+   ],
+   [
+    "Use it outside the lower triangle",
+    [
+     "BCD",
+     "BDC"
+    ],
+    "66^{\\circ}+y=86^{\\circ}",
+    null
+   ],
+   [
+    "Isolate the narrow tip",
+    [
+     "BDC"
+    ],
+    "y=86^{\\circ}-66^{\\circ}=20^{\\circ}",
+    [
+     "y",
+     "20"
+    ]
+   ]
+  ]
+ },
+ "A15": {
+  "title": "Bridge the two triangles",
+  "w": 171,
+  "h": 135,
+  "poly": 0,
+  "p": {
+   "A": [
+    45.0,
+    19.0
+   ],
+   "B": [
+    19.0,
+    88.0
+   ],
+   "C": [
+    98.0,
+    68.0
+   ],
+   "D": [
+    151.0,
+    116.0
+   ],
+   "E": [
+    137.0,
+    57.0
+   ]
+  },
+  "steps": [
+   [
+    "Gather the left pair",
+    [
+     "BAC",
+     "ABC"
+    ],
+    "68^{\\circ}+55^{\\circ}=123^{\\circ}",
+    null
+   ],
+   [
+    "Move to the shared exterior",
+    [
+     ">ACE"
+    ],
+    "\\angle ACE=123^{\\circ}",
+    [
+     "\\angle ACE",
+     "123"
+    ]
+   ],
+   [
+    "Fill it from the right",
+    [
+     "CDE",
+     "CED"
+    ],
+    "36^{\\circ}+x=123^{\\circ}",
+    null
+   ],
+   [
+    "Remove the known part",
+    [
+     "CED"
+    ],
+    "x=123^{\\circ}-36^{\\circ}=87^{\\circ}",
+    [
+     "x",
+     "87"
+    ]
+   ]
+  ]
+ },
+ "A19": {
+  "title": "Follow the transversal",
+  "w": 203,
+  "h": 130,
+  "poly": 0,
+  "p": {
+   "A": [
+    23.0,
+    13.0
+   ],
+   "B": [
+    116.0,
+    13.0
+   ],
+   "C": [
+    23.0,
+    109.0
+   ],
+   "D": [
+    122.0,
+    109.0
+   ],
+   "E": [
+    180.0,
+    109.0
+   ],
+   "F": [
+    71.0,
+    60.0
+   ]
+  },
+  "steps": [
+   [
+    "Trace the two parallel lines",
+    [
+     "AB",
+     "CD"
+    ],
+    "AB\\parallel CD",
+    null
+   ],
+   [
+    "Start at the upper crossing",
+    [
+     "ABC"
+    ],
+    "\\angle ABC=44^{\\circ}",
+    null
+   ],
+   [
+    "Carry the alternate angle",
+    [
+     ">BCD"
+    ],
+    "x=44^{\\circ}",
+    [
+     "x",
+     "44"
+    ]
+   ],
+   [
+    "Fit both parts outside",
+    [
+     "FCD",
+     "CFD",
+     ">FDE"
+    ],
+    "y=44^{\\circ}+68^{\\circ}=112^{\\circ}",
+    [
+     "y",
+     "112"
+    ]
+   ]
+  ]
+ },
+ "A22": {
+  "title": "Transfer a straight angle",
+  "w": 152,
+  "h": 172,
+  "poly": 0,
+  "p": {
+   "A": [
+    79.0,
+    33.0
+   ],
+   "B": [
+    16.0,
+    157.0
+   ],
+   "C": [
+    123.0,
+    157.0
+   ],
+   "D": [
+    107.0,
+    117.0
+   ],
+   "E": [
+    37.0,
+    117.0
+   ],
+   "F": [
+    89.0,
+    13.0
+   ]
+  },
+  "steps": [
+   [
+    "Mark the parallel pair",
+    [
+     "BC",
+     "ED"
+    ],
+    "BC\\parallel ED",
+    null
+   ],
+   [
+    "Follow the same side",
+    [
+     "EDC",
+     "BCD"
+    ],
+    "\\angle BCD=180^{\\circ}-104^{\\circ}=76^{\\circ}",
+    [
+     "\\angle BCD",
+     "76"
+    ]
+   ],
+   [
+    "Gather the remote corners",
+    [
+     "ABC",
+     "BCA"
+    ],
+    "50^{\\circ}+76^{\\circ}=126^{\\circ}",
+    null
+   ],
+   [
+    "Move into the exterior angle",
+    [
+     ">FAC"
+    ],
+    "x=126^{\\circ}",
+    [
+     "x",
+     "126"
+    ]
+   ]
+  ]
+ },
+ "A24": {
+  "title": "Chain two exterior turns",
+  "w": 168,
+  "h": 138,
+  "poly": 0,
+  "p": {
+   "A": [
+    47.0,
+    19.0
+   ],
+   "B": [
+    31.0,
+    79.0
+   ],
+   "C": [
+    22.0,
+    114.0
+   ],
+   "D": [
+    76.0,
+    74.0
+   ],
+   "E": [
+    144.0,
+    64.0
+   ],
+   "F": [
+    111.0,
+    47.0
+   ]
+  },
+  "steps": [
+   [
+    "Gather the outer corners",
+    [
+     "CAF",
+     "ACF"
+    ],
+    "80^{\\circ}+38^{\\circ}=118^{\\circ}",
+    null
+   ],
+   [
+    "Fill the first exterior angle",
+    [
+     ">DFE"
+    ],
+    "\\angle DFE=118^{\\circ}",
+    [
+     "\\angle DFE",
+     "118"
+    ]
+   ],
+   [
+    "Add the far tip",
+    [
+     "DFE",
+     "DEF"
+    ],
+    "118^{\\circ}+33^{\\circ}=151^{\\circ}",
+    null
+   ],
+   [
+    "Fill the second exterior angle",
+    [
+     ">BDF"
+    ],
+    "x=151^{\\circ}",
+    [
+     "x",
+     "151"
+    ]
+   ]
+  ]
+ },
+ "A27": {
+  "title": "Count the equal angles",
+  "w": 156,
+  "h": 130,
+  "poly": 0,
+  "p": {
+   "A": [
+    17.0,
+    19.0
+   ],
+   "B": [
+    31.0,
+    108.0
+   ],
+   "C": [
+    136.0,
+    108.0
+   ],
+   "D": [
+    140.0,
+    32.0
+   ],
+   "E": [
+    86.0,
+    70.0
+   ]
+  },
+  "steps": [
+   [
+    "Match the double arcs",
+    [
+     "BAE",
+     "EBC"
+    ],
+    "\\angle BAE=\\angle EBC=t",
+    null
+   ],
+   [
+    "Count both inside triangle ABC",
+    [
+     "ABE",
+     "ACB"
+    ],
+    "2t=180^{\\circ}-65^{\\circ}-45^{\\circ}",
+    null
+   ],
+   [
+    "Keep one equal part",
+    [
+     "EBC"
+    ],
+    "t=35^{\\circ}",
+    [
+     "\\angle EBC",
+     "35"
+    ]
+   ],
+   [
+    "Complete triangle BCD",
+    [
+     "BCD",
+     "BDC"
+    ],
+    "x=180^{\\circ}-35^{\\circ}-100^{\\circ}=45^{\\circ}",
+    [
+     "x",
+     "45"
+    ]
+   ]
+  ]
+ },
+ "A29": {
+  "title": "Extend the hidden side",
+  "w": 198,
+  "h": 142,
+  "poly": 0,
+  "p": {
+   "A": [
+    174.0,
+    27.0
+   ],
+   "B": [
+    84.0,
+    121.0
+   ],
+   "C": [
+    20.0,
+    21.0
+   ],
+   "D": [
+    83.0,
+    45.0
+   ],
+   "E": [
+    41.0,
+    53.0
+   ]
+  },
+  "steps": [
+   [
+    "Extend AD to meet CB at E",
+    [
+     "-DE",
+     "+E"
+    ],
+    "A,D,E\\quad\\mathrm{collinear}",
+    null
+   ],
+   [
+    "Remove the small corner",
+    [
+     "DCE",
+     "CED"
+    ],
+    "\\angle CED=116^{\\circ}-20^{\\circ}=96^{\\circ}",
+    [
+     "\\angle CED",
+     "96"
+    ]
+   ],
+   [
+    "Use the new exterior angle",
+    [
+     "BAE",
+     "ABE",
+     ">CEA"
+    ],
+    "x+2x=96^{\\circ}",
+    null
+   ],
+   [
+    "Keep one of three parts",
+    [
+     "BAE"
+    ],
+    "x=32^{\\circ}",
+    [
+     "x",
+     "32"
+    ]
+   ]
+  ]
+ },
+ "A32": {
+  "title": "Connect the parallel lines",
+  "w": 261,
+  "h": 168,
+  "poly": 0,
+  "p": {
+   "A": [
+    19.0,
+    124.0
+   ],
+   "B": [
+    128.0,
+    123.0
+   ],
+   "C": [
+    139.0,
+    74.0
+   ],
+   "D": [
+    150.0,
+    20.0
+   ],
+   "E": [
+    174.0,
+    141.0
+   ],
+   "F": [
+    240.0,
+    119.0
+   ],
+   "G": [
+    159.0,
+    70.0
+   ]
+  },
+  "steps": [
+   [
+    "Extend AC until it meets DE",
+    [
+     "-CG",
+     "+G"
+    ],
+    "AC\\parallel EF",
+    null
+   ],
+   [
+    "Carry the alternate angle",
+    [
+     "FEG",
+     ">CGE"
+    ],
+    "\\angle CGE=82^{\\circ}",
+    [
+     "\\angle CGE",
+     "82"
+    ]
+   ],
+   [
+    "Turn onto the opposite ray",
+    [
+     "CGD"
+    ],
+    "\\angle CGD=180^{\\circ}-82^{\\circ}=98^{\\circ}",
+    [
+     "\\angle CGD",
+     "98"
+    ]
+   ],
+   [
+    "Match the exterior at C",
+    [
+     "CDG",
+     "CGD",
+     ">BCG"
+    ],
+    "x+120^{\\circ}=30^{\\circ}+98^{\\circ}\\quad x=8^{\\circ}",
+    [
+     "x",
+     "8"
+    ]
+   ]
+  ]
+ },
+ "A35": {
+  "title": "Split the turn at C",
+  "w": 187,
+  "h": 133,
+  "poly": 0,
+  "p": {
+   "A": [
+    48.0,
+    10.0
+   ],
+   "B": [
+    142.0,
+    11.0
+   ],
+   "C": [
+    123.0,
+    58.0
+   ],
+   "D": [
+    34.0,
+    116.0
+   ],
+   "E": [
+    164.0,
+    118.0
+   ],
+   "F": [
+    24.0,
+    57.0
+   ]
+  },
+  "steps": [
+   [
+    "Draw a parallel through C",
+    [
+     "-FC",
+     "+F"
+    ],
+    "AB\\parallel FC\\parallel DE",
+    null
+   ],
+   [
+    "Mark the two supplements",
+    [
+     "BCF",
+     "FCE"
+    ],
+    "\\angle BCF=180^{\\circ}-2x,\\quad \\angle FCE=180^{\\circ}-y",
+    null
+   ],
+   [
+    "Complete the turn at C",
+    [
+     "BCE"
+    ],
+    "2x+y=120^{\\circ}",
+    [
+     "2x+y",
+     "120"
+    ]
+   ],
+   [
+    "Combine with the given equation",
+    [
+     "CDE",
+     "CED"
+    ],
+    "3(x+y)=270^{\\circ},\\quad x+y=90^{\\circ}",
+    [
+     "x+y",
+     "90"
+    ]
+   ],
+   [
+    "Check the last corner",
+    [
+     "DCE"
+    ],
+    "\\angle DCE=180^{\\circ}-90^{\\circ}=90^{\\circ}",
+    [
+     "\\angle DCE",
+     "90"
+    ]
+   ]
+  ]
+ },
+ "B3": {
+  "title": "Split the exterior angle",
+  "w": 169,
+  "h": 152,
+  "poly": 0,
+  "p": {
+   "A": [
+    145.0,
+    89.0
+   ],
+   "B": [
+    80.0,
+    16.0
+   ],
+   "C": [
+    36.0,
+    124.0
+   ],
+   "D": [
+    11.0,
+    131.0
+   ]
+  },
+  "steps": [
+   [
+    "Trace the two equal sides",
+    [
+     "BC",
+     "CA"
+    ],
+    "BC=CA",
+    null
+   ],
+   [
+    "Move between the base angles",
+    [
+     "BAC",
+     ">ABC"
+    ],
+    "\\angle BAC=\\angle ABC=x",
+    null
+   ],
+   [
+    "Fit both at the extension",
+    [
+     "ABC",
+     "BAC",
+     ">BCD"
+    ],
+    "2x=130^{\\circ}",
+    null
+   ],
+   [
+    "Take half the turn",
+    [
+     "BAC"
+    ],
+    "x=65^{\\circ}",
+    [
+     "x",
+     "65"
+    ]
+   ]
+  ]
+ },
+ "B8": {
+  "title": "Separate the narrow wedge",
+  "w": 212,
+  "h": 151,
+  "poly": 0,
+  "p": {
+   "A": [
+    105.0,
+    21.0
+   ],
+   "B": [
+    24.0,
+    128.0
+   ],
+   "C": [
+    186.0,
+    128.0
+   ],
+   "D": [
+    163.0,
+    98.0
+   ]
+  },
+  "steps": [
+   [
+    "Carry the outer base angle",
+    [
+     "ACB",
+     ">ABC"
+    ],
+    "\\angle ABC=52^{\\circ}",
+    [
+     "\\angle ABC",
+     "52"
+    ]
+   ],
+   [
+    "Find the exterior at D",
+    [
+     "ADB"
+    ],
+    "\\angle ADB=59^{\\circ}",
+    null
+   ],
+   [
+    "Remove the angle at C",
+    [
+     "DCB",
+     "CBD"
+    ],
+    "\\angle CBD=59^{\\circ}-52^{\\circ}=7^{\\circ}",
+    [
+     "\\angle CBD",
+     "7"
+    ]
+   ],
+   [
+    "Keep the narrow wedge",
+    [
+     "ABD"
+    ],
+    "\\angle ABD=52^{\\circ}-7^{\\circ}=45^{\\circ}",
+    [
+     "\\angle ABD",
+     "45"
+    ]
+   ]
+  ]
+ },
+ "B9": {
+  "title": "Fold across equal sides",
+  "w": 162,
+  "h": 141,
+  "poly": 0,
+  "p": {
+   "A": [
+    35.0,
+    22.0
+   ],
+   "B": [
+    35.0,
+    115.0
+   ],
+   "C": [
+    140.0,
+    115.0
+   ],
+   "D": [
+    88.0,
+    69.0
+   ]
+  },
+  "steps": [
+   [
+    "Complete the right triangle",
+    [
+     "BAC",
+     "ABC",
+     "BCA"
+    ],
+    "\\angle BCA=90^{\\circ}-48^{\\circ}=42^{\\circ}",
+    [
+     "\\angle BCA",
+     "42"
+    ]
+   ],
+   [
+    "Trace the two equal sides",
+    [
+     "BD",
+     "DC"
+    ],
+    "BD=DC",
+    null
+   ],
+   [
+    "Copy the base angle",
+    [
+     "DCB",
+     ">DBC"
+    ],
+    "\\angle DBC=42^{\\circ}",
+    [
+     "\\angle DBC",
+     "42"
+    ]
+   ],
+   [
+    "Fill the outside angle",
+    [
+     "DBC",
+     "DCB",
+     ">ADB"
+    ],
+    "x=42^{\\circ}+42^{\\circ}=84^{\\circ}",
+    [
+     "x",
+     "84"
+    ]
+   ]
+  ]
+ },
+ "B11": {
+  "title": "Use the equilateral corner",
+  "w": 175,
+  "h": 125,
+  "poly": 0,
+  "p": {
+   "A": [
+    91.0,
+    15.0
+   ],
+   "B": [
+    27.0,
+    103.0
+   ],
+   "C": [
+    79.0,
+    84.0
+   ],
+   "D": [
+    145.0,
+    60.0
+   ]
+  },
+  "steps": [
+   [
+    "Follow all three equal sides",
+    [
+     "AC",
+     "CD",
+     "DA"
+    ],
+    "AC=CD=DA",
+    null
+   ],
+   [
+    "Take one of three corners",
+    [
+     "ACD"
+    ],
+    "\\angle ACD=60^{\\circ}",
+    [
+     "\\angle ACD",
+     "60"
+    ]
+   ],
+   [
+    "Fit the two opposite angles",
+    [
+     "ABC",
+     "BAC",
+     ">ACD"
+    ],
+    "34^{\\circ}+x=60^{\\circ}",
+    null
+   ],
+   [
+    "Keep the part at A",
+    [
+     "BAC"
+    ],
+    "x=26^{\\circ}",
+    [
+     "x",
+     "26"
+    ]
+   ]
+  ]
+ },
+ "B16": {
+  "title": "Prove two sides equal",
+  "w": 154,
+  "h": 108,
+  "poly": 0,
+  "p": {
+   "A": [
+    101.0,
+    17.0
+   ],
+   "B": [
+    17.0,
+    89.0
+   ],
+   "C": [
+    127.0,
+    89.0
+   ]
+  },
+  "steps": [
+   [
+    "Add the known corners",
+    [
+     "ABC",
+     "BCA"
+    ],
+    "40^{\\circ}+70^{\\circ}=110^{\\circ}",
+    null
+   ],
+   [
+    "Complete the triangle",
+    [
+     "BAC"
+    ],
+    "\\angle BAC=180^{\\circ}-110^{\\circ}=70^{\\circ}",
+    [
+     "\\angle BAC",
+     "70"
+    ]
+   ],
+   [
+    "Match the two equal angles",
+    [
+     "BCA",
+     ">BAC"
+    ],
+    "\\angle BCA=\\angle BAC",
+    null
+   ],
+   [
+    "Trace the opposite sides",
+    [
+     "AB",
+     "BC"
+    ],
+    "AB=BC",
+    null
+   ]
+  ]
+ },
+ "B19": {
+  "title": "Test the three corners",
+  "w": 139,
+  "h": 110,
+  "poly": 0,
+  "p": {
+   "A": [
+    15.0,
+    41.0
+   ],
+   "B": [
+    65.0,
+    91.0
+   ],
+   "C": [
+    84.0,
+    21.0
+   ],
+   "D": [
+    120.0,
+    10.0
+   ]
+  },
+  "steps": [
+   [
+    "Match the double arcs",
+    [
+     "BAC",
+     ">ABC"
+    ],
+    "\\angle BAC=\\angle ABC",
+    null
+   ],
+   [
+    "Fit the outside turn",
+    [
+     "BAC",
+     "ABC",
+     ">BCD"
+    ],
+    "2\\angle BAC=122^{\\circ}",
+    null
+   ],
+   [
+    "Split into equal halves",
+    [
+     "BAC"
+    ],
+    "\\angle BAC=61^{\\circ}",
+    [
+     "\\angle BAC",
+     "61"
+    ]
+   ],
+   [
+    "Check the third angle",
+    [
+     "ACB"
+    ],
+    "\\angle ACB=58^{\\circ}\\ne60^{\\circ}",
+    [
+     "\\angle ACB",
+     "58"
+    ]
+   ]
+  ]
+ },
+ "B23": {
+  "title": "Build three equal corners",
+  "w": 195,
+  "h": 119,
+  "poly": 0,
+  "p": {
+   "A": [
+    22.0,
+    72.0
+   ],
+   "B": [
+    100.0,
+    82.0
+   ],
+   "C": [
+    178.0,
+    92.0
+   ],
+   "D": [
+    154.0,
+    19.0
+   ]
+  },
+  "steps": [
+   [
+    "Move two wedges outside",
+    [
+     "BAD",
+     "ADB",
+     ">CBD"
+    ],
+    "\\angle CBD=30^{\\circ}+30^{\\circ}=60^{\\circ}",
+    [
+     "\\angle CBD",
+     "60"
+    ]
+   ],
+   [
+    "Trace the matched sides",
+    [
+     "BC",
+     "BD"
+    ],
+    "BC=BD",
+    null
+   ],
+   [
+    "Split the remaining turn",
+    [
+     "BCD",
+     ">BDC"
+    ],
+    "\\angle BDC=\\frac{180^{\\circ}-60^{\\circ}}{2}=60^{\\circ}",
+    [
+     "\\angle BDC",
+     "60"
+    ]
+   ],
+   [
+    "Check all three corners",
+    [
+     "#BCD"
+    ],
+    "\\angle BCD=\\angle BDC=\\angle CBD=60^{\\circ}",
+    null
+   ]
+  ]
+ },
+ "B26": {
+  "title": "Follow the parallel sides",
+  "w": 205,
+  "h": 141,
+  "poly": 0,
+  "p": {
+   "A": [
+    118.0,
+    21.0
+   ],
+   "B": [
+    184.0,
+    113.0
+   ],
+   "C": [
+    152.0,
+    113.0
+   ],
+   "D": [
+    86.0,
+    113.0
+   ],
+   "E": [
+    20.0,
+    21.0
+   ]
+  },
+  "steps": [
+   [
+    "Carry the alternate angle",
+    [
+     "EDA",
+     ">DAB"
+    ],
+    "\\angle DAB=55^{\\circ}",
+    [
+     "\\angle DAB",
+     "55"
+    ]
+   ],
+   [
+    "Remove the small corner",
+    [
+     "CAB",
+     "DAC"
+    ],
+    "\\angle DAC=55^{\\circ}-23^{\\circ}=32^{\\circ}",
+    [
+     "\\angle DAC",
+     "32"
+    ]
+   ],
+   [
+    "Split the two equal corners",
+    [
+     "ADC",
+     ">ACD"
+    ],
+    "\\angle ACD=\\frac{180^{\\circ}-32^{\\circ}}{2}=74^{\\circ}",
+    [
+     "\\angle ACD",
+     "74"
+    ]
+   ],
+   [
+    "Use the exterior at C",
+    [
+     "ACD",
+     "ABC"
+    ],
+    "x=74^{\\circ}-23^{\\circ}=51^{\\circ}",
+    [
+     "x",
+     "51"
+    ]
+   ]
+  ]
+ },
+ "B28": {
+  "title": "Unfold the reflex turn",
+  "w": 184,
+  "h": 135,
+  "poly": 0,
+  "p": {
+   "A": [
+    113.0,
+    15.0
+   ],
+   "B": [
+    25.0,
+    67.0
+   ],
+   "C": [
+    113.0,
+    117.0
+   ],
+   "D": [
+    142.0,
+    66.0
+   ]
+  },
+  "steps": [
+   [
+    "Sweep the missing turn",
+    [
+     "!ADC",
+     "ADC"
+    ],
+    "\\angle ADC=360^{\\circ}-240^{\\circ}=120^{\\circ}",
+    [
+     "\\angle ADC",
+     "120"
+    ]
+   ],
+   [
+    "Split the right angle",
+    [
+     "BAC",
+     "CAD"
+    ],
+    "\\angle CAD=90^{\\circ}-2x",
+    null
+   ],
+   [
+    "Complete the small triangle",
+    [
+     "ACD"
+    ],
+    "90^{\\circ}-2x+x+120^{\\circ}=180^{\\circ}",
+    [
+     "x",
+     "30"
+    ]
+   ],
+   [
+    "Mirror the base angles",
+    [
+     "ABC",
+     ">BCA"
+    ],
+    "x=30^{\\circ},\\quad y=60^{\\circ}",
+    [
+     "y",
+     "60"
+    ]
+   ],
+   [
+    "Match the opposite sides",
+    [
+     "AD",
+     "DC"
+    ],
+    "\\angle CAD=\\angle ACD,\\quad z=4",
+    [
+     "z",
+     "4"
+    ]
+   ]
+  ]
+ },
+ "B30": {
+  "title": "Unpick the crossing",
+  "w": 178,
+  "h": 126,
+  "poly": 0,
+  "p": {
+   "A": [
+    76.0,
+    13.0
+   ],
+   "B": [
+    22.0,
+    105.0
+   ],
+   "C": [
+    129.0,
+    105.0
+   ],
+   "D": [
+    51.0,
+    105.0
+   ],
+   "E": [
+    155.0,
+    68.0
+   ],
+   "F": [
+    115.0,
+    82.0
+   ]
+  },
+  "steps": [
+   [
+    "Split the two base angles",
+    [
+     "ADE",
+     ">AED"
+    ],
+    "\\angle ADE=\\frac{180^{\\circ}-70^{\\circ}}{2}=55^{\\circ}",
+    [
+     "\\angle ADE",
+     "55"
+    ]
+   ],
+   [
+    "Remove the marked wedge",
+    [
+     "BAD",
+     "DAC"
+    ],
+    "\\angle DAC=60^{\\circ}-15^{\\circ}=45^{\\circ}",
+    [
+     "\\angle DAC",
+     "45"
+    ]
+   ],
+   [
+    "Fit the exterior at D",
+    [
+     "ABD",
+     "BAD",
+     ">ADC"
+    ],
+    "\\angle ADC=60^{\\circ}+15^{\\circ}=75^{\\circ}",
+    [
+     "\\angle ADC",
+     "75"
+    ]
+   ],
+   [
+    "Keep the lower wedge",
+    [
+     "CDF"
+    ],
+    "\\angle CDF=75^{\\circ}-55^{\\circ}=20^{\\circ}",
+    [
+     "\\angle CDF",
+     "20"
+    ]
+   ]
+  ]
+ },
+ "B36": {
+  "title": "Test the claimed parallel",
+  "w": 239,
+  "h": 137,
+  "poly": 0,
+  "p": {
+   "A": [
+    23.0,
+    24.0
+   ],
+   "B": [
+    159.0,
+    24.0
+   ],
+   "C": [
+    51.0,
+    65.0
+   ],
+   "D": [
+    187.0,
+    65.0
+   ],
+   "E": [
+    80.0,
+    107.0
+   ],
+   "F": [
+    216.0,
+    107.0
+   ],
+   "G": [
+    156.0,
+    65.0
+   ],
+   "H": [
+    152.0,
+    107.0
+   ]
+  },
+  "steps": [
+   [
+    "Carry the alternate angle",
+    [
+     "ABH",
+     ">BHF"
+    ],
+    "\\angle BHF=84^{\\circ}",
+    null
+   ],
+   [
+    "Take off the lower wedge",
+    [
+     "DHF",
+     "BHD"
+    ],
+    "\\angle BHD=84^{\\circ}-48^{\\circ}=36^{\\circ}",
+    [
+     "\\angle BHD",
+     "36"
+    ]
+   ],
+   [
+    "Match the base angles",
+    [
+     "BHD",
+     ">HBD"
+    ],
+    "\\angle BFH=180^{\\circ}-84^{\\circ}-36^{\\circ}=60^{\\circ}",
+    [
+     "\\angle BFH",
+     "60"
+    ]
+   ],
+   [
+    "Halve the vertex angle",
+    [
+     "BDH"
+    ],
+    "\\angle BDG=\\frac{180^{\\circ}-72^{\\circ}}{2}=54^{\\circ}",
+    [
+     "\\angle BDG",
+     "54"
+    ]
+   ],
+   [
+    "Test the same-side sum",
+    [
+     "ABD",
+     "BDG"
+    ],
+    "120^{\\circ}+54^{\\circ}=174^{\\circ}\\ne180^{\\circ}",
+    [
+     "\\angle ABD+\\angle BDG",
+     "174"
+    ]
+   ]
+  ]
+ },
+ "C3": {
+  "title": "Cut the quadrilateral in two",
+  "w": 146,
+  "h": 137,
+  "poly": 0,
+  "p": {
+   "A": [
+    15.0,
+    31.0
+   ],
+   "B": [
+    15.0,
+    112.0
+   ],
+   "C": [
+    125.0,
+    62.0
+   ],
+   "D": [
+    83.0,
+    20.0
+   ]
+  },
+  "steps": [
+   [
+    "Join opposite corners",
+    [
+     "-AC"
+    ],
+    "2\\times180^{\\circ}=360^{\\circ}",
+    [
+     "S",
+     "360"
+    ]
+   ],
+   [
+    "Fill the lower triangle",
+    [
+     "#ABC"
+    ],
+    "3x+2x+(2x+4^{\\circ})+(4x-7^{\\circ})=360^{\\circ}",
+    null
+   ],
+   [
+    "Complete the second triangle",
+    [
+     "#ACD"
+    ],
+    "11x-3^{\\circ}=360^{\\circ}",
+    null
+   ],
+   [
+    "Collect the eleven parts",
+    [
+     "ABC"
+    ],
+    "11x=363^{\\circ},\\quad x=33^{\\circ}",
+    [
+     "x",
+     "33"
+    ]
+   ]
+  ]
+ },
+ "C7": {
+  "title": "Two parallel edges",
+  "w": 160,
+  "h": 117,
+  "poly": 0,
+  "p": {
+   "A": [
+    57.0,
+    12.0
+   ],
+   "B": [
+    145.0,
+    12.0
+   ],
+   "C": [
+    118.0,
+    99.0
+   ],
+   "D": [
+    29.0,
+    99.0
+   ],
+   "E": [
+    10.0,
+    58.0
+   ]
+  },
+  "steps": [
+   [
+    "Connect the parallel edges",
+    [
+     "AB",
+     "DC"
+    ],
+    "AB\\parallel DC",
+    null
+   ],
+   [
+    "Complete the same-side pair",
+    [
+     "BCD",
+     "ABC"
+    ],
+    "x=180^{\\circ}-108^{\\circ}=72^{\\circ}",
+    [
+     "x",
+     "72"
+    ]
+   ],
+   [
+    "Separate three triangles",
+    [
+     "-AC",
+     "-AD"
+    ],
+    "S=3\\times180^{\\circ}=540^{\\circ}",
+    [
+     "S",
+     "540"
+    ]
+   ],
+   [
+    "Remove the four known corners",
+    [
+     "CDE"
+    ],
+    "y=540^{\\circ}-(127^{\\circ}+104^{\\circ}+108^{\\circ}+72^{\\circ})=129^{\\circ}",
+    [
+     "y",
+     "129"
+    ]
+   ]
+  ]
+ },
+ "C10": {
+  "title": "Build a fan from one vertex",
+  "w": 300,
+  "h": 274,
+  "poly": 9,
+  "p": {
+   "A": [
+    150.08,
+    34.0
+   ],
+   "B": [
+    216.27,
+    58.15
+   ],
+   "C": [
+    251.45,
+    119.2
+   ],
+   "D": [
+    239.16,
+    188.57
+   ],
+   "E": [
+    185.15,
+    233.82
+   ],
+   "F": [
+    114.69,
+    233.76
+   ],
+   "G": [
+    60.76,
+    188.43
+   ],
+   "H": [
+    48.58,
+    119.03
+   ],
+   "I": [
+    83.86,
+    58.04
+   ],
+   "O": [
+    150,
+    137
+   ]
+  },
+  "steps": [
+   [
+    "Cut from A to C and D",
+    [
+     "-AC",
+     "-AD",
+     "#ABC"
+    ],
+    "S=(n-2)\\times180^{\\circ}",
+    null
+   ],
+   [
+    "Continue the fan",
+    [
+     "-AE",
+     "-AF",
+     "-AG",
+     "-AH"
+    ],
+    "1260^{\\circ}\\div180^{\\circ}=7",
+    [
+     "t_1",
+     "7"
+    ]
+   ],
+   [
+    "Count the seven triangles",
+    [
+     "#ACD",
+     "#ADE",
+     "#AEF",
+     "#AFG",
+     "#AGH",
+     "#AHI"
+    ],
+    "n_1=7+2=9",
+    [
+     "n_1",
+     "9"
+    ]
+   ],
+   [
+    "Repeat for the second sum",
+    [
+     "%20"
+    ],
+    "n_2=3240^{\\circ}\\div180^{\\circ}+2=20",
+    [
+     "n_2",
+     "20"
+    ]
+   ]
+  ]
+ },
+ "C13": {
+  "title": "Follow the outside turns",
+  "w": 177,
+  "h": 133,
+  "poly": 0,
+  "p": {
+   "A": [
+    56.0,
+    34.0
+   ],
+   "B": [
+    110.0,
+    34.0
+   ],
+   "C": [
+    129.0,
+    104.0
+   ],
+   "D": [
+    70.0,
+    119.0
+   ],
+   "E": [
+    19.0,
+    72.0
+   ],
+   "F": [
+    28.0,
+    34.0
+   ],
+   "G": [
+    103.0,
+    6.0
+   ],
+   "H": [
+    168.0,
+    94.0
+   ],
+   "I": [
+    43.0,
+    125.0
+   ],
+   "J": [
+    4.0,
+    87.0
+   ]
+  },
+  "steps": [
+   [
+    "Collect the three variable turns",
+    [
+     "FAE",
+     "ABG",
+     "EDI"
+    ],
+    "x+(3x-10^{\\circ})+2x=6x-10^{\\circ}",
+    null
+   ],
+   [
+    "Add the fixed turns",
+    [
+     "BCH",
+     "DEJ"
+    ],
+    "6x-10^{\\circ}+82^{\\circ}+90^{\\circ}=360^{\\circ}",
+    [
+     "S",
+     "360"
+    ]
+   ],
+   [
+    "Solve for one unit",
+    [
+     "FAE"
+    ],
+    "6x=198^{\\circ},\\quad x=33^{\\circ}",
+    [
+     "x",
+     "33"
+    ]
+   ],
+   [
+    "Complete the straight line",
+    [
+     "ABC"
+    ],
+    "y=180^{\\circ}-(3\\times33^{\\circ}-10^{\\circ})=91^{\\circ}",
+    [
+     "y",
+     "91"
+    ]
+   ]
+  ]
+ },
+ "C15": {
+  "title": "Assemble one full turn",
+  "w": 300,
+  "h": 274,
+  "poly": 0,
+  "p": {
+   "O": [
+    150,
+    137
+   ]
+  },
+  "steps": [
+   [
+    "Place the three fixed turns",
+    [
+     "%68,40,60"
+    ],
+    "68^{\\circ}+40^{\\circ}+60^{\\circ}=168^{\\circ}",
+    null
+   ],
+   [
+    "Find the space left",
+    [
+     "%192"
+    ],
+    "3x+15^{\\circ}=360^{\\circ}-168^{\\circ}=192^{\\circ}",
+    [
+     "R",
+     "192"
+    ]
+   ],
+   [
+    "Split the remaining turn",
+    [
+     "%100,92"
+    ],
+    "3x=177^{\\circ},\\quad x=59^{\\circ}",
+    [
+     "x",
+     "59"
+    ]
+   ],
+   [
+    "Compare the two largest sectors",
+    [
+     "%100,92"
+    ],
+    "2x-18^{\\circ}=100^{\\circ}>x+33^{\\circ}=92^{\\circ}",
+    [
+     "M",
+     "100"
+    ]
+   ]
+  ]
+ },
+ "C17": {
+  "title": "Meet at a common vertex",
+  "w": 143,
+  "h": 119,
+  "poly": 0,
+  "p": {
+   "A": [
+    34.0,
+    34.0
+   ],
+   "B": [
+    19.0,
+    65.0
+   ],
+   "C": [
+    34.0,
+    96.0
+   ],
+   "D": [
+    75.0,
+    96.0
+   ],
+   "E": [
+    91.0,
+    65.0
+   ],
+   "F": [
+    75.0,
+    34.0
+   ],
+   "G": [
+    105.0,
+    20.0
+   ],
+   "H": [
+    120.0,
+    50.0
+   ]
+  },
+  "steps": [
+   [
+    "Trace the hexagon corner",
+    [
+     "AFE"
+    ],
+    "\\angle AFE=180^{\\circ}-\\frac{360^{\\circ}}{6}=120^{\\circ}",
+    [
+     "\\angle AFE",
+     "120"
+    ]
+   ],
+   [
+    "Place the square corner",
+    [
+     "EFG"
+    ],
+    "\\angle EFG=90^{\\circ}",
+    [
+     "\\angle EFG",
+     "90"
+    ]
+   ],
+   [
+    "Sweep the gap at F",
+    [
+     "AFG"
+    ],
+    "\\angle AFG=360^{\\circ}-120^{\\circ}-90^{\\circ}=150^{\\circ}",
+    [
+     "\\angle AFG",
+     "150"
+    ]
+   ]
+  ]
+ },
+ "C19": {
+  "title": "Can the turns close up?",
+  "w": 300,
+  "h": 274,
+  "poly": 0,
+  "p": {
+   "O": [
+    150,
+    137
+   ]
+  },
+  "steps": [
+   [
+    "Find one outside turn",
+    [
+     "%65"
+    ],
+    "e=180^{\\circ}-115^{\\circ}=65^{\\circ}",
+    [
+     "e",
+     "65"
+    ]
+   ],
+   [
+    "Try five equal turns",
+    [
+     "%65,65,65,65,65"
+    ],
+    "5\\times65^{\\circ}=325^{\\circ}",
+    [
+     "T",
+     "325"
+    ]
+   ],
+   [
+    "Measure the remaining gap",
+    [
+     "%35"
+    ],
+    "360^{\\circ}-325^{\\circ}=35^{\\circ}",
+    [
+     "R",
+     "35"
+    ]
+   ],
+   [
+    "A sixth turn overshoots",
+    [
+     "%65,65,65,65,65,65"
+    ],
+    "6\\times65^{\\circ}=390^{\\circ}>360^{\\circ}",
+    null
+   ]
+  ]
+ },
+ "C20": {
+  "title": "Close the circle in equal turns",
+  "w": 300,
+  "h": 274,
+  "poly": 0,
+  "p": {
+   "O": [
+    150,
+    137
+   ]
+  },
+  "steps": [
+   [
+    "Find the outside turn",
+    [
+     "%15"
+    ],
+    "e=180^{\\circ}-165^{\\circ}=15^{\\circ}",
+    [
+     "e",
+     "15"
+    ]
+   ],
+   [
+    "Count the turns in a quarter",
+    [
+     "%15,15,15,15,15,15"
+    ],
+    "90^{\\circ}\\div15^{\\circ}=6",
+    [
+     "q",
+     "6"
+    ]
+   ],
+   [
+    "Fill all four quarters",
+    [
+     "%15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15"
+    ],
+    "n=4\\times6=24",
+    [
+     "n",
+     "24"
+    ]
+   ]
+  ]
+ },
+ "C23": {
+  "title": "From a ratio to a polygon",
+  "w": 300,
+  "h": 274,
+  "poly": 5,
+  "p": {
+   "A": [
+    150.08,
+    34.0
+   ],
+   "B": [
+    247.98,
+    105.25
+   ],
+   "C": [
+    210.48,
+    220.38
+   ],
+   "D": [
+    89.39,
+    220.28
+   ],
+   "E": [
+    52.07,
+    105.09
+   ],
+   "O": [
+    150,
+    137
+   ]
+  },
+  "steps": [
+   [
+    "Each of two parts is a half-turn",
+    [
+     "%180,180"
+    ],
+    "\\frac{2}{3}S=360^{\\circ},\\quad S=540^{\\circ}",
+    [
+     "S",
+     "540"
+    ]
+   ],
+   [
+    "Make one triangle per part",
+    [
+     "#ABC",
+     "#ACD",
+     "#ADE"
+    ],
+    "n-2=540^{\\circ}\\div180^{\\circ}=3",
+    null
+   ],
+   [
+    "Count the sides",
+    [
+     "AB",
+     "BC",
+     "CD",
+     "DE",
+     "EA"
+    ],
+    "n=3+2=5",
+    [
+     "n",
+     "5"
+    ]
+   ],
+   [
+    "Divide the turn equally",
+    [
+     "%72,72,72,72,72"
+    ],
+    "e=\\frac{360^{\\circ}}{5}=72^{\\circ}",
+    [
+     "e",
+     "72"
+    ]
+   ]
+  ]
+ },
+ "C25": {
+  "title": "Measure the inward corner",
+  "w": 169,
+  "h": 165,
+  "poly": 0,
+  "p": {
+   "A": [
+    151.0,
+    17.0
+   ],
+   "B": [
+    82.0,
+    17.0
+   ],
+   "C": [
+    22.0,
+    148.0
+   ],
+   "D": [
+    103.0,
+    148.0
+   ],
+   "E": [
+    103.0,
+    111.0
+   ],
+   "F": [
+    140.0,
+    77.0
+   ]
+  },
+  "steps": [
+   [
+    "Split the two base angles",
+    [
+     "ABF",
+     ">AFB"
+    ],
+    "\\angle ABF=\\frac{180^{\\circ}-78^{\\circ}}{2}=51^{\\circ}",
+    [
+     "\\angle ABF",
+     "51"
+    ]
+   ],
+   [
+    "Follow the parallel edges",
+    [
+     "AB",
+     "CD",
+     "BCD"
+    ],
+    "\\angle BCD=180^{\\circ}-69^{\\circ}-51^{\\circ}=60^{\\circ}",
+    [
+     "\\angle BCD",
+     "60"
+    ]
+   ],
+   [
+    "Join the two parts at F",
+    [
+     "BFE",
+     "AFB"
+    ],
+    "\\angle AFE=90^{\\circ}+51^{\\circ}=141^{\\circ}",
+    [
+     "\\angle AFE",
+     "141"
+    ]
+   ],
+   [
+    "Sweep the reflex angle at E",
+    [
+     "!DEF"
+    ],
+    "720^{\\circ}-(78^{\\circ}+120^{\\circ}+60^{\\circ}+88^{\\circ}+141^{\\circ})=233^{\\circ}",
+    [
+     "r",
+     "233"
+    ]
+   ]
+  ]
+ },
+ "C27": {
+  "title": "Keep three of seven triangles",
+  "w": 300,
+  "h": 274,
+  "poly": 9,
+  "p": {
+   "A": [
+    150.08,
+    34.0
+   ],
+   "B": [
+    216.27,
+    58.15
+   ],
+   "C": [
+    251.45,
+    119.2
+   ],
+   "D": [
+    239.16,
+    188.57
+   ],
+   "E": [
+    185.15,
+    233.82
+   ],
+   "F": [
+    114.69,
+    233.76
+   ],
+   "G": [
+    60.76,
+    188.43
+   ],
+   "H": [
+    48.58,
+    119.03
+   ],
+   "I": [
+    83.86,
+    58.04
+   ],
+   "O": [
+    150,
+    137
+   ]
+  },
+  "steps": [
+   [
+    "Divide the nonagon from A",
+    [
+     "-AC",
+     "-AD",
+     "-AE",
+     "-AF",
+     "-AG",
+     "-AH"
+    ],
+    "S_9=7\\times180^{\\circ}=1260^{\\circ}",
+    [
+     "S_9",
+     "1260"
+    ]
+   ],
+   [
+    "Keep three triangles",
+    [
+     "#ABC",
+     "#ACD",
+     "#ADE"
+    ],
+    "S=\\frac{3}{7}\\times1260^{\\circ}=540^{\\circ}",
+    [
+     "S",
+     "540"
+    ]
+   ],
+   [
+    "Count the new boundary",
+    [
+     "AB",
+     "BC",
+     "CD",
+     "DE",
+     "EA"
+    ],
+    "n=3+2=5",
+    [
+     "n",
+     "5"
+    ]
+   ],
+   [
+    "Share the sum equally",
+    [
+     "%5"
+    ],
+    "i=\\frac{540^{\\circ}}{5}=108^{\\circ}",
+    [
+     "i",
+     "108"
+    ]
+   ]
+  ]
+ },
+ "C31": {
+  "title": "Follow the shared side",
+  "w": 138,
+  "h": 180,
+  "poly": 0,
+  "p": {
+   "A": [
+    33.0,
+    17.0
+   ],
+   "B": [
+    13.0,
+    59.0
+   ],
+   "C": [
+    33.0,
+    101.0
+   ],
+   "D": [
+    89.0,
+    101.0
+   ],
+   "E": [
+    110.0,
+    59.0
+   ],
+   "F": [
+    89.0,
+    17.0
+   ],
+   "G": [
+    33.0,
+    156.0
+   ],
+   "H": [
+    89.0,
+    156.0
+   ]
+  },
+  "steps": [
+   [
+    "Combine the known corners",
+    [
+     "CDE",
+     "CDH"
+    ],
+    "120^{\\circ}+90^{\\circ}=210^{\\circ}",
+    null
+   ],
+   [
+    "Take the remaining turn",
+    [
+     "HDE"
+    ],
+    "\\angle HDE=360^{\\circ}-210^{\\circ}=150^{\\circ}",
+    [
+     "\\angle HDE",
+     "150"
+    ]
+   ],
+   [
+    "Match both sides to CD",
+    [
+     "CD",
+     "DH",
+     "DE"
+    ],
+    "DH=CD=DE",
+    null
+   ],
+   [
+    "Split the last two corners",
+    [
+     "DEH",
+     ">DHE"
+    ],
+    "\\angle DHE=\\frac{180^{\\circ}-150^{\\circ}}{2}=15^{\\circ}",
+    [
+     "\\angle DHE",
+     "15"
+    ]
+   ]
+  ]
+ },
+ "C33": {
+  "title": "Fit four turns on a line",
+  "w": 300,
+  "h": 274,
+  "poly": 0,
+  "p": {
+   "O": [
+    150,
+    137
+   ]
+  },
+  "steps": [
+   [
+    "Reserve the extra twenty degrees",
+    [
+     "%20"
+    ],
+    "i=3e+20^{\\circ}",
+    null
+   ],
+   [
+    "Fill the rest of the straight line",
+    [
+     "%40,40,40,40"
+    ],
+    "4e=180^{\\circ}-20^{\\circ}=160^{\\circ}",
+    [
+     "T",
+     "160"
+    ]
+   ],
+   [
+    "Take one equal turn",
+    [
+     "%40"
+    ],
+    "e=160^{\\circ}\\div4=40^{\\circ}",
+    [
+     "e",
+     "40"
+    ]
+   ],
+   [
+    "Close the full circle",
+    [
+     "%40,40,40,40,40,40,40,40,40"
+    ],
+    "n=360^{\\circ}\\div40^{\\circ}=9",
+    [
+     "n",
+     "9"
+    ]
+   ]
+  ]
+ }
+}
