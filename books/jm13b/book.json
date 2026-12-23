@@ -49,56 +49,333 @@
     {
       "q": "q11",
       "scene": "jm13_guides:B11",
-      "src": "media/guide-q11.mp4",
-      "poster": "media/guide-q11.jpg",
+      "src": "media/guide-q11-derive.mp4",
+      "poster": "media/guide-q11-derive.jpg",
       "stops": [
-        1.792,
-        5.042,
-        8.292
+        2.375,
+        7.25,
+        12.125,
+        17.0
+      ],
+      "working": [
+        {
+          "label": "Look at the bases",
+          "tex": "\\dfrac{5}{\\textcolor{#007060}{p}} + \\dfrac{3}{\\textcolor{#007060}{q}}",
+          "why": "We need the product of p and q below each fraction.",
+          "at": 1.042
+        },
+        {
+          "label": "Scale the first",
+          "tex": "\\dfrac{5\\cdot \\textcolor{#007060}{q}}{p\\cdot \\textcolor{#007060}{q}} + \\dfrac{3}{q}",
+          "why": "Multiplying by q over q keeps the first value unchanged.",
+          "at": 5.917
+        },
+        {
+          "label": "Scale the second",
+          "tex": "\\dfrac{5q}{pq} + \\dfrac{3\\cdot \\textcolor{#007060}{p}}{q\\cdot \\textcolor{#007060}{p}}",
+          "why": "The second fraction needs a copy of p above and below.",
+          "at": 10.792
+        },
+        {
+          "label": "Match the order",
+          "tex": "\\dfrac{5q}{\\textcolor{#007060}{pq}} + \\dfrac{3p}{\\textcolor{#007060}{pq}}",
+          "why": "Reorder the product in the second denominator.",
+          "at": 15.667
+        },
+        {
+          "label": "Add the tops",
+          "tex": "\\dfrac{\\textcolor{#007060}{5q+3p}}{pq}",
+          "why": "The parts are the same size. Keep the shared denominator once.",
+          "at": 20.542
+        }
       ]
     },
     {
       "q": "q31",
       "scene": "jm13_guides:B31",
-      "src": "media/guide-q31.mp4",
-      "poster": "media/guide-q31.jpg",
+      "src": "media/guide-q31-derive.mp4",
+      "poster": "media/guide-q31-derive.jpg",
       "stops": [
-        1.792,
-        5.042,
-        8.292
+        2.375,
+        7.25,
+        12.125,
+        17.042,
+        21.917,
+        26.792,
+        31.667
+      ],
+      "working": [
+        {
+          "label": "Compare the bases",
+          "tex": "\\dfrac{5}{\\textcolor{#007060}{x-2}} - \\dfrac{4}{\\textcolor{#007060}{x}}",
+          "why": "Use both different factors to build a common denominator.",
+          "at": 1.042
+        },
+        {
+          "label": "Scale the first",
+          "tex": "\\dfrac{5\\textcolor{#007060}{x}}{\\textcolor{#007060}{x}(x-2)} - \\dfrac{4}{x}",
+          "why": "Multiply the top and bottom on the left by x.",
+          "at": 5.917
+        },
+        {
+          "label": "Scale the second",
+          "tex": "\\dfrac{5x}{x(x-2)} - \\dfrac{4\\textcolor{#007060}{(x-2)}}{x\\textcolor{#007060}{(x-2)}}",
+          "why": "The second fraction needs the entire bracket above and below.",
+          "at": 10.792
+        },
+        {
+          "label": "Use one fraction",
+          "tex": "\\dfrac{5x\\textcolor{#007060}{-4(x-2)}}{x(x-2)}",
+          "why": "Subtract the whole second numerator.",
+          "at": 15.708
+        },
+        {
+          "label": "Distribute",
+          "tex": "\\dfrac{5x\\textcolor{#007060}{ -4\\cdot x-4\\cdot (-2)}}{x(x-2)}",
+          "why": "Multiply each term inside the bracket by negative four.",
+          "at": 20.583
+        },
+        {
+          "label": "Check the sign",
+          "tex": "\\dfrac{5x-4x\\textcolor{#007060}{+8}}{x(x-2)}",
+          "why": "A negative times a negative makes a positive.",
+          "at": 25.458
+        },
+        {
+          "label": "Collect like terms",
+          "tex": "\\dfrac{\\textcolor{#007060}{(5-4)x}+8}{x(x-2)}",
+          "why": "Subtract the two coefficients of x.",
+          "at": 30.333
+        },
+        {
+          "label": "Simplify",
+          "tex": "\\dfrac{x+8}{x(x-2)}",
+          "why": "One copy of x remains beside the constant.",
+          "at": 35.208
+        }
       ]
     },
     {
       "q": "q36",
       "scene": "jm13_guides:B36",
-      "src": "media/guide-q36.mp4",
-      "poster": "media/guide-q36.jpg",
+      "src": "media/guide-q36-derive.mp4",
+      "poster": "media/guide-q36-derive.jpg",
       "stops": [
-        1.792,
-        5.042,
-        8.292
+        2.375,
+        7.333,
+        12.25,
+        17.125,
+        22.0,
+        26.875,
+        31.75,
+        36.625,
+        41.5
+      ],
+      "working": [
+        {
+          "label": "Compare the factors",
+          "tex": "\\dfrac{1}{\\textcolor{#007060}{5(x+3)}} - \\dfrac{1}{\\textcolor{#007060}{2(x-4)}}",
+          "why": "The denominators share no factor. Use their product.",
+          "at": 1.042
+        },
+        {
+          "label": "Scale the first",
+          "tex": "\\dfrac{\\textcolor{#007060}{2(x-4)}}{5(x+3)\\cdot \\textcolor{#007060}{2(x-4)}} - \\dfrac{1}{2(x-4)}",
+          "why": "Copy the entire second denominator above and below on the left.",
+          "at": 5.917
+        },
+        {
+          "label": "Scale the second",
+          "tex": "\\dfrac{2(x-4)}{10(x+3)(x-4)} - \\dfrac{\\textcolor{#007060}{5(x+3)}}{\\textcolor{#007060}{5(x+3)}\\cdot 2(x-4)}",
+          "why": "Copy the first denominator above and below on the right.",
+          "at": 10.917
+        },
+        {
+          "label": "Match the bases",
+          "tex": "\\dfrac{2(x-4)}{\\textcolor{#007060}{10(x+3)(x-4)}} - \\dfrac{5(x+3)}{\\textcolor{#007060}{10(x+3)(x-4)}}",
+          "why": "Five times two is ten. Both products are now identical.",
+          "at": 15.792
+        },
+        {
+          "label": "Use one fraction",
+          "tex": "\\dfrac{2(x-4)\\textcolor{#007060}{-5(x+3)}}{10(x+3)(x-4)}",
+          "why": "Keep the minus sign in front of the entire second product.",
+          "at": 20.667
+        },
+        {
+          "label": "Expand the first",
+          "tex": "\\dfrac{\\textcolor{#007060}{2x-8}-5(x+3)}{10(x+3)(x-4)}",
+          "why": "Multiply both terms by two.",
+          "at": 25.542
+        },
+        {
+          "label": "Expand the second",
+          "tex": "\\dfrac{2x-8\\textcolor{#007060}{-5x-15}}{10(x+3)(x-4)}",
+          "why": "Negative five multiplies both x and positive three.",
+          "at": 30.417
+        },
+        {
+          "label": "Group like terms",
+          "tex": "\\dfrac{\\textcolor{#007060}{2x-5x}-8-15}{10(x+3)(x-4)}",
+          "why": "Move each term with its sign.",
+          "at": 35.292
+        },
+        {
+          "label": "Collect the letters",
+          "tex": "\\dfrac{-3x\\textcolor{#007060}{-8-15}}{10(x+3)(x-4)}",
+          "why": "Two copies minus five copies gives negative three copies.",
+          "at": 40.167
+        },
+        {
+          "label": "Collect constants",
+          "tex": "\\dfrac{-3x-23}{10(x+3)(x-4)}",
+          "why": "Both constants are negative. Add their magnitudes.",
+          "at": 45.042
+        }
       ]
     },
     {
       "q": "q41",
       "scene": "jm13_guides:B41",
-      "src": "media/guide-q41.mp4",
-      "poster": "media/guide-q41.jpg",
+      "src": "media/guide-q41-derive.mp4",
+      "poster": "media/guide-q41-derive.jpg",
       "stops": [
-        1.792,
-        8.042,
-        11.292
+        2.458,
+        7.75,
+        14.417,
+        20.917,
+        25.792,
+        30.667,
+        35.542
+      ],
+      "working": [
+        {
+          "label": "Find the product",
+          "tex": "\\dfrac{x^2-1}{(x+3)(x+4)} \\times \\dfrac{3x+9}{x+1} - \\dfrac{5}{x+4}",
+          "why": "Leave the final fraction alone until the product is simplified.",
+          "at": 1.042
+        },
+        {
+          "label": "Factor both tops",
+          "tex": "\\dfrac{\\textcolor{#007060}{(x+1)(x-1)}}{(x+3)(x+4)} \\times \\dfrac{\\textcolor{#007060}{3(x+3)}}{x+1} - \\dfrac{5}{x+4}",
+          "why": "Use the difference of squares on the left and factor out three on the right.",
+          "at": 6.042
+        },
+        {
+          "label": "Cancel one bracket",
+          "tex": "\\dfrac{\\cancel{(x+1)}(x-1)}{(x+3)(x+4)} \\times \\dfrac{3(x+3)}{\\cancel{(x+1)}} - \\dfrac{5}{x+4}",
+          "why": "The sum of x and one is a factor above and below the product.",
+          "at": 13.083
+        },
+        {
+          "label": "Cancel the other",
+          "tex": "\\dfrac{x-1}{\\cancel{(x+3)}(x+4)} \\times \\dfrac{3\\cancel{(x+3)}}{1} - \\dfrac{5}{x+4}",
+          "why": "The two sums of x and three also divide to one.",
+          "at": 19.583
+        },
+        {
+          "label": "Multiply across",
+          "tex": "\\dfrac{3(x-1)}{\\textcolor{#007060}{x+4}} - \\dfrac{5}{\\textcolor{#007060}{x+4}}",
+          "why": "Both fractions now have the same denominator.",
+          "at": 24.458
+        },
+        {
+          "label": "Subtract the tops",
+          "tex": "\\dfrac{3(x-1)\\textcolor{#007060}{-5}}{x+4}",
+          "why": "Subtract five once. The denominator stays unchanged.",
+          "at": 29.333
+        },
+        {
+          "label": "Distribute three",
+          "tex": "\\dfrac{\\textcolor{#007060}{3x-3}-5}{x+4}",
+          "why": "Multiply x and negative one by three.",
+          "at": 34.208
+        },
+        {
+          "label": "Collect constants",
+          "tex": "\\dfrac{3x-8}{x+4}",
+          "why": "Negative three minus five is negative eight.",
+          "at": 39.083
+        }
       ]
     },
     {
       "q": "q45",
       "scene": "jm13_guides:B45",
-      "src": "media/guide-q45.mp4",
-      "poster": "media/guide-q45.jpg",
+      "src": "media/guide-q45-derive.mp4",
+      "poster": "media/guide-q45-derive.jpg",
       "stops": [
-        1.792,
-        8.042,
-        11.292
+        2.375,
+        7.25,
+        12.125,
+        18.583,
+        25.042,
+        29.917,
+        34.792,
+        39.667,
+        44.542
+      ],
+      "working": [
+        {
+          "label": "Inspect the product",
+          "tex": "\\dfrac{1-x}{x+1} \\times \\dfrac{3x+3}{x^2-x} - \\dfrac{1}{3x^2}",
+          "why": "Work on the product before subtracting the last fraction.",
+          "at": 1.042
+        },
+        {
+          "label": "Factor the second",
+          "tex": "\\dfrac{1-x}{x+1} \\times \\dfrac{\\textcolor{#007060}{3(x+1)}}{\\textcolor{#007060}{x(x-1)}} - \\dfrac{1}{3x^2}",
+          "why": "Take out three above and x below.",
+          "at": 5.917
+        },
+        {
+          "label": "Reverse the order",
+          "tex": "\\textcolor{#007060}{-} \\dfrac{(x-1)}{x+1} \\times \\dfrac{3(x+1)}{x(x-1)} - \\dfrac{1}{3x^2}",
+          "why": "One minus x equals the negative of x minus one.",
+          "at": 10.792
+        },
+        {
+          "label": "Cancel the sums",
+          "tex": "- \\dfrac{(x-1)}{\\cancel{(x+1)}} \\times \\dfrac{3\\cancel{(x+1)}}{x(x-1)} - \\dfrac{1}{3x^2}",
+          "why": "The minus sign stays outside the product.",
+          "at": 17.25
+        },
+        {
+          "label": "Cancel differences",
+          "tex": "- \\dfrac{\\cancel{(x-1)}}{1} \\times \\dfrac{3}{x\\cancel{(x-1)}} - \\dfrac{1}{3x^2}",
+          "why": "Only the matching brackets cancel.",
+          "at": 23.708
+        },
+        {
+          "label": "Keep the negative",
+          "tex": "- \\dfrac{3}{x} - \\dfrac{1}{3x^2}",
+          "why": "Both fractions now have a minus sign.",
+          "at": 28.583
+        },
+        {
+          "label": "Scale the first",
+          "tex": "- \\dfrac{3\\cdot \\textcolor{#007060}{3x}}{x\\cdot \\textcolor{#007060}{3x}} - \\dfrac{1}{3x^2}",
+          "why": "Multiply the first fraction by three x over three x.",
+          "at": 33.458
+        },
+        {
+          "label": "Multiply",
+          "tex": "- \\dfrac{9x}{\\textcolor{#007060}{3x^2}} - \\dfrac{1}{\\textcolor{#007060}{3x^2}}",
+          "why": "Both fractions now have the same denominator.",
+          "at": 38.333
+        },
+        {
+          "label": "Combine the tops",
+          "tex": "\\dfrac{\\textcolor{#007060}{-9x-1}}{3x^2}",
+          "why": "Keep both negative signs in the numerator.",
+          "at": 43.208
+        },
+        {
+          "label": "Factor out the sign",
+          "tex": "- \\dfrac{9x+1}{3x^2}",
+          "why": "Taking out negative one turns both terms positive inside.",
+          "at": 48.083
+        }
       ]
     }
   ]

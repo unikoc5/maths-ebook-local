@@ -1,135 +1,254 @@
-@A2 Reduce the coefficient and the powers
-Start with the quotient :: 15x^2y|40xy^4
-Split off common factors :: 3 \cdot 5 x x y|8 \cdot 5 x y y^3 :: 0 0 0 0 0 0 1 1 1 1 1 1 :: 2,8 3,9 5,10
-Keep unpaired factors :: 3 x|8 y^3 :: 0 4 6 11
+@C15 Make a the subject
+Find the target :: D=;a+b|<f> :: The whole sum is divided by f. Undo that division first.
+Multiply by f :: D<f>=;(a+b)<f>|f :: Multiply both sides by f to keep them equal.
+Cancel the factors :: Df=;(a+b)[f]|[f] :: The two copies of f form a fraction equal to one.
+Keep the sum :: Df=<a+b> :: The fraction bar has gone. Both terms in the sum remain.
+Subtract b :: Df<-b>=a+b<-b> :: Subtract b on both sides so that a will be alone.
+Make zero :: Df-b=a[+b][-b] :: Adding b and subtracting b gives zero.
+Simplify :: Df-b=a :: The left side still contains the subtraction.
+Put a first :: a=Df-b :: Read the equality in reverse. No sign changes. :: swap
 
-@A3 Count copies of each letter
-Multiply across :: p^2|q^2;\times;q|p^3
-Expand the powers :: p p q|q q p p p :: 0 0 3 1 1 4 4 4 :: 0,5 1,6 2,3
-Empty product = one :: 1|q p :: - 4 7
-Write in order :: 1|p q :: 0 2 1
+@C31 Collect the terms in x
+Spot the three terms :: v-u^2<x>=b<x>-c<x> :: Every highlighted factor is a copy of the same unknown.
+Add on both sides :: v-u^2x<+u^2x>=bx-cx<+u^2x> :: Add the opposite of the negative term on the left.
+Make zero :: v[-u^2x][+u^2x]=bx-cx+u^2x :: Only the opposite terms on the left add to zero.
+Collect the terms :: v=b<x>-c<x>+u^2<x> :: The three coefficients on the right are b, negative c and u squared.
+Factor out x :: v=<x>(b-c+u^2) :: Each coefficient multiplies the same factor x.
+Divide both sides :: v|<b-c+u^2>;=;x(b-c+u^2)|<(b-c+u^2)> :: Divide by the entire bracket, provided it is nonzero.
+Cancel the bracket :: v|b-c+u^2;=;x[(b-c+u^2)]|[(b-c+u^2)] :: A complete bracket cancels with an identical factor.
+Isolate x :: v|b-c+u^2;=x :: The quotient on the left is unchanged.
+Put x first :: x=;v|b-c+u^2 :: The denominator contains all three coefficients. :: swap
 
-@A13 Flip only the divisor
-Locate the division sign :: 2x^3|7y^2;\times;6x^2y|4xy;\div;10x|y^3
-Invert the last fraction :: 2x^3|7y^2;\times;6x^2y|4xy;\times;y^3|10x :: 0 1 2 3 4 5 7 6
-Group the powers :: 12 x^3 x^2 y^3 y|280 x^2 y^3 :: 0 0 3 6 3 1 7 4 :: 2,6 3,7
-Divide both by four :: 3 x^3 y|70 :: 0 1 4 5
+@C44 Make n the subject
+Find both copies :: r=;2(b+<n>)|<n>-a :: The unknown appears above and below the fraction bar.
+Multiply both sides :: r<(n-a)>=;2(b+n)<(n-a)>|(n-a) :: Multiply both sides by the whole denominator.
+Cancel the bracket :: r(n-a)=;2(b+n)[(n-a)]|[(n-a)] :: The pair on the right divides to one.
+Keep both products :: r(n-a)=2(b+n) :: Each multiplier applies to both terms in its bracket.
+Expand the left :: <rn-ra>=2(b+n) :: Multiply n and negative a by r. Keep the minus sign.
+Expand the right :: rn-ra=<2b+2n> :: The factor two multiplies b and n separately.
+Subtract twice n :: rn-ra<-2n>=2b+2n<-2n> :: Subtract twice n from both sides.
+Remove opposites :: rn-ra-2n=2b[+2n][-2n] :: The terms on the right cancel by addition.
+Add ra :: rn-ra-2n<+ra>=2b<+ra> :: Add ra to each side to leave only terms in n on the left.
+Remove opposites :: rn[-ra]-2n[+ra]=2b+ra :: The two highlighted terms add to zero even though they are apart.
+Group the n terms :: r<n>-2<n>=2b+ra :: Both terms on the left contain n.
+Factor out n :: <n>(r-2)=2b+ra :: What remains in the bracket is r minus two.
+Divide both sides :: n[(r-2)]|[(r-2)];=;2b+ra|<r-2> :: Divide by the same nonzero factor on both sides.
+Read the result :: n=;2b+ra|r-2 :: All of the sum on the right is divided by the bracket.
 
-@A17 A whole bracket is one factor
-Look for a shared factor :: 3x^2 +9x|x+3
-Take out three x :: 3x (x+3)|(x+3) :: 0 1 2 :: 1,2
-Bring down what remains :: 3x :: 0
+@C48 Clear two denominators
+Look for t :: p|<t>;+;q|<r>;=1 :: The product of the two denominators clears both fractions.
+Multiply every term :: p<tr>|t;+;q<tr>|r;=1\cdot <tr> :: Multiply both sides by tr. Apply it to each term on the left.
+Cancel t :: p[t]r|[t];+;qtr|r;=tr :: The first numerator keeps p and r.
+Cancel r :: pr+;qt[r]|[r];=tr :: The second numerator keeps q and t.
+Collect the products :: pr+qt=tr :: The unknown t is now in two products.
+Subtract qt :: pr+qt<-qt>=tr<-qt> :: Subtract the same product on both sides.
+Make zero :: pr[+qt][-qt]=tr-qt :: The opposite terms disappear from the left.
+Find the common t :: pr=<t>r-q<t> :: Both terms on the right contain t.
+Factor out t :: pr=<t>(r-q) :: The minus sign belongs between the two coefficients.
+Divide both sides :: pr|<r-q>;=;t[(r-q)]|[(r-q)] :: Divide by the bracket when r and q are different.
+Isolate t :: pr|r-q;=t :: The right side now has a single factor.
+Put t first :: t=;pr|r-q :: Keep the order of subtraction in the denominator. :: swap
 
-@A20 Two common factors
-Inspect both polynomials :: 7x^2 +14x|2x^2 +4x
-Factor each row :: 7 x (x+2)|2 x (x+2) :: 0 0 1 2 2 3 :: 1,4 2,5
-Keep the coefficients :: 7|2 :: 0 3
-Convert to a mixed number :: 3;1|2 :: 0 0 1
+@C51 Reverse the order in a denominator
+Compare the signs :: y=;3|<x-y>;-;4|2(<y-x>) :: The two differences have opposite signs.
+Factor out minus one :: y=;3|x-y;-;4|<-2>(x-y) :: Reversing a subtraction introduces a minus sign.
+Use both negatives :: y=;3|x-y;<+>;4|2(x-y) :: Subtracting a negative fraction is addition.
+Match denominators :: y=;3\cdot <2>|<2>(x-y);+;4|2(x-y) :: Multiply the first fraction by two over two.
+Add the numerators :: y=;<6+4>|2(x-y) :: Keep the shared denominator once.
+Add the constants :: y=;<10>|2(x-y) :: Six plus four is ten.
+Reduce the fraction :: y=;[2]\cdot 5|[2](x-y) :: Split ten into two times five. Cancel the common factor two.
+Simplify :: y=;5|x-y :: The remaining denominator is still a difference.
+Multiply both sides :: y<(x-y)>=;5[(x-y)]|[(x-y)] :: Multiply by the nonzero denominator and cancel it on the right.
+Keep the product :: y(x-y)=5 :: The left side is a product of two factors.
+Expand :: <xy-y^2>=5 :: Multiply both terms in the bracket by y.
+Add the square :: xy-y^2<+y^2>=5<+y^2> :: Add the square of y to each side.
+Remove opposites :: xy[-y^2][+y^2]=5+y^2 :: The square terms on the left add to zero.
+Keep xy :: xy=5+y^2 :: The factor still multiplying x is y.
+Divide by y :: x[y]|[y];=;5+y^2|<y> :: Divide the entire right side by y. Here y cannot be zero.
+Read the result :: x=;5+y^2|y :: The numerator is the complete sum.
+
+@D6 Substitute and solve for b
+Locate the values :: P=;3(a-b)|2c :: Replace P, a and c by their given values. Leave b unknown.
+Insert the numbers :: <4>=;3(<8>-b)|2\cdot <3> :: The three below the bar comes from c.
+Cancel the threes :: 4=;[3](8-b)|2\cdot [3] :: The three outside the bracket is a factor of the whole numerator.
+Keep the difference :: 4=;8-b|2 :: The two still divides the entire difference.
+Double both sides :: 4\cdot <2>=;(8-b)\cdot [2]|[2] :: Multiply by two on each side to undo division by two.
+Multiply :: <8>=8-b :: Four times two makes eight.
+Subtract eight :: 8<-8>=8<-8>-b :: Subtract eight on each side.
+Make two zeros :: [8][-8]=[8][-8]-b :: Both pairs make zero. Keep the negative sign on b. :: pairs
+Keep the sign :: 0=-b :: The opposite of b equals zero.
+Negate both sides :: -0=-(-b) :: Taking the opposite twice gives b.
+Read the result :: b=0 :: Zero is its own opposite. The original formula gives four.
+
+@D17 Use the printed rule with care
+Printed rule only :: M=3.28F :: This exercise reverses the real conversion. First use its printed rule.
+Divide both sides :: M|<3.28>;=;[3.28]F|[3.28] :: For part (a), divide both sides by the coefficient of F.
+Isolate F :: M|3.28;=F :: The matching factors on the right have divided to one.
+Put F first :: F=;M|3.28 :: This is the rearranged formula as printed. :: swap
+Length as printed :: M_1=3.28\times <10> :: For part (b), insert the room length in the printed rule. :: new
+Find the length :: M_1=32.80\,\mathrm{m} :: Keep both decimal places in the answer.
+Width as printed :: M_2=3.28\times <8> :: Use the same printed rule with the width. :: new
+Find the width :: M_2=26.24\,\mathrm{m} :: The two lengths are ready to multiply.
+Area as printed :: A=32.80\times 26.24 :: Area equals length times width. :: new
+Multiply first :: A=860.672\,\mathrm{m}^2 :: Keep all the digits until the last step.
+Round the area :: A\approx 860.67\,\mathrm{m}^2 :: This is the worksheet answer only. It is not the real area.
+Actual conversion :: 1\,\mathrm{ft}=0.3048\,\mathrm{m} :: For a real room, use the actual length of one foot. :: new
+Actual length :: 10\times 0.3048=3.048\,\mathrm{m} :: The actual length rounds to 3.05 metres. :: new
+Actual width :: 8\times 0.3048=2.4384\,\mathrm{m} :: The actual width rounds to 2.44 metres. :: new
+Actual area :: 3.048\times 2.4384\approx 7.43\,\mathrm{m}^2 :: Use the unrounded lengths to calculate the real area. :: new
+
+@D22 Conserve the volume
+One pyramid :: V=;abh|3 :: The volume is one third of the base area times the height.
+Insert dimensions :: V=;<3>\cdot <4>\cdot <6>|3 :: The base measures three by four. The height is six.
+Cancel three :: V=;[3]\cdot 4\cdot 6|[3] :: The first factor and the denominator divide to one.
+Keep the product :: V=4\times 6 :: The remaining factors are four and six.
+One volume :: V=24\,\mathrm{cm}^3 :: Each small pyramid contains twenty-four cubic centimetres.
+Combine all forty :: V_{\mathrm{total}}=40\times <24> :: Melting changes the shape but preserves the total volume. :: new
+Total volume :: V_{\mathrm{total}}=960\,\mathrm{cm}^3 :: The large pyramid must hold the same volume.
+New pyramid :: 960=;12\cdot 12\cdot h|3 :: The square base has two equal sides. Its height is unknown. :: new
+Find the base area :: 960=;144h|3 :: Twelve squared is one hundred and forty-four.
+Divide by three :: 960=;<48>h :: Divide the base area by three. Keep the factor h.
+Divide both sides :: 960|<48>;=;[48]h|[48] :: Divide both sides by forty-eight to isolate h.
+Isolate h :: 960|48;=h :: The common factors on the right divide to one.
+Find the height :: h=;960|48 :: Put the unknown on the left. :: swap
+State the height :: h=20\,\mathrm{cm} :: The answer is a length, so the unit is centimetres.
+
+@A2 Reduce an algebraic fraction
+Look for factors :: 15x^2y|40xy^4 :: Compare the coefficients first, then the powers of each letter.
+Split both numbers :: <3\cdot 5>x^2y|<8\cdot 5>xy^4 :: Fifteen and forty share a factor of five.
+Cancel five :: 3\cdot [5]x^2y|8\cdot [5]xy^4 :: Dividing both rows by five leaves three and eight.
+Show the powers :: 3<x\cdot x>y|8x<y\cdot y^3> :: Split off one copy of each repeated letter.
+Cancel one x :: 3[x]\cdot xy|8[x]y\cdot y^3 :: One x remains above the bar.
+Cancel one y :: 3x[y]|8[y]\cdot y^3 :: Only one of the four copies of y has been removed.
+Read the result :: 3x|8y^3 :: The three remaining copies of y stay below the bar.
+
+@A3 Count matching factors
+Multiply fractions :: p^2|q^2;\times;q|p^3 :: Multiply the two numerators and the two denominators.
+Combine the rows :: p^2q|q^2p^3 :: A common letter must occur on both sides of the bar to cancel.
+Split the powers :: p^2q|q\cdot q\cdot p^2\cdot p :: The cube of p contains a square and one extra p.
+Cancel the squares :: [p^2]q|q\cdot q\cdot [p^2]\cdot p :: The matching squares divide to one.
+Keep one p below :: q|q\cdot q\cdot p :: The numerator now contains just one q.
+Cancel one q :: [q]|[q]\cdot q\cdot p :: Dividing q by itself gives one, not zero.
+Keep the one :: 1|qp :: An empty product in the numerator is one.
+Order the factors :: 1|pq :: Multiplication allows the two letters to change places.
+
+@A13 Divide by a fraction
+Find the divisor :: 2x^3|7y^2;\times;6x^2y|4xy;<\div>;<10x>|<y^3> :: Only the fraction after the division sign will turn over.
+Take the reciprocal :: 2x^3|7y^2;\times;6x^2y|4xy;<\times>;<y^3>|<10x> :: Exchange the top and bottom of the divisor and multiply. :: flip
+Make one fraction :: 2x^3\cdot 6x^2y\cdot y^3|7y^2\cdot 4xy\cdot 10x :: Multiply across. Keep every factor until it is accounted for.
+Group the numbers :: <12>x^3x^2y\,y^3|<280>y^2y\,xx :: Multiply two by six above and seven by four by ten below.
+Group the letters :: 12x^3x^2y\,y^3|280<x^2y^3> :: The two copies of x make a square. The three copies of y make a cube.
+Cancel the squares :: 12x^3[x^2]y\,y^3|280[x^2]y^3 :: The cube of x stays in the numerator.
+Cancel the cubes :: 12x^3y[y^3]|280[y^3] :: One y stays in the numerator.
+Factor out four :: 3\cdot [4]x^3y|70\cdot [4] :: Twelve and two hundred eighty are both divisible by four.
+Read the result :: 3x^3y|70 :: Only the numerical coefficient remains below the bar.
+
+@A17 Cancel a whole bracket
+Inspect the sum :: 3x^2+9x|x+3 :: Cancellation applies to factors. First rewrite the sum as a product.
+Split both terms :: <3x>\cdot x+<3x>\cdot 3|x+3 :: Both terms contain three times x.
+Factor the top :: <3x>(x+3)|x+3 :: Taking out the common factor leaves x plus three.
+Cancel the bracket :: 3x[(x+3)]|[(x+3)] :: Divide by the entire nonzero bracket above and below.
+Keep one below :: 3x|1 :: The denominator divided by itself is one.
+Simplify :: 3x :: Dividing by one leaves the numerator unchanged.
+
+@A20 Factor both polynomials
+Look at both sums :: 7x^2+14x|2x^2+4x :: Turn each sum into a product before cancelling.
+Factor the top :: <7x>(x+2)|2x^2+4x :: Both terms above the bar contain seven times x.
+Factor the bottom :: 7x(x+2)|<2x>(x+2) :: Both terms below the bar contain twice x.
+Cancel one x :: 7[x](x+2)|2[x](x+2) :: One copy of x divides out of each product.
+Cancel the bracket :: 7[(x+2)]|2[(x+2)] :: The complete brackets match.
+Keep the numbers :: 7|2 :: Only the original coefficients remain.
+Separate the whole :: 6+1|2;=;6|2;+;1|2 :: Split seven into six and one. Six is divisible by two.
+Mixed number :: 3;1|2 :: Three wholes and one half make seven halves.
 
 @A25 Match two pairs of brackets
-Find the common factors :: 2a-4b|3a+6b;\times;10b+5a|3a-6b
-Factor the four parts :: 2 (a-2b)|3 (a+2b);\times;5 (2b+a)|3 (a-2b) :: 0 0 1 1 2 3 3 4 4
-Reverse the addends :: 2 (a-2b) \cdot 5 (a+2b)|3 (a+2b) \cdot 3 (a-2b) :: 0 1 4 5 6 2 3 4 7 8 :: 1,9 4,6
-Multiply the coefficients :: 2 \cdot 5|3 \cdot 3;=;10|9 :: 0 2 3 5 7 8 - - -
+Inspect the product :: 2a-4b|3a+6b;\times;10b+5a|3a-6b :: Each of the four expressions has a numerical factor.
+Factor on the left :: <2>(a-2b)|<3>(a+2b);\times;10b+5a|3a-6b :: Take two out of the numerator and three out of the denominator.
+Factor on the right :: 2(a-2b)|3(a+2b);\times;<5>(2b+a)|<3>(a-2b) :: The right numerator becomes five times a sum.
+Reorder the sum :: 2(a-2b)|3(a+2b);\times;5<(a+2b)>|3(a-2b) :: Addition allows us to write the letter a first.
+Match differences :: 2[(a-2b)]|3(a+2b);\times;5(a+2b)|3[(a-2b)] :: Across this product, the top left and bottom right factors match.
+Match sums :: 2|3[(a+2b)];\times;5[(a+2b)]|3 :: The other two brackets also divide to one.
+Keep the numbers :: 2|3;\times;5|3 :: Both factors of three stay below the bar.
+Multiply across :: 2\cdot 5|3\cdot 3 :: Multiply the top row and the bottom row separately.
+Simplify :: 10|9 :: The product is ten ninths.
 
-@A26 Turn division into multiplication
-Identify the divisor :: 2x-x^2|3y;\div;2-x|5y^2-2y
-Flip the right fraction :: 2x-x^2|3y;\times;5y^2-2y|2-x :: 0 1 2 4 3
-Expose the equal factors :: x (2-x) y (5y-2)|3 y (2-x) :: 0 0 3 3 1 1 4 :: 1,6 2,5
-Read the survivors :: x (5y-2)|3 :: 0 3 4
+@A26 Invert, factor and cancel
+Find the divisor :: 2x-x^2|3y;<\div>;<2-x>|<5y^2-2y> :: Leave the first fraction unchanged.
+Turn it over :: 2x-x^2|3y;<\times>;<5y^2-2y>|<2-x> :: Multiplying by the reciprocal undoes division. :: flip
+Factor out x :: <x>(2-x)|3y;\times;5y^2-2y|2-x :: Each term in the first numerator contains x.
+Factor out y :: x(2-x)|3y;\times;<y>(5y-2)|2-x :: Each term in the second numerator contains y.
+Cancel the bracket :: x[(2-x)]|3y;\times;y(5y-2)|[(2-x)] :: Both differences have exactly the same order.
+Cancel one y :: x|3[y];\times;[y](5y-2)|1 :: The factor outside the second bracket matches the y below.
+Multiply across :: x(5y-2)|3 :: Keep the remaining bracket together.
 
-@A28 Opposite brackets
-Compare the order :: m^2-n^2|n-m
-Difference of squares :: (m+n) (m-n)|n-m :: 0 0 1
-Pull out a minus sign :: (m+n) (m-n)|-1 \cdot (m-n) :: 0 1 2 - 2 :: 1,4
-Keep the minus sign :: -;(m+n);=;-m-n :: 2 0 - -
+@A28 Opposite differences
+Compare the order :: m^2-n^2|<n-m> :: The denominator begins with n. Watch the order of subtraction.
+Factor the squares :: (m+n)<(m-n)>|n-m :: The difference of two squares gives a sum times a difference.
+Reverse the order :: (m+n)(m-n)|<-1>\cdot (m-n) :: Reversing a difference changes its sign.
+Cancel the bracket :: (m+n)[(m-n)]|-1\cdot [(m-n)] :: The two brackets now match. The negative factor stays.
+Keep the negative :: m+n|-1 :: The denominator is negative one.
+Move the sign :: -(m+n) :: Dividing by negative one negates the whole sum.
+Distribute the sign :: -m-n :: Both terms change sign.
 
-@A32 Three cancellations in one product
-Identify the last divisor :: x^2-1|3x+3;\times;x^2-16|x+4;\div;x^2-y^2|xy-y^2
-Take its reciprocal :: x^2-1|3x+3;\times;x^2-16|x+4;\times;xy-y^2|x^2-y^2 :: 0 1 2 3 4 5 7 6
-Factor and pair :: (x+1) (x-1) (x+4) (x-4) y (x-y)|3 (x+1) (x+4) (x+y) (x-y) :: 0 0 3 3 6 6 1 1 4 7 7 :: 0,7 2,8 5,10
-Gather the survivors :: y (x-1) (x-4)|3 (x+y) :: 4 1 3 6 9
+@A32 Simplify one fraction at a time
+Find the divisor :: x^2-1|3x+3;\times;x^2-16|x+4;<\div>;<x^2-y^2>|<xy-y^2> :: Start from the rightmost fraction.
+Take its reciprocal :: x^2-1|3x+3;\times;x^2-16|x+4;<\times>;<xy-y^2>|<x^2-y^2> :: Turn over the last fraction only. :: flip
+Factor the first :: <(x+1)(x-1)>|<3(x+1)>;\times;x^2-16|x+4;\times;xy-y^2|x^2-y^2 :: Use the difference of squares above and take three out below.
+Cancel the first pair :: [(x+1)](x-1)|3[(x+1)];\times;x^2-16|x+4;\times;xy-y^2|x^2-y^2 :: The first fraction keeps x minus one over three.
+Factor the second :: x-1|3;\times;<(x+4)(x-4)>|x+4;\times;xy-y^2|x^2-y^2 :: Sixteen is four squared, so split the second difference of squares.
+Cancel the next pair :: x-1|3;\times;[(x+4)](x-4)|[(x+4)];\times;xy-y^2|x^2-y^2 :: The second denominator becomes one.
+Factor the last :: x-1|3;\times;(x-4);\times;<y(x-y)>|<(x+y)(x-y)> :: Take out y above. Use the difference of squares below.
+Cancel the last pair :: x-1|3;\times;(x-4);\times;y[(x-y)]|(x+y)[(x-y)] :: Keep y above and the sum below.
+Keep the factors :: x-1|3;\times;(x-4);\times;y|x+y :: All three cancellations are complete.
+Multiply across :: y(x-1)(x-4)|3(x+y) :: Collect the three remaining numerator factors over the two denominator factors.
 
 @B11 Build a common denominator
-Compare the denominators :: 5|p;+;3|q
-Copy the missing factors :: 5 \cdot q|p \cdot q;+;3 \cdot p|q \cdot p :: 0 - 4 1 - 4 2 3 - 1 4 - 1
-Write equal denominators :: 5q|pq;+;3p|pq :: 0 3 6 7 10
-Combine the numerators :: 5q + 3p|pq :: 0 2 3 1
+Look at the bases :: 5|<p>;+;3|<q> :: We need the product of p and q below each fraction.
+Scale the first :: 5\cdot <q>|p\cdot <q>;+;3|q :: Multiplying by q over q keeps the first value unchanged.
+Scale the second :: 5q|pq;+;3\cdot <p>|q\cdot <p> :: The second fraction needs a copy of p above and below.
+Match the order :: 5q|<pq>;+;3p|<pq> :: Reorder the product in the second denominator.
+Add the tops :: <5q+3p>|pq :: The parts are the same size. Keep the shared denominator once.
 
-@B31 Subtract the entire numerator
-Find the missing factors :: 5|x-2;-;4|x
-Scale both fractions :: 5 x|x (x-2);-;4 (x-2)|x (x-2) :: 0 4 4 1 2 3 1 4 1
-Distribute the minus :: 5x -4x +8|x (x-2) :: 0 5 6 2 3
-Collect like terms :: x +8|x (x-2) :: 0 2 3 4
+@B31 Subtract the whole numerator
+Compare the bases :: 5|<x-2>;-;4|<x> :: Use both different factors to build a common denominator.
+Scale the first :: 5<x>|<x>(x-2);-;4|x :: Multiply the top and bottom on the left by x.
+Scale the second :: 5x|x(x-2);-;4<(x-2)>|x<(x-2)> :: The second fraction needs the entire bracket above and below.
+Use one fraction :: 5x<-4(x-2)>|x(x-2) :: Subtract the whole second numerator.
+Distribute :: 5x< -4\cdot x-4\cdot (-2)>|x(x-2) :: Multiply each term inside the bracket by negative four.
+Check the sign :: 5x-4x<+8>|x(x-2) :: A negative times a negative makes a positive.
+Collect like terms :: <(5-4)x>+8|x(x-2) :: Subtract the two coefficients of x.
+Simplify :: x+8|x(x-2) :: One copy of x remains beside the constant.
 
-@B36 Use the other denominator
-Inspect the two fractions :: 1|5(x+3);-;1|2(x-4)
-Cross-copy both factors :: 2(x-4)|5(x+3) 2(x-4);-;5(x+3)|5(x+3) 2(x-4) :: 4 1 4 2 1 1 4
-Expand both brackets :: 2x -8 -5x -15|10 (x+3) (x-4) :: 0 0 4 4 1 1 2
-Collect letters and numbers :: -3x -23|10 (x+3) (x-4) :: 0 1 4 5 6
+@B36 Distribute the subtraction
+Compare the factors :: 1|<5(x+3)>;-;1|<2(x-4)> :: The denominators share no factor. Use their product.
+Scale the first :: <2(x-4)>|5(x+3)\cdot <2(x-4)>;-;1|2(x-4) :: Copy the entire second denominator above and below on the left.
+Scale the second :: 2(x-4)|10(x+3)(x-4);-;<5(x+3)>|<5(x+3)>\cdot 2(x-4) :: Copy the first denominator above and below on the right.
+Match the bases :: 2(x-4)|<10(x+3)(x-4)>;-;5(x+3)|<10(x+3)(x-4)> :: Five times two is ten. Both products are now identical.
+Use one fraction :: 2(x-4)<-5(x+3)>|10(x+3)(x-4) :: Keep the minus sign in front of the entire second product.
+Expand the first :: <2x-8>-5(x+3)|10(x+3)(x-4) :: Multiply both terms by two.
+Expand the second :: 2x-8<-5x-15>|10(x+3)(x-4) :: Negative five multiplies both x and positive three.
+Group like terms :: <2x-5x>-8-15|10(x+3)(x-4) :: Move each term with its sign.
+Collect the letters :: -3x<-8-15>|10(x+3)(x-4) :: Two copies minus five copies gives negative three copies.
+Collect constants :: -3x-23|10(x+3)(x-4) :: Both constants are negative. Add their magnitudes.
 
 @B41 Simplify the product first
-Separate the subtraction :: x^2-1|(x+3)(x+4);\times;3x+9|x+1;-;5|x+4
-Cancel within the product :: (x+1) (x-1) 3 (x+3)|(x+3) (x+4) (x+1);-;5|x+4 :: 0 0 3 3 1 1 4 5 6 7 :: 0,6 3,4
-Match denominators :: 3 (x-1)|x+4;-;5|x+4 :: 2 1 5 7 8 9
-Subtract five :: 3x -3 -5|x+4;=;3x-8|x+4 :: 0 1 4 2 - - -
+Find the product :: x^2-1|(x+3)(x+4);\times;3x+9|x+1;-;5|x+4 :: Leave the final fraction alone until the product is simplified.
+Factor both tops :: <(x+1)(x-1)>|(x+3)(x+4);\times;<3(x+3)>|x+1;-;5|x+4 :: Use the difference of squares on the left and factor out three on the right.
+Cancel one bracket :: [(x+1)](x-1)|(x+3)(x+4);\times;3(x+3)|[(x+1)];-;5|x+4 :: The sum of x and one is a factor above and below the product.
+Cancel the other :: x-1|[(x+3)](x+4);\times;3[(x+3)]|1;-;5|x+4 :: The two sums of x and three also divide to one.
+Multiply across :: 3(x-1)|<x+4>;-;5|<x+4> :: Both fractions now have the same denominator.
+Subtract the tops :: 3(x-1)<-5>|x+4 :: Subtract five once. The denominator stays unchanged.
+Distribute three :: <3x-3>-5|x+4 :: Multiply x and negative one by three.
+Collect constants :: 3x-8|x+4 :: Negative three minus five is negative eight.
 
-@B45 Track the negative sign
-Work on the product :: 1-x|x+1;\times;3x+3|x^2-x;-;1|3x^2
-Reverse the subtraction :: -;(x-1) 3 (x+1)|(x+1) x (x-1);-;1|3x^2 :: 0 0 3 3 1 4 4 5 6 7 :: 1,6 3,4
-Scale the first fraction :: -;3 \cdot 3x|x \cdot 3x;-;1|3x^2 :: 0 2 - 9 5 - 9 7 8 9
-Combine both negatives :: -9x -1|3x^2 :: 1 8 9
-
-@C15 Undo the operations in reverse
-Isolate the letter a :: D;=;a +b|f
-Multiply both sides by f :: D;f;=;(a+b) f|f :: 0 4 1 2 4 4 :: 4,5
-Remove the denominator :: Df;-b;=;a;+b;-b :: 0 - 2 3 3 - :: 4,5
-Read from right to left :: a;=;Df;-b :: 3 2 0 1
-
-@C31 Collect all copies of x
-Find the three x terms :: v;-u^2x;=;bx;-cx
-Add the same term twice :: v;-u^2x;+u^2x;=;bx;-cx;+u^2x :: 0 1 1 2 3 4 1 :: 1,2
-Pull out the common x :: v;=;x;(b;-c;+u^2) :: 0 3 4 4 5 6
-Divide by the bracket :: x;=;v|b-c+u^2 :: 2 1 0 3
-
-@C44 Gather the terms in n
-Clear the denominator :: r;=;2 (b+n)|n-a
-Distribute both products :: r;(n-a);=;2;(b+n) :: 0 4 1 2 3
-Expand the brackets :: rn;-ra;=;2b;+2n :: 0 1 2 3 4
-Subtract 2n and add ra :: rn;-2n;=;2b;+ra :: 0 4 2 3 1
-Take n outside :: n;(r-2);=;2b;+ra :: 0 1 2 3 4
-Divide by the bracket :: n;=;2b +ra|r-2 :: 0 2 3 4 1
-
-@C48 Clear both denominators
-Find a common multiplier :: p|t;+;q|r;=;1
-Multiply every term by tr :: p t r|t;+;q t r|r;=;t;r :: 0 1 4 1 2 3 1 4 4 5 1 4 :: 1,3 7,8
-Subtract qt and factor :: pr;=;tr;-qt;=;t;(r-q) :: 0 9 10 5 - 6 11
-Divide both sides :: t;=;pr|r-q :: 5 1 0 6
-
-@C51 Opposite denominators
-Watch the sign :: y;=;3|x-y;-;4|2(y-x)
-Make the order agree :: y;=;3 \cdot 2|2 (x-y);+;4|2 (x-y) :: 0 1 2 - 6 6 3 4 5 6 6
-Collect the constants :: y;=;6 +4|2 (x-y);=;5|x-y :: 0 1 2 8 5 6 - - -
-Multiply through :: y;(x-y);=;5 :: 0 8 6 7
-Divide by y and add y :: x;=;y;+;5|y :: 1 2 0 - 3 0
-
-@D6 Substitute into the correct slots
-Locate a and c :: P;=;3 (a-b)|2 c
-Insert the given values :: 4;=;3 (8-b)|2 \cdot 3 :: 0 1 2 3 4 - 5 :: 2,6
-Double both sides :: 4;\cdot;2;=;8;-b :: 0 - 4 1 3 3
-Subtract eight :: 8;-8;=;8;-8;-b :: 0 - 3 4 - 5 :: 0,1 3,4
-Check the sign :: 0;=;-b;\Rightarrow;b;=;0 :: - 2 5 - - - -
-
-@D17 Use the printed rule for this exercise
-Printed relation only :: M;=;3.28;F
-Divide both sides :: M|3.28;=;3.28 F|3.28 :: 0 2 1 2 3 2 :: 3,5
-Keep unrounded inputs :: 3.28;\times;10;=;32.80;,\quad;3.28;\times;8;=;26.24 :: 1 - - - - - 1 - - - -
-Multiply the two lengths :: 32.80;\times;26.24;\approx;860.67 :: 4 - 10 - -
-Actual conversion :: 1\,\mathrm{ft};=;0.3048\,\mathrm{m}
-
-@D22 Preserve the total volume
-One pyramid :: V;=;1|3;\times;3;\times;4;\times;6
-Cancel a factor of three :: V;=;3 \cdot 4 \cdot 6|3 :: 0 1 5 6 7 8 9 3 :: 2,7
-Combine forty copies :: 40;\times;24;=;960\,\mathrm{cm}^3 :: - - 4 - -
-Change the base :: 960;=;12 \cdot 12 \cdot h|3;=;48;h :: 4 3 - - - - - - - - -
-Divide by the base factor :: h;=;960|48;=;20\,\mathrm{cm} :: 10 1 0 9 - -
+@B45 Preserve the negative sign
+Inspect the product :: 1-x|x+1;\times;3x+3|x^2-x;-;1|3x^2 :: Work on the product before subtracting the last fraction.
+Factor the second :: 1-x|x+1;\times;<3(x+1)>|<x(x-1)>;-;1|3x^2 :: Take out three above and x below.
+Reverse the order :: <->;(x-1)|x+1;\times;3(x+1)|x(x-1);-;1|3x^2 :: One minus x equals the negative of x minus one.
+Cancel the sums :: -;(x-1)|[(x+1)];\times;3[(x+1)]|x(x-1);-;1|3x^2 :: The minus sign stays outside the product.
+Cancel differences :: -;[(x-1)]|1;\times;3|x[(x-1)];-;1|3x^2 :: Only the matching brackets cancel.
+Keep the negative :: -;3|x;-;1|3x^2 :: Both fractions now have a minus sign.
+Scale the first :: -;3\cdot <3x>|x\cdot <3x>;-;1|3x^2 :: Multiply the first fraction by three x over three x.
+Multiply :: -;9x|<3x^2>;-;1|<3x^2> :: Both fractions now have the same denominator.
+Combine the tops :: <-9x-1>|3x^2 :: Keep both negative signs in the numerator.
+Factor out the sign :: -;9x+1|3x^2 :: Taking out negative one turns both terms positive inside.

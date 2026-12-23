@@ -41,6 +41,18 @@ html=html[:html.index('<script src="vendor/katex')]
 html+='<script src="'+file(Path('vendor/katex/katex.min.js'))+'"></script>\n'
 html+='<script>window.JM13={layout:'+read(V/'layout.json')+',pages:'+json.dumps([file(f) for f in sorted((V/'pages').glob('*.jpg'))])+'}</script>\n'
 media={'media/'+p.name:data('video/mp4' if p.suffix=='.mp4' else 'image/jpeg',p.read_bytes()) for p in (V/'media').glob('guide-q*')}
-html+='<script>window.JM13.media='+json.dumps(media)+'; for(const [key,src] of Object.entries(window.JM13.media)){if(key.endsWith(".mp4")){const b=atob(src.split(",")[1]);const a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);window.JM13.media[key]=URL.createObjectURL(new Blob([a],{type:"video/mp4"}));}}</script>'
+html+='<script>window.JM13.media='+json.dumps(media)+""";
+// Decode a film only on first playback. Reuse its seekable URL on later visits.
+for (const [key,src] of Object.entries(window.JM13.media)) {
+  if (!key.endsWith(".mp4")) continue;
+  Object.defineProperty(window.JM13.media,key,{configurable:true,get(){
+    const b=atob(src.split(",")[1]), bytes=new Uint8Array(b.length);
+    for(let i=0;i<b.length;i++) bytes[i]=b.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([bytes],{type:"video/mp4"}));
+    Object.defineProperty(this,key,{value:url});
+    return url;
+  }});
+}
+</script>"""
 html+='<script type="importmap">'+json.dumps({'imports':imports})+'</script><script type="module">import "jm/engine/viewer/app.js"</script>\n'
 (V/(book.upper()+'.html')).write_text(html+'</body></html>',encoding='utf8')

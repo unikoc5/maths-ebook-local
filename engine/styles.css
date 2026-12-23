@@ -1059,3 +1059,31 @@ body.present .toolbar.dock-bottom { bottom: calc(76px + env(safe-area-inset-bott
   }
   .ln.hid::before, .ln.hid::after { display: none; }
 }
+
+/* A film can provide a running LaTeX derivation. No size changes to the reader. */
+.gd-card.gd-algebra {position:relative;width:min(1560px,100%,calc((100dvh - 130px)*var(--ar)));max-height:calc(100dvh - 16px)}
+.gd-algebra header {flex-wrap:wrap;gap:6px;flex:none}
+.gd-algebra header button {padding:6px 10px}
+.gd-algebra video {min-height:0;object-fit:contain;background:#f2f6f9}
+.gd-algebra .gd-bar {flex:none}
+.gd-review-buttons {display:flex;align-items:center;gap:5px}
+.gd-review-buttons button {background:#e9f5f3;color:#075e54;border-color:#c3e6e0}
+.gd-review-buttons [aria-expanded=true] {background:#076552;color:white}
+.gd-work {position:absolute;inset:var(--gd-head,58px) 0 0;background:#f2f6f9;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:0 14px 16px;color:#13314b;font-family:var(--font-ui)}
+.gd-work[hidden] {display:none}
+.gd-work p {position:sticky;top:0;margin:0;padding:10px 4px;font-weight:600;background:#f2f6f9;color:#3b576c;z-index:1}
+.gd-work button {display:grid;grid-template-columns:minmax(144px,26%) minmax(0,1fr);text-align:left;width:100%;gap:10px 16px;margin:5px 0;border:1px solid #d2dfe7;padding:12px 16px;align-items:center;white-space:normal;color:#142d46}
+.gd-work button:hover,.gd-work button:focus-visible {border-color:#007560;background:#f5fffa}
+.gd-work button>span:first-child {font:600 16px/1.35 var(--font-ui);color:#006451}
+.gd-work button>span:nth-child(2) {font-size:clamp(19px,1.85vw,31px);text-align:center}
+.gd-work button small {grid-column:1/-1;color:#406077;font-size:15px;line-height:1.35}
+.gd-algebra:fullscreen {width:100vw;height:100dvh;max-height:100dvh}
+@media(max-width:850px) {
+ .gd-card.gd-algebra {width:100%}
+ .gd-algebra header {padding:5px 7px;gap:4px}
+ .gd-algebra header button {padding:4px 6px;font-size:12px;min-height:30px}
+ .gd-work button {display:flex;flex-direction:column;align-items:stretch}
+ .gd-work {padding:0 6px 6px}
+ .gd-algebra .gd-bar {padding:4px;gap:5px}
+ .gd-algebra .gd-time {display:none}
+}

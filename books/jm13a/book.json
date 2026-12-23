@@ -45,98 +45,579 @@
     {
       "q": "q2",
       "scene": "jm13_guides:A2",
-      "src": "media/guide-q2.mp4",
-      "poster": "media/guide-q2.jpg",
+      "src": "media/guide-q2-derive.mp4",
+      "poster": "media/guide-q2-derive.jpg",
       "stops": [
-        1.792,
-        9.333
+        2.458,
+        7.375,
+        13.833,
+        18.708,
+        25.167,
+        31.625
+      ],
+      "working": [
+        {
+          "label": "Look for factors",
+          "tex": "\\dfrac{15x^2y}{40xy^4}",
+          "why": "Compare the coefficients first, then the powers of each letter.",
+          "at": 1.042
+        },
+        {
+          "label": "Split both numbers",
+          "tex": "\\dfrac{\\textcolor{#007060}{3\\cdot 5}x^2y}{\\textcolor{#007060}{8\\cdot 5}xy^4}",
+          "why": "Fifteen and forty share a factor of five.",
+          "at": 6.042
+        },
+        {
+          "label": "Cancel five",
+          "tex": "\\dfrac{3\\cdot \\cancel{5}x^2y}{8\\cdot \\cancel{5}xy^4}",
+          "why": "Dividing both rows by five leaves three and eight.",
+          "at": 12.5
+        },
+        {
+          "label": "Show the powers",
+          "tex": "\\dfrac{3\\textcolor{#007060}{x\\cdot x}y}{8x\\textcolor{#007060}{y\\cdot y^3}}",
+          "why": "Split off one copy of each repeated letter.",
+          "at": 17.375
+        },
+        {
+          "label": "Cancel one x",
+          "tex": "\\dfrac{3\\cancel{x}\\cdot xy}{8\\cancel{x}y\\cdot y^3}",
+          "why": "One x remains above the bar.",
+          "at": 23.833
+        },
+        {
+          "label": "Cancel one y",
+          "tex": "\\dfrac{3x\\cancel{y}}{8\\cancel{y}\\cdot y^3}",
+          "why": "Only one of the four copies of y has been removed.",
+          "at": 30.292
+        },
+        {
+          "label": "Read the result",
+          "tex": "\\dfrac{3x}{8y^3}",
+          "why": "The three remaining copies of y stay below the bar.",
+          "at": 35.167
+        }
       ]
     },
     {
       "q": "q3",
       "scene": "jm13_guides:A3",
-      "src": "media/guide-q3.mp4",
-      "poster": "media/guide-q3.jpg",
+      "src": "media/guide-q3-derive.mp4",
+      "poster": "media/guide-q3-derive.jpg",
       "stops": [
-        1.792,
-        9.333,
-        12.583
+        2.375,
+        7.292,
+        12.208,
+        18.667,
+        23.542,
+        30.0,
+        34.875
+      ],
+      "working": [
+        {
+          "label": "Multiply fractions",
+          "tex": "\\dfrac{p^2}{q^2} \\times \\dfrac{q}{p^3}",
+          "why": "Multiply the two numerators and the two denominators.",
+          "at": 1.042
+        },
+        {
+          "label": "Combine the rows",
+          "tex": "\\dfrac{p^2q}{q^2p^3}",
+          "why": "A common letter must occur on both sides of the bar to cancel.",
+          "at": 5.917
+        },
+        {
+          "label": "Split the powers",
+          "tex": "\\dfrac{p^2q}{q\\cdot q\\cdot p^2\\cdot p}",
+          "why": "The cube of p contains a square and one extra p.",
+          "at": 10.875
+        },
+        {
+          "label": "Cancel the squares",
+          "tex": "\\dfrac{\\cancel{p^2}q}{q\\cdot q\\cdot \\cancel{p^2}\\cdot p}",
+          "why": "The matching squares divide to one.",
+          "at": 17.333
+        },
+        {
+          "label": "Keep one p below",
+          "tex": "\\dfrac{q}{q\\cdot q\\cdot p}",
+          "why": "The numerator now contains just one q.",
+          "at": 22.208
+        },
+        {
+          "label": "Cancel one q",
+          "tex": "\\dfrac{\\cancel{q}}{\\cancel{q}\\cdot q\\cdot p}",
+          "why": "Dividing q by itself gives one, not zero.",
+          "at": 28.667
+        },
+        {
+          "label": "Keep the one",
+          "tex": "\\dfrac{1}{qp}",
+          "why": "An empty product in the numerator is one.",
+          "at": 33.542
+        },
+        {
+          "label": "Order the factors",
+          "tex": "\\dfrac{1}{pq}",
+          "why": "Multiplication allows the two letters to change places.",
+          "at": 38.417
+        }
       ]
     },
     {
       "q": "q13",
       "scene": "jm13_guides:A13",
-      "src": "media/guide-q13.mp4",
-      "poster": "media/guide-q13.jpg",
+      "src": "media/guide-q13-derive.mp4",
+      "poster": "media/guide-q13-derive.jpg",
       "stops": [
-        1.792,
-        5.042,
-        11.292
+        2.375,
+        7.917,
+        12.792,
+        17.708,
+        22.792,
+        29.375,
+        35.833,
+        42.292
+      ],
+      "working": [
+        {
+          "label": "Find the divisor",
+          "tex": "\\dfrac{2x^3}{7y^2} \\times \\dfrac{6x^2y}{4xy} \\textcolor{#007060}{\\div} \\dfrac{\\textcolor{#007060}{10x}}{\\textcolor{#007060}{y^3}}",
+          "why": "Only the fraction after the division sign will turn over.",
+          "at": 1.042
+        },
+        {
+          "label": "Take the reciprocal",
+          "tex": "\\dfrac{2x^3}{7y^2} \\times \\dfrac{6x^2y}{4xy} \\textcolor{#007060}{\\times} \\dfrac{\\textcolor{#007060}{y^3}}{\\textcolor{#007060}{10x}}",
+          "why": "Exchange the top and bottom of the divisor and multiply.",
+          "at": 6.583
+        },
+        {
+          "label": "Make one fraction",
+          "tex": "\\dfrac{2x^3\\cdot 6x^2y\\cdot y^3}{7y^2\\cdot 4xy\\cdot 10x}",
+          "why": "Multiply across. Keep every factor until it is accounted for.",
+          "at": 11.458
+        },
+        {
+          "label": "Group the numbers",
+          "tex": "\\dfrac{\\textcolor{#007060}{12}x^3x^2y\\,y^3}{\\textcolor{#007060}{280}y^2y\\,xx}",
+          "why": "Multiply two by six above and seven by four by ten below.",
+          "at": 16.375
+        },
+        {
+          "label": "Group the letters",
+          "tex": "\\dfrac{12x^3x^2y\\,y^3}{280\\textcolor{#007060}{x^2y^3}}",
+          "why": "The two copies of x make a square. The three copies of y make a cube.",
+          "at": 21.25
+        },
+        {
+          "label": "Cancel the squares",
+          "tex": "\\dfrac{12x^3\\cancel{x^2}y\\,y^3}{280\\cancel{x^2}y^3}",
+          "why": "The cube of x stays in the numerator.",
+          "at": 28.042
+        },
+        {
+          "label": "Cancel the cubes",
+          "tex": "\\dfrac{12x^3y\\cancel{y^3}}{280\\cancel{y^3}}",
+          "why": "One y stays in the numerator.",
+          "at": 34.5
+        },
+        {
+          "label": "Factor out four",
+          "tex": "\\dfrac{3\\cdot \\cancel{4}x^3y}{70\\cdot \\cancel{4}}",
+          "why": "Twelve and two hundred eighty are both divisible by four.",
+          "at": 40.958
+        },
+        {
+          "label": "Read the result",
+          "tex": "\\dfrac{3x^3y}{70}",
+          "why": "Only the numerical coefficient remains below the bar.",
+          "at": 45.833
+        }
       ]
     },
     {
       "q": "q17",
       "scene": "jm13_guides:A17",
-      "src": "media/guide-q17.mp4",
-      "poster": "media/guide-q17.jpg",
+      "src": "media/guide-q17-derive.mp4",
+      "poster": "media/guide-q17-derive.jpg",
       "stops": [
-        1.792,
-        6.75
+        2.542,
+        7.542,
+        12.417,
+        18.875,
+        23.75
+      ],
+      "working": [
+        {
+          "label": "Inspect the sum",
+          "tex": "\\dfrac{3x^2+9x}{x+3}",
+          "why": "Cancellation applies to factors. First rewrite the sum as a product.",
+          "at": 1.042
+        },
+        {
+          "label": "Split both terms",
+          "tex": "\\dfrac{\\textcolor{#007060}{3x}\\cdot x+\\textcolor{#007060}{3x}\\cdot 3}{x+3}",
+          "why": "Both terms contain three times x.",
+          "at": 6.208
+        },
+        {
+          "label": "Factor the top",
+          "tex": "\\dfrac{\\textcolor{#007060}{3x}(x+3)}{x+3}",
+          "why": "Taking out the common factor leaves x plus three.",
+          "at": 11.083
+        },
+        {
+          "label": "Cancel the bracket",
+          "tex": "\\dfrac{3x\\cancel{(x+3)}}{\\cancel{(x+3)}}",
+          "why": "Divide by the entire nonzero bracket above and below.",
+          "at": 17.542
+        },
+        {
+          "label": "Keep one below",
+          "tex": "\\dfrac{3x}{1}",
+          "why": "The denominator divided by itself is one.",
+          "at": 22.417
+        },
+        {
+          "label": "Simplify",
+          "tex": "3x",
+          "why": "Dividing by one leaves the numerator unchanged.",
+          "at": 27.292
+        }
       ]
     },
     {
       "q": "q20",
       "scene": "jm13_guides:A20",
-      "src": "media/guide-q20.mp4",
-      "poster": "media/guide-q20.jpg",
+      "src": "media/guide-q20-derive.mp4",
+      "poster": "media/guide-q20-derive.jpg",
       "stops": [
-        1.792,
-        8.042,
-        11.292
+        2.375,
+        7.25,
+        12.125,
+        18.583,
+        25.042,
+        29.917,
+        34.792
+      ],
+      "working": [
+        {
+          "label": "Look at both sums",
+          "tex": "\\dfrac{7x^2+14x}{2x^2+4x}",
+          "why": "Turn each sum into a product before cancelling.",
+          "at": 1.042
+        },
+        {
+          "label": "Factor the top",
+          "tex": "\\dfrac{\\textcolor{#007060}{7x}(x+2)}{2x^2+4x}",
+          "why": "Both terms above the bar contain seven times x.",
+          "at": 5.917
+        },
+        {
+          "label": "Factor the bottom",
+          "tex": "\\dfrac{7x(x+2)}{\\textcolor{#007060}{2x}(x+2)}",
+          "why": "Both terms below the bar contain twice x.",
+          "at": 10.792
+        },
+        {
+          "label": "Cancel one x",
+          "tex": "\\dfrac{7\\cancel{x}(x+2)}{2\\cancel{x}(x+2)}",
+          "why": "One copy of x divides out of each product.",
+          "at": 17.25
+        },
+        {
+          "label": "Cancel the bracket",
+          "tex": "\\dfrac{7\\cancel{(x+2)}}{2\\cancel{(x+2)}}",
+          "why": "The complete brackets match.",
+          "at": 23.708
+        },
+        {
+          "label": "Keep the numbers",
+          "tex": "\\dfrac{7}{2}",
+          "why": "Only the original coefficients remain.",
+          "at": 28.583
+        },
+        {
+          "label": "Separate the whole",
+          "tex": "\\dfrac{6+1}{2} = \\dfrac{6}{2} + \\dfrac{1}{2}",
+          "why": "Split seven into six and one. Six is divisible by two.",
+          "at": 33.458
+        },
+        {
+          "label": "Mixed number",
+          "tex": "3 \\dfrac{1}{2}",
+          "why": "Three wholes and one half make seven halves.",
+          "at": 38.333
+        }
       ]
     },
     {
       "q": "q25",
       "scene": "jm13_guides:A25",
-      "src": "media/guide-q25.mp4",
-      "poster": "media/guide-q25.jpg",
+      "src": "media/guide-q25-derive.mp4",
+      "poster": "media/guide-q25-derive.jpg",
       "stops": [
-        1.792,
-        5.042,
-        11.292
+        2.375,
+        7.333,
+        12.25,
+        17.125,
+        23.708,
+        30.25,
+        35.125,
+        40.0
+      ],
+      "working": [
+        {
+          "label": "Inspect the product",
+          "tex": "\\dfrac{2a-4b}{3a+6b} \\times \\dfrac{10b+5a}{3a-6b}",
+          "why": "Each of the four expressions has a numerical factor.",
+          "at": 1.042
+        },
+        {
+          "label": "Factor on the left",
+          "tex": "\\dfrac{\\textcolor{#007060}{2}(a-2b)}{\\textcolor{#007060}{3}(a+2b)} \\times \\dfrac{10b+5a}{3a-6b}",
+          "why": "Take two out of the numerator and three out of the denominator.",
+          "at": 5.917
+        },
+        {
+          "label": "Factor on the right",
+          "tex": "\\dfrac{2(a-2b)}{3(a+2b)} \\times \\dfrac{\\textcolor{#007060}{5}(2b+a)}{\\textcolor{#007060}{3}(a-2b)}",
+          "why": "The right numerator becomes five times a sum.",
+          "at": 10.917
+        },
+        {
+          "label": "Reorder the sum",
+          "tex": "\\dfrac{2(a-2b)}{3(a+2b)} \\times \\dfrac{5\\textcolor{#007060}{(a+2b)}}{3(a-2b)}",
+          "why": "Addition allows us to write the letter a first.",
+          "at": 15.792
+        },
+        {
+          "label": "Match differences",
+          "tex": "\\dfrac{2\\cancel{(a-2b)}}{3(a+2b)} \\times \\dfrac{5(a+2b)}{3\\cancel{(a-2b)}}",
+          "why": "Across this product, the top left and bottom right factors match.",
+          "at": 22.25
+        },
+        {
+          "label": "Match sums",
+          "tex": "\\dfrac{2}{3\\cancel{(a+2b)}} \\times \\dfrac{5\\cancel{(a+2b)}}{3}",
+          "why": "The other two brackets also divide to one.",
+          "at": 28.917
+        },
+        {
+          "label": "Keep the numbers",
+          "tex": "\\dfrac{2}{3} \\times \\dfrac{5}{3}",
+          "why": "Both factors of three stay below the bar.",
+          "at": 33.792
+        },
+        {
+          "label": "Multiply across",
+          "tex": "\\dfrac{2\\cdot 5}{3\\cdot 3}",
+          "why": "Multiply the top row and the bottom row separately.",
+          "at": 38.667
+        },
+        {
+          "label": "Simplify",
+          "tex": "\\dfrac{10}{9}",
+          "why": "The product is ten ninths.",
+          "at": 43.542
+        }
       ]
     },
     {
       "q": "q26",
       "scene": "jm13_guides:A26",
-      "src": "media/guide-q26.mp4",
-      "poster": "media/guide-q26.jpg",
+      "src": "media/guide-q26-derive.mp4",
+      "poster": "media/guide-q26-derive.jpg",
       "stops": [
-        1.792,
-        5.042,
-        11.292
+        2.375,
+        7.917,
+        12.792,
+        17.667,
+        24.125,
+        30.583
+      ],
+      "working": [
+        {
+          "label": "Find the divisor",
+          "tex": "\\dfrac{2x-x^2}{3y} \\textcolor{#007060}{\\div} \\dfrac{\\textcolor{#007060}{2-x}}{\\textcolor{#007060}{5y^2-2y}}",
+          "why": "Leave the first fraction unchanged.",
+          "at": 1.042
+        },
+        {
+          "label": "Turn it over",
+          "tex": "\\dfrac{2x-x^2}{3y} \\textcolor{#007060}{\\times} \\dfrac{\\textcolor{#007060}{5y^2-2y}}{\\textcolor{#007060}{2-x}}",
+          "why": "Multiplying by the reciprocal undoes division.",
+          "at": 6.583
+        },
+        {
+          "label": "Factor out x",
+          "tex": "\\dfrac{\\textcolor{#007060}{x}(2-x)}{3y} \\times \\dfrac{5y^2-2y}{2-x}",
+          "why": "Each term in the first numerator contains x.",
+          "at": 11.458
+        },
+        {
+          "label": "Factor out y",
+          "tex": "\\dfrac{x(2-x)}{3y} \\times \\dfrac{\\textcolor{#007060}{y}(5y-2)}{2-x}",
+          "why": "Each term in the second numerator contains y.",
+          "at": 16.333
+        },
+        {
+          "label": "Cancel the bracket",
+          "tex": "\\dfrac{x\\cancel{(2-x)}}{3y} \\times \\dfrac{y(5y-2)}{\\cancel{(2-x)}}",
+          "why": "Both differences have exactly the same order.",
+          "at": 22.792
+        },
+        {
+          "label": "Cancel one y",
+          "tex": "\\dfrac{x}{3\\cancel{y}} \\times \\dfrac{\\cancel{y}(5y-2)}{1}",
+          "why": "The factor outside the second bracket matches the y below.",
+          "at": 29.25
+        },
+        {
+          "label": "Multiply across",
+          "tex": "\\dfrac{x(5y-2)}{3}",
+          "why": "Keep the remaining bracket together.",
+          "at": 34.125
+        }
       ]
     },
     {
       "q": "q28",
       "scene": "jm13_guides:A28",
-      "src": "media/guide-q28.mp4",
-      "poster": "media/guide-q28.jpg",
+      "src": "media/guide-q28-derive.mp4",
+      "poster": "media/guide-q28-derive.jpg",
       "stops": [
-        1.792,
-        5.042,
-        10.0
+        2.417,
+        7.333,
+        12.25,
+        18.708,
+        23.583,
+        28.458
+      ],
+      "working": [
+        {
+          "label": "Compare the order",
+          "tex": "\\dfrac{m^2-n^2}{\\textcolor{#007060}{n-m}}",
+          "why": "The denominator begins with n. Watch the order of subtraction.",
+          "at": 1.042
+        },
+        {
+          "label": "Factor the squares",
+          "tex": "\\dfrac{(m+n)\\textcolor{#007060}{(m-n)}}{n-m}",
+          "why": "The difference of two squares gives a sum times a difference.",
+          "at": 6.0
+        },
+        {
+          "label": "Reverse the order",
+          "tex": "\\dfrac{(m+n)(m-n)}{\\textcolor{#007060}{-1}\\cdot (m-n)}",
+          "why": "Reversing a difference changes its sign.",
+          "at": 10.917
+        },
+        {
+          "label": "Cancel the bracket",
+          "tex": "\\dfrac{(m+n)\\cancel{(m-n)}}{-1\\cdot \\cancel{(m-n)}}",
+          "why": "The two brackets now match. The negative factor stays.",
+          "at": 17.375
+        },
+        {
+          "label": "Keep the negative",
+          "tex": "\\dfrac{m+n}{-1}",
+          "why": "The denominator is negative one.",
+          "at": 22.25
+        },
+        {
+          "label": "Move the sign",
+          "tex": "-(m+n)",
+          "why": "Dividing by negative one negates the whole sum.",
+          "at": 27.125
+        },
+        {
+          "label": "Distribute the sign",
+          "tex": "-m-n",
+          "why": "Both terms change sign.",
+          "at": 32.0
+        }
       ]
     },
     {
       "q": "q32",
       "scene": "jm13_guides:A32",
-      "src": "media/guide-q32.mp4",
-      "poster": "media/guide-q32.jpg",
+      "src": "media/guide-q32-derive.mp4",
+      "poster": "media/guide-q32-derive.jpg",
       "stops": [
-        1.792,
-        5.042,
-        12.583
+        2.375,
+        7.917,
+        12.792,
+        19.292,
+        24.333,
+        30.875,
+        35.75,
+        42.208,
+        47.083
+      ],
+      "working": [
+        {
+          "label": "Find the divisor",
+          "tex": "\\dfrac{x^2-1}{3x+3} \\times \\dfrac{x^2-16}{x+4} \\textcolor{#007060}{\\div} \\dfrac{\\textcolor{#007060}{x^2-y^2}}{\\textcolor{#007060}{xy-y^2}}",
+          "why": "Start from the rightmost fraction.",
+          "at": 1.042
+        },
+        {
+          "label": "Take its reciprocal",
+          "tex": "\\dfrac{x^2-1}{3x+3} \\times \\dfrac{x^2-16}{x+4} \\textcolor{#007060}{\\times} \\dfrac{\\textcolor{#007060}{xy-y^2}}{\\textcolor{#007060}{x^2-y^2}}",
+          "why": "Turn over the last fraction only.",
+          "at": 6.583
+        },
+        {
+          "label": "Factor the first",
+          "tex": "\\dfrac{\\textcolor{#007060}{(x+1)(x-1)}}{\\textcolor{#007060}{3(x+1)}} \\times \\dfrac{x^2-16}{x+4} \\times \\dfrac{xy-y^2}{x^2-y^2}",
+          "why": "Use the difference of squares above and take three out below.",
+          "at": 11.458
+        },
+        {
+          "label": "Cancel the first pair",
+          "tex": "\\dfrac{\\cancel{(x+1)}(x-1)}{3\\cancel{(x+1)}} \\times \\dfrac{x^2-16}{x+4} \\times \\dfrac{xy-y^2}{x^2-y^2}",
+          "why": "The first fraction keeps x minus one over three.",
+          "at": 17.958
+        },
+        {
+          "label": "Factor the second",
+          "tex": "\\dfrac{x-1}{3} \\times \\dfrac{\\textcolor{#007060}{(x+4)(x-4)}}{x+4} \\times \\dfrac{xy-y^2}{x^2-y^2}",
+          "why": "Sixteen is four squared, so split the second difference of squares.",
+          "at": 22.833
+        },
+        {
+          "label": "Cancel the next pair",
+          "tex": "\\dfrac{x-1}{3} \\times \\dfrac{\\cancel{(x+4)}(x-4)}{\\cancel{(x+4)}} \\times \\dfrac{xy-y^2}{x^2-y^2}",
+          "why": "The second denominator becomes one.",
+          "at": 29.542
+        },
+        {
+          "label": "Factor the last",
+          "tex": "\\dfrac{x-1}{3} \\times (x-4) \\times \\dfrac{\\textcolor{#007060}{y(x-y)}}{\\textcolor{#007060}{(x+y)(x-y)}}",
+          "why": "Take out y above. Use the difference of squares below.",
+          "at": 34.417
+        },
+        {
+          "label": "Cancel the last pair",
+          "tex": "\\dfrac{x-1}{3} \\times (x-4) \\times \\dfrac{y\\cancel{(x-y)}}{(x+y)\\cancel{(x-y)}}",
+          "why": "Keep y above and the sum below.",
+          "at": 40.875
+        },
+        {
+          "label": "Keep the factors",
+          "tex": "\\dfrac{x-1}{3} \\times (x-4) \\times \\dfrac{y}{x+y}",
+          "why": "All three cancellations are complete.",
+          "at": 45.75
+        },
+        {
+          "label": "Multiply across",
+          "tex": "\\dfrac{y(x-1)(x-4)}{3(x+y)}",
+          "why": "Collect the three remaining numerator factors over the two denominator factors.",
+          "at": 50.625
+        }
       ]
     }
   ]

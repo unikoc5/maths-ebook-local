@@ -35,6 +35,7 @@ function clock(s) {
 }
 
 function stepping() {
+  if (workSheet) return pauseOnStep;
   return stops.length > 0 && localStorage.getItem(STEP_KEY) !== "off";
 }
 
@@ -45,7 +46,7 @@ function showTime() {
   $(".gd-time").textContent = `${clock(v.currentTime)} / ${clock(d)}`;
   if (stops.length) {
     const at = stops.filter((s) => s < v.currentTime - 0.05).length + 1;
-    $(".gd-slide").textContent = `Slide ${at} / ${stops.length + 1}`;
+    $(".gd-slide").textContent = `${workSheet ? "Step" : "Slide"} ${at} / ${stops.length + 1}`;
   }
 }
 
@@ -112,12 +113,13 @@ function seek(by) {
   showTime();
 }
 
-/** Playing: jump to the end of this slide. Paused: play the next slide. */
+/** During a derivation, a second click pauses in place instead of skipping the working. */
 function next() {
   const v = $("video");
   if (!stops.length) return seek(5);
   if (v.ended) return;
   if (!v.paused) {
+    if (workSheet) { v.pause(); return; }
     const end = stops.find((s) => s > v.currentTime + 0.05);
     target = null;
     v.pause();
@@ -141,11 +143,12 @@ function showStep() {
   const on = stepping();
   const btn = $('[data-gd="step"]');
   btn.setAttribute("aria-pressed", String(on));
-  btn.textContent = on ? "Pause each slide ✓" : "Pause each slide";
+  btn.textContent = (workSheet ? "Pause each step" : "Pause each slide") + (on ? " ✓" : "");
 }
 
 function toggleStep() {
-  localStorage.setItem(STEP_KEY, stepping() ? "off" : "on");
+  if (workSheet) pauseOnStep = !pauseOnStep;
+  else localStorage.setItem(STEP_KEY, stepping() ? "off" : "on");
   showStep();
   if (!$("video").paused) arm();
 }
@@ -213,6 +216,7 @@ function build() {
     else if (act === "step") toggleStep();
     else if (act === "full") toggleFull();
     else if (act === "play" || event.target === v) toggle();
+    if (workSheet?.hidden && act && event.detail) v.focus({preventScroll:true});
   });
   // The reader pans, zooms and inks on these; the dialog keeps them to itself.
   for (const type of ["pointerdown", "pointermove", "pointerup", "wheel", "touchstart", "touchmove"]) {
@@ -224,6 +228,11 @@ function onKey(event) {
   if (event.key === "Tab") return;
   event.stopImmediatePropagation();
   const key = event.key.toLowerCase();
+  if (key === "escape" && workSheet && !workSheet.hidden) {
+    event.preventDefault();
+    $('[data-gd="work"]').click();
+    return;
+  }
   if (key === "escape") {
     if (fullscreenElement()) return;
     event.preventDefault();
@@ -252,6 +261,7 @@ export function openGuide(id, label) {
   stops = Array.isArray(guide.stops) ? guide.stops : [];
   target = null;
   modal.querySelectorAll(".gd-slides").forEach((el) => { el.hidden = !stops.length; });
+  showDerivation(guide);
   showStep();
   $("#gd-title").textContent = `${label}: solution guide`;
   const v = $("video");
@@ -266,7 +276,7 @@ export function openGuide(id, label) {
   modal.hidden = false;
   showState();
   window.addEventListener("keydown", onKey, true);
-  $('[data-gd="close"]').focus({ preventScroll: true });
+  (workSheet ? v : $('[data-gd="close"]')).focus({ preventScroll: true });
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) v.play().catch(() => {});
 }
 
@@ -277,7 +287,112 @@ function closeGuide() {
   cancelAnimationFrame(frame);
   target = null;
   modal.hidden = true;
+  clearWork();
   window.removeEventListener("keydown", onKey, true);
   trigger?.focus?.({ preventScroll: true });
   trigger = null;
+}
+
+/** Optional teaching controls. Only a guide with a timed derivation opts in. */
+let workSheet = null;
+let pauseOnStep = true;
+let workSteps = [];
+let workRate = 1;
+function clearWork() {
+  if (!workSheet) return;
+  workSheet.observer?.disconnect();
+  $("video").onplay = $("video").onseeking = $("video").onloadedmetadata = null;
+  workSheet.remove();
+  $(".gd-review-buttons")?.remove();
+  $(".gd-card").classList.remove("gd-algebra");
+  workSheet = null;
+  workSteps = [];
+  $("video").playbackRate = 1;
+  $("video").removeAttribute("tabindex");
+}
+function showDerivation(guide) {
+  clearWork();
+  if (!guide.working?.length) return;
+  workSteps = guide.working;
+  const v = $("video"), card = $(".gd-card");
+  v.tabIndex = 0;
+  card.classList.add("gd-algebra");
+  const group = document.createElement("div");
+  group.className = "gd-review-buttons";
+  group.innerHTML = '<button type="button" data-gd="again" title="Replay this step">↺ Step</button><button type="button" data-gd="rate" title="Change playback speed"></button><button type="button" data-gd="work" aria-expanded="false">Working</button>';
+  $("header").insertBefore(group, $('[data-gd="step"]'));
+  workSheet = document.createElement("section");
+  workSheet.hidden = true;
+  workSheet.className = "gd-work";
+  workSheet.setAttribute("aria-label","Working so far");
+  card.append(workSheet);
+  const rate = $('[data-gd="rate"]'), work = $('[data-gd="work"]');
+  const setRate = () => {
+    v.playbackRate = workRate;
+    rate.textContent = workRate + "×";
+  };
+  setRate();
+  v.onloadedmetadata = setRate;
+  rate.onclick = () => {
+    workRate = workRate === 1 ? 0.75 : workRate === 0.75 ? 0.5 : 1;
+    setRate();
+  };
+  const hide = () => {
+    workSheet.hidden = true;
+    work.setAttribute("aria-expanded","false");
+    work.textContent = "Working";
+    v.focus({preventScroll:true});
+  };
+  function repeat(n) {
+    hide();
+    v.pause();
+    target = null;
+    v.currentTime = n ? stops[n - 1] + 0.12 : 0;
+    v.play().catch(() => {});
+  }
+  $('[data-gd="again"]').onclick = () => repeat(stops.filter(t => t < v.currentTime - 0.05).length);
+  work.onclick = () => {
+    if (!workSheet.hidden) { hide(); return; }
+    v.pause();
+    const done = Math.max(1, workSteps.filter(s => s.at <= v.currentTime + 0.05).length);
+    workSheet.replaceChildren();
+    const top = document.createElement("p");
+    top.textContent = "Working so far · Select a line to replay it";
+    workSheet.append(top);
+    for (const [i,entry] of workSteps.slice(0,done).entries()) {
+      const row = document.createElement("button");
+      row.type = "button";
+      row.innerHTML = '<span></span><span></span><small></small>';
+      row.children[0].textContent = (i+1) + ". " + entry.label;
+      window.katex.render(entry.tex, row.children[1], {throwOnError:false,trust:false,displayMode:false});
+      row.children[2].textContent = entry.why;
+      row.onclick = () => repeat(i);
+      workSheet.append(row);
+    }
+    workSheet.hidden = false;
+    work.setAttribute("aria-expanded","true");
+    work.textContent = "Back to film";
+    fitWorking();
+    workSheet.scrollTop = workSheet.scrollHeight;
+  };
+  function fitWorking() {
+    if (!workSheet || workSheet.hidden) return;
+    workSheet.style.setProperty("--gd-head", $("header").offsetHeight + "px");
+    for (const cell of workSheet.querySelectorAll("button>span:nth-child(2)")) {
+      const math = cell.querySelector(".katex");
+      if (!math) continue;
+      math.style.fontSize = "";
+      math.style.display = "inline-block";
+      math.style.whiteSpace = "nowrap";
+      if (math.offsetWidth > cell.clientWidth) {
+        math.style.fontSize = Math.max(12,Math.floor(parseFloat(getComputedStyle(math).fontSize)*cell.clientWidth/math.offsetWidth)) + "px";
+      }
+    }
+  }
+  workSheet.observer = new ResizeObserver(fitWorking);
+  workSheet.observer.observe(card);
+  workSheet.observer.observe($("header"));
+  const collapse = () => { if (!workSheet.hidden) hide(); };
+  v.onplay = collapse;
+  v.onseeking = collapse;
 }

@@ -37,37 +37,308 @@
     {
       "q": "q6",
       "scene": "jm13_guides:D6",
-      "src": "media/guide-q6.mp4",
-      "poster": "media/guide-q6.jpg",
+      "src": "media/guide-q6-derive.mp4",
+      "poster": "media/guide-q6-derive.jpg",
       "stops": [
-        1.792,
-        6.75,
-        10.0,
-        16.25
+        2.375,
+        7.25,
+        13.833,
+        18.792,
+        25.25,
+        30.125,
+        35.0,
+        42.667,
+        47.542,
+        52.417
+      ],
+      "working": [
+        {
+          "label": "Locate the values",
+          "tex": "P= \\dfrac{3(a-b)}{2c}",
+          "why": "Replace P, a and c by their given values. Leave b unknown.",
+          "at": 1.042
+        },
+        {
+          "label": "Insert the numbers",
+          "tex": "\\textcolor{#007060}{4}= \\dfrac{3(\\textcolor{#007060}{8}-b)}{2\\cdot \\textcolor{#007060}{3}}",
+          "why": "The three below the bar comes from c.",
+          "at": 5.917
+        },
+        {
+          "label": "Cancel the threes",
+          "tex": "4= \\dfrac{\\cancel{3}(8-b)}{2\\cdot \\cancel{3}}",
+          "why": "The three outside the bracket is a factor of the whole numerator.",
+          "at": 12.375
+        },
+        {
+          "label": "Keep the difference",
+          "tex": "4= \\dfrac{8-b}{2}",
+          "why": "The two still divides the entire difference.",
+          "at": 17.458
+        },
+        {
+          "label": "Double both sides",
+          "tex": "4\\cdot \\textcolor{#007060}{2}= \\dfrac{(8-b)\\cdot \\cancel{2}}{\\cancel{2}}",
+          "why": "Multiply by two on each side to undo division by two.",
+          "at": 23.917
+        },
+        {
+          "label": "Multiply",
+          "tex": "\\textcolor{#007060}{8}=8-b",
+          "why": "Four times two makes eight.",
+          "at": 28.792
+        },
+        {
+          "label": "Subtract eight",
+          "tex": "8\\textcolor{#007060}{-8}=8\\textcolor{#007060}{-8}-b",
+          "why": "Subtract eight on each side.",
+          "at": 33.667
+        },
+        {
+          "label": "Make two zeros",
+          "tex": "\\cancel{8}\\cancel{-8}=\\cancel{8}\\cancel{-8}-b",
+          "why": "Both pairs make zero. Keep the negative sign on b.",
+          "at": 41.333
+        },
+        {
+          "label": "Keep the sign",
+          "tex": "0=-b",
+          "why": "The opposite of b equals zero.",
+          "at": 46.208
+        },
+        {
+          "label": "Negate both sides",
+          "tex": "-0=-(-b)",
+          "why": "Taking the opposite twice gives b.",
+          "at": 51.083
+        },
+        {
+          "label": "Read the result",
+          "tex": "b=0",
+          "why": "Zero is its own opposite. The original formula gives four.",
+          "at": 55.958
+        }
       ]
     },
     {
       "q": "q17",
       "scene": "jm13_guides:D17",
-      "src": "media/guide-q17.mp4",
-      "poster": "media/guide-q17.jpg",
+      "src": "media/guide-q17-derive.mp4",
+      "poster": "media/guide-q17-derive.jpg",
       "stops": [
-        1.792,
-        6.75,
-        10.0,
-        13.25
+        2.625,
+        9.25,
+        14.125,
+        19.333,
+        23.125,
+        28.0,
+        31.792,
+        36.667,
+        40.458,
+        45.333,
+        50.208,
+        54.0,
+        57.792,
+        61.583
+      ],
+      "working": [
+        {
+          "label": "Printed rule only",
+          "tex": "M=3.28F",
+          "why": "This exercise reverses the real conversion. First use its printed rule.",
+          "at": 1.042
+        },
+        {
+          "label": "Divide both sides",
+          "tex": "\\dfrac{M}{\\textcolor{#007060}{3.28}} = \\dfrac{\\cancel{3.28}F}{\\cancel{3.28}}",
+          "why": "For part (a), divide both sides by the coefficient of F.",
+          "at": 7.917
+        },
+        {
+          "label": "Isolate F",
+          "tex": "\\dfrac{M}{3.28} =F",
+          "why": "The matching factors on the right have divided to one.",
+          "at": 12.792
+        },
+        {
+          "label": "Put F first",
+          "tex": "F= \\dfrac{M}{3.28}",
+          "why": "This is the rearranged formula as printed.",
+          "at": 18.0
+        },
+        {
+          "label": "Length as printed",
+          "tex": "M_1=3.28\\times \\textcolor{#007060}{10}",
+          "why": "For part (b), insert the room length in the printed rule.",
+          "at": 21.792
+        },
+        {
+          "label": "Find the length",
+          "tex": "M_1=32.80\\,\\mathrm{m}",
+          "why": "Keep both decimal places in the answer.",
+          "at": 26.667
+        },
+        {
+          "label": "Width as printed",
+          "tex": "M_2=3.28\\times \\textcolor{#007060}{8}",
+          "why": "Use the same printed rule with the width.",
+          "at": 30.458
+        },
+        {
+          "label": "Find the width",
+          "tex": "M_2=26.24\\,\\mathrm{m}",
+          "why": "The two lengths are ready to multiply.",
+          "at": 35.333
+        },
+        {
+          "label": "Area as printed",
+          "tex": "A=32.80\\times 26.24",
+          "why": "Area equals length times width.",
+          "at": 39.125
+        },
+        {
+          "label": "Multiply first",
+          "tex": "A=860.672\\,\\mathrm{m}^2",
+          "why": "Keep all the digits until the last step.",
+          "at": 44.0
+        },
+        {
+          "label": "Round the area",
+          "tex": "A\\approx 860.67\\,\\mathrm{m}^2",
+          "why": "This is the worksheet answer only. It is not the real area.",
+          "at": 48.875
+        },
+        {
+          "label": "Actual conversion",
+          "tex": "1\\,\\mathrm{ft}=0.3048\\,\\mathrm{m}",
+          "why": "For a real room, use the actual length of one foot.",
+          "at": 52.667
+        },
+        {
+          "label": "Actual length",
+          "tex": "10\\times 0.3048=3.048\\,\\mathrm{m}",
+          "why": "The actual length rounds to 3.05 metres.",
+          "at": 56.458
+        },
+        {
+          "label": "Actual width",
+          "tex": "8\\times 0.3048=2.4384\\,\\mathrm{m}",
+          "why": "The actual width rounds to 2.44 metres.",
+          "at": 60.25
+        },
+        {
+          "label": "Actual area",
+          "tex": "3.048\\times 2.4384\\approx 7.43\\,\\mathrm{m}^2",
+          "why": "Use the unrounded lengths to calculate the real area.",
+          "at": 64.042
+        }
       ]
     },
     {
       "q": "q22",
       "scene": "jm13_guides:D22",
-      "src": "media/guide-q22.mp4",
-      "poster": "media/guide-q22.jpg",
+      "src": "media/guide-q22-derive.mp4",
+      "poster": "media/guide-q22-derive.jpg",
       "stops": [
-        1.792,
-        6.75,
-        10.0,
-        13.25
+        2.375,
+        7.25,
+        13.708,
+        18.583,
+        23.458,
+        27.25,
+        32.125,
+        35.917,
+        40.792,
+        45.667,
+        52.125,
+        57.0,
+        62.208
+      ],
+      "working": [
+        {
+          "label": "One pyramid",
+          "tex": "V= \\dfrac{abh}{3}",
+          "why": "The volume is one third of the base area times the height.",
+          "at": 1.042
+        },
+        {
+          "label": "Insert dimensions",
+          "tex": "V= \\dfrac{\\textcolor{#007060}{3}\\cdot \\textcolor{#007060}{4}\\cdot \\textcolor{#007060}{6}}{3}",
+          "why": "The base measures three by four. The height is six.",
+          "at": 5.917
+        },
+        {
+          "label": "Cancel three",
+          "tex": "V= \\dfrac{\\cancel{3}\\cdot 4\\cdot 6}{\\cancel{3}}",
+          "why": "The first factor and the denominator divide to one.",
+          "at": 12.375
+        },
+        {
+          "label": "Keep the product",
+          "tex": "V=4\\times 6",
+          "why": "The remaining factors are four and six.",
+          "at": 17.25
+        },
+        {
+          "label": "One volume",
+          "tex": "V=24\\,\\mathrm{cm}^3",
+          "why": "Each small pyramid contains twenty-four cubic centimetres.",
+          "at": 22.125
+        },
+        {
+          "label": "Combine all forty",
+          "tex": "V_{\\mathrm{total}}=40\\times \\textcolor{#007060}{24}",
+          "why": "Melting changes the shape but preserves the total volume.",
+          "at": 25.917
+        },
+        {
+          "label": "Total volume",
+          "tex": "V_{\\mathrm{total}}=960\\,\\mathrm{cm}^3",
+          "why": "The large pyramid must hold the same volume.",
+          "at": 30.792
+        },
+        {
+          "label": "New pyramid",
+          "tex": "960= \\dfrac{12\\cdot 12\\cdot h}{3}",
+          "why": "The square base has two equal sides. Its height is unknown.",
+          "at": 34.583
+        },
+        {
+          "label": "Find the base area",
+          "tex": "960= \\dfrac{144h}{3}",
+          "why": "Twelve squared is one hundred and forty-four.",
+          "at": 39.458
+        },
+        {
+          "label": "Divide by three",
+          "tex": "960= \\textcolor{#007060}{48}h",
+          "why": "Divide the base area by three. Keep the factor h.",
+          "at": 44.333
+        },
+        {
+          "label": "Divide both sides",
+          "tex": "\\dfrac{960}{\\textcolor{#007060}{48}} = \\dfrac{\\cancel{48}h}{\\cancel{48}}",
+          "why": "Divide both sides by forty-eight to isolate h.",
+          "at": 50.792
+        },
+        {
+          "label": "Isolate h",
+          "tex": "\\dfrac{960}{48} =h",
+          "why": "The common factors on the right divide to one.",
+          "at": 55.667
+        },
+        {
+          "label": "Find the height",
+          "tex": "h= \\dfrac{960}{48}",
+          "why": "Put the unknown on the left.",
+          "at": 60.875
+        },
+        {
+          "label": "State the height",
+          "tex": "h=20\\,\\mathrm{cm}",
+          "why": "The answer is a length, so the unit is centimetres.",
+          "at": 65.75
+        }
       ]
     }
   ]
