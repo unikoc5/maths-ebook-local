@@ -391,3 +391,25 @@
     min-height: 250px;
   }
 }
+
+/* JM16 uses the entire guide for the successive lines of working. */
+.s2s-math-only .s2s-studio {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  overflow: hidden;
+}
+.s2s-math-only .s2s-proof { min-height: 0; padding: clamp(10px, 2vw, 26px); }
+.s2s-math-only .s2s-formula { font-size: clamp(22px, min(3.5vw, 4.2vh), 42px); }
+.s2s-math-only .s2s-equation {
+  min-height: clamp(66px, 10vh, 106px);
+  padding: clamp(8px, 1.3vh, 16px) 14px !important;
+}
+@media (max-width: 600px) {
+  .s2s-math-only .s2s-equation {
+    grid-template-columns: 24px minmax(0, 1fr);
+    padding: 10px 6px !important;
+    gap: 5px !important;
+  }
+  .s2s-math-only .s2s-equation > span { width: 24px; height: 24px; line-height: 24px; }
+  .s2s-math-only .s2s-panel > footer { padding: 7px; gap: 5px; }
+}

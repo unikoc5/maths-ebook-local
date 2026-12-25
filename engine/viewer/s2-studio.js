@@ -9,7 +9,7 @@ function ensureCss() {
   cssLoaded = true;
   const link = document.createElement("link");
   link.rel = "stylesheet";
-  link.href = new URL("./s2-studio.css?v=s2v9", import.meta.url).href;
+  link.href = new URL("./s2-studio.css?v=s2v10", import.meta.url).href;
   document.head.appendChild(link);
 }
 
@@ -315,9 +315,11 @@ function fitFormulas(container) {
 /* ── FILM MODAL (Solution Guide / Visual Proof) ── */
 let filmDialog = null;
 let filmTimer = 0;
+let proofObserver;
 let filmSpeed = 1;
 
 function closeFilm() {
+  proofObserver?.disconnect();
   cancelAnimationFrame(filmTimer);
   if (filmDialog && filmDialog.open) filmDialog.close();
   if (filmDialog) filmDialog.replaceChildren();
@@ -343,6 +345,8 @@ export function openS2Film(qId, label, m) {
   closeFilm();
   filmDialog.style.setProperty("--s2-accent", accentFor(m));
 
+  const formulasOnly = /^16[A-D]\d+$/.test(m.id);
+  filmDialog.classList.toggle("s2s-math-only", formulasOnly);
   const aim = m.eq.length;
   let now = 0;
   let playing = false;
@@ -359,12 +363,12 @@ export function openS2Film(qId, label, m) {
       ${btn("close", "Close", "close")}
     </header>
     <div class="s2s-studio">
-      <div class="s2s-stage">
+      ${formulasOnly ? "" : `<div class="s2s-stage">
         <div class="s2s-visual"></div>
         <p class="s2s-caption">${caption(m)}</p>
-      </div>
+      </div>`}
       <div class="s2s-proof">
-        <div class="s2s-note"><b>KEY IDEA</b><p>${esc(m.note)}</p></div>
+        ${formulasOnly ? "" : `<div class="s2s-note"><b>KEY IDEA</b><p>${esc(m.note)}</p></div>`}
         <div class="s2s-steps"></div>
       </div>
     </div>
@@ -397,7 +401,7 @@ export function openS2Film(qId, label, m) {
     const f = clamp(now - cur);
     $(".s2s-seek").value = now;
     $(".s2s-clock").textContent = `${cur + 1} / ${aim}`;
-    $(".s2s-visual").innerHTML = drawing(m, now / aim);
+    if (!formulasOnly) $(".s2s-visual").innerHTML = drawing(m, now / aim);
     if (frameIndex !== cur) {
       const steps = $(".s2s-steps");
       const next = cur === frameIndex + 1;
@@ -551,6 +555,13 @@ export function openS2Film(qId, label, m) {
   window.addEventListener("keydown", onKey, true);
 
   filmDialog.showModal();
+  if (formulasOnly) {
+    proofObserver = new ResizeObserver(() => fitFormulas(filmDialog));
+    proofObserver.observe($(".s2s-steps"));
+    document.fonts.ready.then(() => {
+      if (filmDialog.open && filmDialog.classList.contains("s2s-math-only")) fitFormulas(filmDialog);
+    });
+  }
   update(true);
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) run();
 }
