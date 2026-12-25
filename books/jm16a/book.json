@@ -38,6 +38,7 @@
   },
   "widgets": true,
   "media": [],
+  "graphicOnly": ["q16"],
   "guides": [
     {
       "q": "q1",
@@ -65,10 +66,6 @@
     },
     {
       "q": "q13",
-      "s2": true
-    },
-    {
-      "q": "q16",
       "s2": true
     },
     {

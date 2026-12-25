@@ -69,7 +69,7 @@
     <div class="grid" id="shelf"></div>
   </main>
   <script type="module">
-    const ENTRIES = [{"id":"jm16a","label":"Book A","tools":14,"manim":14},{"id":"jm16b","label":"Book B","tools":23,"manim":23},{"id":"jm16c","label":"Book C","tools":25,"manim":25},{"id":"jm16d","label":"Book D","tools":10,"manim":10}];
+    const ENTRIES = [{"id":"jm16a","label":"Book A","tools":14,"manim":13},{"id":"jm16b","label":"Book B","tools":23,"manim":23},{"id":"jm16c","label":"Book C","tools":25,"manim":25},{"id":"jm16d","label":"Book D","tools":10,"manim":10}];
     const shelf = document.getElementById("shelf");
     const filter = document.getElementById("filter");
     const books = (await Promise.all(ENTRIES.map(async (e) => {
