@@ -1,0 +1,63 @@
+{
+  "id": "jm17b",
+  "form": "S2",
+  "code": "JM17 (B)",
+  "title": "Conditions for Similar Triangles",
+  "topic": "Similarity",
+  "year": 2025,
+  "status": "ready",
+  "storage": "jm17b",
+  "source": {
+    "que": "source/JM17 (B) QUE.pdf",
+    "ans": "source/JM17 (B) ANS.docx",
+    "ansPageOffset": 0
+  },
+  "sections": [
+    {
+      "id": "part1",
+      "label": "Tests"
+    },
+    {
+      "id": "part3",
+      "label": "Proofs"
+    },
+    {
+      "id": "part9",
+      "label": "Similarity"
+    },
+    {
+      "id": "part20",
+      "label": "Applications"
+    }
+  ],
+  "continuation": {
+    "top": 60,
+    "x": 48,
+    "width": 500,
+    "bottom": 810
+  },
+  "widgets": true,
+  "media": [],
+  "guides": [
+    {
+      "q": "q2",
+      "s2": true
+    },
+    {
+      "q": "q9",
+      "s2": true
+    },
+    {
+      "q": "q10",
+      "s2": true
+    },
+    {
+      "q": "q14",
+      "s2": true
+    },
+    {
+      "q": "q20",
+      "s2": true
+    }
+  ]
+}

@@ -14,8 +14,20 @@
   },
   "sections": [
     {
-      "id": "all",
-      "label": "All"
+      "id": "part1",
+      "label": "Ratio"
+    },
+    {
+      "id": "part13",
+      "label": "Sharing"
+    },
+    {
+      "id": "part24",
+      "label": "Three terms"
+    },
+    {
+      "id": "part42",
+      "label": "Level 2"
     }
   ],
   "continuation": {

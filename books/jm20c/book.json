@@ -14,8 +14,16 @@
   },
   "sections": [
     {
-      "id": "all",
-      "label": "All"
+      "id": "part1",
+      "label": "Converse"
+    },
+    {
+      "id": "part8",
+      "label": "Level 2"
+    },
+    {
+      "id": "part16",
+      "label": "Proofs"
     }
   ],
   "continuation": {

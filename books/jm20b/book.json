@@ -14,8 +14,16 @@
   },
   "sections": [
     {
-      "id": "all",
-      "label": "All"
+      "id": "part1",
+      "label": "Lengths"
+    },
+    {
+      "id": "part6",
+      "label": "Solids"
+    },
+    {
+      "id": "part8",
+      "label": "Level 2"
     }
   ],
   "continuation": {

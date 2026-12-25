@@ -14,8 +14,20 @@
   },
   "sections": [
     {
-      "id": "all",
-      "label": "All"
+      "id": "part1",
+      "label": "Rates"
+    },
+    {
+      "id": "part5",
+      "label": "Units"
+    },
+    {
+      "id": "part13",
+      "label": "Level 2"
+    },
+    {
+      "id": "part30",
+      "label": "Applications"
     }
   ],
   "continuation": {

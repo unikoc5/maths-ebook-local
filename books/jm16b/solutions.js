@@ -61,11 +61,14 @@ export const SOLUTIONS = [
   },
   {
     id: "q6",
+    // layout: shorter lines keep the working readable within this column.
     boxes: [{
       bare: true,
       steps: align([
-        m(`\\dfrac{5}{6} : \\dfrac{10}{3} = \\dfrac{5}{6} \\times 6 : \\dfrac{10}{3} \\times 6`),
-        m(`= 5 : 20 = \\dfrac{5}{5} : \\dfrac{20}{5} = ${uu(`1 : 4`)}`),
+        m(`\\dfrac{5}{6} : \\dfrac{10}{3}`),
+        m(`= \\dfrac{5}{6} \\times 6 : \\dfrac{10}{3} \\times 6`),
+        m(`= 5 : 20`),
+        m(`= \\dfrac{5}{5} : \\dfrac{20}{5} = ${uu(`1 : 4`)}`),
       ]),
     }],
   },
@@ -81,20 +84,24 @@ export const SOLUTIONS = [
   },
   {
     id: "q8",
+    // layout: shorter lines keep the working readable within this column.
     boxes: [{
       bare: true,
       steps: align([
-        m(`6\\text{ kg} : 900\\text{ g} = 6000\\text{ g} : 900\\text{ g}`),
+        m(`6\\text{ kg} : 900\\text{ g}`),
+        m(`= 6000\\text{ g} : 900\\text{ g}`),
         m(`= \\dfrac{6000}{300} : \\dfrac{900}{300} = ${uu(`20 : 3`)}`),
       ]),
     }],
   },
   {
     id: "q9",
+    // layout: shorter lines keep the working readable within this column.
     boxes: [{
       bare: true,
       steps: align([
-        m(`5\\text{ km} : 600\\text{ m} = 5000\\text{ m} : 600\\text{ m}`),
+        m(`5\\text{ km} : 600\\text{ m}`),
+        m(`= 5000\\text{ m} : 600\\text{ m}`),
         m(`= \\dfrac{5000}{200} : \\dfrac{600}{200} = ${uu(`25 : 3`)}`),
       ]),
     }],
@@ -580,11 +587,14 @@ export const SOLUTIONS = [
   },
   {
     id: "q40",
+    // layout: shorter lines keep the working readable within this column.
     boxes: [{
       bare: true,
       steps: [
-        m(`a : c = \\dfrac{1}{6} \\times 30 : \\dfrac{1}{5} \\times 30 = 5 : 6 = 20 : 24`),
-        m(`b : c = \\dfrac{1}{4} \\times 12 : \\dfrac{2}{3} \\times 12 = 3 : 8 = 9 : 24`),
+        m(`a : c = \\dfrac{1}{6} \\times 30 : \\dfrac{1}{5} \\times 30`),
+          m(`= 5 : 6 = 20 : 24`),
+        m(`b : c = \\dfrac{1}{4} \\times 12 : \\dfrac{2}{3} \\times 12`),
+          m(`= 3 : 8 = 9 : 24`),
         m(`\\therefore\\; a : b : c = ${uu(`20 : 9 : 24`)}`),
       ],
     }],
@@ -666,12 +676,15 @@ export const SOLUTIONS = [
   },
   {
     id: "q45",
+    // layout: shorter lines keep the working readable within this column.
     boxes: [{
       bare: true,
       steps: align([
-        m(`\\textbf{(a)}\\enspace 100\\text{ mm}^2 : 10\\text{ cm}^2 : 0.01\\text{ m}^2 = 100 : 1000 : 10\\,000`),
+        m(`\\textbf{(a)}\\enspace 100\\text{ mm}^2 : 10\\text{ cm}^2 : 0.01\\text{ m}^2`),
+        m(`= 100 : 1000 : 10\\,000`),
         m(`= ${uu(`1 : 10 : 100`)}`),
-        m(`\\textbf{(b)}\\enspace 0.006\\text{ m}^3 : 40\\text{ cm}^3 : 960\\text{ mm}^3 = 6\\,000\\,000 : 40\\,000 : 960`),
+        m(`\\textbf{(b)}\\enspace 0.006\\text{ m}^3 : 40\\text{ cm}^3 : 960\\text{ mm}^3`),
+        m(`= 6\\,000\\,000 : 40\\,000 : 960`),
         m(`= \\dfrac{6\\,000\\,000}{320} : \\dfrac{40\\,000}{320} : \\dfrac{960}{320} = ${uu(`18\\,750 : 125 : 3`)}`),
       ]),
     }],

@@ -14,8 +14,24 @@
   },
   "sections": [
     {
-      "id": "all",
-      "label": "All"
+      "id": "part1",
+      "label": "Numbers"
+    },
+    {
+      "id": "part10",
+      "label": "Surds"
+    },
+    {
+      "id": "part22",
+      "label": "Rationalise"
+    },
+    {
+      "id": "part33",
+      "label": "Simplify"
+    },
+    {
+      "id": "part57",
+      "label": "Level 2"
     }
   ],
   "continuation": {

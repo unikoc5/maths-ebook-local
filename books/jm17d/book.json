@@ -1,0 +1,83 @@
+{
+  "id": "jm17d",
+  "form": "S2",
+  "code": "JM17 (D)",
+  "title": "Advanced Similarity Problems",
+  "topic": "Similarity",
+  "year": 2025,
+  "status": "ready",
+  "storage": "jm17d",
+  "source": {
+    "que": "source/JM17 (D) QUE.pdf",
+    "ans": "source/JM17 (D) ANS.docx",
+    "ansPageOffset": 0
+  },
+  "sections": [
+    {
+      "id": "part1",
+      "label": "Similarity"
+    },
+    {
+      "id": "part5",
+      "label": "Problems"
+    },
+    {
+      "id": "part9",
+      "label": "Multiple choice"
+    }
+  ],
+  "continuation": {
+    "top": 60,
+    "x": 48,
+    "width": 500,
+    "bottom": 810
+  },
+  "widgets": true,
+  "media": [],
+  "guides": [
+    {
+      "q": "q1",
+      "s2": true
+    },
+    {
+      "q": "q2",
+      "s2": true
+    },
+    {
+      "q": "q3",
+      "s2": true
+    },
+    {
+      "q": "q4",
+      "s2": true
+    },
+    {
+      "q": "q5",
+      "s2": true
+    },
+    {
+      "q": "q6",
+      "s2": true
+    },
+    {
+      "q": "q7",
+      "s2": true
+    },
+    {
+      "q": "q8",
+      "s2": true
+    },
+    {
+      "q": "q9",
+      "s2": true
+    },
+    {
+      "q": "q10",
+      "s2": true
+    },
+    {
+      "q": "q11",
+      "s2": true
+    }
+  ]
+}

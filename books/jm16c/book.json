@@ -14,8 +14,20 @@
   },
   "sections": [
     {
-      "id": "all",
-      "label": "All"
+      "id": "part1",
+      "label": "Ratios"
+    },
+    {
+      "id": "part16",
+      "label": "Scale"
+    },
+    {
+      "id": "part23",
+      "label": "Level 2"
+    },
+    {
+      "id": "part50",
+      "label": "Applications"
     }
   ],
   "continuation": {

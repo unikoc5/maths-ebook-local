@@ -14,8 +14,20 @@
   },
   "sections": [
     {
-      "id": "all",
-      "label": "All"
+      "id": "part1",
+      "label": "Solutions"
+    },
+    {
+      "id": "part5",
+      "label": "Plotting"
+    },
+    {
+      "id": "part7",
+      "label": "Level 2"
+    },
+    {
+      "id": "part13",
+      "label": "Areas"
     }
   ],
   "continuation": {

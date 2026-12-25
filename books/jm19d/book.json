@@ -14,8 +14,20 @@
   },
   "sections": [
     {
-      "id": "all",
-      "label": "All"
+      "id": "part1",
+      "label": "Modelling"
+    },
+    {
+      "id": "part6",
+      "label": "Applications"
+    },
+    {
+      "id": "part11",
+      "label": "Level 2"
+    },
+    {
+      "id": "part20",
+      "label": "Mixed problems"
     }
   ],
   "continuation": {

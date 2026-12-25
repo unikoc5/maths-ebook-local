@@ -14,8 +14,20 @@
   },
   "sections": [
     {
-      "id": "all",
-      "label": "All"
+      "id": "part1",
+      "label": "Substitution"
+    },
+    {
+      "id": "part7",
+      "label": "Elimination"
+    },
+    {
+      "id": "part13",
+      "label": "Solutions"
+    },
+    {
+      "id": "part16",
+      "label": "Level 2"
     }
   ],
   "continuation": {

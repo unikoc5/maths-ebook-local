@@ -1,0 +1,59 @@
+{
+  "id": "jm17c",
+  "form": "S2",
+  "code": "JM17 (C)",
+  "title": "Similar Polygons & Proofs",
+  "topic": "Similarity",
+  "year": 2025,
+  "status": "ready",
+  "storage": "jm17c",
+  "source": {
+    "que": "source/JM17 (C) QUE.pdf",
+    "ans": "source/JM17 (C) ANS.docx",
+    "ansPageOffset": 0
+  },
+  "sections": [
+    {
+      "id": "part1",
+      "label": "Triangles"
+    },
+    {
+      "id": "part11",
+      "label": "Polygons"
+    },
+    {
+      "id": "part19",
+      "label": "Proofs"
+    }
+  ],
+  "continuation": {
+    "top": 60,
+    "x": 48,
+    "width": 500,
+    "bottom": 810
+  },
+  "widgets": true,
+  "media": [],
+  "guides": [
+    {
+      "q": "q5",
+      "s2": true
+    },
+    {
+      "q": "q8",
+      "s2": true
+    },
+    {
+      "q": "q17",
+      "s2": true
+    },
+    {
+      "q": "q18",
+      "s2": true
+    },
+    {
+      "q": "q21",
+      "s2": true
+    }
+  ]
+}

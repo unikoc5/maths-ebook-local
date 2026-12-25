@@ -9,7 +9,7 @@
         {
           "id": "q1",
           "label": "1",
-          "section": "all",
+          "section": "part1",
           "anchor": [
             329.6,
             342.8
@@ -30,7 +30,7 @@
         {
           "id": "q2",
           "label": "2",
-          "section": "all",
+          "section": "part1",
           "anchor": [
             463.5,
             476.8
@@ -51,7 +51,7 @@
         {
           "id": "q3",
           "label": "3",
-          "section": "all",
+          "section": "part1",
           "anchor": [
             589.4,
             602.7
@@ -449,7 +449,7 @@
         {
           "id": "q4",
           "label": "4",
-          "section": "all",
+          "section": "part1",
           "anchor": [
             63.3,
             76.6
@@ -470,7 +470,7 @@
         {
           "id": "q5",
           "label": "5",
-          "section": "all",
+          "section": "part1",
           "anchor": [
             245.4,
             258.7
@@ -491,7 +491,7 @@
         {
           "id": "q6",
           "label": "6",
-          "section": "all",
+          "section": "part1",
           "anchor": [
             440.3,
             453.6
@@ -512,7 +512,7 @@
         {
           "id": "q7",
           "label": "7",
-          "section": "all",
+          "section": "part1",
           "anchor": [
             630.7,
             643.9
@@ -1146,7 +1146,7 @@
         {
           "id": "q8",
           "label": "8",
-          "section": "all",
+          "section": "part8",
           "anchor": [
             97.8,
             111.1
@@ -1167,7 +1167,7 @@
         {
           "id": "q9",
           "label": "9",
-          "section": "all",
+          "section": "part8",
           "anchor": [
             287.8,
             301.1
@@ -1188,7 +1188,7 @@
         {
           "id": "q10",
           "label": "10",
-          "section": "all",
+          "section": "part8",
           "anchor": [
             549.5,
             562.8
@@ -1801,7 +1801,7 @@
         {
           "id": "q11",
           "label": "11",
-          "section": "all",
+          "section": "part8",
           "anchor": [
             63.9,
             77.2
@@ -1822,7 +1822,7 @@
         {
           "id": "q12",
           "label": "12",
-          "section": "all",
+          "section": "part8",
           "anchor": [
             415.0,
             428.3
@@ -2453,7 +2453,7 @@
         {
           "id": "q13",
           "label": "13",
-          "section": "all",
+          "section": "part8",
           "anchor": [
             63.9,
             77.2
@@ -2474,7 +2474,7 @@
         {
           "id": "q14",
           "label": "14",
-          "section": "all",
+          "section": "part8",
           "anchor": [
             315.4,
             328.7
@@ -2495,7 +2495,7 @@
         {
           "id": "q15",
           "label": "15",
-          "section": "all",
+          "section": "part8",
           "anchor": [
             586.1,
             599.4
@@ -3099,7 +3099,7 @@
         {
           "id": "q16",
           "label": "16",
-          "section": "all",
+          "section": "part16",
           "anchor": [
             63.7,
             77.0
@@ -3120,7 +3120,7 @@
         {
           "id": "q17",
           "label": "17",
-          "section": "all",
+          "section": "part16",
           "anchor": [
             333.4,
             346.7
@@ -3644,7 +3644,7 @@
         {
           "id": "q18",
           "label": "18",
-          "section": "all",
+          "section": "part16",
           "anchor": [
             63.9,
             77.2
@@ -3986,7 +3986,7 @@
         {
           "id": "q19",
           "label": "19",
-          "section": "all",
+          "section": "part16",
           "anchor": [
             63.1,
             76.4
@@ -4007,7 +4007,7 @@
         {
           "id": "q20",
           "label": "20",
-          "section": "all",
+          "section": "part16",
           "anchor": [
             412.6,
             425.9

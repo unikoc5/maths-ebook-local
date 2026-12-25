@@ -136,10 +136,12 @@ export const SOLUTIONS = [
   },
   {
     id: "q11",
+    // layout: shorter lines keep the working readable within this column.
     boxes: [{
       bare: true,
       steps: align([
-        m(`\\sqrt{0.4^2 \\times 0.3^2} = \\sqrt{0.4^2} \\times \\sqrt{0.3^2}`),
+        m(`\\sqrt{0.4^2 \\times 0.3^2}`),
+        m(`= \\sqrt{0.4^2} \\times \\sqrt{0.3^2}`),
         m(`= 0.4 \\times 0.3 = ${uu(`0.12`)}`),
       ]),
     }],
@@ -373,11 +375,14 @@ export const SOLUTIONS = [
   },
   {
     id: "q32",
+    // layout: shorter lines keep the working readable within this column.
     boxes: [{
       bare: true,
       steps: align([
-        m(`-\\sqrt{\\frac{80}{11}} = -\\frac{\\sqrt{80}}{\\sqrt{11}} \\times \\frac{\\sqrt{11}}{\\sqrt{11}}`),
-        m(`= -\\frac{4\\sqrt{5} \\times \\sqrt{11}}{11} = ${uu(`-\\frac{4\\sqrt{55}}{11}`)}`),
+        m(`-\\sqrt{\\frac{80}{11}}`),
+        m(`= -\\frac{\\sqrt{80}}{\\sqrt{11}} \\times \\frac{\\sqrt{11}}{\\sqrt{11}}`),
+        m(`= -\\frac{4\\sqrt{5} \\times \\sqrt{11}}{11}`),
+        m(`= ${uu(`-\\frac{4\\sqrt{55}}{11}`)}`),
       ]),
     }],
   },
@@ -517,10 +522,12 @@ export const SOLUTIONS = [
   },
   {
     id: "q46",
+    // layout: shorter lines keep the working readable within this column.
     boxes: [{
       bare: true,
       steps: align([
-        m(`\\sqrt{26} \\times 2\\sqrt{13} = 2\\sqrt{2 \\times 13^2}`),
+        m(`\\sqrt{26} \\times 2\\sqrt{13}`),
+        m(`= 2\\sqrt{2 \\times 13^2}`),
         m(`= 2 \\times 13\\sqrt{2} = ${uu(`26\\sqrt{2}`)}`),
       ]),
     }],
@@ -741,11 +748,13 @@ export const SOLUTIONS = [
   },
   {
     id: "q67",
+    // layout: shorter lines keep the working readable within this column.
     boxes: [{
       bare: true,
       steps: align([
         m(`= \\frac{2\\sqrt{5}}{8} - \\frac{3\\sqrt{7}}{2} + \\frac{3\\sqrt{5}}{4}`),
-        m(`= \\left(\\frac{1}{4} + \\frac{3}{4}\\right)\\sqrt{5} - \\frac{3\\sqrt{7}}{2} = ${uu(`\\sqrt{5} - \\frac{3\\sqrt{7}}{2}`)}`),
+        m(`= \\left(\\frac{1}{4} + \\frac{3}{4}\\right)\\sqrt{5} - \\frac{3\\sqrt{7}}{2}`),
+        m(`= ${uu(`\\sqrt{5} - \\frac{3\\sqrt{7}}{2}`)}`),
       ]),
     }],
   },
@@ -791,10 +800,12 @@ export const SOLUTIONS = [
   },
   {
     id: "q72",
+    // layout: shorter lines keep the working readable within this column.
     boxes: [{
       bare: true,
       steps: align([
-        m(`= -\\frac{\\sqrt{98}}{\\sqrt{28} \\times \\sqrt{63}} = -\\frac{7\\sqrt{2}}{2\\sqrt{7} \\times 3\\sqrt{7}}`),
+        m(`= -\\frac{\\sqrt{98}}{\\sqrt{28} \\times \\sqrt{63}}`),
+        m(`= -\\frac{7\\sqrt{2}}{2\\sqrt{7} \\times 3\\sqrt{7}}`),
         m(`= ${uu(`-\\frac{\\sqrt{2}}{6}`)}`),
       ]),
     }],
@@ -821,11 +832,13 @@ export const SOLUTIONS = [
   },
   {
     id: "q75",
+    // layout: shorter lines keep the working readable within this column.
     boxes: [{
       bare: true,
       steps: align([
         m(`= \\sqrt{5}(3\\sqrt{3} + 4\\sqrt{3}) - 2\\sqrt{15}`),
-        m(`= 7\\sqrt{15} - 2\\sqrt{15} = ${uu(`5\\sqrt{15}`)}`),
+        m(`= 7\\sqrt{15} - 2\\sqrt{15}`),
+        m(`= ${uu(`5\\sqrt{15}`)}`),
       ]),
     }],
   },

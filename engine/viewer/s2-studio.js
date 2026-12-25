@@ -802,7 +802,12 @@ export function mountS2Lab(root, qId, label, m) {
         const radical = (a0, b0) => math((a0 === 1 && b0 !== 1 ? "" : a0.toString()) + (b0 === 1 ? "" : "\\sqrt" + (r === 2 ? "" : "[" + r + "]") + "{" + b0 + "}"));
         g.choices = shuffle([[g.product, left], [g.product + 1, left], [g.product, left + 1]]);
         $(".s2s-task").innerHTML = "Which expression equals " + radical(1, n) + " after extraction?";
-        $(".s2s-gameui").innerHTML = opt(g.choices.map((pair) => radical(...pair)));
+        $(".s2s-gameui").innerHTML = opt(g.choices.map(() => ""));
+        $(".s2s-gameui").querySelectorAll("[data-do]").forEach((button, j) => {
+          button.innerHTML = radical(...g.choices[j]);
+          button.removeAttribute("aria-label");
+          button.removeAttribute("title");
+        });
         say("Each complete group contributes one outside factor.", true);
       }
       if (a === "choose" && g.round === 1) {

@@ -21,7 +21,7 @@
     header { background: var(--navy); color: #fff; padding: 18px 24px 16px; }
     header h1 { margin: 0; font-size: 22px; }
     header p { margin: 4px 0 0; opacity: 0.82; font-size: 13px; }
-    .bar { display: flex; gap: 10px; align-items: center; padding: 14px 24px 0; flex-wrap: wrap; max-width: 1120px; }
+    .bar { display: flex; gap: 10px; align-items: center; padding: 14px 24px 0; flex-wrap: wrap; max-width: 960px; }
     .bar input {
       flex: 1; min-width: 200px; max-width: 380px; font: inherit; padding: 9px 12px;
       border: 1px solid #cfc8b8; border-radius: 10px; background: #fff;
@@ -32,9 +32,9 @@
     }
     .pill:hover { background: #edf3fc; border-color: #b4cef5; }
     .pill[hidden] { display: none; }
-    main { padding: 4px 24px; max-width: 1120px; }
+    main { padding: 4px 24px; max-width: 960px; }
     h2 { font-size: 15px; color: var(--muted); margin: 20px 0 12px; letter-spacing: 0.02em; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 18px; }
     .card {
       display: flex; flex-direction: column; text-decoration: none; color: inherit; background: #fff;
       border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
@@ -57,7 +57,7 @@
 <body>
   <header>
     <h1>S2 JM19 — Simultaneous Equations</h1>
-    <p>Books A, B, C &amp; D · Step-by-step solutions, 37 interactive labs &amp; 37 visual proof animations.</p>
+    <p>Books A, B, C &amp; D · Step-by-step solutions, interactive tools & Manim guides.</p>
   </header>
   <div class="bar">
     <input id="filter" type="search" placeholder="Find Book A, B, C or D…" autocomplete="off">
@@ -69,12 +69,7 @@
     <div class="grid" id="shelf"></div>
   </main>
   <script type="module">
-    const ENTRIES = [
-      { id: "jm19a", label: "Book A", tools: 7, manim: 7 },
-      { id: "jm19b", label: "Book B", tools: 6, manim: 6 },
-      { id: "jm19c", label: "Book C", tools: 15, manim: 15 },
-      { id: "jm19d", label: "Book D", tools: 9, manim: 9 },
-    ];
+    const ENTRIES = [{"id":"jm19a","label":"Book A","tools":7,"manim":7},{"id":"jm19b","label":"Book B","tools":6,"manim":6},{"id":"jm19c","label":"Book C","tools":15,"manim":15},{"id":"jm19d","label":"Book D","tools":9,"manim":9}];
     const shelf = document.getElementById("shelf");
     const filter = document.getElementById("filter");
     const books = (await Promise.all(ENTRIES.map(async (e) => {
@@ -122,20 +117,31 @@
         bm.textContent = `${b._manim} Manim`;
         badges.append(bm);
       }
-      const bs = document.createElement("span");
-      bs.className = "badge steps";
-      bs.textContent = "Step-by-step";
-      badges.append(bs);
+      if (b._tools === 0 && b._manim === 0) {
+        const bs = document.createElement("span");
+        bs.className = "badge steps";
+        bs.textContent = "Step-by-step solutions";
+        badges.append(bs);
+      }
       meta.append(st, sub, badges);
       a.append(img, meta);
       return a;
     }
 
     function render() {
-      const q = filter.value.trim().toLowerCase();
-      const shown = books.filter((b) => !q || `${b.title} ${b.code} ${b._label} ${b.id}`.toLowerCase().includes(q));
-      shelf.replaceChildren(...(shown.length ? shown.map(makeCard) : [Object.assign(document.createElement("p"), { className: "empty", textContent: "No matching book." })]));
+      const words = filter.value.toLowerCase().split(/\s+/).filter(Boolean);
+      const shown = books.filter((b) => {
+        const hay = [b._label, b.code, b.title, b.topic, b.id].join(" ").toLowerCase();
+        return words.every((w) => hay.includes(w));
+      });
+      shelf.replaceChildren();
+      if (!shown.length) {
+        shelf.innerHTML = '<p class="empty">No matching ebook.</p>';
+        return;
+      }
+      for (const b of shown) shelf.append(makeCard(b));
     }
+
     filter.addEventListener("input", render);
     render();
   </script>

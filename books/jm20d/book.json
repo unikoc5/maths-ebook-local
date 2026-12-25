@@ -14,8 +14,20 @@
   },
   "sections": [
     {
-      "id": "all",
-      "label": "All"
+      "id": "part1",
+      "label": "Applications"
+    },
+    {
+      "id": "part7",
+      "label": "Level 2"
+    },
+    {
+      "id": "part16",
+      "label": "Diagrams"
+    },
+    {
+      "id": "part20",
+      "label": "Paths"
     }
   ],
   "continuation": {

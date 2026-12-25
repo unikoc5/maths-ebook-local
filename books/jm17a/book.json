@@ -1,0 +1,71 @@
+{
+  "id": "jm17a",
+  "form": "S2",
+  "code": "JM17 (A)",
+  "title": "Similar Triangles",
+  "topic": "Similarity",
+  "year": 2025,
+  "status": "ready",
+  "storage": "jm17a",
+  "source": {
+    "que": "source/JM17 (A) QUE.pdf",
+    "ans": "source/JM17 (A) ANS.docx",
+    "ansPageOffset": 0
+  },
+  "sections": [
+    {
+      "id": "part1",
+      "label": "Matching"
+    },
+    {
+      "id": "part3",
+      "label": "Unknowns"
+    },
+    {
+      "id": "part6",
+      "label": "Triangles"
+    },
+    {
+      "id": "part10",
+      "label": "Polygons"
+    },
+    {
+      "id": "part16",
+      "label": "Applications"
+    }
+  ],
+  "continuation": {
+    "top": 60,
+    "x": 48,
+    "width": 500,
+    "bottom": 810
+  },
+  "widgets": true,
+  "media": [],
+  "guides": [
+    {
+      "q": "q2",
+      "s2": true
+    },
+    {
+      "q": "q6",
+      "s2": true
+    },
+    {
+      "q": "q13",
+      "s2": true
+    },
+    {
+      "q": "q16",
+      "s2": true
+    },
+    {
+      "q": "q18",
+      "s2": true
+    },
+    {
+      "q": "q24",
+      "s2": true
+    }
+  ]
+}

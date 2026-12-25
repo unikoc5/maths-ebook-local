@@ -308,14 +308,17 @@ export const SOLUTIONS = [
   },
   {
     id: "q15",
+    // layout: shorter lines keep the working readable within this column.
     boxes: [{
       bare: true,
       steps: align([
-        m(`PR = 1.4 \\times 25\\text{ m} = 35\\text{ m},\\quad QR = 1.4 \\times 60\\text{ m} = 84\\text{ m}`),
+        m(`PR = 1.4 \\times 25\\text{ m} = 35\\text{ m}`),
+        m(`QR = 1.4 \\times 60\\text{ m} = 84\\text{ m}`),
         t(`In $\\triangle PQR$,`),
-        m(`PR^2 + QR^2 = (35^2 + 84^2)\\text{ m}^2 = 8281\\text{ m}^2 = 91^2\\text{ m}^2 = PQ^2`),
-        t(`$\\therefore\\; \\triangle PQR$ is right-angled, where $\\angle PRQ = 90^\\circ$.`, `(converse of Pyth. theorem)`),
-        t(`Let $RS \\perp PQ$ at $S$ (the width of the playground).`),
+        m(`PR^2 + QR^2 = (35^2 + 84^2)\\text{ m}^2`),
+        m(`= 8281\\text{ m}^2 = 91^2\\text{ m}^2 = PQ^2`),
+        t(`$\\therefore\\; \\angle PRQ = 90^\\circ$.`, `(converse of Pyth. theorem)`),
+        t(`Let $RS \\perp PQ$ at $S$. The width is $RS$.`),
         m(`\\frac{1}{2} \\times 91 \\times RS = \\frac{1}{2} \\times 35 \\times 84`),
         m(`RS = ${uu(`32.3\\text{ m}`)} \\text{ (cor. to 3 sig. fig.)}`),
         t(`$\\therefore$ The width of the playground is $32.3\\text{ m}$.`),
