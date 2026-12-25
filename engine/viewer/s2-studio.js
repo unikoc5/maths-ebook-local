@@ -1,3 +1,4 @@
+import { buildPlot, drawLesson, mountPlotGame } from "./jm19-plot.js";
 /**
  * S2 Classroom Visual Proofs (film) and Interactive Labs (lab),
  * integrated natively into maths-ebook-local's reader.html.
@@ -9,7 +10,7 @@ function ensureCss() {
   cssLoaded = true;
   const link = document.createElement("link");
   link.rel = "stylesheet";
-  link.href = new URL("./s2-studio.css?v=s2v10", import.meta.url).href;
+  link.href = new URL("./s2-studio.css?v=s2v11", import.meta.url).href;
   document.head.appendChild(link);
 }
 
@@ -347,7 +348,8 @@ export function openS2Film(qId, label, m) {
 
   const formulasOnly = /^16[A-D]\d+$/.test(m.id);
   filmDialog.classList.toggle("s2s-math-only", formulasOnly);
-  const aim = m.eq.length;
+  const plot = /^19[AB]/.test(m.id) ? buildPlot(m, math) : null;
+  const aim = plot ? plot.steps.length : m.eq.length;
   let now = 0;
   let playing = false;
   let frameIndex = -1;
@@ -386,6 +388,11 @@ export function openS2Film(qId, label, m) {
   </div>`;
 
   const $ = (sel) => filmDialog.querySelector(sel);
+  if (plot) {
+    const studio = $(".s2s-studio");
+    studio.className = "j19-film";
+    studio.replaceChildren();
+  }
   const pause = () => {
     playing = false;
     cancelAnimationFrame(filmTimer);
@@ -401,6 +408,11 @@ export function openS2Film(qId, label, m) {
     const f = clamp(now - cur);
     $(".s2s-seek").value = now;
     $(".s2s-clock").textContent = `${cur + 1} / ${aim}`;
+    if (plot) {
+      frameIndex = cur;
+      drawLesson($(".j19-film"), plot, cur, f);
+      return;
+    }
     if (!formulasOnly) $(".s2s-visual").innerHTML = drawing(m, now / aim);
     if (frameIndex !== cur) {
       const steps = $(".s2s-steps");
@@ -450,7 +462,7 @@ export function openS2Film(qId, label, m) {
 
   function tick(time) {
     if (!playing || !filmDialog.open) return;
-    if (last) now = Math.min(stop, now + (clamp(time - last, 0, 90) * filmSpeed) / (3500 + Math.min(2200, m.eq[frameIndex].length * 31)));
+    if (last) now = Math.min(stop, now + (clamp(time - last, 0, 90) * filmSpeed) / (plot ? 2800 : 3500 + Math.min(2200, m.eq[frameIndex].length * 31)));
     last = time;
     update();
     if (now >= stop) {
@@ -569,6 +581,10 @@ export function openS2Film(qId, label, m) {
 /* ── INTERACTIVE LAB (mounted inside reader.html #graphic-body) ── */
 export function mountS2Lab(root, qId, label, m) {
   ensureCss();
+  if (/^19[A-D]/.test(m.id)) return mountPlotGame(root, m, math, () => {
+    document.getElementById("graphic-close")?.click();
+    openS2Film(qId, label, m);
+  });
   root.replaceChildren();
   const wrap = document.createElement("div");
   wrap.className = "s2s-root";

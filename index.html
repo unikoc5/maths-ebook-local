@@ -63,7 +63,20 @@
   <script type="module">
     const shelf = document.getElementById("shelf");
     const filter = document.getElementById("filter");
-    const { books: ids } = await fetch("books/catalog.json").then((r) => r.json());
+    const { books: catalog } = await fetch("books/catalog.json").then((r) => r.json());
+    const requested = new URLSearchParams(location.search).get("chapter");
+    const group = (id) => id.match(/^(jm(?:3031|\d{2}))(?:[a-z](?:-.*)?)?$/)?.[1];
+    const chapter = requested && catalog.some(id => group(id) === requested) ? requested : null;
+    const ids = chapter ? catalog.filter(id => group(id) === chapter) : catalog;
+    if (chapter) {
+      document.title = document.querySelector("h1").textContent = chapter.toUpperCase() + " · Ebooks";
+      filter.placeholder = "Find a book…";
+      const back = document.createElement("a");
+      back.className = "continue";
+      back.href = "./";
+      back.textContent = "All chapters";
+      document.querySelector(".bar").append(back);
+    }
     const books = (await Promise.all(ids.map((id) =>
       fetch(`books/${id}/book.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null)))).filter(Boolean);
     const { slides = [] } = await fetch("books/slides.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
@@ -110,7 +123,7 @@
         return words.every((w) => hay.includes(w));
       };
       const shown = books.filter(match);
-      const decks = slides.filter(match);
+      const decks = chapter ? [] : slides.filter(match);
       shelf.replaceChildren();
       if (!shown.length && !decks.length) {
         shelf.innerHTML = '<p class="empty">No chapters match.</p>';

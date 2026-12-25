@@ -413,3 +413,52 @@
   .s2s-math-only .s2s-equation > span { width: 24px; height: 24px; line-height: 24px; }
   .s2s-math-only .s2s-panel > footer { padding: 7px; gap: 5px; }
 }
+
+/* JM19 · drawing straight lines from tables */
+.j19-film {
+  display:grid; grid-template-columns: 49% 51%; flex:1; min-height:0;
+  background:white; font-size:clamp(16px,1.6vw,22px); line-height:1.45;
+}
+.j19-plane { display:grid; place-items:center; min-height:0; background:#edf5f7; padding:10px; }
+.j19-plane svg { display:block; width:100%; height:100%; min-height:0; font-family:"Segoe UI",Arial,sans-serif; }
+.j19-notes { padding:clamp(16px,2.3vw,36px); overflow:auto; align-content:safe center; }
+:is(.j19-game,.j19-film) p { margin:.8em 0; line-height:1.42; }
+.j19-cap { color:var(--ink); font-weight:700; font-size:.83em; letter-spacing:.05em; text-transform:uppercase; }
+.j19-rule,.j19-keys,.j19-bar,.j19-picks,.j19-samples {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.6em;
+}
+.j19-rule { font-size:1.12em; color:var(--ink); margin:.65em 0; }
+.j19-rule > span:not(.katex) {color:#708999}
+.j19-formula,.j19-answer,.j19-key { padding:.35em; text-align:center; font-size:1.08em; }
+.j19-key { border-bottom:1px solid #e3ebef; margin-bottom:.5em; font-size:.94em; }
+.j19-samples { color:#446077; margin:.65em 0; font-size:.8em; }
+.j19-answer { background:#e7f8f3; color:#00635a; border-radius:10px; padding:.6em; margin-top:.4em; }
+.j19-film table,.j19-game table { border-collapse:collapse; table-layout:fixed; width:100%; text-align:center; }
+:is(.j19-film,.j19-game) :is(th,td) { border:1px solid #c6d8df; padding:.24em 0; height:2.4em; text-align:center; }
+:is(.j19-film,.j19-game) th { background:#eff6f9; color:#203d53; width:15%; }
+:is(.j19-film,.j19-game) td.hot { color:var(--ink); background:#fff2cd; }
+.j19-game { font-size:clamp(16px,1.3vw,19px); --s2-accent:var(--ink); }
+.j19-game .j19-plane { height:clamp(200px,33dvh,410px); border-radius:12px; padding:5px; }
+.j19-game .j19-bar { margin-bottom:10px; gap:6px; }
+.j19-bar strong { margin-right:auto; }
+.j19-play { text-align:center; margin-top:10px; }
+.j19-play .j19-rule { margin:.4em 0; font-size:1em; }
+.j19-play .j19-keys { margin-bottom:.45em; font-size:.9em; }
+.j19-play :is(th,td) { height:2em; }
+.j19-game .j19-picks button { flex:1; min-height:54px; color:var(--ink); font-size:1em; border:1.5px solid var(--ink); }
+.j19-game button[data-action=draw] { margin-top:12px; font-size:1em; }
+.j19-feedback { margin:.6em auto; text-align:center; font-weight:600; color:#00635a; }
+.j19-feedback.retry { color:#a44511; }
+@media(max-width:900px) {
+  #graphic.drawer:has(.j19-game) { top:var(--top); height:auto; }
+}
+@media(max-width:740px) and (orientation:portrait) {
+  .j19-film { grid-template-columns:100%; grid-template-rows:44% 56%; }
+  .j19-notes { padding:12px; font-size:16px; }
+  .j19-film .j19-plane { padding:3px; }
+  .j19-film .j19-rule { font-size:1em; margin:.45em 0; }
+  .j19-film :is(th,td) { height:2em; }
+  .j19-film .j19-formula,.j19-film .j19-answer { font-size:1em; }
+  .j19-game .j19-picks { gap:5px; }
+  .j19-game .j19-picks button { padding:6px 4px; }
+}
