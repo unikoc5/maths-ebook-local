@@ -1,0 +1,59 @@
+{
+  "id": "jm19a",
+  "form": "S2",
+  "code": "JM19 (A)",
+  "title": "Linear Equations in Two Unknowns",
+  "topic": "Simultaneous Equations",
+  "year": 2025,
+  "status": "ready",
+  "storage": "jm19a",
+  "source": {
+    "que": "source/JM19 (A) QUE.pdf",
+    "ans": "source/JM19 (A) ANS.pdf",
+    "ansPageOffset": 0
+  },
+  "sections": [
+    {
+      "id": "all",
+      "label": "All"
+    }
+  ],
+  "continuation": {
+    "top": 72,
+    "x": 48,
+    "width": 500,
+    "bottom": 810
+  },
+  "widgets": true,
+  "media": [],
+  "guides": [
+    {
+      "q": "q2",
+      "s2": true
+    },
+    {
+      "q": "q6",
+      "s2": true
+    },
+    {
+      "q": "q7",
+      "s2": true
+    },
+    {
+      "q": "q8",
+      "s2": true
+    },
+    {
+      "q": "q11",
+      "s2": true
+    },
+    {
+      "q": "q14",
+      "s2": true
+    },
+    {
+      "q": "q17",
+      "s2": true
+    }
+  ]
+}

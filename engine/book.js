@@ -13,9 +13,11 @@ if (!/^[a-z0-9][a-z0-9-]*$/.test(BOOK_ID)) {
 
 /** Book folder relative to reader.html (for fetch, img and CSS urls). */
 export const BOOK_DIR = `books/${BOOK_ID}/`;
+const _cb = new URLSearchParams(location.search).get("cb");
+export const ASSET_Q = `?v=s2v8${_cb ? `&cb=${encodeURIComponent(_cb)}` : ""}`;
 const moduleDir = new URL(`../books/${BOOK_ID}/`, import.meta.url);
 
-const res = await fetch(`${BOOK_DIR}book.json`);
+const res = await fetch(`${BOOK_DIR}book.json${ASSET_Q}`, { cache: "no-cache" });
 if (!res.ok) {
   location.replace("./");
   throw new Error(`Unknown book ${BOOK_ID}`);
@@ -28,10 +30,10 @@ export const STORAGE = BOOK.storage || BOOK_ID;
 /** Full display name, e.g. "S3 JM26 (B) Inequalities I". */
 export const BOOK_NAME = [BOOK.form, BOOK.code, BOOK.title].filter(Boolean).join(" ");
 
-const { SOLUTIONS } = await import(new URL("solutions.js", moduleDir).href);
+const { SOLUTIONS } = await import(new URL(`solutions.js${ASSET_Q}`, moduleDir).href);
 export const SOLUTION_BY_ID = Object.fromEntries(SOLUTIONS.map((s) => [s.id, s]));
 
-const widgets = BOOK.widgets === false ? {} : await import(new URL("widgets.js?v=drag", moduleDir).href);
+const widgets = BOOK.widgets === false ? {} : await import(new URL(`widgets.js${ASSET_Q}`, moduleDir).href);
 
 export function hasGraphic(id) {
   return Boolean(widgets.hasGraphic?.(id));
@@ -40,6 +42,10 @@ export function hasGraphic(id) {
 export function mountGraphic(id, root, part) {
   root.replaceChildren();
   widgets.mountGraphic?.(id, root, part);
+}
+
+export function getS2Lesson(id) {
+  return widgets.getS2Lesson?.(id) || null;
 }
 
 /** Solution-guide videos (book.json "guides"), keyed by question id. */

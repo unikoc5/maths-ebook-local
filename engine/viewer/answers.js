@@ -1,5 +1,5 @@
-import { BOOK, SOLUTION_BY_ID, hasGraphic, hasGuide } from "../book.js";
-import { guideButton } from "./guide.js";
+import { BOOK, SOLUTION_BY_ID, hasGraphic, hasGuide } from "../book.js?v=s2v8";
+import { guideButton } from "./guide.js?v=s2v8";
 
 const GAP = 7;
 const CTL = 30;
@@ -300,13 +300,19 @@ const cache = new WeakMap();
 function mathSegments(src) {
   const parts = [];
   let depth = 0;
+  let envDepth = 0;
   let start = 0;
   for (let i = 0; i < src.length; i++) {
     const ch = src[i];
-    if (ch === "\\") { i++; continue; }
+    if (ch === "\\") {
+      if (src.startsWith("\\begin{", i)) envDepth++;
+      else if (src.startsWith("\\end{", i)) envDepth = Math.max(0, envDepth - 1);
+      i++;
+      continue;
+    }
     if (ch === "{") depth++;
     else if (ch === "}") depth--;
-    else if (ch === "=" && depth <= 0 && src.slice(start, i).trim()) {
+    else if (ch === "=" && depth <= 0 && envDepth <= 0 && src.slice(start, i).trim()) {
       parts.push(src.slice(start, i).trim());
       start = i;
     }
@@ -332,7 +338,7 @@ function stepHTML(step, id, i, wrap = false) {
       body = step.tree ? treeSvg(step.tree) : tableHTML(step.table);
       if (lk) body = `<span class="lx${lk}">${body}</span>`;
     } else body = nlSvg(step.nl);
-    if (step.r) body += `<span class="rs">${esc(step.r)}</span>`;
+    if (step.r) body += `<span class="rs">${inline(step.r)}</span>`;
     if (!wrap) cache.set(step, body);
   }
   const kind = step.m != null ? "m" : step.t != null ? "t" : step.note != null ? "note" : step.tree ? "tree" : step.table ? "table" : "nl";
@@ -394,6 +400,19 @@ function place(els, plan, W, H, flow, x0, nowrap = false, strict = false) {
   let rowH = 0;
   els.forEach((el, k) => {
     const box = plan[k].box;
+    const isPinOnly = box.bare && plan[k].items.every((e) => e.step.table?.pin && e.step.table.at);
+    if (isPinOnly) {
+      el.style.left = "0px";
+      el.style.top = "0px";
+      el.style.width = "0px";
+      for (const span of el.querySelectorAll(".tbo.pin .tc > span")) {
+        const pw = span.clientWidth;
+        if (pw > 8 && span.scrollWidth > pw + 2) {
+          span.style.fontSize = `${Math.max(0.82, pw / span.scrollWidth) * 12.5}px`;
+        }
+      }
+      return;
+    }
     if (box.left != null) x = Math.max(x, box.left - x0);
     el.style.width = box.w ? `${box.w}px` : "max-content";
     el.style.maxWidth = `${W}px`;
@@ -469,6 +488,42 @@ function placeWrap(els, plan, W, H) {
   return true;
 }
 
+/** Side-by-side layout for flow:"row" boxes that slightly exceed W: distributes W
+ *  proportionally across boxes and uses fitInWidth() to tuck long reasons neatly
+ *  under their steps without stacking Box 2 underneath Box 1. */
+function placeRowFit(els, plan, W, H, k) {
+  if (els.length < 2) return false;
+  if (plan.some((b) => b.box.left != null || b.box.w)) return false;
+  if (plan.some((b) => b.items.every((e) => e.step.table?.pin))) return false;
+  const nats = els.map((el) => {
+    el.style.width = "max-content";
+    el.style.maxWidth = "none";
+    return Math.max(60, Math.max(el.offsetWidth, inkWidth(el)));
+  });
+  const gaps = GAP * (els.length - 1);
+  const avail = W - gaps;
+  if (avail < els.length * 80) return false;
+  const totalNat = nats.reduce((a, b) => a + b, 0);
+  const shares = nats.map((nw) => Math.max(80, Math.floor((avail * nw) / totalNat)));
+  // Distribute rounding remainder
+  let rem = avail - shares.reduce((a, b) => a + b, 0);
+  for (let i = 0; rem > 0 && i < shares.length; i++, rem--) shares[i]++;
+  let x = 0;
+  let maxH = 0;
+  for (let i = 0; i < els.length; i++) {
+    const el = els[i];
+    const sw = shares[i];
+    fitInWidth(el, sw, k);
+    const w = Math.max(el.offsetWidth, inkWidth(el));
+    if (w > sw + 4 || el.scrollWidth > el.clientWidth + 4) return false;
+    el.style.left = `${x}px`;
+    el.style.top = "0px";
+    maxH = Math.max(maxH, el.offsetHeight);
+    x += Math.max(w, sw) + GAP;
+  }
+  return maxH <= H + 0.5 && x - GAP <= W + 4;
+}
+
 /** Right edge of a box in its own coordinates, including a reason past the border. */
 function inkWidth(el) {
   let right = el.offsetWidth;
@@ -529,6 +584,11 @@ function placeCtl(qa, els, q) {
     ctl.style.top = `${cy - y0}px`;
     ctl.style.right = "auto";
     ctl.dataset.home = ctl.style.left;
+    if (qa.classList.contains("scroll")) {
+      const right = els.reduce((m, el) => Math.max(m, el.offsetLeft + inkWidth(el)), 0);
+      qa.querySelector(".qa-in").style.width = `${Math.ceil(right) + 2}px`;
+      qa.querySelector(".qa-bar").style.left = `${Math.ceil(right) + 3}px`;
+    }
     return;
   }
   const { rows, side, width } = ctlGrid(qa, qa.offsetHeight);
@@ -941,10 +1001,58 @@ function fit(page, q, qa) {
     return !!cols && place(renderPlan(inner, cols, q.id), cols, W, H, "col", x0, false, true);
   };
   // Stacked fractions keep their breathing room unless only the tight spacing fits.
-  for (const tryIt of [attempt, attemptWrap, columns]) {
-    if (tryIt(false) || (fractions && tryIt(true))) {
+  const isS2NoScroll = /^jm(16|17|19|20)/.test(String(BOOK.id || ""));
+  const attemptRowFit = (tight, curK) => {
+    if (!isS2NoScroll || full.length < 2) return false;
+    qa.classList.toggle("tight", tight);
+    return placeRowFit(renderPlan(inner, full, q.id, true), full, W, H, curK);
+  };
+  if (isS2NoScroll) {
+    // Render DOM ONCE and reuse across tight + scale checks (avoids innerHTML thrashing on 91-q books!)
+    const els = renderPlan(inner, full, q.id);
+    const tryPlace = (tight) => {
+      qa.classList.toggle("tight", tight);
+      return place(els, full, W, H, sol.flow, x0, sol.nowrap);
+    };
+    // 1. Try full size (1.0) cleanly
+    if (tryPlace(false) || tryPlace(true)) {
+      placeCtl(qa, els, q);
+      return;
+    }
+    // 2. For multi-box flow:"row", try side-by-side proportional tucking at 1.0 first
+    if (full.length >= 2 && (attemptRowFit(false, k) || attemptRowFit(true, k))) {
       placeCtl(qa, [...inner.children], q);
       return;
+    }
+    // 3. Fast single-DOM scale sweep (zero innerHTML rebuilds!)
+    const els2 = full.length >= 2 ? renderPlan(inner, full, q.id) : els;
+    const tryPlace2 = (tight) => {
+      qa.classList.toggle("tight", tight);
+      return place(els2, full, W, H, sol.flow, x0, sol.nowrap);
+    };
+    for (const sc of [0.94, 0.88, 0.83, 0.78, 0.74, 0.70, 0.66]) {
+      inner.style.setProperty("--k", +(k * sc).toFixed(3));
+      if (tryPlace2(false) || tryPlace2(true)) {
+        placeCtl(qa, els2, q);
+        return;
+      }
+    }
+    // 4. Fallback for very dense multi-box or tall single-box answers: rowFit / columns at scaled sizes
+    for (const sc of [0.94, 0.86, 0.78, 0.70]) {
+      const ck = +(k * sc).toFixed(3);
+      inner.style.setProperty("--k", ck);
+      if ((full.length >= 2 && (attemptRowFit(false, ck) || attemptRowFit(true, ck))) || (full.length < 2 && columns(true))) {
+        placeCtl(qa, [...inner.children], q);
+        return;
+      }
+    }
+    inner.style.setProperty("--k", k);
+  } else {
+    for (const tryIt of [attempt, attemptWrap, columns]) {
+      if (tryIt(false) || (fractions && tryIt(true))) {
+        placeCtl(qa, [...inner.children], q);
+        return;
+      }
     }
   }
   flowFit(q, qa, k, "scroll");
@@ -1010,12 +1118,15 @@ function answerRight(q, qa, bar, wide) {
   const parked = Array.isArray(sol?.ctlAt);
   // The buttons are outside the region. The step uses the whole box, so a line
   // that fits is not shrunk and the "=" stays with its working.
-  if (parked && String(BOOK.id || "").startsWith("jm10")) {
+  if (parked && /^jm(10|15|16|17|19|20)/.test(String(BOOK.id || ""))) {
+    if (sol?.boxes?.some((b) => b.left != null)) {
+      return Math.max(40, q.region[2] - x0 - bar);
+    }
     const ink = figureLeft(qa, q.region[1], q.region[3], x0);
     let limit = ink == null || ink >= q.region[2] - 2 ? q.region[2] : ink - FIG_MARGIN;
     // Another column of the same question is not a figure. Keep a readable width.
     if (limit - x0 < 180 && q.region[2] - x0 > 400) limit = x0 + 240;
-    return Math.max(40, limit - x0);
+    return Math.max(40, limit - x0 - bar);
   }
   const reserve = parked ? 4 : CTL + 2;
   const right = q.region[2] - x0 - reserve;

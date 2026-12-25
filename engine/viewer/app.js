@@ -1,15 +1,15 @@
-import { BOOK, BOOK_DIR, BOOK_ID, BOOK_NAME, STORAGE, SOLUTION_BY_ID, mountGraphic, pageImage } from "../book.js";
+import { ASSET_Q, BOOK, BOOK_DIR, BOOK_ID, BOOK_NAME, STORAGE, SOLUTION_BY_ID, mountGraphic, pageImage } from "../book.js?v=s2v8";
 import { createInk } from "../ink/ink.js";
 import { exportAnnotations, exportPdf } from "../export/export.js";
 import {
   ANSWER_SIZES, answerScroller, answerSize, buildOverlay, keepInView, layoutAnswers, onAnswerScroll, onPageRows, paint, setAnswerSize, totalSteps,
-} from "./answers.js";
-import { renderLinks, clearLinks } from "./links.js";
-import { addMedia, toggleMedia } from "./media.js";
-import { openGuide } from "./guide.js";
-import { addInfographics } from "../infographic/infographic.js";
-import { END_PAGES, mountEndPage } from "./endpages.js";
-import { FRONT_PAGES, mountFrontPage } from "./frontpages.js";
+} from "./answers.js?v=s2v8";
+import { renderLinks, clearLinks } from "./links.js?v=s2v8";
+import { addMedia, toggleMedia } from "./media.js?v=s2v8";
+import { openGuide } from "./guide.js?v=s2v8";
+import { addInfographics } from "../infographic/infographic.js?v=s2v8";
+import { END_PAGES, mountEndPage } from "./endpages.js?v=s2v8";
+import { FRONT_PAGES, mountFrontPage } from "./frontpages.js?v=s2v8";
 
 document.body.dataset.book = BOOK_ID;
 
@@ -1352,7 +1352,7 @@ async function main() {
   // A phone has no room beside the page, so the drawing tools start tucked away there.
   setToolsCollapsed(prefs.toolsCollapsed ?? window.innerWidth < 700, true);
   setBarCollapsed(prefs.barCollapsed === true, true);
-  state.layout = await fetch(`${BOOK_DIR}layout.json`).then((r) => r.json());
+  state.layout = await fetch(`${BOOK_DIR}layout.json${ASSET_Q}`, { cache: "no-cache" }).then((r) => r.json());
   placeChrome();
   buildPages();
   buildJump();

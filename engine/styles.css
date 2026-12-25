@@ -371,7 +371,11 @@ body[data-book^="jm00"] .tbo.pin .tc > span,
 body[data-book^="jm01"] .tbo.pin .tc > span,
 body[data-book^="jm02"] .tbo.pin .tc > span,
 body[data-book^="jm10"] .tbo.pin .tc > span,
-body[data-book^="jm15"] .tbo.pin .tc > span {
+body[data-book^="jm15"] .tbo.pin .tc > span,
+body[data-book^="jm16"] .tbo.pin .tc > span,
+body[data-book^="jm17"] .tbo.pin .tc > span,
+body[data-book^="jm19"] .tbo.pin .tc > span,
+body[data-book^="jm20"] .tbo.pin .tc > span {
   width: 100%;
   height: 100%;
   box-sizing: border-box;
@@ -388,7 +392,11 @@ body[data-book^="jm00"] .tbo.pin.left .tc > span,
 body[data-book^="jm01"] .tbo.pin.left .tc > span,
 body[data-book^="jm02"] .tbo.pin.left .tc > span,
 body[data-book^="jm10"] .tbo.pin.left .tc > span,
-body[data-book^="jm15"] .tbo.pin.left .tc > span {
+body[data-book^="jm15"] .tbo.pin.left .tc > span,
+body[data-book^="jm16"] .tbo.pin.left .tc > span,
+body[data-book^="jm17"] .tbo.pin.left .tc > span,
+body[data-book^="jm19"] .tbo.pin.left .tc > span,
+body[data-book^="jm20"] .tbo.pin.left .tc > span {
   justify-content: flex-start;
 }
 /* JM07 & JM10(C): a hidden step keeps the dashed tap box. Once the step is shown, the working sits on the page with no red frame. */
@@ -396,7 +404,11 @@ body[data-book^="jm00"] .tbo.pin .tc > span,
 body[data-book^="jm07"] .tbo.pin .tc > span,
 body[data-book^="jm02"] .tbo.pin .tc > span,
 body[data-book="jm10c"] .tbo.pin .tc > span,
-body[data-book^="jm15"] .tbo.pin .tc > span {
+body[data-book^="jm15"] .tbo.pin .tc > span,
+body[data-book^="jm16"] .tbo.pin .tc > span,
+body[data-book^="jm17"] .tbo.pin .tc > span,
+body[data-book^="jm19"] .tbo.pin .tc > span,
+body[data-book^="jm20"] .tbo.pin .tc > span {
   outline: none;
   background: transparent;
   border-radius: 0;
@@ -470,7 +482,8 @@ body:not([data-mode="read"]) .ln.hid.next::after { content: "▸"; }
   top: 0;
   display: grid;
   grid-auto-flow: column;
-  grid-template-rows: repeat(var(--rows, 6), auto);
+  grid-template-rows: repeat(var(--rows, 6), var(--bh, 22px));
+  grid-auto-columns: var(--bw, 24px);
   gap: 3px;
   justify-items: center;
   align-items: center;
@@ -485,7 +498,11 @@ body:not([data-mode="read"]) .ln.hid.next::after { content: "▸"; }
 /* A step stays on one line. A wrapped "=" sitting alone is not a new step. */
 body[data-book^="jm00"] .qa .ln,
 body[data-book^="jm02"] .qa .ln,
-body[data-book^="jm10"] .qa .ln { white-space: nowrap; }
+body[data-book^="jm10"] .qa .ln,
+body[data-book^="jm16"] .qa .ln.m,
+body[data-book^="jm17"] .qa .ln.m,
+body[data-book^="jm19"] .qa .ln.m,
+body[data-book^="jm20"] .qa .ln.m { white-space: nowrap; }
 body[data-book^="jm00"] .qa .abox,
 body[data-book^="jm02"] .qa .abox,
 body[data-book^="jm10"] .qa .abox { padding-right: 0; }
@@ -506,6 +523,10 @@ body[data-book="jm03a"] .qa.air .ln:has(.mfrac) { padding-bottom: 0.62em; }
 body[data-book="jm03a"] .ln.hid:not(.next)::before { display: none; }
 .ctl { z-index: 4; }
 .ctl button {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
   width: var(--bw, 24px);
   height: var(--bh, 22px);
   min-width: 0;
@@ -515,14 +536,14 @@ body[data-book="jm03a"] .ln.hid:not(.next)::before { display: none; }
   border: 1px solid #c9cfdb;
   background: rgba(255, 255, 255, 0.95);
   color: var(--ink);
-  font-size: 12px;
+  font-size: calc(var(--bh, 22px) * 0.54);
   line-height: 1;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
 }
-.ctl button[data-act="next"] { background: var(--ink); color: #fff; border-color: var(--ink); font-size: 14px; }
+.ctl button[data-act="next"] { background: var(--ink); color: #fff; border-color: var(--ink); font-size: calc(var(--bh, 22px) * 0.62); }
 .ctl button[data-act="graphic"] { background: #fff4e0; border-color: #f0a030; color: #9a5b00; }
 .ctl button[data-act="guide"] { background: #e3f5e9; border-color: #1d8a4a; color: #12703a; }
-.ctl button svg { width: 15px; height: 15px; display: block; margin: auto; }
+.ctl button svg { width: 64%; height: 64%; max-width: 15px; max-height: 15px; display: block; margin: auto; }
 .qa.done .ctl button[data-act="next"], .qa.done .ctl button[data-act="all"] { opacity: 0.35; }
 .qa.fresh .ctl button[data-act="back"], .qa.fresh .ctl button[data-act="reset"] { opacity: 0.35; }
 

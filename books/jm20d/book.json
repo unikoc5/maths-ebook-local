@@ -1,0 +1,71 @@
+{
+  "id": "jm20d",
+  "form": "S2",
+  "code": "JM20 (D)",
+  "title": "Applications of Pythagoras' Theorem",
+  "topic": "Pythagoras' Theorem",
+  "year": 2025,
+  "status": "ready",
+  "storage": "jm20d",
+  "source": {
+    "que": "source/JM20 (D) QUE.pdf",
+    "ans": "source/JM20 (D) ANS.pdf",
+    "ansPageOffset": 0
+  },
+  "sections": [
+    {
+      "id": "all",
+      "label": "All"
+    }
+  ],
+  "continuation": {
+    "top": 72,
+    "x": 48,
+    "width": 500,
+    "bottom": 810
+  },
+  "widgets": true,
+  "media": [],
+  "guides": [
+    {
+      "q": "q1",
+      "s2": true
+    },
+    {
+      "q": "q2",
+      "s2": true
+    },
+    {
+      "q": "q7",
+      "s2": true
+    },
+    {
+      "q": "q8",
+      "s2": true
+    },
+    {
+      "q": "q9",
+      "s2": true
+    },
+    {
+      "q": "q12",
+      "s2": true
+    },
+    {
+      "q": "q14",
+      "s2": true
+    },
+    {
+      "q": "q16",
+      "s2": true
+    },
+    {
+      "q": "q17",
+      "s2": true
+    },
+    {
+      "q": "q20",
+      "s2": true
+    }
+  ]
+}

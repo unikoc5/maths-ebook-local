@@ -1,0 +1,87 @@
+{
+  "id": "jm16a",
+  "form": "S2",
+  "code": "JM16 (A)",
+  "title": "Rate",
+  "topic": "Rate, Ratio and Proportion",
+  "year": 2026,
+  "status": "ready",
+  "storage": "jm16a",
+  "source": {
+    "que": "source/JM16 (A) QUE.pdf",
+    "ans": "source/JM16 (A) ANS.pdf",
+    "ansPageOffset": 0
+  },
+  "sections": [
+    {
+      "id": "all",
+      "label": "All"
+    }
+  ],
+  "continuation": {
+    "top": 72,
+    "x": 48,
+    "width": 500,
+    "bottom": 810
+  },
+  "widgets": true,
+  "media": [],
+  "guides": [
+    {
+      "q": "q1",
+      "s2": true
+    },
+    {
+      "q": "q2",
+      "s2": true
+    },
+    {
+      "q": "q6",
+      "s2": true
+    },
+    {
+      "q": "q7",
+      "s2": true
+    },
+    {
+      "q": "q9",
+      "s2": true
+    },
+    {
+      "q": "q12",
+      "s2": true
+    },
+    {
+      "q": "q13",
+      "s2": true
+    },
+    {
+      "q": "q16",
+      "s2": true
+    },
+    {
+      "q": "q18",
+      "s2": true
+    },
+    {
+      "q": "q24",
+      "s2": true
+    },
+    {
+      "q": "q26",
+      "s2": true
+    },
+    {
+      "q": "q28",
+      "s2": true
+    },
+    {
+      "q": "q31",
+      "s2": true
+    },
+    {
+      "q": "q34",
+      "s2": true
+    }
+  ]
+}

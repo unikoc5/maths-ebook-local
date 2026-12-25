@@ -1,4 +1,4 @@
-import { SOLUTION_BY_ID } from "../book.js";
+import { SOLUTION_BY_ID } from "../book.js?v=s2v8";
 
 const COLORS = {
   pink: { stroke: "#e0609a", fill: "rgba(251, 224, 236, 0.34)" },

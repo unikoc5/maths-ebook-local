@@ -1,0 +1,91 @@
+{
+  "id": "jm19c",
+  "form": "S2",
+  "code": "JM19 (C)",
+  "title": "Algebraic Methods",
+  "topic": "Simultaneous Equations",
+  "year": 2025,
+  "status": "ready",
+  "storage": "jm19c",
+  "source": {
+    "que": "source/JM19 (C) QUE.pdf",
+    "ans": "source/JM19 (C) ANS.pdf",
+    "ansPageOffset": 0
+  },
+  "sections": [
+    {
+      "id": "all",
+      "label": "All"
+    }
+  ],
+  "continuation": {
+    "top": 72,
+    "x": 48,
+    "width": 500,
+    "bottom": 810
+  },
+  "widgets": true,
+  "media": [],
+  "guides": [
+    {
+      "q": "q2",
+      "s2": true
+    },
+    {
+      "q": "q6",
+      "s2": true
+    },
+    {
+      "q": "q7",
+      "s2": true
+    },
+    {
+      "q": "q8",
+      "s2": true
+    },
+    {
+      "q": "q11",
+      "s2": true
+    },
+    {
+      "q": "q12",
+      "s2": true
+    },
+    {
+      "q": "q14",
+      "s2": true
+    },
+    {
+      "q": "q15",
+      "s2": true
+    },
+    {
+      "q": "q18",
+      "s2": true
+    },
+    {
+      "q": "q21",
+      "s2": true
+    },
+    {
+      "q": "q22",
+      "s2": true
+    },
+    {
+      "q": "q26",
+      "s2": true
+    },
+    {
+      "q": "q27",
+      "s2": true
+    },
+    {
+      "q": "q28",
+      "s2": true
+    },
+    {
+      "q": "q29",
+      "s2": true
+    }
+  ]
+}

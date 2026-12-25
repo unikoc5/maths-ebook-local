@@ -1,0 +1,127 @@
+{
+  "id": "jm20a",
+  "form": "S2",
+  "code": "JM20 (A)",
+  "title": "Square Roots and Surds",
+  "topic": "Pythagoras' Theorem",
+  "year": 2025,
+  "status": "ready",
+  "storage": "jm20a",
+  "source": {
+    "que": "source/JM20 (A) QUE.pdf",
+    "ans": "source/JM20 (A) ANS.pdf",
+    "ansPageOffset": 0
+  },
+  "sections": [
+    {
+      "id": "all",
+      "label": "All"
+    }
+  ],
+  "continuation": {
+    "top": 72,
+    "x": 48,
+    "width": 500,
+    "bottom": 810
+  },
+  "widgets": true,
+  "media": [],
+  "guides": [
+    {
+      "q": "q1",
+      "s2": true
+    },
+    {
+      "q": "q2",
+      "s2": true
+    },
+    {
+      "q": "q3",
+      "s2": true
+    },
+    {
+      "q": "q4",
+      "s2": true
+    },
+    {
+      "q": "q5",
+      "s2": true
+    },
+    {
+      "q": "q9",
+      "s2": true
+    },
+    {
+      "q": "q10",
+      "s2": true
+    },
+    {
+      "q": "q13",
+      "s2": true
+    },
+    {
+      "q": "q14",
+      "s2": true
+    },
+    {
+      "q": "q15",
+      "s2": true
+    },
+    {
+      "q": "q19",
+      "s2": true
+    },
+    {
+      "q": "q21",
+      "s2": true
+    },
+    {
+      "q": "q24",
+      "s2": true
+    },
+    {
+      "q": "q27",
+      "s2": true
+    },
+    {
+      "q": "q28",
+      "s2": true
+    },
+    {
+      "q": "q30",
+      "s2": true
+    },
+    {
+      "q": "q31",
+      "s2": true
+    },
+    {
+      "q": "q33",
+      "s2": true
+    },
+    {
+      "q": "q36",
+      "s2": true
+    },
+    {
+      "q": "q38",
+      "s2": true
+    },
+    {
+      "q": "q41",
+      "s2": true
+    },
+    {
+      "q": "q44",
+      "s2": true
+    },
+    {
+      "q": "q46",
+      "s2": true
+    },
+    {
+      "q": "q47",
+      "s2": true
+    }
+  ]
+}

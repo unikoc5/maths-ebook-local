@@ -1,0 +1,55 @@
+{
+  "id": "jm19b",
+  "form": "S2",
+  "code": "JM19 (B)",
+  "title": "Graphical Method",
+  "topic": "Simultaneous Equations",
+  "year": 2025,
+  "status": "ready",
+  "storage": "jm19b",
+  "source": {
+    "que": "source/JM19 (B) QUE.pdf",
+    "ans": "source/JM19 (B) ANS.pdf",
+    "ansPageOffset": 0
+  },
+  "sections": [
+    {
+      "id": "all",
+      "label": "All"
+    }
+  ],
+  "continuation": {
+    "top": 72,
+    "x": 48,
+    "width": 500,
+    "bottom": 810
+  },
+  "widgets": true,
+  "media": [],
+  "guides": [
+    {
+      "q": "q1",
+      "s2": true
+    },
+    {
+      "q": "q6",
+      "s2": true
+    },
+    {
+      "q": "q8",
+      "s2": true
+    },
+    {
+      "q": "q9",
+      "s2": true
+    },
+    {
+      "q": "q12",
+      "s2": true
+    },
+    {
+      "q": "q13",
+      "s2": true
+    }
+  ]
+}

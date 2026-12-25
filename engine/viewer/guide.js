@@ -1,4 +1,5 @@
-import { BOOK_DIR, GUIDE_BY_ID } from "../book.js";
+import { BOOK_DIR, GUIDE_BY_ID, getS2Lesson } from "../book.js?v=s2v8";
+import { openS2Film } from "./s2-studio.js";
 
 /**
  * Solution guides: the question's figure animated step by step, following the
@@ -256,6 +257,13 @@ function onKey(event) {
 export function openGuide(id, label) {
   const guide = GUIDE_BY_ID[id];
   if (!guide) return;
+  if (guide.s2 || guide.s2m) {
+    const m = guide.s2m || getS2Lesson(id);
+    if (m) {
+      openS2Film(id, label, m);
+      return;
+    }
+  }
   if (!modal) build();
   trigger = document.activeElement;
   stops = Array.isArray(guide.stops) ? guide.stops : [];
