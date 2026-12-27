@@ -116,7 +116,14 @@ function draw(g,q,n,f,part){
   const fade=q===24?1-.7*progress(8):1;
   bg+=group(polygon(points,green,.095),fade);
   const a=n?1:ease(f*6);
-  bg+=group(polygon(copy,blue,.17,3.6)+copy.map(p=>dot(p,4.8,blue)).join(""),a*fade);
+  if(from==="FGH"){
+    if(n===0){
+      const [l,k,h]=copy;
+      const u=ease((f-.66)*3.5);
+      bg+=group(`<polygon points="${copy.map(xy).join(" ")}" fill="${blue}" fill-opacity=".07" stroke="${blue}" stroke-width="3" stroke-dasharray="6 4"/>`,a);
+      front+=group(line(k,l,green,5)+dot(h,5,blue)+line(h,add(h,[13,-36]),blue,1.6)+text(add(h,[15,-50]),"M′",blue,18),u);
+    }
+  }else bg+=group(polygon(copy,blue,.17,3.6)+copy.map(p=>dot(p,4.8,blue)).join(""),a*fade);
   if(n===0){
     const strength=ease(f*7)*(1-ease((f-.77)*5));
     points.forEach((p,i)=>{
@@ -235,7 +242,7 @@ function spread(p,s,d,e,flip=1,other=p){
 function compare(id,j){
   const choice=(from,to,pts,measure,eq,note,labels="",extra={})=>({from,to,pts,measure,eq,note,labels,...extra});
   if(id==="B2")switch(j){
-    case 0:return choice("FGH","LKM",spread(triangle(12,14,10),.5,135,-129,-1,triangle(12,16,10)),[[12,6],[14,8],[10,5]],
+    case 0:return choice("FGH","LKM",spread(triangle(12,14,10),.5,180-Math.acos(5/7)/rad,-180+Math.acos(75/96)/rad,-1,triangle(12,16,10)),[[12,6],[14,8],[10,5]],
       [r`@LK/FG@=@ML/HF@=@1/2@`,r`@KM/GH@=@8/14@=@4/7@`,r`\triangle FGH\not\sim\triangle LKM`],
       "Try half size. The predicted base is 7, but KM measures 8.","",{fail:1,k:"@1/2@"});
     case 1:return choice("UVW","XZY",spread(triangle(15,9,18),2/3,31,0,-1),[[15,10],[9,6],[18,12]],
@@ -347,7 +354,7 @@ function build(m,id,j){
   const p=s=>[...s].map(k=>pts[k]);
   const points=p(from),target=p(to);
   const anchor=[...from].find((x,i)=>x===to[i]);
-  const left=anchor?pts[anchor]:centre(points),right=anchor?left:centre(target);
+  const left=from==="FGH"?pts.G:anchor?pts[anchor]:centre(points),right=from==="FGH"?pts.K:anchor?left:centre(target);
   const v=sub(points[1],points[0]),w=sub(target[1],target[0]);
   const cross=(a,b)=>a[0]*b[1]-a[1]*b[0];
   const flip=cross(v,sub(points[2],points[0]))*cross(w,sub(target[2],target[0]))<0;
@@ -393,6 +400,7 @@ function build(m,id,j){
     used.push(add(pos,g.offset[name]));
   }
   if(id==="B9"&&from==="PQR"&&spec.measure?.[1]){g.offset.R=[0,-21];g.offset.Q=[19,11];}
+  if(from==="FGH")Object.assign(g.offset,{K:[-18,-10],L:[0,21],G:[-10,18],H:[10,18],F:[0,-20]});
   if(id==="B10"&&from==="DEF")g.offset.F=[20,-4];
 
   return g;
@@ -416,8 +424,23 @@ function extras(g,n,f){
     base+=line([150,301],[150,32],ink,7)+dot([150,30],11,gold)+dot([270,260],5,ink)+line([270,267],[270,284],ink,6);
   }
   if(g.fail!==undefined){
-    base+=polygon(g.target,gold,.06,3);
+    if(g.from!=="FGH")base+=polygon(g.target,gold,.06,3);
     if(n!==1&&n!==2)footer=text([240,363],id==="B2"&&g.angleValues?"50° ≠ 60°":id==="C18"?"Two different scale factors":"Half of 14 is 7, not 8",gold,19);
+  }
+  if(g.from==="FGH"){
+    base+=polygon(g.target,ink,.025,3);
+    if(n===0||n>=3){
+      const u=n===0?ease((f-.47)*2.4):1;
+      let bars=text([98,272],"Copy   KM′",blue,17)+text([98,308],"Actual   KM",ink,17);
+      for(let i=0;i<8;i++){
+        const x=173+i*28;
+        if(i<7)bars+=line([x,272],[x+23,272],blue,7);
+        bars+=line([x,308],[x+23,308],i===7?gold:ink,7);
+      }
+      bars+=text([420,272],"7",blue)+text([420,308],"8",gold);
+      s+=group(bars,u);
+    }
+    footer=n===0?group(text([240,364],"K and L line up. M′ misses M.",ink,18),ease((f-.7)*4)):text([240,364],"14 × ½ = 7 ≠ 8",gold,20);
   }
   if(id==="B9"&&g.from==="ABC"&&g.measure?.length){
     s+=angle(pts.B,pts.A,pts.C,17)+angle(pts.Z,pts.X,pts.Y,15);
@@ -492,9 +515,9 @@ function deck(m,id,j){
   const g=build(m,id,j),frames=[],eq=[];
   const tri=g.from.length===3?"\\triangle ":"";
   const start=tri+g.from+"\\longrightarrow "+tri+g.to;
-  const caption=g.fail!==undefined?"Test a scaled copy against the orange outline.":g.flip?"Flip and scale the copy to align the matching vertices.":"Move the copy into position. Keep its shape unchanged.";
+  const caption=g.from==="FGH"?"Halve the triangle. Align FG with LK and follow the image of H.":g.fail!==undefined?"Test a scaled copy against the orange outline.":g.flip?"Flip and scale the copy to align the matching vertices.":"Move the copy into position. Keep its shape unchanged.";
   function frame(n,s,c){frames.push([g,n,c,j]);eq.push(s)}
-  frame(0,start,caption);
+  frame(0,g.from==="FGH"?r`FG=12\;\longrightarrow\;LK=6`:start,caption);
   frame(1,pairTex(g,false),g.fail!==undefined?"Test the proposed vertex pairing.":"Match the highlighted vertices in order.");
   frame(2,pairTex(g,true),g.fail!==undefined?"Compare the proposed pairs. Look for the mismatch.":"Follow the matching sides, one pair at a time.");
   if(g.measure?.length&&!(id==="B14"&&j===0)){
