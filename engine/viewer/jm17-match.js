@@ -99,7 +99,8 @@ const fixedLabels={
 };
 const angle=(a,b,c,r)=>{let x=Math.atan2(a[1]-b[1],a[0]-b[0]),y=Math.atan2(c[1]-b[1],c[0]-b[0]);
   let d=Math.atan2(Math.sin(y-x),Math.cos(y-x));
-  return `<path d="M${xy(b)}L${xy(add(b,polar(r,x/rad)))}A${r} ${r} 0 0 ${d>0?1:0} ${xy(add(b,polar(r,(x+d)/rad)))}Z" fill="${gold}" fill-opacity=".16" stroke="${gold}" stroke-width="1.8"/>`;
+  const arc=`M${xy(add(b,polar(r,x/rad)))}A${r} ${r} 0 0 ${d>0?1:0} ${xy(add(b,polar(r,(x+d)/rad)))}`;
+  return `<path d="${arc}L${xy(b)}Z" fill="${gold}" fill-opacity=".16"/><path d="${arc}" fill="none" stroke="${gold}" stroke-width="2"/>`;
 };
 // Test all side ratios before drawing any conclusion about similarity.
 function testSides(g,n,f){
@@ -158,7 +159,8 @@ function draw(g,q,n,f,part,fitShown){
   if(fitShown&&g.fail!==undefined){
     bg+=group(`<polygon points="${copy.map(xy).join(" ")}" fill="${blue}" fill-opacity=".08" stroke="${blue}" stroke-width="3" stroke-dasharray="6 4"/>`,a);
     copy.forEach((p,i)=>{if(Math.hypot(...sub(p,target[i]))>1)front+=group(dot(p,5,blue)+line(p,target[i],gold,3),ease((t-.8)*5))});
-  }else if(fitShown)bg+=group(polygon(copy,blue,.13,3)+copy.map(p=>dot(p,4,blue)).join(""),a*fade);
+  }else if(fitShown&&(!n||!g.details?.[n]?.keys.some(k=>k.startsWith("<"))))
+    bg+=group(polygon(copy,blue,.13,3)+copy.map(p=>dot(p,4,blue)).join(""),a*fade);
   if(g.id==="C18"&&fitShown){
     const u=ease((t-.64)*3);
     const predicted=copy[0];
@@ -189,8 +191,8 @@ function draw(g,q,n,f,part,fitShown){
   if(q===16){
     marks+=measureLabel(g,n,f,"BC",[165,242],"28",18,false)+line([246,193],[246,209],ink,1.3)+measureLabel(g,n,f,"C",[246,181],"18°",17,true);
     marks+=group(measureLabel(g,n,f,"P",add(P,[-31,-24]),"122°",17,true),show);
-    mark(3,edge("AB",rose)+edge("PQ",blue));
-    mark(4,edge("BC",rose)+edge("QR",blue));
+    if(n===3)mark(3,edge("AB",rose)+edge("PQ",blue));
+    if(n===4)mark(4,edge("BC",rose)+edge("QR",blue));
     mark(5,text(add(mix(Q,R,.5),[26,0]),"12",blue,18));
     mark(6,angle(B,A,C,19)+text(add(A,[7,32]),"122°",gold,17));
     mark(8,angle(A,B,C,22)+line(add(B,[25,-22]),add(B,[16,-37]),gold,1.5)+text(add(B,[16,-49]),"40°",gold,18));
@@ -617,7 +619,7 @@ function includedAngle(g,n,f){
     else footer=group(line([30,327],[414,327],top,3)+line([30,318],[30,336],top,3)+line([414,318],[414,336],top,3)+text([222,357],"BD = 3 + 9 = 12",top,23),ease((f-.2)*4));
   }else if(n===5||n===0){
     const t=n===5?f:1;
-    s=sweep(B,A,bottom,t*2)+sweep(B,C,top,t*2)+sector(A,B,C,55,(t-.12)*1.55);
+    s=sector(A,B,C,55,(t-.12)*1.55);
     footer=group(text([240,356],"Common ∠ at B",amber,23),ease((t-.25)*5));
   }else if(n===7){
     s=sector(C,A,B,48,f)+sector(A,D,B,62,f-.23);
