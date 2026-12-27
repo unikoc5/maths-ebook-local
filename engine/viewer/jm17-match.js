@@ -107,6 +107,8 @@ function draw(g,q,n,f,part){
   const t=n?1:ease((f-.07)/.8),progress=i=>n>i?1:n<i?0:ease(f*1.7);
   const copy=g.copy(t),show=ease((t-.64)/.36);
   let bg="",front="",marks="",key="";
+  const extra=g.id?extras(g,n,f):null;
+  if(extra)bg+=extra.base+polygon(target,ink,.02,2);
   if(q===24)bg+=line(A,E,ink);
   if(q===24&&n>=8)bg+=group(polygon([A,C,E],green,.18),progress(8));
   if(q===13||q===6||q===18)bg+=polygon(target,ink,.015,2);
@@ -164,6 +166,7 @@ function draw(g,q,n,f,part){
     mark(6,text([96,193],"7.5 cm",green,18));
     mark(9,text([267,147],"62.5 cm²",green,20));
   }
+  if(extra)marks+=extra.s;
   const labelTint={};
   if(n===1||n===2){
     const sides=n===2,rows=pairs(g,sides),width=472/rows.length;
@@ -189,21 +192,352 @@ function draw(g,q,n,f,part){
     });
   }
   for(const [k,p] of Object.entries(pts)){
-    const visible=from.includes(k)||[6,13,18,24].includes(q)?1:show;
+    const visible=g.id||from.includes(k)||[6,13,18,24].includes(q)?1:show;
     const dir=sub(p,centre(from.includes(k)?points:target));
-    const offset=fixedLabels[q]?.[k]||scale(dir,21/Math.hypot(...dir));
+    const offset=g.offset?.[k]||fixedLabels[q]?.[k]||scale(dir,21/Math.hypot(...dir));
     const tint=labelTint[k]||ink;
     front+=group((labelTint[k]?"":dot(p,3.6,ink))+text(add(p,offset),k,tint),visible);
   }
   if(n===0&&q===2)key+=text([240,363],"("+"abc"[part]+")   "+from+"  →  "+to,blue);
-  if(n>2)key+=group(text([240,364],from+"   ∼   "+to,ink,19),n===3?ease(f*4):1);
+  if(n>2&&!g.id)key+=group(text([240,364],from+"   ∼   "+to,ink,19),n===3?ease(f*4):1);
+  if(extra&&n!==1&&n!==2)key=extra.footer||text([240,366],from+"   →   "+to,ink,20);
   return bg+marks+front+key;
 }
 
-export function lesson17(m){
-  if(!/^17A(2|6|13|16|18|24)$/.test(m.id))return null;
+// Geometry, givens and worked comparisons for the printed JM17 diagrams.
+const r=String.raw;
+
+function triangle(a,b,c){
+  const x=(a*a+c*c-b*b)/(2*a);
+  return [[0,0],[a,0],[x,Math.sqrt(c*c-x*x)]];
+}
+function angles(A,B){
+  const leg=Math.sin(B*rad)/Math.sin((A+B)*rad);
+  return triangle(1,Math.sin(A*rad)/Math.sin((A+B)*rad),leg);
+}
+function sas(a,b,C){return triangle(a,b,Math.sqrt(a*a+b*b-2*a*b*Math.cos(C*rad)))}
+function pose(p,d,flip){
+  const x=Math.cos(d*rad),y=Math.sin(d*rad);
+  return p.map(([a,b])=>[a*x-b*y*flip,a*y+b*x*flip]);
+}
+function ext(p,i){const a=p.map(x=>x[i]);return [Math.min(...a),Math.max(...a)]}
+function move(p,x,k){
+  const [l,h]=ext(p,0),[u,v]=ext(p,1);
+  return p.map(([a,b])=>[x+k*(a-(l+h)/2),164+k*(b-(u+v)/2)]);
+}
+function spread(p,s,d,e,flip=1,other=p){
+  const hand=p[1][0]===0&&p[1][1]===0?1:-1;
+  const left=pose(p,d,hand),right=pose(other,e,hand*flip);
+  const size=q=>Math.min(...[0,1].map(i=>{const [a,b]=ext(q,i);return (i?210:172)/(b-a)}));
+  const k=Math.min(size(left),size(right)/s);
+  return [...move(left,117,k),...move(right,361,k*s)];
+}
+function compare(id,j){
+  const choice=(from,to,pts,measure,eq,note,labels="",extra={})=>({from,to,pts,measure,eq,note,labels,...extra});
+  if(id==="B2")switch(j){
+    case 0:return choice("FGH","LKM",spread(triangle(12,14,10),.5,135,-129,-1,triangle(12,16,10)),[[12,6],[14,8],[10,5]],
+      [r`@LK/FG@=@ML/HF@=@1/2@`,r`@KM/GH@=@8/14@=@4/7@`,r`\triangle FGH\not\sim\triangle LKM`],
+      "Try half size. The predicted base is 7, but KM measures 8.","",{fail:1,k:"@1/2@"});
+    case 1:return choice("UVW","XZY",spread(triangle(15,9,18),2/3,31,0,-1),[[15,10],[9,6],[18,12]],
+      [r`@10/15@=@6/9@=@12/18@=@2/3@`,r`\triangle UVW\sim\triangle XZY`],
+      "All three sides shrink to two thirds of their original lengths.","",{k:"@2/3@"});
+    case 2:return choice("PQR","MNL",spread(triangle(4,3,5),2,90,0),[[4,8],[3,6],[5,10]],
+      [r`\angle Q=\angle N=90^\circ`,r`\triangle PQR\sim\triangle MNL`],
+      "The legs double and the included right angle is unchanged. The hypotenuses follow by Pythagoras.","",{k:"2",right:"PQR MNL"});
+    case 3:return choice("PQR","SUT",spread(angles(50,55),1,125,60,-1,angles(60,55)),[],
+      [r`\angle P=180^\circ-55^\circ-75^\circ=50^\circ`,r`\angle T=180^\circ-60^\circ-55^\circ=65^\circ`,r`\triangle PQR\not\sim\triangle SUT`],
+      "Only the 55° angles agree. No turn or enlargement can change the other angles.","",{fail:0,angleValues:["50°","55°","75°","60°","55°","65°"]});
+    case 4:return choice("ABC","ZXY",spread(sas(4,6,110),.75,180,-15,-1),[[4,3],[6,4.5]],
+      [r`@3/4@=@4.5/6@`,r`\angle B=\angle X=110^\circ`,r`\triangle ABC\sim\triangle ZXY`],
+      "Both sides around the 110° angle shrink by the same factor.","",{k:"@3/4@"});
+    case 5:return choice("DEF","SUT",spread(angles(95,40),1,128,66,-1),[],
+      [r`\angle D=180^\circ-40^\circ-45^\circ=95^\circ`,r`\angle U=180^\circ-95^\circ-45^\circ=40^\circ`,r`\triangle DEF\sim\triangle SUT`],
+      "The angles prove similarity. No lengths are given, so the scale remains unknown.","",{angleValues:["95°","40°","45°","95°","40°","45°"]});
+  }
+  if(id==="B9")switch(j){
+    case 0:return choice("PQR","YXZ",spread(triangle(4.8,4,3),2.5,0,0),[[4.8,12],[4,10],[3,7.5]],
+      [r`@12/4.8@=@10/4@=@7.5/3@=2.5`,r`\triangle PQR\sim\triangle YXZ`],
+      "Compare PQR with YXZ. The other triangle has base 9 instead of the 9.6 needed at twice the size.","",{k:"2.5"});
+    case 1:return choice("ABC","GIH",spread(angles(60,58),1.08,122,58,-1),[],
+      [r`\angle A=\angle G=60^\circ`,r`\angle B=\angle I=58^\circ`,r`\angle C=\angle H=62^\circ`,r`\triangle ABC\sim\triangle GIH`],
+      "Use the angles to pair ABC with GIH. DEF has a 68° angle.","",{angleValues:["60°","58°","62°","60°","58°","62°"]});
+    case 2:return choice("ABC","XZY",spread(sas(6,9,80).map((_,i,p)=>p[[1,0,2][i]]),2/3,306,232,-1),[[6,4],null,[9,6]],
+      [r`@XZ/AB@=@XY/AC@=@2/3@`,r`\angle A=\angle X=80^\circ`,r`\triangle ABC\sim\triangle XZY`],
+      "Compare the sides around 80°. The pair 9 and 12 in PQR has a different ratio.","",{k:"@2/3@"});
+    case 3:return choice("PQR","YXZ",spread(angles(50,78),1,102,-50,-1),[],
+      [r`\angle P=180^\circ-78^\circ-52^\circ=50^\circ`,r`\angle X=180^\circ-50^\circ-52^\circ=78^\circ`,r`\triangle PQR\sim\triangle YXZ`],
+      "The third angles complete the match. STU contains 60° instead.","",{angleValues:["50°","78°","52°","50°","78°","52°"]});
+    case 4:return choice("ACB","PQR",spread(triangle(12,6,16),1.25,-163,51,-1),[[12,15],[6,7.5],[16,20]],
+      [r`@15/12@=@7.5/6@=@20/16@=@5/4@`,r`\triangle ACB\sim\triangle PQR`],
+      "All three lengths increase by a quarter. The sides 4, 8 and 10 do not share this pattern.","",{k:"@5/4@"});
+    case 5:return choice("PQR","YZX",spread(sas(7.5,10.5,60).map((_,i,p)=>p[[1,0,2][i]]),2/3,237,118,1),[[7.5,5],null,[10.5,7]],
+      [r`@5/7.5@=@7/10.5@=@2/3@`,r`\angle P=\angle Y=60^\circ`,r`\triangle PQR\sim\triangle YZX`],
+      "Only PQR and YZX have proportional sides around 60°.","",{k:"@2/3@"});
+  }
+  if(id==="B10"){
+    if(j===0)return choice("ABC","QRP",spread(angles(60,30),1.25,150,-30),[],
+      [r`\angle B=180^\circ-60^\circ-90^\circ=30^\circ`,r`\triangle ABC\sim\triangle QRP`],
+      "ABC has no stated lengths. Use the three corresponding angles.","",{angleValues:["60°","30°","90°","60°","30°","90°"]});
+    return choice("DEF","QRP",spread(triangle(10,Math.sqrt(75),5),2,60,-30),[[10,20],null,[5,10]],
+      [r`@QR/DE@=@QP/DF@=2`,r`\angle D=\angle Q=60^\circ`,r`\triangle ABC\sim\triangle DEF\sim\triangle QRP`],
+      "The two known sides double around the same 60° angle. Both triangles match QRP.","",{k:"2"});
+  }
+}
+
+// A side key at each proof line controls highlighting. Prefix a value with
+// its proof line to withhold a derived measurement until that calculation.
+const diagrams={
+ B14:["ABC CBD","A150.5,46 B77,298 C245,172 D245,298","BC=10@184,266 BD=8@179,318 7:AB=12.5@70,142",
+ "BC AC,AC CD,ABC CBD,AB BC BD,BC BD,AB,AB","ACB CDB"],
+ B20:["ABE CDE","A150,31 B150,301 E294,301 C270,256 D270,301","AB=9m@110,160 CD=1.5m@352,254 BD=4m@207,320 DE=x@284,327",
+ "AB CD,AE CE,ABE CDE,BE DE,BD DE,DE,DE","ABE CDE"],
+ C5:["ADB DBC","A79,27 B79,201 D311,201 C227.48,312.36","AB=6@54,132 AD=10@210,109 BD=8@195,178 BC=6.4@134,293",
+ "AD DB,BD CB,AD BC,ADB DBC,ADB DBC","ABD"],
+ C8:["PQR NPR","P169,87 Q57,271 R425,271 N154.9130434783,271","",
+ "QP PN,PR QR,PQR NPR,PR NR QR,PR,QR NR",""],
+ C17:["ABCD PBQR","A131,57 B68,281 C299,281 D439,57 P104,153 Q200,281 R280,153","AD=28@286,34 PR=16@192,130 BQ=12@135,305 4:QC=9@252,305",
+ "BQ BC PR AD,PR AD,BC,QC,QR CD,QR CD",""],
+ C18:["ABCD EFGD","A145,82.115427 B445,82.115427 C355,238 D55,238 E115,134.076952 F325,134.076952 G265,238","AE=2@99,100 ED=4@56,173 DG=7@178,263 GC=3@333,263",
+ "ED AD,GD CD,ED GD,AD CD,FG BC",""],
+ C21:["ABC CDE","A54,33 B54,313 C229,313 D429,313 E429,188","AB=11.2@100,175 BC=7@141,334 CD=8@328,334 DE=5@453,250",
+ "AB CD,BC DE,AB DE,ABC CDE,AC CE,AC CE,AC CE","ABC CDE"],
+ D1:["ABD CBA","A126,109.723122 B30,276 D414,276 C126,276","AB=6@62,157 BC=3@78,300 CD=9@270,300",
+ "AB CB,BD BA,AB BD,ABD CBA,CA AD,AC CD",""],
+ D2:["PQR STR","P49,62 Q49,252 R429,62 S201,62 T201,176","PQ=10@25,153 ST=6@176,123 PS=8@126,40 7:SR=12@312,39",
+ "PQ ST,QR TR,PQR STR,PR SR,SR,SR,SR","QPR TSR"],
+ D4:["PQT PRS","P139,297 Q139,125 R139,39 S332.5,297 T268,297","PQ=4@111,211 QR=2@111,80 PT=3@205,320 5:TS=1.5@305,320",
+ "QT RS,PQT PRS,PR,PS PT,TS,PQT PRS,PQT PRS","RPS"],
+ D5:["PRS QPS","Q36,246 R214.5,246 S444,246 P150.24,160.32","QP=28@77,179 QR=35@120,270 RS=45@327,270 PS=60@315,178 5:PR=21@211,188",
+ "PR PS,PR PS,QP PS,QP PR,PR QP,PQR",""],
+ D6:["QST RTP","P240,36.192379 Q90,296 R390,296 S123.333333,238.264973 T290,296","RT=21@345,317 1:QT=42@187,317 5:QS=14@73,252 6:PS=49@145,134",
+ "QT,ST TP,QS RT,QST RTP,QS RT,QS,PS",""],
+ D7:["AFEN BCDN","A230,39 F366,124 E366,294 N230,294 B230,90 C121.2,158 D121.2,294","AB=1.5@188,64 FE=5@390,211 DE=7.2@247,318 4:DN=3.2@173,271 5:EN=4@305,271",
+ "AN BN FE CD,AN,BN,DN,EN,CD,AFEN BCDN,AFEN BCDN","CDN FEN"],
+ D8:["ABE DCE","A67,45 B67,291 C409,168 D409,291 E295,209 H295,291","AB=2m@33,168 CD=1m@445,226 EH=h@317,260",
+ "ABE DCE,BE CE,BE,BC,BE BC,EH","EHD","BD EH"],
+ D9:["ABE CGD","A74,48 B74,280 C406,280 D406,48 E212,280 F160.76796398967997,193.87078004062138 G304.0662018993248,108.63303507712575","",
+ "AE CG,ABE CGD,AB AE CG,ABE DFA,AB DF,AE DF,AE DF","ABE AFD CGD","AD DC BE EC DF"],
+ D10:["PQR PUV","P302,43 U54,294 V398,294 Q191.777778,154.555556 R344.666667,154.555556 S105.666667,241.708333 T378,241.708333","",
+ "PR PV,PR RV,RT TV,RT,QS RT,PQ QS","","ST"],
+ D11:["AEF ABD","A47,160 B210,262 D164,61 E144.8,221.2 F117.2,100.6 C435,121 G360,168 H344.666667,101","EF=9@108,168 3:BD=15@219,164 6:GH=5@387,132",
+ "AE AB AF AD,AEF ABD,BD,CG CB CH CD,CGH CBD,GH","","DC CB GH"],
+ D12:["ADE ABC","A81,298 B397,298 C239,24.33597 D318,298 E199.5,92.75198","AE=x@117,190 AD=x@194,322 DB=y@362,322 EC=y@192,52",
+ "ADE,DB EC,BC,ADE BCED,DE BC,AD DB,AD DB",""]
+};
+
+
+const words=s=>s?s.split(" "):[];
+function build(m,id,j){
+  let spec=compare(id,j);
+  if(!spec){
+    const [pair,coords,labels,focus,right,lines]=diagrams[id];
+    const [from,to]=pair.split(" ");
+    const pts=Object.fromEntries(words(coords).map(k=>[k[0],k.slice(1).split(",").map(Number)]));
+    spec={from,to,pts,labels,focus:focus.split(","),right,lines,eq:m.eq,note:m.note};
+    if(id==="C18")spec.fail=2;
+    if(id==="B14")Object.assign(spec,{measure:[null,[10,8]],k:"@4/5@",more:r`BA\cdot@4/5@=10\Rightarrow BA=12.5`});
+    if(id==="B20")Object.assign(spec,{measure:[[9,1.5]],k:"@1/6@",more:r`BE\cdot@1/6@=DE`});
+    if(id==="D2")spec.eq=[r`\angle QPR=\angle TSR=90^\circ`,...m.eq.slice(1)];
+    if(id==="D5")spec.eq=[r`\angle RPS=180^\circ-127^\circ-16^\circ`,r`\angle RPS=37^\circ`,...m.eq.slice(2)];
+  }
+  if(id==="D11"&&j===1)Object.assign(spec,{from:"CBD",to:"CGH",lines:"AB AD EF"});
+  if(id==="D9"&&j===1)Object.assign(spec,{to:"DFA",lines:"AD DC EC DF CG"});
+  const {from,to}=spec;
+  const pts=Array.isArray(spec.pts)?Object.fromEntries([...from+to].map((c,i)=>[c,spec.pts[i]])):spec.pts;
+  const p=s=>[...s].map(k=>pts[k]);
+  const points=p(from),target=p(to);
+  const anchor=[...from].find((x,i)=>x===to[i]);
+  const left=anchor?pts[anchor]:centre(points),right=anchor?left:centre(target);
+  const v=sub(points[1],points[0]),w=sub(target[1],target[0]);
+  const cross=(a,b)=>a[0]*b[1]-a[1]*b[0];
+  const flip=cross(v,sub(points[2],points[0]))*cross(w,sub(target[2],target[0]))<0;
+  const alpha=Math.atan2(v[1],v[0]),beta=Math.atan2(w[1],w[0]);
+  const theta=Math.atan2(Math.sin(beta-alpha),Math.cos(beta-alpha));
+  const k=Math.hypot(...w)/Math.hypot(...v);
+  function copy(t){
+    const at=mix(left,right,t);
+    const a=points.map(pt=>{
+      let d=sub(pt,left);
+      if(flip){
+        const axis=(alpha+beta)/2;
+        d=turn(d,-axis);d[1]*=Math.cos(t*Math.PI);d=turn(d,axis);
+      }else d=turn(d,theta*t);
+      return add(at,scale(d,1+t*(k-1)));
+    });
+    // Keep the moving copy in the drawing area during an outward half-turn.
+    const shift=[0,1].map(i=>Math.max(0,10-Math.min(...a.map(v=>v[i])))+Math.min(0,(i?328:470)-Math.max(...a.map(v=>v[i]))));
+    return a.map(x=>add(x,shift));
+  }
+  const g={...spec,pts,p,points,target,copy,id,flip};
+  if(spec.fail===undefined&&copy(1).some((v,i)=>Math.hypot(...sub(v,target[i]))>.05))throw Error(id+" inconsistent geometry");
+  const lines=[from+from[0],to+to[0],...words(g.lines)];
+  const avoid=words(spec.labels).map(l=>l.split("@")[1].split(",").map(Number));
+  const used=[...avoid,...Object.values(pts)];
+  g.offset={};
+  for(const [name,pos] of Object.entries(pts)){
+    let best=Infinity;
+    for(let a=0;a<360;a+=15){
+      const d=polar(21,a),[x,y]=add(pos,d);
+      if(x<10||x>470||y<12||y>332)continue;
+      let cost=0;
+      for(const [u,v] of used)cost+=Math.max(0,25-Math.hypot(x-u,y-v))*12;
+      for(const s of lines)for(let i=1;i<s.length;i++){
+        const u=pts[s[i-1]],v=pts[s[i]],ab=sub(v,u),ap=sub([x,y],u);
+        const t=Math.max(0,Math.min(1,(ap[0]*ab[0]+ap[1]*ab[1])/(ab[0]**2+ab[1]**2)));
+        cost+=Math.max(0,16-Math.hypot(...sub([x,y],mix(u,v,t))))*6;
+      }
+      const away=sub(pos,centre(Object.values(pts)));
+      cost-=Math.cos(a*rad-Math.atan2(away[1],away[0]));
+      if(cost<best){best=cost;g.offset[name]=d}
+    }
+    used.push(add(pos,g.offset[name]));
+  }
+  if(id==="B9"&&from==="PQR"&&spec.measure?.[1]){g.offset.R=[0,-21];g.offset.Q=[19,11];}
+  if(id==="B10"&&from==="DEF")g.offset.F=[20,-4];
+
+  return g;
+}
+function extras(g,n,f){
+  const {pts,p,id}=g,step=n-2;
+  const t=ease(f*1.6);
+  let s="",base="",footer="";
+  const stroke=(k,col,w=5)=>k.length>2?polygon(p(k),col,.13,w/2):line(...p(k),col,w);
+  for(const k of words(g.lines))base+=stroke(k,ink,2.4);
+  for(const k of words(g.right)){
+    const [a,b,c]=p(k),unit=x=>scale(sub(x,b),10/Math.hypot(...sub(x,b)));
+    const l=add(b,unit(a)),r=add(b,unit(c)),u=add(l,unit(c));
+    s+=line(l,u,ink,1.7)+line(u,r,ink,1.7);
+  }
+  for(const part of words(g.labels)){
+    const [key,xy]=part.split("@"),[src,v]=key.split("="),i=src.includes(":")?+src.split(":")[0]:0;
+    if(!i||step>=i)s+=group(text(xy.split(",").map(Number),v,i?blue:ink,17),i&&step===i?t:1);
+  }
+  if(id==="B20"){
+    base+=line([150,301],[150,32],ink,7)+dot([150,30],11,gold)+dot([270,260],5,ink)+line([270,267],[270,284],ink,6);
+  }
+  if(g.fail!==undefined){
+    base+=polygon(g.target,gold,.06,3);
+    if(n!==1&&n!==2)footer=text([240,363],id==="B2"&&g.angleValues?"50° ≠ 60°":id==="C18"?"Two different scale factors":"Half of 14 is 7, not 8",gold,19);
+  }
+  if(id==="B9"&&g.from==="ABC"&&g.measure?.length){
+    s+=angle(pts.B,pts.A,pts.C,17)+angle(pts.Z,pts.X,pts.Y,15);
+  }
+  if(id==="B14"&&step<1){
+    s+=angle(pts.A,pts.B,pts.C,30)+angle(pts.C,pts.B,pts.D,30);
+  }
+  if(id==="D6")base+=stroke("PS",ink,2.5);
+  if(id==="D2"&&step===1)footer=text([240,365],"Right angles at P and S in the diagram",ink,17);
+  if(id==="C18"&&step>0){
+    const z=step===1?"4 : 6":step===2?"7 : 10":"20 ≠ 21";
+    s+=group(text([240,306],z,gold,23),t);
+  }
+  if(id==="B20"&&step===7)s+=group(text([357,297],"0.8 m",blue,18),t);
+  if(g.measure&&!g.labels){
+    const rows=pairs(g,true);
+    g.measure.forEach((pair,j)=>{
+      if(!pair)return;
+      rows[j].forEach((edge,i)=>{
+        const [a,b]=p(edge),mid=mix(a,b,.5),dir=sub(mid,centre(i?g.target:g.points));
+        let normal=turn(sub(b,a),Math.PI/2);
+        if(normal[0]*dir[0]+normal[1]*dir[1]<0)normal=scale(normal,-1);
+        const pos=add(mid,scale(normal,18/Math.hypot(...normal)));
+        s+=group(text(pos,pair[i],n===2?accents[j]:ink,17),!i||n?1:ease((f-.64)*3.5));
+      });
+    });
+  }
+  if(g.angleValues)Object.values(pts).forEach((v,i)=>{
+    const d=sub(centre(i<3?g.points:g.target),v);
+    s+=group(text(add(v,scale(d,Math.min(.56,41/Math.hypot(...d)))),g.angleValues[i],ink,15),n||i<3?1:ease((f-.69)*4));
+  });
+  if(n>=3){
+    const key=g.focus?.[step-1]||"";
+    words(key).forEach((k,i)=>{s+=group(stroke(k,accents[i%4]),t)});
+    if(id==="D8"&&step===6)s+=group(stroke("EH",gold),t);
+    if(id==="D5"&&step>=4)s+=group(angle(pts.Q,pts.P,pts.R,18),step===4?t:1);
+    if(id==="C21"&&step===7)s+=group(angle(pts.A,pts.C,pts.E,20),t);
+  }
+  if(n===-1){
+    const list=pairs(g,true).map((row,i)=>[row,g.measure[i]]).filter(x=>x[1]);
+    const phase=Math.min(list.length-.0001,f*list.length),j=Math.floor(phase);
+    const [[a,b],[v,w]]=list[j],u=ease((phase-j)*1.6);
+    s+=group(stroke(a,green,6)+group(stroke(b,g.fail===j?gold:blue,6),u),ease((phase-j)*6));
+    const k=Math.max(...list.flatMap(x=>x[1]));
+    footer=text([52,353],a+"  "+v,green,16)+line([102,353],[102+248*v/k,353],green,7)
+      +text([52,380],b+"  "+w,blue,16)+line([102,380],[102+248*(v+(w-v)*u)/k,380],blue,7)
+      +text([413,366],g.fail===j?"≠ k":"× k",g.fail===j?gold:blue,20);
+  }
+  if(n===-1)footer=group(footer,ease(f*9));
+  return {s,base,footer};
+}
+
+
+function logo(m){
+  const cues=["The outer diameter includes both straight sections and the opening.","Trace the outer arc, the inner arc and the two straight sections.","Add the two arcs before adding the straight lengths.","Enlarge a copy until the outer radius reaches 66 cm.","Every piece of the boundary grows sixfold.","Distribute the scale factor to both terms."];
+  return {...m,duration:()=>1900,describe:i=>cues[i],paint(i,f){
+    const u=i<3?0:i===3?ease(f*1.3):1;
+    function emblem(x,y,k,a){
+      const pieces=["M-110 0 A110 110 0 0 0 110 0","M-40 0 A40 40 0 0 0 40 0","M-110 0H-40","M40 0H110"];
+      return group(`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-110 0 A110 110 0 0 0 110 0 H40 A40 40 0 0 1 -40 0Z" fill="#d7e7f3" stroke="${ink}" stroke-width="2" vector-effect="non-scaling-stroke"/>`+pieces.map((d,j)=>`<path d="${d}" pathLength="1" fill="none" stroke="${[green,blue,gold,gold][j]}" stroke-width="4" vector-effect="non-scaling-stroke" stroke-dasharray="1" stroke-dashoffset="${i===0?1:i===1?1-ease(f*4-j):0}"/>`).join("")+"</g>",a);
+    }
+    const big=i<3?1.55:1.55-(1.55-1.57/6)*u;
+    let s=emblem(240-181*u,127,big,1);
+    if(i<3)s+=["7","8","7"].map((v,j)=>text([240+116*(j-1),100],v)).join("");
+    else s+=emblem(240+48*u,127,1.55+.02*u,u);
+    s+=text([240,351],i<3?"7 + 8 + 7 = 22 cm":"Radius   11 cm   →   66 cm",ink,20);
+    if(i>=3)s+=group(text([59,95],"X",green)+text([288,95],"Y",blue)+text([240,56],"× 6",gold,24),u);
+    return `<svg class="j20-art" viewBox="0 0 480 396" role="img" aria-label="Scale the perimeter of the logo">${s}</svg>`;
+  }};
+}
+function deck(m,id,j){
+  const g=build(m,id,j),frames=[],eq=[];
+  const tri=g.from.length===3?"\\triangle ":"";
+  const start=tri+g.from+"\\longrightarrow "+tri+g.to;
+  const caption=g.fail!==undefined?"Test a scaled copy against the orange outline.":g.flip?"Flip and scale the copy to align the matching vertices.":"Move the copy into position. Keep its shape unchanged.";
+  function frame(n,s,c){frames.push([g,n,c,j]);eq.push(s)}
+  frame(0,start,caption);
+  frame(1,pairTex(g,false),g.fail!==undefined?"Test the proposed vertex pairing.":"Match the highlighted vertices in order.");
+  frame(2,pairTex(g,true),g.fail!==undefined?"Compare the proposed pairs. Look for the mismatch.":"Follow the matching sides, one pair at a time.");
+  if(g.measure?.length&&!(id==="B14"&&j===0)){
+    const list=g.measure.map((pair,i)=>pair&&[pairs(g,true)[i],pair]).filter(Boolean);
+    const [[a,b],[x,y]]=list[0];
+    g.scaleRows=list.map(([[src,dest],[v,w]])=>`${src}:\\;${v}\\times ${g.k}${Math.abs(w/v-y/x)>.00001?"=7\\ne 8":"="+w}`);
+    frame(-1,"k="+`@${b}/${a}@=@${y}/${x}@=`+g.k,g.fail!==undefined?"Test the proposed factor on every pair.":"Watch each original length change by the same factor.");
+  }
+  const proof=g.eq||m.eq;
+  proof.forEach((s,i)=>{
+    let cue=g.note;
+    if(g.focus){
+      const edges=words(g.focus[i]).filter(k=>k.length===2);
+      if(i<proof.length-1&&edges.length)cue="Follow "+edges.join(" and ")+" in the highlighted calculation.";
+    }
+    if(id==="D2"&&i===0)cue="The printed angle names conflict with the squares. Use the marked right angles at P and S.";
+    if(id==="D9"&&j===1)cue="Match the perpendicular DF with AB. Multiply across to recover the rectangle area.";
+    if(id==="D11"&&i===3){
+      const other=build(m,id,1);
+      frames.push([other,0,"Now shrink CBD about C to the smaller triangle CGH.",j]);
+      eq.push(r`\triangle CBD\longrightarrow\triangle CGH`);
+    }
+    if(id==="D11"&&i>=3){frames.push([frames.at(-1)[0],i+3,cue,j]);eq.push(s)}
+    else frame(i+3,s,cue);
+  });
+  const parts=id==="B2"||id==="B9"?["(a)","(b)","(c)","(d)","(e)","(f)"]:id==="B10"?["ABC → QRP","DEF → QRP"]:null;
+  return {frames,eq,parts,note:g.note};
+}
+
+export function lesson17(m,selected=0){
+  if(!/^17[ABCD]/.test(m.id))return null;
+  // The earlier edition omitted the rectangle question, shifting D9–D11.
+  const legacy={"D9:PQR":"D10","D10:AEF":"D11","D11:ADE":"D12"};
+  const id=legacy[m.id.slice(2)+":"+m.v?.[0]]||m.id.slice(2);
+  if(id==="D3")return logo(m);
+  if(id[0]!=="A"){
+    if(!diagrams[id]&&!["B2","B9","B10"].includes(id))return null;
+    const d=deck(m,id,selected);
+    return player({...m,id:'17'+id,parts:d.parts,note:d.note},0,d.frames,d.eq,selected);
+  }
   const q=Number(m.id.slice(3)),frames=[],eq=[];
-  for(let part=0;part<(q===2?3:1);part++){
+  {
+    const part=q===2?selected:0;
     const g=geometry(q,part);
     const symbol=g.from.length===3?"\\triangle ":"";
     const intro=(q===2?"\\text{("+("abc"[part])+")}\\quad ":"")+symbol+g.from+"\\sim "+symbol+g.to;
@@ -214,9 +548,23 @@ export function lesson17(m){
       rest.forEach((s,i)=>{eq.push(s);frames.push([g,i+3,note[q][i+1],0])});
     }
   }
+  return player({...m,parts:q===2?["(a)","(b)","(c)"]:null},q,frames,eq,selected);
+}
+function player(m,q,frames,eq,selected){
+  // Separate the proof and its applications. Each section retains its own
+  // geometry indices, so jumping to (b) does not replay the proof of (a).
+  const cuts={A16:[3],A24:[3],B14:[3],C8:[3],C17:[4],C21:[4],D1:[4],D2:[3],D4:[2,5],D5:[4],D9:[3]}[m.id.slice(2)];
+  if(cuts){
+    const lo=selected?cuts[selected-1]:0,hi=cuts[selected]??Infinity;
+    m.parts=["(a)","(b)","(c)"].slice(0,cuts.length+1);
+    const keep=([,n])=>n<3||n-3>=lo&&n-3<hi;
+    eq=eq.filter((_,i)=>keep(frames[i]));
+    frames=frames.filter(keep);
+  }
   return {...m,eq,describe:i=>frames[i][2],
     pairRow(i,math){
       const [g,n]=frames[i];
+      if(n===-1)return `<span style="display:grid;gap:5px"><span>${math(eq[i])}</span>${g.scaleRows.map((v,j)=>`<span data-match="${j}" style="min-width:0;border-radius:8px">${math(v)}</span>`).join("")}</span>`;
       if(n!==1&&n!==2)return "";
       const list=pairs(g,n===2),cols=list.length===4?2:3;
       const items=list.map(([a,b],j)=>{
@@ -234,7 +582,7 @@ export function lesson17(m){
         el.style.backgroundColor=accents[j]+Math.round(36*pulse).toString(16).padStart(2,"0");
       });
     },
-    duration:i=>[1450,740*frames[i][0].from.length,790*frames[i][0].from.length][frames[i][1]]||2180,
+    duration:i=>frames[i][1]===-1?Math.max(1450,frames[i][0].measure.filter(Boolean).length*950):[1450,740*frames[i][0].from.length,790*frames[i][0].from.length][frames[i][1]]||2100,
     paint(i,f){
       const [g,n,cue,part]=frames[i];
       let inside=draw(g,q,n,f,part);

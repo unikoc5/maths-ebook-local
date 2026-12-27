@@ -399,8 +399,8 @@ function enterEquation(line, steps) {
   };
 }
 
-export function openS2Film(qId, label, source, prime = false) {
-  const scene = lesson17(source) || lesson20(source, prime, math);
+export function openS2Film(qId, label, source, prime = false, section = 0) {
+  const scene = lesson17(source, section) || lesson20(source, prime, math);
   const m = scene || source;
   if (!scene?.duration && filmSpeed > 1) filmSpeed = 1;
   ensureCss();
@@ -438,13 +438,14 @@ export function openS2Film(qId, label, source, prime = false) {
 
   filmDialog.innerHTML = `<div class="s2s-panel">
     <header>
-      <strong>${esc(label)} &nbsp; / &nbsp; ${esc(m.title)}</strong>
+      <strong>${esc(m.parts ? "Q"+qId.replace(/^q/,"")+" "+m.parts[section] : label)} &nbsp; / &nbsp; ${esc(m.title)}</strong>
       <div class="s2s-gap"></div>
       ${btn("full", "Full screen", "full")}
       ${btn("close", "Close", "close")}
     </header>
     <div class="s2s-studio">
       ${formulasOnly ? "" : `<div class="s2s-stage">
+        ${scene?.parts ? `<nav aria-label="Question parts" style="display:flex;gap:4px;flex:none;justify-content:center;flex-wrap:wrap;margin-bottom:4px">${scene.parts.map((part,i)=>`<button type="button" data-do="part:${i}" aria-pressed="${i===section}" style="padding:4px 8px;min-width:38px;min-height:33px;font-size:15px;${i===section?"background:#504bb1;color:white":""}">${esc(part)}</button>`).join("")}</nav>` : ""}
         <div class="s2s-visual"></div>
         <p class="s2s-caption">${scene ? esc(scene.describe(0)) : caption(m)}</p>
         ${m.id==="20A4" ? btn("prime", prime ? "Back to the shortcut" : "Why does prime factorisation work?") : ""}
@@ -589,6 +590,7 @@ export function openS2Film(qId, label, source, prime = false) {
     const el = e.target.closest("[data-do]");
     if (!el) return;
     const [a, b] = el.dataset.do.split(":");
+    if (a === "part") return openS2Film(qId,label,source,prime,+b);
     if (a === "prime") return openS2Film(qId,label,source,!prime);
     if (a === "close") return closeFilm();
     if (a === "full") {
