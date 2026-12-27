@@ -56,7 +56,11 @@ export function buildPlot(m,math) {
   });
   const last=lines.length-1;
   hits.forEach((_,j)=>{add("hit",last,j);add("check",last,j);});
-  if(["19A7","19A8","19A11","19A14","19B13"].includes(id))proof(last,id==="19B13"?3:id==="19A7"||id==="19A8"?1:0,m.eq.length);
+  if(id==="19A7"||id==="19A8"){
+    const count=id==="19A7"?7:5;
+    for(let j=0;j<count;j++)add("point",last,j);
+  }
+  if(["19A11","19A14","19B13"].includes(id))proof(last,id==="19B13"?3:0,m.eq.length);
   const display=t=>math("\\displaystyle "+t);
   return {id,lines,hits,warm,names,math:display,steps,eq:m.eq,grid:makeGrid([...lines.flatMap(l=>l.points),...warm,...hits,[0,0]],names)};
 }
@@ -93,7 +97,69 @@ function makeGrid(points,names) {
   return {left,right,top,bottom,X,Y,bg};
 }
 const lerp=(a,b,t)=>a+(b-a)*t;
-function graph(p,counts,drawn,marked,moving,progress,samplesShown=0) {
+// Read the given point and the graph at the same abscissa. The test point
+// stays in place while a separate guide travels to the calculated height.
+function pointOverlay(p,j,t) {
+  const {X,Y}=p.grid, seven=p.id==="19A7";
+  const [x,y]=seven?[2,0]:[4,3], target=p.lines[0].calc(x);
+  const ink=inks[0], orange="#b44310";
+  const phase=(n,start=0,len=1)=>j<n?0:j>n?1:ease((t-start)/len);
+  const tag=(u,v,label,color,alpha,left=false,dy=0)=>{
+    const w=label.length*8.5+18;
+    const px=X(u)+(left?-w-13:13),py=Y(v)-13+dy;
+    return `<g opacity="${alpha}" transform="translate(${px} ${py+(1-alpha)*5})">
+      <rect width="${w}" height="26" rx="6" fill="white" stroke="${color}"/>
+      <text x="${w/2}" y="18" text-anchor="middle" font-size="16" font-weight="650" fill="${color}">${label}</text></g>`;
+  };
+  const ring=(u,v,k)=>`<circle cx="${X(u)}" cy="${Y(v)}" r="${12*k}" stroke="${ink}" stroke-width="2" fill="none" opacity="${k}"/>`;
+  let out="";
+  if(seven){
+    out+=tag(0,2,"A (0, 2)",ink,phase(0,.35,.4),true);
+    out+=tag(-1,-2,"B (−1, −2)",ink,phase(2,.35,.4),true);
+  }else{
+    out+=ring(-1,-8,phase(3,.18,.5))+tag(-1,-8,"B (−1, −8)",ink,phase(3,.48,.42),true);
+  }
+  const n=seven?3:0, travel=phase(n,.08,seven?.55:.32), rise=phase(n,.4,.3);
+  const cx=X(x*travel),cy=Y(y*rise);
+  const up=phase(n+1,.08,.6),end=Y(lerp(y,target,up));
+  out+=`<g opacity="${phase(n,0,.14)}">
+    <path d="M${X(0)} ${Y(0)} H${cx} V${cy}" fill="none" stroke="${orange}" stroke-width="2.5" opacity="${1-phase(n,.68,.3)}"/>
+    <path d="M${X(x)} ${Y(y)}V${end}" fill="none" stroke="${orange}" stroke-width="2.4" stroke-dasharray="5 4" opacity="${phase(n+1,0,.1)}"/>
+    <circle cx="${X(x)}" cy="${end}" r="4" fill="${orange}" opacity="${up>0?1-phase(n+1,.65,.15):0}"/>
+    <circle cx="${cx}" cy="${cy}" r="6.5" fill="${orange}" stroke="white" stroke-width="2.2"/>
+    </g>`;
+  out+=tag(x,y,seven?"C (2, 0)":"A (4, 3)",orange,phase(n,.69,.29),false,seven?19:0);
+  out+=ring(x,target,phase(n+1,.59,.29))+tag(x,target,`(${x}, ${target})`,ink,phase(n+1,.66,.3));
+  if(seven)out+=tag(x,5,"10 units",orange,phase(5,.12,.42));
+  return out;
+}
+
+function pointNotes(p,j,stage) {
+  const {math,eq}=p;
+  const line=t=>formula(math(t));
+  const answer=t=>`<div class="j19-answer">${t}</div>`;
+  if(p.id==="19A8"){
+    let html=cap("Test each point")+line(eq[0])+line("A(4,3)");
+    if(j>=1)html+=line("y=3(4)-5=7")+line(eq[1]);
+    if(j>=2)html+=answer(math(eq[2])+" &mdash; The line is 4 units above A.");
+    if(j>=3)html+=line("B(-1,-8)")+line(eq[3]);
+    if(j>=4)html+=answer(math(eq[4])+" &mdash; B lies on the line.");
+    return html;
+  }
+  let html=cap("Read A and B from the line")+line(eq[0])+line(eq[1]);
+  if(j>=1)html+=line(eq[2]);
+  if(j>=2)html+=line(eq[3]);
+  if(j<3)return html+"<p>"+(j===0?"A lies on the vertical axis. Read its height.":j===1?"At B, the height is −2. Which x gives this height?":"Read one unit left of the origin for B.")+"</p>";
+  html+=cap("Test C at the same x")+`<div class="j19-given">${math("C(2,0)")}</div>`;
+  if(j===3)return html+"<p>Move 2 units right from the origin. Stay on the x-axis.</p>";
+  html+=line("y=4(2)+2"+(j>4||stage>0?"=10":""));
+  if(j===4)return html+"<p>From C, trace straight up to the line.</p>";
+  html+=line("10-0=10");
+  if(j===5)return html+"<p>The line is 10 units above C.</p>";
+  return html+answer(math("C\\notin\\ell")+" &mdash; "+math("(2,0)")+" is not a solution.");
+}
+
+function graph(p,counts,drawn,marked,moving,progress,samplesShown=0,pointStep=0) {
   const {left,right,top,bottom,X,Y,bg}=p.grid;
   let rays="",marks="",guides="";
   function locate([x,y],color,t) {
@@ -129,7 +195,8 @@ function graph(p,counts,drawn,marked,moving,progress,samplesShown=0) {
     if(j===marked-1)locate([x,y],"#bc5208",t);
     marks+=`<g transform="translate(${X(x)} ${Y(y)}) scale(${ease(t*4-2.5)})"><circle r="12" fill="#fff4dd" stroke="#bc5208" stroke-width="2"/><circle r="5" fill="#bc5208"/></g>`;
   });
-  return `<svg viewBox="0 0 450 425" role="img" aria-label="Coordinate plane with ${drawn} completed lines and ${marked} marked intersections">${bg}${rays}${guides}${marks}</svg>`;
+  if(moving==="point")marks+=pointOverlay(p,pointStep,progress);
+  return `<svg viewBox="0 0 450 425" role="img" aria-label="Coordinate plane with ${drawn} completed lines and ${marked} marked intersections">${bg}${rays}<g class="j19-guides">${guides}</g>${marks}</svg>`;
 }
 
 function table(p,pts,count,focus=-1) {
@@ -148,8 +215,9 @@ function checkHit(p,j) {
 }
 function lessonNotes(p,s,stage) {
   const {i,j,kind}=s,{math,warm,lines}=p, l=lines[i];
+  if(kind==="point")return pointNotes(p,j,stage);
   if(kind==="proof"){
-    const start=i<0?0:p.id==="19B13"?3:["19A7","19A8"].includes(p.id)?1:0;
+    const start=i<0?0:p.id==="19B13"?3:0;
     return cap(i<0?"Find the missing constant":"Apply it to the question")+p.eq.slice(start,j+1).map(t=>formula(math(t))).join("");
   }
   let html=lines.slice(0,i).map((a,k)=>`<div class="j19-key" style="color:${inks[k]}">${math(a.eq)}</div>`).join("");
@@ -170,6 +238,7 @@ function lessonNotes(p,s,stage) {
   html+=`<div class="j19-rule">${math(l.eq)}<span>→</span>${math(l.rule)}</div>`;
   if(kind==="hit"||kind==="check"){
     const q=p.hits[j];
+    if(kind==="hit"&&stage===0)return html+"<p>Follow the guides to the place where the two lines cross.</p>";
     const both=lines.map((a,k)=>Math.abs(a.calc(q[0])-q[1])<1e-6?k+1:0).filter(Boolean).join(" and ");
     html+=`<p>Lines ${both} meet here. The point satisfies both equations, so it is their solution.</p>`;
     if(p.id==="19B9"&&kind==="hit")return html+formula(math(String.raw`(x,y)\approx(1.8,1.5)`))+"<p>Read both coordinates to one decimal place.</p>";
@@ -192,27 +261,114 @@ function lessonNotes(p,s,stage) {
   return html+`<p>Draw a straight line through the points. Extend both ends. Every point on this line satisfies ${math(l.eq)}.</p>`;
 }
 
-export function drawLesson(root,p,index,t) {
+// Match whole typeset rows between frames. The player clock, including pause,
+// speed and replay, drives every reveal and the movement of existing rows.
+function changeNotes(root,html,motion,points) {
+  const notes=root.lastElementChild;
+  root.finishNotes?.();
+  const old=[...notes.children].map(el=>({el,rect:el.getBoundingClientRect()}));
+  const transitions=[];
+  const add=(el,from,to,at=0,len=.17)=>{
+    const a=el.animate([from,to],{duration:1000,fill:"both"});
+    a.pause();
+    transitions.push({a,at,len});
+  };
+  root.classList.toggle("j19-points",points);
+  notes.innerHTML=html;
+  notes.scrollTop=notes.scrollHeight;
+  if(!motion)return;
+  let count=0;
+  for(const el of notes.children){
+    const isTable=el.tagName==="TABLE";
+    const k=old.findIndex(({el:before})=>isTable?
+      before.tagName==="TABLE"&&before.rows[0].textContent===el.rows[0].textContent:
+      before.outerHTML===el.outerHTML);
+    if(k<0){
+      const formula=el.matches(".j19-formula,.j19-answer,.j19-given");
+      const from={opacity:0,transform:"translateY(9px)"};
+      const to={opacity:1,transform:"translateY(0)"};
+      if(formula){from.clipPath="inset(0 97% 0 0)";to.clipPath="inset(0 0% 0 0)";}
+      add(el,from,to,.052+.024*count++,formula ? .19 : .14);
+      continue;
+    }
+    const {el:before,rect}=old.splice(k,1)[0];
+    const delta=rect.top-el.getBoundingClientRect().top;
+    if(Math.abs(delta)>.5)add(el,{transform:`translateY(${delta}px)`},{transform:"translateY(0)"});
+    if(isTable){
+      const cells=before.querySelectorAll("td");
+      el.querySelectorAll("td").forEach((cell,n)=>{
+        const prior=cells[n];
+        if(!prior)return;
+        if(prior.className!==cell.className){
+          const tint=e=>e.classList.contains("hot")?"#fff2cd":"#ffffff";
+          add(cell,{backgroundColor:tint(prior)},{backgroundColor:tint(cell)});
+        }
+        if(prior.innerHTML!==cell.innerHTML){
+          const value=document.createElement("span");
+          value.style.display="inline-block";
+          value.append(...cell.childNodes);
+          cell.append(value);
+          add(value,{opacity:0,transform:"translateY(-9px)"},{opacity:1,transform:"translateY(0)"},.045,.18);
+        }
+      });
+    }
+  }
+  const box=notes.getBoundingClientRect();
+  const ghosts=[];
+  for(const {el,rect} of old){
+    if(rect.bottom<box.top||rect.top>box.bottom)continue;
+    el.setAttribute("aria-hidden","true");
+    Object.assign(el.style,{position:"absolute",pointerEvents:"none",boxSizing:"border-box",margin:0,
+      top:rect.top-box.top+notes.scrollTop+"px",left:rect.left-box.left+"px",width:rect.width+"px"});
+    notes.appendChild(el);
+    ghosts.push(el);
+    add(el,{opacity:1},{opacity:0},0,.067);
+  }
+  root.finishNotes=()=>{
+    for(const {a} of transitions)a.cancel();
+    ghosts.forEach(el=>el.remove());
+    root.finishNotes=root.advanceNotes=null;
+  };
+  root.advanceNotes=t=>{
+    if(t>=.34)return root.finishNotes();
+    for(const {a,at,len} of transitions)a.currentTime=1000*ease((t-at)/len);
+  };
+}
+
+export function drawLesson(root,p,index,t,jump=false) {
   const s=p.steps[index],{kind,i,j}=s;
-  const finished=kind==="hit"||kind==="check"||kind==="proof"&&i>=0;
+  const finished=kind==="point"||kind==="hit"||kind==="check"||kind==="proof"&&i>=0;
   const drawn=finished?p.lines.length:Math.max(0,i+((kind==="extend"||kind==="confirm")));
   const counts=p.lines.map((l,k)=>k<drawn?l.points.length:k===i&&kind==="plot"?j+1:0);
   const marked=finished?(kind==="proof"?p.hits.length:j+1):0;
-  const stage=["rule","warm","fill"].includes(kind)?(t<.35?0:t<.68?1:2):0;
+  const stages=["rule","warm","fill"].includes(kind)?[0,.35,.68]:
+    kind==="point"&&p.id==="19A7"&&j===4?[0,.57]:
+    kind==="hit"?[0,.56]:[0];
+  const stage=stages.filter(a=>a<=t).length-1;
+  const motion=!jump&&!matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(!root.firstChild)root.innerHTML='<div class="j19-plane"></div><div class="j19-notes"></div>';
   if(root.dataset.frame!==index+"-"+stage){
     root.dataset.frame=index+"-"+stage;
     root.style.setProperty("--ink",inks[Math.max(0,i)]);
-    const notes=root.lastElementChild;
-    notes.innerHTML=lessonNotes(p,s,stage);
-    notes.scrollTop=notes.scrollHeight;
+    changeNotes(root,lessonNotes(p,s,stage),motion,kind==="point");
   }
-  const progress=["preview","extend","hit","plot","sample"].includes(kind)?Math.min(1,t*1.2):1;
+  if(jump)root.finishNotes?.();
+  root.advanceNotes?.(t-stages[stage]);
+  const progress=kind==="point"?t:["preview","extend","hit","plot","sample"].includes(kind)?Math.min(1,t*1.2):1;
   const state=index+"-"+progress;
-  if(root.dataset.chart!==state){
+  const plane=root.firstElementChild;
+  if(root.chartIndex!==index){
+    root.oldGuide=motion&&root.chartIndex===index-1?plane.querySelector(".j19-guides")?.innerHTML:"";
+    root.chartIndex=index;
+  }
+  if(root.dataset.chart!==state||root.oldGuide){
     root.dataset.chart=state;
-    root.firstElementChild.innerHTML=graph(p,counts,drawn,marked,kind,progress,
-      kind==="sample"?j+1:["preview","fill","plot","confirm"].includes(kind)?p.warm.length:0);
+    plane.innerHTML=graph(p,counts,drawn,marked,kind,progress,
+      kind==="sample"?j+1:["preview","fill","plot","confirm"].includes(kind)?p.warm.length:0,j);
+    if(jump||t>=.16)root.oldGuide="";
+    if(root.oldGuide&&kind!=="check"){
+      plane.firstChild.insertAdjacentHTML("beforeend",`<g opacity="${1-ease(t/.16)}">${root.oldGuide}</g>`);
+    }
   }
 }
 

@@ -10,7 +10,7 @@ function ensureCss() {
   cssLoaded = true;
   const link = document.createElement("link");
   link.rel = "stylesheet";
-  link.href = new URL("./s2-studio.css?v=s2v11", import.meta.url).href;
+  link.href = new URL("./s2-studio.css?v=s2v12", import.meta.url).href;
   document.head.appendChild(link);
 }
 
@@ -98,6 +98,10 @@ const rec = (x, y, w, h, c, f = 0.17, r = 4) =>
 const tee = (x, y, t, c) => dot([x, y], c, 16) + C(t, x, y + 5, "middle", 16, "white");
 const svg = (s) => `<svg class="s2s-viz" viewBox="0 0 380 340" role="img" aria-label="Mathematical model">${s}</svg>`;
 
+const appear = (content, u) => {
+  const alpha = ease(u);
+  return `<g opacity="${alpha}" transform="translate(0 ${(1-alpha)*5})">${content}</g>`;
+};
 function drawing(m, t, play = null) {
   const { type: k, v, motion: z } = m;
   let s = "";
@@ -149,19 +153,24 @@ function drawing(m, t, play = null) {
       marks = z.trace.filter((_, i) => t * den >= first + gap * i + 0.18);
     }
     marks.forEach((pt, i) => {
-      if (!goal && z.P.length && t < 0.58 + i * 0.112) return;
+      const progress = goal || !z.P.length ? 1 : clamp((t - .58 - i * .112) / .16);
+      if (!progress) return;
       const h = point(pt);
-      s += L([h[0], 166], h, colors[2], 1.7, "4 4") + L([190, h[1]], h, colors[2], 1.7, "4 4") + dot(h, colors[2], goal ? 8 : 6);
+      const travel = ease(progress * 1.8);
+      const radius = goal ? 8 : 6 * ease((progress - .4) * 3.4);
+      s += L([h[0], 166], lerp([h[0], 166], h, travel), colors[2], 1.7, "4 4")
+         + L([190, h[1]], lerp([190, h[1]], h, travel), colors[2], 1.7, "4 4");
+      if (radius) s += dot(h, colors[2], radius);
       if (!goal && (!z.trace.length || i === marks.length - 1)) {
         const xx = clamp(h[0], 110, 272);
         const yy = h[1] - 14;
         const txt = "(" + pt.map(fmt).join(", ") + ")";
         const w = txt.length * 8 + 14;
-        s += rec(xx - w / 2, yy - 16, w, 21, "#fff", 0.93) + C(txt, xx, yy, "middle", 15, colors[2]);
+        s += appear(rec(xx - w / 2, yy - 16, w, 21, "#fff", 0.93) + C(txt, xx, yy, "middle", 15, colors[2]), (progress - .56) / .44);
       }
     });
     if (z.L.length > 1 && !z.P.length && !goal && t > 0.7)
-      s += C(Math.abs(v[0] * v[5] - v[3] * v[2]) < 1e-7 ? "Same line" : "Parallel lines", 190, 338, "middle", 14);
+      s += appear(C(Math.abs(v[0] * v[5] - v[3] * v[2]) < 1e-7 ? "Same line" : "Parallel lines", 190, 338, "middle", 14), (t - .7) * 9);
   } else if (k === "shape") {
     const f = goal ? 1 : ease((t - 0.1) * 1.52);
     const names = v;
@@ -189,7 +198,10 @@ function drawing(m, t, play = null) {
     }
     s += range(v[0].length, (i) => {
       const X = 190 + (i - (v[0].length - 1) / 2) * 84;
-      return C(v[0][i] + " ↔ " + ((goal ? st.done?.includes(i) : t > 0.2 + i * 0.178) ? v[1][i] : "?"), X, 299, "middle", 17, colors[i]);
+      const name = value => C(v[0][i] + " ↔ " + value, X, 299, "middle", 17, colors[i]);
+      if (goal) return name(st.done?.includes(i) ? v[1][i] : "?");
+      const u = (t - .2 - i * .178) / .085;
+      return appear(name("?"), 1 - u*2) + appear(name(v[1][i]), u*2 - 1);
     });
     s += C("Vertex order only · not to scale", 190, 330, "middle", 13);
   } else if (k === "unit") {
@@ -206,7 +218,7 @@ function drawing(m, t, play = null) {
       s += C(goal ? parts[i] : Math.round(u * show), 345, y + 22, "middle", 18, colors[i]);
     });
     const sum = goal ? parts.reduce((a, b) => a + b) : total;
-    if (goal || t > 0.65) s += C(sum + " / " + total + " parts", 190, 315, "middle", 20);
+    if (goal || t > 0.65) s += appear(C(sum + " / " + total + " parts", 190, 315, "middle", 20), goal ? 1 : (t - .65)*9);
   } else if (k === "inverse" || k === "direct") {
     const [a, b] = v;
     const [x] = goal ? [st.x] : sample(z, ease((t - 0.12) * 1.45));
@@ -273,8 +285,8 @@ function drawing(m, t, play = null) {
       if (t > 0.72) {
         const out = groups.reduce((a, g) => a * (g.length === r ? g[0] : 1), 1);
         const left = n / out ** r;
-        s += C("Outside  " + out + "     ·     Inside  " + left, 190, 311, "middle", 17, colors[0]);
-      } else s += C("Match equal prime factors", 190, 315, "middle", 16);
+        s += appear(C("Outside  " + out + "     ·     Inside  " + left, 190, 311, "middle", 17, colors[0]), (t-.72)*10);
+      } else s += appear(C("Match equal prime factors", 190, 315, "middle", 16), (.72-t)*12);
     }
   }
   return svg(s);
@@ -353,6 +365,8 @@ export function openS2Film(qId, label, m) {
   let now = 0;
   let playing = false;
   let frameIndex = -1;
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let rowMotion = [];
   let auto = false;
   let last = 0;
   let stop = 0;
@@ -410,7 +424,7 @@ export function openS2Film(qId, label, m) {
     $(".s2s-clock").textContent = `${cur + 1} / ${aim}`;
     if (plot) {
       frameIndex = cur;
-      drawLesson($(".j19-film"), plot, cur, f);
+      drawLesson($(".j19-film"), plot, cur, f, jump);
       return;
     }
     if (!formulasOnly) $(".s2s-visual").innerHTML = drawing(m, now / aim);
@@ -429,7 +443,11 @@ export function openS2Film(qId, label, m) {
       fitFormulas(filmDialog);
       steps.scrollTo({ top: steps.scrollHeight, behavior: jump ? "instant" : "smooth" });
       const line = steps.lastElementChild;
-      if (!jump && next && cur > 0 && line?.previousElementSibling) {
+      for (const a of rowMotion) a.cancel();
+      rowMotion = [];
+      if (!jump && !reduceMotion && next && cur > 0 && line?.previousElementSibling) {
+        line.animate([{opacity:0, transform:"translateY(10px)"}, {opacity:1, transform:"translateY(0)"}],
+          {duration:560, easing:"ease-out"});
         const atoms = (el) =>
           [...el.querySelectorAll(".katex-html span")].filter((x) => !x.children.length && x.textContent.trim() && x.getBoundingClientRect().width > 2);
         const prev = atoms(line.previousElementSibling);
@@ -446,16 +464,23 @@ export function openS2Film(qId, label, m) {
                 { opacity: 0, transform: `translate(${old.left - u.left}px,${Math.max(-68, old.top - u.top)}px)` },
                 { opacity: 1, transform: "translate(0,0)" },
               ],
-              { duration: 950 / filmSpeed, easing: "ease-in-out" }
+              { duration: 950, easing: "ease-in-out" }
             );
           } else {
             a.animate([{ opacity: 0.05, color: "#ad4219" }, { opacity: 1, color: "#ad4219", offset: 0.75 }, { opacity: 1, color: "#006957" }], {
-              duration: 1600 / filmSpeed,
+              duration: 1600,
             });
           }
         }
+        rowMotion = line.getAnimations({subtree:true}).filter(a=>!("transitionProperty" in a));
+        rowMotion.forEach(a=>a.pause());
       }
     }
+    if (jump) {
+      rowMotion.forEach(a=>a.cancel());
+      rowMotion = [];
+    }
+    for(const a of rowMotion)a.currentTime = f * 3500;
     const lastChild = $(".s2s-steps").lastElementChild;
     if (lastChild) lastChild.style.setProperty("--pct", ease(f * 1.3) * 100 + "%");
   };
@@ -489,6 +514,7 @@ export function openS2Film(qId, label, m) {
 
   function repeat(n) {
     pause();
+    frameIndex = n - 1;
     now = n + 0.0005;
     update();
     run(true);
@@ -567,6 +593,10 @@ export function openS2Film(qId, label, m) {
   window.addEventListener("keydown", onKey, true);
 
   filmDialog.showModal();
+  if (!reduceMotion) $(".s2s-panel").animate(
+    [{opacity:.4,transform:"translateY(8px)"},{opacity:1,transform:"translateY(0)"}],
+    {duration:260,easing:"ease-out"}
+  );
   if (formulasOnly) {
     proofObserver = new ResizeObserver(() => fitFormulas(filmDialog));
     proofObserver.observe($(".s2s-steps"));

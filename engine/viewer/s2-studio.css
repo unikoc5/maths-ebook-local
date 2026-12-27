@@ -462,3 +462,18 @@
   .j19-game .j19-picks { gap:5px; }
   .j19-game .j19-picks button { padding:6px 4px; }
 }
+
+.j19-notes { position:relative; overflow-anchor:none; }
+.j19-given { text-align:center; color:#af3e0c; margin:.4em 0; font-size:1.12em; }
+.j19-notes .j19-cap:not(:first-child) { margin-top:.9em; }
+@media (prefers-reduced-motion:no-preference) {
+  .s2s-dialog .s2s-equation,.s2s-dialog .s2s-equation > span {
+    transition:color .32s ease, background-color .32s ease, border-color .32s ease;
+  }
+}
+
+@media(max-width:740px) and (orientation:portrait) {
+  .j19-points .j19-formula { padding:.19em; }
+  .j19-points .j19-given { margin:.22em 0; }
+  .j19-points .j19-notes .j19-cap:not(:first-child) { margin-top:.55em; }
+}

@@ -1,5 +1,5 @@
 // Bump on every release so iPads drop the old copy (docs/04-qa-and-release.md).
-const CACHE = "ebooks-v144-plot-and-navigation";
+const CACHE = "ebooks-v145-point-motion";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
