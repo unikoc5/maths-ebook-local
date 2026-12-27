@@ -1,3 +1,4 @@
+import { lesson16 } from "./jm16-scenes.js";
 import { lesson17 } from "./jm17-match.js";
 import { lesson20, lab20 } from "./jm20-studio.js";
 import { buildPlot, drawLesson, mountPlotGame } from "./jm19-plot.js";
@@ -400,7 +401,7 @@ function enterEquation(line, steps) {
 }
 
 export function openS2Film(qId, label, source, prime = false, section = 0) {
-  const scene = lesson17(source, section) || lesson20(source, prime, math);
+  const scene = lesson16(source) || lesson17(source, section) || lesson20(source, prime, math);
   const m = scene || source;
   if (!scene?.duration && filmSpeed > 1) filmSpeed = 1;
   ensureCss();
@@ -422,7 +423,7 @@ export function openS2Film(qId, label, source, prime = false, section = 0) {
   closeFilm();
   filmDialog.style.setProperty("--s2-accent", accentFor(m));
 
-  const formulasOnly = /^16[A-D]\d+$/.test(m.id);
+  const formulasOnly = !scene && /^16[A-D]\d+$/.test(m.id);
   filmDialog.classList.toggle("s2s-math-only", formulasOnly);
   const plot = /^19[AB]/.test(m.id) ? buildPlot(m, math) : null;
   filmDialog.classList.toggle("j20-film", Boolean(scene));
