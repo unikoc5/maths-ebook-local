@@ -209,7 +209,7 @@ function draw(g,q,n,f,part,fitShown){
   if(q===24){
     marks+=measureLabel(g,n,f,"BC",[166,315],"10 cm",18,false)+measureLabel(g,n,f,"CD",[357,315],"6 cm",18,false)+measureLabel(g,n,f,"DE",[455,196],"8 cm",16,false);
     for(const x of [46,430])marks+=`<path d="M${x-6} 212l6 -10 6 10" stroke="${ink}" stroke-width="3" fill="none"/>`;
-    if(n===3||n===4)mark(3,angle(A,B,C,30)+angle(C,D,E,30)+text([84,257],"x")+text([391,257],"x"));
+    if(n===3||n===4)mark(3,text([84,257],"x")+text([391,257],"x"));
     mark(5,`<path d="M46 276h17v17M430 276h-17v17" stroke="${ink}" stroke-width="2.5" fill="none"/>`);
     mark(6,text([96,193],"7.5 cm",rose,18));
     mark(9,text([267,147],"62.5 cm²",rose,20));
@@ -249,6 +249,12 @@ function draw(g,q,n,f,part,fitShown){
   if(n===0&&q===2)key+=text([240,363],"("+"abc"[part]+")   "+from+"  →  "+to,blue);
   if(n>2&&!g.id)key+=group(text([240,364],from+"   ∼   "+to,ink,19),n===3?ease(f*4):1);
   if(extra&&n!==1&&n!==2)key=extra.footer||text([240,366],from+"   →   "+to,ink,20);
+  const detail=g.details?.[n];
+  if(detail){
+    const {art,caption}=markProof(g,detail,f);
+    bg+=art;
+    key=caption;
+  }
   return bg+marks+front+key;
 }
 
@@ -447,7 +453,132 @@ function build(m,id,j){
 
   return g;
 }
+// Each entry uses the original proof line number, even in a split question.
+// <ABC marks the angle at B, #ABC shades a region, AB traces a side.
+const proofMarks={
+ A6:["<CBD <CAB|Corresponding angles","<BCD <BDC <CBD|Triangle angle sum","<BCD|Remaining angle"],
+ A13:["EC BC DC|Corresponding sides","EC BC DC|Substitute the lengths","EC|Scale factor","DE DC EC|Subtract the overlap"],
+ A16:["AB PQ|Given ratio","QR BC PQ AB|Corresponding sides","QR BC|Scale factor","<BAC <QPR|Corresponding angles","<ABC <BAC <ACB|Triangle angle sum","<ABC|Remaining angle"],
+ A18:["PT PR ST QR|Corresponding sides","ST QR|Scale factor","PT PR|Three equal lengths","RT PT PR|Subtract PR","RT|Two copies of PR"],
+ A24:["<ABC <CDE|Corresponding angles","<ABC <CDE|Co-interior angles","<ABC|Perpendicular lines","AB CD BC DE|Corresponding sides","#ABDE|Trapezium area","#ABC #CDE|Subtract both triangles","#ACE|Remaining area"],
+ B14:["<ABC <CBD|Angle bisector","<ACB <CDB|Right angles","|AA","BA BC BD|Corresponding sides","BC BD|Substitute the lengths","BA|Cross multiply","BA|Divide by 8"],
+ B20:["<ABE <CDE|Right angles","<AEB|Common ∠ at E","|AA","BE DE AB CD|Corresponding sides","BE DE|Multiply by x","BD DE|Subtract x","DE|Divide by 5"],
+ C5:["AD DB|First side ratio","BD CB|Second side ratio","AD BC|Parallel sides","<ADB <DBC|Alternate angles","|SAS"],
+ C8:["<RQP <RPN|Given equal angles","<PRQ|Common ∠ at R","|AA","PR NR QR|Corresponding sides","PR QR NR|Cross multiply","PR QR NR|Equal products"],
+ C17:["BQ BC PR AD|Corresponding sides","PR AD BQ|Substitute the lengths","BC|Cross multiply","QC BC BQ|Subtract BQ","<BQR <BCD|Corresponding angles","RQ DC|Equal corresponding angles"],
+ C18:["ED AD|First scale factor","GD CD|Second scale factor","ED GD|Cross products","ED GD|Unequal ratios","|No common scale factor"],
+ C21:["AB CD|First side ratio","BC DE|Second side ratio","<ABC <CDE|Right angles","|SAS","<BAC <DCE|Corresponding angles","<BAC <ABC <ACE <DCE|Exterior angle theorem","<ACE|Subtract equal angles"],
+ D1:[null,null,null,null,"<CAB <ADB|Corresponding angles","<ACD <ABC <CAB|Exterior angle theorem"],
+ D2:[null,null,null,"PR SR PQ ST|Corresponding sides","PS SR|Cross multiply","SR|Subtract 6SR","SR|Divide by 4"],
+ D4:["<QTP <RSP <QPT|Equal angles and common ∠ P","|AA","PQ QR|Add adjacent lengths","PS PT PR PQ|Corresponding sides","TS PS PT|Subtract PT","#PQT #PRS|Compare base and height","PQ PR|Square the length ratio"],
+ D5:["<RPS <PRS <PSR|Triangle angle sum","<RPS|Remaining angle","<QPS <PRS|Corresponding angles","<QPR|Subtract the adjacent angle","PR QP RS PS|Corresponding sides","#PQR|Half the base times height"],
+ D6:["QT QR RT|Subtract RT","<QST <RTP|Exterior angle theorem","<SQT <TRP|Equilateral triangle","|AA","QS RT QT RP|Corresponding sides","QS|Scale factor","PS PQ QS|Subtract QS"],
+ D7:["AN BN FE CD|Corresponding sides","AN|Scale factor","BN|Subtract AB","DN|Divide in proportion","EN|Subtract DN","CD FE|Corresponding sides","#BCDN #AFEN|Add the two trapezia","#BCDN #AFEN|Total area"],
+ D8:["<BAE <CDE <AEB <DEC|Alternate and opposite angles","BE CE AB DC|Corresponding sides","BE CE|Scale factor","BC BE CE|Add the two parts","BE BC|Part to whole","EH DC|Corresponding heights"],
+ D9:["<AFD <FGC|Perpendicular to the same line","<ABE <CGD <BAE <GCD|Right and corresponding angles","AB CG AE CD|Corresponding sides","<ABE <DFA <BAE <FDA|Pairs of perpendicular lines","AB DF AE DA|Corresponding sides","AB DA AE DF|Cross multiply","#ABCD|Rectangle area"],
+ D10:["PR PV|Corresponding sides","PR RV|Subtract the upper part","RT TV|Given ratio","RT RV|Five of eight parts","PQ QS PR RT|Proportional segments","PQ QS|Substitute the ratio"],
+ D11:["AE AB AF AD|Two equal side ratios","<EAF|Common ∠ at A","EF BD|Corresponding sides","CG CB CH CD|Two equal side ratios","<GCH|Common ∠ at C","GH BD|Corresponding sides"],
+ D12:["#ADE|Equilateral triangle","DB EC|Equal remainders","BC|Equal outer sides","#ADE #BCED|Equal perimeters","DE BC|Collect like terms","AD DB|Subtract twice x","AD DB|Simplify the ratio"]
+};
+const proofTests={
+ B2:["","SSS","SAS","","SAS","AA"], B9:["SSS","AA","SAS","AA","SSS","SAS"], B10:["AA","SAS"],
+ B14:"AA",B20:"AA",C5:"SAS",C8:"AA",C21:"SAS",D4:"AA",D6:"AA",D8:"AA",D9:"AA",D11:"SAS"
+};
+
+function proofDetail(g,id,j,n,formula){
+  let row=proofMarks[id]?.[n-3];
+  if(["B2","B9","B10"].includes(id)){
+    const letters=Array.from(formula.matchAll(/\\angle ([A-Z])/g),m=>m[1]);
+    if(letters.length){
+      const corners=letters.map(v=>{
+        const tri=g.from.includes(v)?g.from:g.to,k=tri.indexOf(v);
+        return "<"+tri[(k+2)%3]+v+tri[(k+1)%3];
+      });
+      row=corners.join(" ")+"|"+(letters.length===1?"Triangle angle sum":formula.includes("90^")?"Right angles":"Equal angles");
+    }else if(!formula.includes("\\sim")){
+      row=pairs(g,true).filter((_,i)=>g.measure?.[i]).flatMap(x=>x.reverse()).join(" ")+"|Compare corresponding sides";
+    }
+  }
+  const [keys="",reason=""]=(row||"").split("|");
+  return {keys:words(keys),reason};
+}
+function markProof(g,detail,f){
+  const {keys,reason}=detail;
+  let art="";
+  keys.forEach((key,i)=>{
+    const col=accents[i%4],u=ease((f-i*.44/keys.length)*2.25);
+    if(!u)return;
+    const pts=[...key.replace(/^[<#]/,"")].map(k=>g.pts[k]);
+    if(key[0]==="#"){
+      art+=group(polygon(pts,col,.24,4),u);
+    }else if(key[0]==="<"){
+      const [a,b,c]=pts,dist=p=>Math.hypot(...sub(p,b));
+      const x=Math.atan2(a[1]-b[1],a[0]-b[0]),y=Math.atan2(c[1]-b[1],c[0]-b[0]);
+      const d=Math.atan2(Math.sin(y-x),Math.cos(y-x));
+      const right=Math.abs(Math.abs(d)-Math.PI/2)<.002;
+      const r=Math.min(Math.min(dist(a),dist(c))*.34,right?22:Math.min(60,32/Math.abs(d)+12));
+      const v=polar(r,x/rad),w=polar(r,(x+d*(right?1:u))/rad);
+      const p=add(b,v),q=add(b,w);
+      const path="M"+xy(p)+(right?"L"+xy(add(p,w))+"L":"A"+r+" "+r+" 0 0 "+(d>0?1:0)+" ")+xy(q);
+      art+=group('<path d="'+path+'L'+xy(b)+'Z" fill="'+col+'" fill-opacity=".32"/><path d="'+path+'" stroke="white" stroke-width="9" fill="none"/><path d="'+path+'" stroke="'+col+'" stroke-width="5.5" fill="none"/>',u);
+    }else{
+      const [a,b]=pts,end=mix(a,b,u);
+      const w=keys.length>2?9-i*.85:8-i*2;
+      art+=group(line(a,end,col,w+8,.17)+line(a,end,"white",w+3)+line(a,end,col,w),u);
+    }
+  });
+  return {art,caption:group(text([240,362],reason,ink,reason.length>30?17:21),ease(f*5))};
+}
+function explainProof(id,n,detail,fallback){
+  const lines={
+    A6:["A in ABC matches B in BDC. Transfer the 45° angle.","The three angles in BDC add to 180°.","Subtract 107° from 180° to find x."],
+    A24:["B and D occupy the same position in the two similar triangles.","AB and DE are parallel, so the two interior angles add to 180°.","Each angle is half of 180°."],
+    B14:["BC bisects angle ABD, giving two equal angles at B.","AC is perpendicular to BC, and CD is perpendicular to BD."],
+    B20:["Both vertical heights meet the base at 90°.","From E, the rays to C and A coincide, as do the rays to D and B."],
+    C5:["Compare AD with DB.","Compare BD with CB. The ratio is again 5 to 4.","AD and BC run parallel.","DB cuts the parallel lines AD and BC, making alternate angles equal."],
+    C8:["The question gives equal angles at Q and P.","From R, both Q and N lie on the same ray."],
+    C17:[null,null,null,null,"The similarity pairs Q with C.","Equal corresponding angles on line BC show that RQ and DC are parallel."],
+    C18:["Divide ED by the whole length AD.","Now divide GD by the whole length CD.","Compare 2 times 10 with 3 times 7.","The cross products differ, so the fractions cannot be equal.","The two sides require different scale factors."],
+    C21:[null,null,"AB meets BC at 90°, and CD meets DE at 90°.",null,"A in ABC corresponds to C in CDE.","The exterior angle ACD equals the two remote interior angles added together.","Remove the equal angles BAC and DCE from both sides."],
+    D1:[null,null,null,null,"A in CBA corresponds to D in ABD.","The exterior angle ACD equals the sum of the two remote interior angles."],
+    D4:["The angles at T and S match. Both triangles share the right angle at P."],
+    D5:["Subtract the two known angles in PRS from 180°.","The remaining angle at P is 37°.","P in QPS corresponds to R in PRS.","Remove angle RPS from the larger angle QPS."],
+    D6:["Subtract RT from the full base QR.","Compare the angle at S with the exterior angle at T.","The two base angles of the equilateral triangle are each 60°."],
+    D9:["AE and GC are perpendicular to the same line FD, so they are parallel."],
+    D11:["AE and AF are three fifths of AB and AD.",null,"Scale EF up by five thirds to obtain BD.","CG and CH are one third of CB and CD.",null,"Scale BD down by one third to obtain GH."]
+  };
+  const direct=lines[id]?.[n-3];
+  if(direct)return direct;
+  const {keys,reason}=detail;
+  if(reason==="Triangle angle sum")return "Subtract the other two angles from 180° to find the angle at "+keys[0][2]+".";
+  if(reason==="Equal angles"||reason==="Right angles")return "Compare the angles at "+keys[0][2]+" and "+keys[1][2]+".";
+  if(reason==="Corresponding sides"&&keys.length>=2)return "Match "+keys[0]+" with "+keys[1]+" and use the same scale factor.";
+  if(reason==="Compare corresponding sides")return "Read each pair in the same order. Check whether every ratio agrees.";
+  if(reason==="Cross multiply")return "Multiply both sides by the denominators to remove the fractions.";
+  if(reason==="Scale factor")return "Use the known ratio to calculate "+keys[0]+".";
+  if(reason==="Substitute the lengths")return "Replace the labelled sides with their known lengths.";
+  if(reason==="Add the two trapezia")return "Use the average of the parallel sides times the height for each trapezium.";
+  return fallback;
+}
+function proofStyle(g,n,key,f){
+  const keys=g.details?.[n]?.keys;
+  if(!keys)return;
+  const i=keys.findIndex(k=>k===key||k===[...key].reverse().join("")||k[0]==="<"&&k[2]===key);
+  if(i<0)return;
+  const u=ease((f-i*.44/keys.length)*2.25);
+  return {col:accents[i%4],u};
+}
+function tintFormula(formula,keys){
+  const tint=(s,i)=>i<0?s:"\\textcolor{"+accents[i%4]+"}{"+s+"}";
+  return formula.replace(/\\angle ([A-Z]{1,3})\b|\b[A-Z]{2}\b/g,(s,a)=>{
+    const i=keys.findIndex(k=>a?k==="<"+a||k[0]==="<"&&k[2]===a:k===s||k===s[1]+s[0]);
+    return tint(s,i);
+  });
+}
+
 function measureLabel(g,n,f,k,pos,v,size=17,angleMode=false){
+  const focus=proofStyle(g,n,k,f);
+  if(focus)return text(pos,v,focus.u>.2?focus.col:ink,size+focus.u*4);
   const sides=!angleMode;
   if(n!==(sides?2:1))return text(pos,v,ink,size);
   const matches=pairs(g,sides);
@@ -574,7 +705,7 @@ function extras(g,n,f){
   }else if(id==="D1"&&(n>=3||n===0)){
     const detail=includedAngle(g,n,f);
     s+=detail.s;footer=detail.footer;
-  }else if(n>=3){
+  }else if(n>=3&&!g.details?.[n]){
     const key=g.focus?.[step-1]||"";
     words(key).forEach((k,i)=>{s+=group(stroke(k,accents[i%4]),t)});
     if(id==="D8"&&step===6)s+=group(stroke("EH",gold),t);
@@ -642,7 +773,7 @@ function deck(m,id,j){
       const edges=words(g.focus[i]).filter(k=>k.length===2);
       if(i<proof.length-1&&edges.length)cue="Follow "+edges.join(" and ")+" in the highlighted calculation.";
     }
-    if(id==="D2"&&i===0)cue="The printed angle names conflict with the squares. Use the marked right angles at P and S.";
+
     if(id==="D9"&&j===1)cue="Match the perpendicular DF with AB. Multiply across to recover the rectangle area.";
     if(id==="D11"&&i===3){
       const other=build(m,id,1);
@@ -736,7 +867,46 @@ function player(m,q,frames,eq,selected){
     eq.splice(2,eq.length-2,...proof.map(([,v])=>v));
     m.note="Compare the two pairs of sides meeting at B and the angle between them.";
   }
-  const fitIndex=frames.findIndex(([,n])=>n===0);
+
+  // Fold the overlay into its conclusion or first application. A failed
+  // comparison retains its own numerical prediction before the verdict.
+  const id=m.id.slice(2);
+  if(frames[0][0].from!=="FGH" && !(["D1","D2"].includes(id)&&!selected)){
+    for(let i=frames.length-2;i>=0;i--){
+      const [g,n]=frames[i];
+      if(n!==0||g.fail!==undefined||frames[i+1][0]!==g)continue;
+      frames[i+1][4]=true;
+      frames.splice(i,1);eq.splice(i,1);
+    }
+    frames.forEach(([g,n,_,j],i)=>{
+      if(n<3)return;
+      const detail=proofDetail(g,id,j,n,eq[i]);
+      const test=proofTests[id],reason=Array.isArray(test)?test[j]:test;
+      if(reason&&eq[i].includes("\\sim")){
+        eq[i]=eq[i].split("\\quad")[0]+"\\quad\\text{("+reason+")}";
+        frames[i][2]=({AA:"Two pairs of equal angles establish similarity.",SSS:"All three pairs of sides have the same ratio.",SAS:"Two proportional sides enclose equal angles."})[reason];
+        if(!detail.reason)detail.reason=reason;
+      }else if(detail.reason){
+        frames[i][2]=explainProof(id,n,detail,frames[i][2]);
+      }
+      if(detail.reason.startsWith("Common ∠")&&!eq[i].includes("common")&&!eq[i].includes("\\sim"))
+        eq[i]+="\\quad\\text{(common }\\angle\\text{)}";
+      if(detail.reason){
+        (g.details??={})[n]=detail;
+        eq[i]=tintFormula(eq[i],detail.keys);
+      }
+    });
+  }
+  function renderFrame(i,f){
+    const [g,n,,part,fit]=frames[i];
+    const fitShown=frames.slice(0,i+1).some(([shape,step,,,merged])=>shape===g&&(step===0||merged));
+    if(!fit)return draw(g,q,n,f,part,fitShown);
+    const t=Math.min(1,f/.56),u=Math.max(0,(f-.49)/.51);
+    if(!u)return draw(g,q,0,t,part,true);
+    const result=draw(g,q,n,u,part,true);
+    const blend=ease(u*4);
+    return blend===1?result:group(draw(g,q,0,t,part,true),1-blend)+group(result,blend);
+  }
   return {...m,eq,describe:i=>frames[i][2],
     pairRow(i,math){
       const [g,n]=frames[i];
@@ -763,13 +933,13 @@ function player(m,q,frames,eq,selected){
         el.style.backgroundColor=accents[j]+Math.round(36*pulse).toString(16).padStart(2,"0");
       });
     },
-    duration:i=>m.id==="17D1"&&!selected&&i===5?2300:frames[i][0].from==="FGH"?(i===2?2200:i?1850:3150):frames[i][1]===-1?Math.max(1450,frames[i][0].measure.filter(Boolean).length*950):[1450,740*frames[i][0].from.length,790*frames[i][0].from.length][frames[i][1]]||2100,
+    duration:i=>frames[i][4]?3000:m.id==="17D1"&&!selected&&i===5?2300:frames[i][0].from==="FGH"?(i===2?2200:i?1850:3150):frames[i][1]===-1?Math.max(1450,frames[i][0].measure.filter(Boolean).length*950):[1450,740*frames[i][0].from.length,790*frames[i][0].from.length][frames[i][1]]||2100,
     paint(i,f){
       const [g,n,cue,part]=frames[i];
-      let inside=draw(g,q,n,f,part,i>=fitIndex);
+      let inside=renderFrame(i,f);
       if(i&&f<.16){
         const [old,j,,p]=frames[i-1],a=ease(f/.16);
-        inside=group(draw(old,q,j,1,p,i-1>=fitIndex),1-a)+group(inside,a);
+        inside=group(renderFrame(i-1,1),1-a)+group(inside,a);
       }
       return `<svg class="j20-art jm17-art" viewBox="0 0 480 396" role="img" aria-label="${cue}">${inside}</svg>`;
     }
