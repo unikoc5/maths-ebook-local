@@ -1,3 +1,4 @@
+import { lesson20, lab20 } from "./jm20-studio.js";
 import { buildPlot, drawLesson, mountPlotGame } from "./jm19-plot.js";
 /**
  * S2 Classroom Visual Proofs (film) and Interactive Labs (lab),
@@ -10,7 +11,7 @@ function ensureCss() {
   cssLoaded = true;
   const link = document.createElement("link");
   link.rel = "stylesheet";
-  link.href = new URL("./s2-studio.css?v=s2v12", import.meta.url).href;
+  link.href = new URL("./s2-studio.css?v=s2v14", import.meta.url).href;
   document.head.appendChild(link);
 }
 
@@ -397,7 +398,9 @@ function enterEquation(line, steps) {
   };
 }
 
-export function openS2Film(qId, label, m) {
+export function openS2Film(qId, label, source, prime = false) {
+  const scene = lesson20(source, prime, math);
+  const m = scene || source;
   ensureCss();
   if (!filmDialog) {
     filmDialog = document.createElement("dialog");
@@ -420,6 +423,7 @@ export function openS2Film(qId, label, m) {
   const formulasOnly = /^16[A-D]\d+$/.test(m.id);
   filmDialog.classList.toggle("s2s-math-only", formulasOnly);
   const plot = /^19[AB]/.test(m.id) ? buildPlot(m, math) : null;
+  filmDialog.classList.toggle("j20-film", Boolean(scene));
   const aim = plot ? plot.steps.length : m.eq.length;
   let now = 0;
   let playing = false;
@@ -440,7 +444,8 @@ export function openS2Film(qId, label, m) {
     <div class="s2s-studio">
       ${formulasOnly ? "" : `<div class="s2s-stage">
         <div class="s2s-visual"></div>
-        <p class="s2s-caption">${caption(m)}</p>
+        <p class="s2s-caption">${scene ? esc(scene.describe(0)) : caption(m)}</p>
+        ${m.id==="20A4" ? btn("prime", prime ? "Back to the shortcut" : "Why does prime factorisation work?") : ""}
       </div>`}
       <div class="s2s-proof">
         ${formulasOnly ? "" : `<div class="s2s-note"><b>KEY IDEA</b><p>${esc(m.note)}</p></div>`}
@@ -488,7 +493,14 @@ export function openS2Film(qId, label, m) {
     }
     if (!formulasOnly) {
       const visual = $(".s2s-visual");
-      visual.innerHTML = drawing(m, now / aim);
+      if (scene) {
+        visual.innerHTML = scene.paint(cur, f);
+        if (cur !== frameIndex || jump) {
+          const cue = $(".s2s-caption");
+          cue.textContent = scene.describe(cur);
+          if (!jump && !reduceMotion) cue.animate([{opacity:0,transform:"translateY(5px)"},{opacity:1,transform:"translateY(0)"}],{duration:430,easing:"ease-out"});
+        }
+      } else visual.innerHTML = drawing(m, now / aim);
       visual.style.opacity = reduceMotion ? "1" : String(ease(now / .22));
     }
     if (frameIndex !== cur || jump) {
@@ -573,6 +585,7 @@ export function openS2Film(qId, label, m) {
     const el = e.target.closest("[data-do]");
     if (!el) return;
     const [a, b] = el.dataset.do.split(":");
+    if (a === "prime") return openS2Film(qId,label,source,!prime);
     if (a === "close") return closeFilm();
     if (a === "full") {
       if (document.fullscreenElement) document.exitFullscreen?.();
@@ -651,6 +664,10 @@ export function openS2Film(qId, label, m) {
 /* ── INTERACTIVE LAB (mounted inside reader.html #graphic-body) ── */
 export function mountS2Lab(root, qId, label, m) {
   ensureCss();
+  if (lab20(root,m,math,()=>{
+    document.getElementById("graphic-close")?.click();
+    openS2Film(qId,label,m);
+  })) return;
   if (/^19[A-D]/.test(m.id)) return mountPlotGame(root, m, math, () => {
     document.getElementById("graphic-close")?.click();
     openS2Film(qId, label, m);
