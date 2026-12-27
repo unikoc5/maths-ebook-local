@@ -101,7 +101,41 @@ const angle=(a,b,c,r)=>{let x=Math.atan2(a[1]-b[1],a[0]-b[0]),y=Math.atan2(c[1]-
   let d=Math.atan2(Math.sin(y-x),Math.cos(y-x));
   return `<path d="M${xy(b)}L${xy(add(b,polar(r,x/rad)))}A${r} ${r} 0 0 ${d>0?1:0} ${xy(add(b,polar(r,(x+d)/rad)))}Z" fill="${gold}" fill-opacity=".16" stroke="${gold}" stroke-width="1.8"/>`;
 };
+// Test all side ratios before drawing any conclusion about similarity.
+function testSides(g,n,f){
+  const {pts,points,target}=g;
+  const tests=[["FG","LK",12,6],["FH","LM",10,5],["GH","KM",14,8]];
+  let out=polygon(points,ink,.035)+polygon(target,ink,.035);
+  for(const [k,p] of Object.entries(pts))out+=dot(p,3.5,ink)+text(add(p,g.offset[k]),k);
+  tests.forEach(([a,b,x,y],j)=>{
+    const phase=n?1:3*f-j;
+    const pulse=Math.sin(Math.PI*Math.max(0,Math.min(1,phase)));
+    const reveal=ease(phase*4),color=accents[j];
+    for(const [k,v,dir] of [[a,x,1],[b,y,-1]]){
+      const [p,r]=g.p(k);
+      const mid=mix(p,r,.5),d=turn(sub(r,p),Math.PI/2);
+      const normal=scale(d,dir*(j===1?-1:1)*22/Math.hypot(...d));
+      const pos=add(mid,normal);
+      out+=group(line(p,r,color,4+5*pulse),reveal);
+      out+=dot(pos,15+4*pulse,color,.2*pulse)+text(pos,v,reveal?color:ink,19+5*pulse);
+    }
+    if(!n)out+=group(text([88+151*j,298],x+" → "+y,color,21+3*pulse),reveal);
+  });
+  if(n){
+    let bars=text([88,272],"Half of GH",blue,17)+text([88,306],"Actual KM",ink,17);
+    for(let i=0;i<8;i++){
+      const x=164+i*29;
+      if(i<7)bars+=line([x,272],[x+18,272],blue,8);
+      bars+=line([x,306],[x+18,306],i===7?gold:ink,8);
+    }
+    bars+=text([420,272],"7",blue)+text([420,306],"8",gold);
+    out+=group(bars,n===1?ease(f*2):1);
+    out+=group(text([240,362],n===1?"14 × ½ = 7 ≠ 8":"Not similar",gold,21),ease(f*2));
+  }
+  return out;
+}
 function draw(g,q,n,f,part){
+  if(g.from==="FGH")return testSides(g,n,f);
   const {pts,from,to,points,target}=g;
   const {A,B,C,D,E,P,Q,R,S,T}=pts;
   const t=n?1:ease((f-.07)/.8),progress=i=>n>i?1:n<i?0:ease(f*1.7);
@@ -116,14 +150,7 @@ function draw(g,q,n,f,part){
   const fade=q===24?1-.7*progress(8):1;
   bg+=group(polygon(points,green,.095),fade);
   const a=n?1:ease(f*6);
-  if(from==="FGH"){
-    if(n===0){
-      const [l,k,h]=copy;
-      const u=ease((f-.66)*3.5);
-      bg+=group(`<polygon points="${copy.map(xy).join(" ")}" fill="${blue}" fill-opacity=".07" stroke="${blue}" stroke-width="3" stroke-dasharray="6 4"/>`,a);
-      front+=group(line(k,l,green,5)+dot(h,5,blue)+line(h,add(h,[13,-36]),blue,1.6)+text(add(h,[15,-50]),"M′",blue,18),u);
-    }
-  }else bg+=group(polygon(copy,blue,.17,3.6)+copy.map(p=>dot(p,4.8,blue)).join(""),a*fade);
+  bg+=group(polygon(copy,blue,.17,3.6)+copy.map(p=>dot(p,4.8,blue)).join(""),a*fade);
   if(n===0){
     const strength=ease(f*7)*(1-ease((f-.77)*5));
     points.forEach((p,i)=>{
@@ -427,21 +454,6 @@ function extras(g,n,f){
     if(g.from!=="FGH")base+=polygon(g.target,gold,.06,3);
     if(n!==1&&n!==2)footer=text([240,363],id==="B2"&&g.angleValues?"50° ≠ 60°":id==="C18"?"Two different scale factors":"Half of 14 is 7, not 8",gold,19);
   }
-  if(g.from==="FGH"){
-    base+=polygon(g.target,ink,.025,3);
-    if(n===0||n>=3){
-      const u=n===0?ease((f-.47)*2.4):1;
-      let bars=text([98,272],"Copy   KM′",blue,17)+text([98,308],"Actual   KM",ink,17);
-      for(let i=0;i<8;i++){
-        const x=173+i*28;
-        if(i<7)bars+=line([x,272],[x+23,272],blue,7);
-        bars+=line([x,308],[x+23,308],i===7?gold:ink,7);
-      }
-      bars+=text([420,272],"7",blue)+text([420,308],"8",gold);
-      s+=group(bars,u);
-    }
-    footer=n===0?group(text([240,364],"K and L line up. M′ misses M.",ink,18),ease((f-.7)*4)):text([240,364],"14 × ½ = 7 ≠ 8",gold,20);
-  }
   if(id==="B9"&&g.from==="ABC"&&g.measure?.length){
     s+=angle(pts.B,pts.A,pts.C,17)+angle(pts.Z,pts.X,pts.Y,15);
   }
@@ -513,11 +525,17 @@ function logo(m){
 }
 function deck(m,id,j){
   const g=build(m,id,j),frames=[],eq=[];
+  if(g.from==="FGH"){
+    const cues=["Compare the sides in order. Do all three lengths halve?","If the scale were one half, KM would be 7. It is 8.","The third ratio differs, so no single scale factor works."];
+    return {frames:cues.map((c,i)=>[g,i,c,j]),parts:["(a)","(b)","(c)","(d)","(e)","(f)"],
+      note:"Check whether one scale factor works for all three pairs of sides.",
+      eq:[r`@6/12@=@5/10@\ne@8/14@`,r`14\times@1/2@=7\ne8`,r`\triangle FGH\not\sim\triangle LKM`]};
+  }
   const tri=g.from.length===3?"\\triangle ":"";
   const start=tri+g.from+"\\longrightarrow "+tri+g.to;
-  const caption=g.from==="FGH"?"Halve the triangle. Align FG with LK and follow the image of H.":g.fail!==undefined?"Test a scaled copy against the orange outline.":g.flip?"Flip and scale the copy to align the matching vertices.":"Move the copy into position. Keep its shape unchanged.";
+  const caption=g.fail!==undefined?"Test a scaled copy against the orange outline.":g.flip?"Flip and scale the copy to align the matching vertices.":"Move the copy into position. Keep its shape unchanged.";
   function frame(n,s,c){frames.push([g,n,c,j]);eq.push(s)}
-  frame(0,g.from==="FGH"?r`FG=12\;\longrightarrow\;LK=6`:start,caption);
+  frame(0,start,caption);
   frame(1,pairTex(g,false),g.fail!==undefined?"Test the proposed vertex pairing.":"Match the highlighted vertices in order.");
   frame(2,pairTex(g,true),g.fail!==undefined?"Compare the proposed pairs. Look for the mismatch.":"Follow the matching sides, one pair at a time.");
   if(g.measure?.length&&!(id==="B14"&&j===0)){
@@ -587,6 +605,11 @@ function player(m,q,frames,eq,selected){
   return {...m,eq,describe:i=>frames[i][2],
     pairRow(i,math){
       const [g,n]=frames[i];
+      if(g.from==="FGH"){
+        if(n)return "";
+        const rows=[r`@LK/FG@=@6/12@=@1/2@`,r`@LM/FH@=@5/10@=@1/2@`,r`@KM/GH@=@8/14@=@4/7@`];
+        return '<span style="display:grid;gap:8px">'+rows.map((v,j)=>`<span data-match="${j}" style="color:${accents[j]};border-radius:8px;padding:5px">${math(v)}</span>`).join("")+"</span>";
+      }
       if(n===-1)return `<span style="display:grid;gap:5px"><span>${math(eq[i])}</span>${g.scaleRows.map((v,j)=>`<span data-match="${j}" style="min-width:0;border-radius:8px">${math(v)}</span>`).join("")}</span>`;
       if(n!==1&&n!==2)return "";
       const list=pairs(g,n===2),cols=list.length===4?2:3;
@@ -605,7 +628,7 @@ function player(m,q,frames,eq,selected){
         el.style.backgroundColor=accents[j]+Math.round(36*pulse).toString(16).padStart(2,"0");
       });
     },
-    duration:i=>frames[i][1]===-1?Math.max(1450,frames[i][0].measure.filter(Boolean).length*950):[1450,740*frames[i][0].from.length,790*frames[i][0].from.length][frames[i][1]]||2100,
+    duration:i=>frames[i][0].from==="FGH"?(i?1850:3150):frames[i][1]===-1?Math.max(1450,frames[i][0].measure.filter(Boolean).length*950):[1450,740*frames[i][0].from.length,790*frames[i][0].from.length][frames[i][1]]||2100,
     paint(i,f){
       const [g,n,cue,part]=frames[i];
       let inside=draw(g,q,n,f,part);
