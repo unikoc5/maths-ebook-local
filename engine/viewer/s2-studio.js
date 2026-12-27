@@ -113,21 +113,30 @@ function drawing(m, t, play = null) {
     const u = 276 - r;
     const coef = goal ? st.shift : clamp((t - 0.19) * 1.7);
     s += `<g transform="translate(52 32)">` + rec(0, 0, 276, 276, inkBlue, 0.025, 1);
-    if (coef < 0.26)
-      s += P([[r, 0], [276, r], [u, 276], [0, u]], colors[2], 0.22 * (1 - coef / 0.26)) + C("c²", 138, 149, "middle", 30, colors[2]);
-    if (coef > 0.78)
-      s +=
-        rec(0, 0, r, r, colors[0], 0.18, 0) +
-        rec(r, r, u, u, colors[1], 0.2, 0) +
-        C("a²", r / 2, r / 2 + 9, "middle", Math.min(r * 0.5, 28), colors[0]) +
-        C("b²", r + u / 2, r + u / 2 + 9, "middle", Math.min(u * 0.5, 28), colors[1]);
+    // Keep each label attached to its region throughout the rearrangement.
+    const centre = 1 - ease(coef / .26);
+    const corners = ease((coef - .73) / .27);
+    s += `<g opacity="${centre}">` +
+      P([[r, 0], [276, r], [u, 276], [0, u]], colors[2], .22) +
+      C("c²", 138, 149, "middle", 30, colors[2]) + "</g>";
+    s += `<g opacity="${corners}">` +
+      rec(0, 0, r, r, colors[0], .18, 0) +
+      rec(r, r, u, u, colors[1], .2, 0) +
+      appear(C("a²", r / 2, r / 2 + 9, "middle", Math.min(r * .5, 28), colors[0]), (coef-.76)/.20) +
+      appear(C("b²", r + u / 2, r + u / 2 + 9, "middle", Math.min(u * .5, 28), colors[1]), (coef-.81)/.19) + "</g>";
     for (const i of [1, 0, 2, 3]) {
       const f = ease((coef - [0.02, 0, 0.02, 0.43][i]) / 0.55);
       s += P(sample(z[i], f), inkBlue, i === 1 ? 0.075 : 0.15);
     }
     s += C("a", r / 2, -9, "middle", 18, colors[0]) + C("b", r + u / 2, -9, "middle", 18, colors[1]) + "</g>";
     const test = c && Math.abs(a * a + b * b - c * c) > 0.001;
-    s += C(test ? "Compare with the proposed side separately" : coef < 0.5 ? "One central square" : "Two corner squares", 190, 331, "middle", 15);
+    if (test) s += C("Compare with the proposed side separately", 190, 331, "middle", 15);
+    else {
+      const note = text => C(text, 190, 331, "middle", 15);
+      s += appear(note("One central square"), (.32-coef)/.21);
+      s += appear(note("Rearrange the four triangles"), Math.min((coef-.32)/.12, (.73-coef)/.12));
+      s += appear(note("Two corner squares"), (coef-.73)/.22);
+    }
   } else if (k === "graph") {
     const B = z.B;
     const point = ([x, y]) => [190 + (x * 139) / B, 166 - (y * 139) / B];
@@ -180,9 +189,17 @@ function drawing(m, t, play = null) {
     const left = base.map(([x, y]) => [100 + x * 0.76, 152 + y * 0.76]);
     const right = moved.map(([x, y], i) => [100 + 180 * f + x * (0.76 + 0.21 * f) + (disprove && i === 1 ? 14 * f : 0), 152 + y * (0.76 + 0.21 * f)]);
     s += C(disprove ? "Test a proposed pairing" : "Correspondence sketch", 190, 25, "middle", 16);
-    for (const [i, pt] of left.entries()) if (!goal && f > 0.4) s += L(pt, right[i], colors[i], 1.2, "4 6");
+    // Trace each pair in order. The moving end stays on the matching vertex.
+    const match = i => clamp((t - .31 - i * .54 / names[0].length) / (.51 / names[0].length));
+    if (!goal) left.forEach((pt,i) => {
+      const u = match(i);
+      const end = lerp(pt, right[i], ease(u * 1.5));
+      s += `<g opacity="${ease(u*5)}">` + L(pt, end, colors[i], 1.5, "4 6") +
+        `<circle cx="${end[0]}" cy="${end[1]}" r="${3.6*(1-ease((u-.62)*4))}" fill="${colors[i]}"/></g>`;
+    });
     for (const j of [0, 1]) {
-      if (j && f < 0.01) continue;
+      const alpha = goal || !j ? 1 : ease((t-.11)/.16);
+      s += `<g opacity="${alpha}">`;
       const arr = j ? right : left;
       s += P(arr, colors[j], 0.1, 2.2);
       const cx = arr.reduce((x, p) => x + p[0], 0) / arr.length;
@@ -193,14 +210,17 @@ function drawing(m, t, play = null) {
         const x1 = x + ((x - cx) * 16) / (Math.hypot(x - cx, y - cy) || 1);
         const y1 = y + ((y - cy) * 16) / (Math.hypot(x - cx, y - cy) || 1);
         if (focus) s += dot([x, y], "#ffc342", 11);
+        if (!goal && j) s += `<g opacity="${ease((f-.24)/.19)}">`;
         s += `<g ${j && goal ? 'data-v="' + i + '" style="cursor:pointer"' : ""}>${dot([x, y], col, 5)}${C(names[j][i], clamp(x1, 13, 367), y1 + 6, "middle", 19, col)}<circle cx="${x}" cy="${y}" r="21" fill="transparent"/></g>`;
+        if (!goal && j) s += "</g>";
       });
+      s += "</g>";
     }
     s += range(v[0].length, (i) => {
       const X = 190 + (i - (v[0].length - 1) / 2) * 84;
       const name = value => C(v[0][i] + " ↔ " + value, X, 299, "middle", 17, colors[i]);
       if (goal) return name(st.done?.includes(i) ? v[1][i] : "?");
-      const u = (t - .2 - i * .178) / .085;
+      const u = (match(i) - .36) / .64;
       return appear(name("?"), 1 - u*2) + appear(name(v[1][i]), u*2 - 1);
     });
     s += C("Vertex order only · not to scale", 190, 330, "middle", 13);
@@ -253,13 +273,17 @@ function drawing(m, t, play = null) {
       const l = Math.floor(u * 10) / 10;
       const y = 113 + i * 146;
       const active = goal && st.round === i;
-      const f = goal ? (i < st.round ? 1 : 0) : ease((t - i * 0.5) * 2.35);
+      const local = clamp(2*t - i);
+      const f = goal ? (i < st.round ? 1 : 0) : ease((local-.12)/.76);
       s += C("Value " + (i + 1), 190, y - 55, "middle", 16, colors[i]) + L([40, y], [340, y], inkBlue, 2);
       for (let j = 0; j <= 10; j++) s += L([40 + 30 * j, y - 6], [40 + 30 * j, y + 6], inkBlue, 1.4);
       s += C(fmt(l), 40, y + 26) + C(fmt(l + 0.1), 340, y + 26);
-      if (active || f > 0) {
+      if (active || f > 0 || (!goal && local > 0)) {
         const x = active ? 40 + st.shift * 300 : sample(z[i], f)[0];
-        s += L([40, y], [x, y], colors[i], 4) + dot([x, y], colors[i], 8) + C(fmt(l + (x - 40) / 3000), clamp(x, 42, 338), y - 20, "middle", 18, colors[i]);
+        const alpha = goal ? 1 : ease(local/.16);
+        const label = C(fmt(l + (x - 40) / 3000), clamp(x, 42, 338), y - 20, "middle", 18, colors[i]);
+        s += `<g opacity="${alpha}">` + L([40, y], [x, y], colors[i], 4) +
+          dot([x, y], colors[i], 8 * alpha) + appear(label, goal ? 1 : local/.2) + "</g>";
       }
     }
   } else if (k === "root") {
@@ -280,7 +304,9 @@ function drawing(m, t, play = null) {
       const f = ease((t - 0.14) * 1.65);
       tags.forEach(([a, _j, l], i) => {
         const [x, y] = sample(z[i], f);
-        s += tee(x, y, a, l === 1 ? colors[1] : colors[0]);
+        const alpha = ease((t - .06*i/tags.length)/.08);
+        s += `<g opacity="${alpha}" transform="translate(${x} ${y}) scale(${.78+.22*alpha})">` +
+          tee(0, 0, a, l === 1 ? colors[1] : colors[0]) + "</g>";
       });
       if (t > 0.72) {
         const out = groups.reduce((a, g) => a * (g.length === r ? g[0] : 1), 1);
@@ -328,14 +354,47 @@ function fitFormulas(container) {
 /* ── FILM MODAL (Solution Guide / Visual Proof) ── */
 let filmDialog = null;
 let filmTimer = 0;
+let filmKeyHandler = null;
 let proofObserver;
 let filmSpeed = 1;
 
 function closeFilm() {
+  if (filmKeyHandler) window.removeEventListener("keydown", filmKeyHandler, true);
+  filmKeyHandler = null;
   proofObserver?.disconnect();
   cancelAnimationFrame(filmTimer);
   if (filmDialog && filmDialog.open) filmDialog.close();
   if (filmDialog) filmDialog.replaceChildren();
+}
+
+// One playhead drives the whole expression, including pause and slow replay.
+// KaTeX bases keep fractions, radicals and text runs intact.
+function enterEquation(line, steps) {
+  const formula = line.querySelector(".s2s-formula");
+  const groups = [...formula.querySelectorAll(".katex-html > .base")];
+  if (!groups.length) groups.push(formula);
+  const start = steps.scrollTop;
+  const end = Math.max(0, steps.scrollHeight - steps.clientHeight);
+  const span = Math.min(.34, .115 * (groups.length - 1));
+  let done = false;
+  return (f) => {
+    if (done) return;
+    const alpha = ease(f/.19);
+    line.style.opacity = String(alpha);
+    line.style.transform = `translateY(${(1-alpha)*12}px)`;
+    if (end !== start && f < .32) steps.scrollTop = lerp(start,end,ease(f/.25));
+    groups.forEach((el,i) => {
+      const delay = .055 + span*i/Math.max(1,groups.length-1);
+      const a = ease((f-delay)/.21);
+      el.style.opacity = String(a);
+    });
+    if (f >= .61) {
+      done = true;
+      line.style.removeProperty("opacity");
+      line.style.removeProperty("transform");
+      groups.forEach(el=>el.style.removeProperty("opacity"));
+    }
+  };
 }
 
 export function openS2Film(qId, label, m) {
@@ -366,7 +425,7 @@ export function openS2Film(qId, label, m) {
   let playing = false;
   let frameIndex = -1;
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let rowMotion = [];
+  let rowMotion = null;
   let auto = false;
   let last = 0;
   let stop = 0;
@@ -427,8 +486,14 @@ export function openS2Film(qId, label, m) {
       drawLesson($(".j19-film"), plot, cur, f, jump);
       return;
     }
-    if (!formulasOnly) $(".s2s-visual").innerHTML = drawing(m, now / aim);
-    if (frameIndex !== cur) {
+    if (!formulasOnly) {
+      const visual = $(".s2s-visual");
+      visual.innerHTML = drawing(m, now / aim);
+      visual.style.opacity = reduceMotion ? "1" : String(ease(now / .22));
+    }
+    if (frameIndex !== cur || jump) {
+      rowMotion?.(1);
+      rowMotion = null;
       const steps = $(".s2s-steps");
       const next = cur === frameIndex + 1;
       frameIndex = cur;
@@ -441,46 +506,17 @@ export function openS2Film(qId, label, m) {
       }
       for (const x of steps.children) x.classList.toggle("s2s-current", +x.dataset.row === cur);
       fitFormulas(filmDialog);
-      steps.scrollTo({ top: steps.scrollHeight, behavior: jump ? "instant" : "smooth" });
-      const line = steps.lastElementChild;
-      for (const a of rowMotion) a.cancel();
-      rowMotion = [];
-      if (!jump && !reduceMotion && next && cur > 0 && line?.previousElementSibling) {
-        line.animate([{opacity:0, transform:"translateY(10px)"}, {opacity:1, transform:"translateY(0)"}],
-          {duration:560, easing:"ease-out"});
-        const atoms = (el) =>
-          [...el.querySelectorAll(".katex-html span")].filter((x) => !x.children.length && x.textContent.trim() && x.getBoundingClientRect().width > 2);
-        const prev = atoms(line.previousElementSibling);
-        for (const a of atoms(line)) {
-          const u = a.getBoundingClientRect();
-          const j = prev.findIndex(
-            (b) => b.textContent === a.textContent && Math.abs(b.getBoundingClientRect().left - u.left) < 96 && Math.abs(b.getBoundingClientRect().height - u.height) < 3
-          );
-          if (j >= 0) {
-            const old = prev.splice(j, 1)[0].getBoundingClientRect();
-            a.style.display = "inline-block";
-            a.animate(
-              [
-                { opacity: 0, transform: `translate(${old.left - u.left}px,${Math.max(-68, old.top - u.top)}px)` },
-                { opacity: 1, transform: "translate(0,0)" },
-              ],
-              { duration: 950, easing: "ease-in-out" }
-            );
-          } else {
-            a.animate([{ opacity: 0.05, color: "#ad4219" }, { opacity: 1, color: "#ad4219", offset: 0.75 }, { opacity: 1, color: "#006957" }], {
-              duration: 1600,
-            });
-          }
-        }
-        rowMotion = line.getAnimations({subtree:true}).filter(a=>!("transitionProperty" in a));
-        rowMotion.forEach(a=>a.pause());
+      if (!reduceMotion && (next || jump)) {
+        if (jump) steps.scrollTop = steps.scrollHeight;
+        rowMotion = enterEquation(steps.lastElementChild, steps);
+      } else {
+        steps.scrollTop = steps.scrollHeight;
       }
     }
-    if (jump) {
-      rowMotion.forEach(a=>a.cancel());
-      rowMotion = [];
+    if (rowMotion) {
+      rowMotion(f);
+      if (f >= .61) rowMotion = null;
     }
-    for(const a of rowMotion)a.currentTime = f * 3500;
     const lastChild = $(".s2s-steps").lastElementChild;
     if (lastChild) lastChild.style.setProperty("--pct", ease(f * 1.3) * 100 + "%");
   };
@@ -502,7 +538,10 @@ export function openS2Film(qId, label, m) {
       pause();
       return;
     }
-    if (now >= aim - 0.0002) now = 0;
+    if (now >= aim - 0.0002) {
+      now = 0;
+      frameIndex = -1;
+    }
     stop = auto && !force ? aim : Math.min(aim, Math.floor(now + 0.0001) + 1);
     playing = true;
     last = 0;
@@ -590,6 +629,7 @@ export function openS2Film(qId, label, m) {
       update(true);
     }
   };
+  filmKeyHandler = onKey;
   window.addEventListener("keydown", onKey, true);
 
   filmDialog.showModal();
@@ -604,8 +644,8 @@ export function openS2Film(qId, label, m) {
       if (filmDialog.open && filmDialog.classList.contains("s2s-math-only")) fitFormulas(filmDialog);
     });
   }
-  update(true);
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) run();
+  update(reduceMotion || Boolean(plot));
+  if (!reduceMotion) run();
 }
 
 /* ── INTERACTIVE LAB (mounted inside reader.html #graphic-body) ── */
