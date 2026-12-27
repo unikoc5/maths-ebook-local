@@ -529,3 +529,12 @@
  .j20-choices button {min-width:55px;}
  .j20-lab .katex {font-size:1.06em;}
 }
+
+/* Keep the active equation distinct from the JM17 geometry. */
+.s2s-panel:has(.jm17-art) .s2s-equation.s2s-current {
+  color: #20205e;
+  border-color: #5144b7 !important;
+  background: #f4f2ff !important;
+}
+.s2s-panel:has(.jm17-art) .s2s-equation.s2s-current > span { background: #5144b7; }
+.s2s-panel:has(.jm17-art) .s2s-equation.s2s-current::after { background: #6556d8; }

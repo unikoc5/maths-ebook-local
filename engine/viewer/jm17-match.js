@@ -1,7 +1,7 @@
 // JM17A. A single transform generates the moving copy and the final diagram.
 // A reflected copy turns over about the bisector of its two rays at the fixed vertex.
-const ink="#153650",green="#00776b",blue="#305dc1",gold="#b84a12",purple="#7743ad";
-const accents=[green,blue,gold,purple],rad=Math.PI/180;
+const ink="#153650",rose="#bb1552",blue="#305dc1",gold="#b84a12",purple="#7743ad";
+const accents=[rose,blue,gold,purple],rad=Math.PI/180;
 const ease=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
 const add=([x,y],[a,b])=>[x+a,y+b], sub=([x,y],[a,b])=>[x-a,y-b];
 const scale=([x,y],k)=>[x*k,y*k],mix=(a,b,t)=>add(a,scale(sub(b,a),t));
@@ -136,7 +136,7 @@ function testSides(g,n,f){
     const t=n===2?ease((f-.05)/.72):1;
     const [l,k,h]=g.copy(t),u=ease((t-.74)*4);
     out+=group(`<polygon points="${[l,k,h].map(xy).join(" ")}" fill="${blue}" fill-opacity=".08" stroke="${blue}" stroke-width="3" stroke-dasharray="6 4"/>`+dot(h,5,blue),ease(t*7));
-    out+=group(line(k,l,green,5)+line(h,add(h,[15,-34]),blue,1.7)+text(add(h,[15,-48]),"M′",blue,18),u);
+    out+=group(line(k,l,rose,5)+line(h,add(h,[15,-34]),blue,1.7)+text(add(h,[15,-48]),"M′",blue,18),u);
   }
   return out;
 }
@@ -151,9 +151,9 @@ function draw(g,q,n,f,part,fitShown){
   if(extra)bg+=extra.base;
   bg+=polygon(target,ink,.02,2);
   if(q===24)bg+=line(A,E,ink);
-  if(q===24&&n>=8)bg+=group(polygon([A,C,E],green,.18),progress(8));
+  if(q===24&&n>=8)bg+=group(polygon([A,C,E],rose,.18),progress(8));
   const fade=q===24?1-.7*progress(8):1;
-  bg+=group(polygon(points,green,.095),fade);
+  bg+=group(polygon(points,ink,.045),fade);
   const a=n?1:ease(f*6);
   if(fitShown&&g.fail!==undefined){
     bg+=group(`<polygon points="${copy.map(xy).join(" ")}" fill="${blue}" fill-opacity=".08" stroke="${blue}" stroke-width="3" stroke-dasharray="6 4"/>`,a);
@@ -189,20 +189,20 @@ function draw(g,q,n,f,part,fitShown){
   if(q===16){
     marks+=measureLabel(g,n,f,"BC",[165,242],"28",18,false)+line([246,193],[246,209],ink,1.3)+measureLabel(g,n,f,"C",[246,181],"18°",17,true);
     marks+=group(measureLabel(g,n,f,"P",add(P,[-31,-24]),"122°",17,true),show);
-    mark(3,edge("AB",green)+edge("PQ",blue));
-    mark(4,edge("BC",green)+edge("QR",blue));
+    mark(3,edge("AB",rose)+edge("PQ",blue));
+    mark(4,edge("BC",rose)+edge("QR",blue));
     mark(5,text(add(mix(Q,R,.5),[26,0]),"12",blue,18));
     mark(6,angle(B,A,C,19)+text(add(A,[7,32]),"122°",gold,17));
     mark(8,angle(A,B,C,22)+line(add(B,[25,-22]),add(B,[16,-37]),gold,1.5)+text(add(B,[16,-49]),"40°",gold,18));
   }
   if(q===18){
     marks+=measureLabel(g,n,f,"QR",add(mix(Q,R,.5),[0,18]),"5",18,false)+measureLabel(g,n,f,"ST",[249,315],"15",18,false);
-    mark(3,edge("PT",blue,8)+edge("PR",green,5));
+    mark(3,edge("PT",blue,8)+edge("PR",rose,5));
     if(n===4)mark(4,edge("QR",gold)+edge("ST",gold));
     for(let i=0;i<3;i++){
       const u=mix(P,T,i/3),v=mix(P,T,(i+1)/3);
       const z=n===5?ease(f*3.6-i):n>5?1:0;
-      if(z)marks+=group(line(u,mix(u,v,z),i===0?green:blue,7)+dot(u,5,ink)+text(add(mix(u,v,.5),[28,-8]),"PR",i===0?green:blue,16),z);
+      if(z)marks+=group(line(u,mix(u,v,z),i===0?rose:blue,7)+dot(u,5,ink)+text(add(mix(u,v,.5),[28,-8]),"PR",i===0?rose:blue,16),z);
     }
     mark(6,edge("RT",gold,7)+dot(mix(P,T,2/3),5,ink));
   }
@@ -211,8 +211,8 @@ function draw(g,q,n,f,part,fitShown){
     for(const x of [46,430])marks+=`<path d="M${x-6} 212l6 -10 6 10" stroke="${ink}" stroke-width="3" fill="none"/>`;
     if(n===3||n===4)mark(3,angle(A,B,C,30)+angle(C,D,E,30)+text([84,257],"x")+text([391,257],"x"));
     mark(5,`<path d="M46 276h17v17M430 276h-17v17" stroke="${ink}" stroke-width="2.5" fill="none"/>`);
-    mark(6,text([96,193],"7.5 cm",green,18));
-    mark(9,text([267,147],"62.5 cm²",green,20));
+    mark(6,text([96,193],"7.5 cm",rose,18));
+    mark(9,text([267,147],"62.5 cm²",rose,20));
   }
   if(extra)marks+=extra.s;
   const labelTint={};
@@ -465,7 +465,7 @@ function measureLabel(g,n,f,k,pos,v,size=17,angleMode=false){
 // visible through the fit, and draw each length in its fraction colour.
 function includedAngle(g,n,f){
   const {A,B,C,D}=g.pts;
-  const top="#007163",bottom="#274bcc",amber="#b84a00";
+  const top="#bb1552",bottom="#274bcc",amber="#b84a00";
   const sweep=(a,b,c,u)=>{
     const t=ease(u*2),end=mix(a,b,t);
     return group(line(a,end,c,19,.17)+line(a,end,"white",12)+line(a,end,c,8+3*Math.sin(Math.PI*t)),t);
@@ -502,6 +502,7 @@ function extras(g,n,f){
   const stroke=(k,col,w=5)=>k.length>2?polygon(p(k),col,.13,w/2):line(...p(k),col,w);
   for(const k of words(g.lines))base+=stroke(k,ink,2.4);
   for(const k of words(g.right)){
+    if(id==='D2'&&(step===1||n===0))continue;
     const [a,b,c]=p(k),unit=x=>scale(sub(x,b),10/Math.hypot(...sub(x,b)));
     const l=add(b,unit(a)),r=add(b,unit(c)),u=add(l,unit(c));
     s+=line(l,u,ink,1.7)+line(u,r,ink,1.7);
@@ -524,7 +525,7 @@ function extras(g,n,f){
     s+=angle(pts.A,pts.B,pts.C,30)+angle(pts.C,pts.B,pts.D,30);
   }
   if(id==="D6")base+=stroke("PS",ink,2.5);
-  if(id==="D2"&&step===1)footer=text([240,365],"Right angles at P and S in the diagram",ink,17);
+
   if(id==="C18"&&step>0){
     const z=step===1?"4 : 6":step===2?"7 : 10":"20 ≠ 21";
     s+=group(text([240,306],z,gold,23),t);
@@ -547,7 +548,30 @@ function extras(g,n,f){
     const d=sub(centre(i<3?g.points:g.target),v);
     s+=measureLabel(g,n,f,Object.keys(pts)[i],add(v,scale(d,Math.min(.56,41/Math.hypot(...d)))),g.angleValues[i],15,true);
   });
-  if(id==="D1"&&(n>=3||n===0)){
+  if(id==="D2"&&(step===1||step===2||n===0)){
+    const {P,S,R}=pts;
+    const both=step===1||n===0;
+    // The square belongs inside the wedge, never along the full leg.
+    if(both){
+      [P,S].forEach(([x,y],i)=>{
+        const u=step===1?ease((f-.18*i)*2.5):1;
+        const c=i?blue:rose;
+        const side=29*(.6+.4*u);
+        s+=group(`<rect x="${x}" y="${y}" width="${side}" height="${side}" fill="${c}" fill-opacity=".23"/>
+          <path d="M${x},${y+side}h${side}v${-side}" fill="none" stroke="white" stroke-width="10"/>
+          <path d="M${x},${y+side}h${side}v${-side}" fill="none" stroke="${c}" stroke-width="6"/>`
+          +text([x+61,y+33],"90°",c,22),u);
+      });
+    }
+    if(step===2||n===0){
+      const u=n===0?1:ease(f*2);
+      const [x,y]=R,theta=Math.atan2(pts.T[1]-y,x-pts.T[0])*u;
+      const end=add(R,[-74*Math.cos(theta),74*Math.sin(theta)]);
+      s+=group(`<path d="M${xy(R)}h-74 A74 74 0 0 0 ${xy(end)}Z" fill="#ffaf16" fill-opacity=".53"/>
+        <path d="M${x-74},${y} A74 74 0 0 0 ${xy(end)}" fill="none" stroke="${gold}" stroke-width="6"/>`,u);
+    }
+    footer=group(text([240,345],step===1?"Right angles at P and S":step===2?"Common ∠ at R":"Two equal angle pairs (AA)",ink,21),ease(f*4));
+  }else if(id==="D1"&&(n>=3||n===0)){
     const detail=includedAngle(g,n,f);
     s+=detail.s;footer=detail.footer;
   }else if(n>=3){
@@ -561,9 +585,9 @@ function extras(g,n,f){
     const list=pairs(g,true).map((row,i)=>[row,g.measure[i]]).filter(x=>x[1]);
     const phase=Math.min(list.length-.0001,f*list.length),j=Math.floor(phase);
     const [[a,b],[v,w]]=list[j],u=ease((phase-j)*1.6);
-    s+=group(stroke(a,green,6)+group(stroke(b,g.fail===j?gold:blue,6),u),ease((phase-j)*6));
+    s+=group(stroke(a,rose,6)+group(stroke(b,g.fail===j?gold:blue,6),u),ease((phase-j)*6));
     const k=Math.max(...list.flatMap(x=>x[1]));
-    footer=text([52,353],a+"  "+v,green,16)+line([102,353],[102+248*v/k,353],green,7)
+    footer=text([52,353],a+"  "+v,rose,16)+line([102,353],[102+248*v/k,353],rose,7)
       +text([52,380],b+"  "+w,blue,16)+line([102,380],[102+248*(v+(w-v)*u)/k,380],blue,7)
       +text([413,366],g.fail===j?"≠ k":"× k",g.fail===j?gold:blue,20);
   }
@@ -578,15 +602,15 @@ function logo(m){
     const u=i<3?0:i===3?ease(f*1.3):1;
     function emblem(x,y,k,a){
       const pieces=["M-110 0 A110 110 0 0 0 110 0","M-40 0 A40 40 0 0 0 40 0","M-110 0H-40","M40 0H110"];
-      return group(`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-110 0 A110 110 0 0 0 110 0 H40 A40 40 0 0 1 -40 0Z" fill="#d7e7f3" stroke="${ink}" stroke-width="2" vector-effect="non-scaling-stroke"/>`+pieces.map((d,j)=>`<path d="${d}" pathLength="1" fill="none" stroke="${[green,blue,gold,gold][j]}" stroke-width="4" vector-effect="non-scaling-stroke" stroke-dasharray="1" stroke-dashoffset="${i===0?1:i===1?1-ease(f*4-j):0}"/>`).join("")+"</g>",a);
+      return group(`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-110 0 A110 110 0 0 0 110 0 H40 A40 40 0 0 1 -40 0Z" fill="#d7e7f3" stroke="${ink}" stroke-width="2" vector-effect="non-scaling-stroke"/>`+pieces.map((d,j)=>`<path d="${d}" pathLength="1" fill="none" stroke="${[rose,blue,gold,gold][j]}" stroke-width="4" vector-effect="non-scaling-stroke" stroke-dasharray="1" stroke-dashoffset="${i===0?1:i===1?1-ease(f*4-j):0}"/>`).join("")+"</g>",a);
     }
     const big=i<3?1.55:1.55-(1.55-1.57/6)*u;
     let s=emblem(240-181*u,127,big,1);
     if(i<3)s+=["7","8","7"].map((v,j)=>{const u=i===0?Math.sin(Math.PI*Math.max(0,Math.min(1,f*3-j))):0,x=240+116*(j-1);return line([x-53,127],[x+53,127],accents[j],6,u)+text([x,100],v,i===0?accents[j]:ink,21+5*u)}).join("");
     else s+=emblem(240+48*u,127,1.55+.02*u,u);
     s+=text([240,351],i<3?"7 + 8 + 7 = 22 cm":"Radius   11 cm   →   66 cm",ink,20);
-    if(i>=3)s+=group(text([59,95],"X",green)+text([288,95],"Y",blue)+text([240,56],"× 6",gold,24),u);
-    return `<svg class="j20-art" viewBox="0 0 480 396" role="img" aria-label="Scale the perimeter of the logo">${s}</svg>`;
+    if(i>=3)s+=group(text([59,95],"X",rose)+text([288,95],"Y",blue)+text([240,56],"× 6",gold,24),u);
+    return `<svg class="j20-art jm17-art" viewBox="0 0 480 396" role="img" aria-label="Scale the perimeter of the logo">${s}</svg>`;
   }};
 }
 function deck(m,id,j){
@@ -688,11 +712,23 @@ function player(m,q,frames,eq,selected){
     frames=order.map(i=>frames[i]);
     eq=order.map(i=>eq[i]);
   }
+  if(m.id==="17D2"&&!selected){
+    const g=frames[0][0];
+    frames.splice(2,frames.length-2,
+      [g,3,"The squares mark right angles at P and S.",0],
+      [g,4,"Both triangles share the angle at R.",0],
+      [g,0,"Two pairs of equal angles prove similarity. Shrink the copy about R.",0]);
+    eq.splice(2,eq.length-2,
+      r`\textcolor{#bb1552}{\angle QPR}=\textcolor{#305dc1}{\angle TSR}=90^\circ`,
+      r`\angle PRQ=\angle SRT\quad\text{(common }\angle\text{)}`,
+      r`\triangle PQR\sim\triangle STR\quad\text{(AA)}`);
+    m.note="Compare the two marked right angles, then look at R.";
+  }
   if(m.id==="17D1"&&!selected){
     const g=frames[0][0];
     const proof=[
-      [3,r`@\textcolor{#007163}{AB}/\textcolor{#274bcc}{CB}@=@\textcolor{#007163}{6}/\textcolor{#274bcc}{3}@=2`,"AB is twice CB."],
-      [4,r`@\textcolor{#007163}{BD}/\textcolor{#274bcc}{BA}@=@\textcolor{#007163}{12}/\textcolor{#274bcc}{6}@=2`,"Add BC and CD. BD is twice BA."],
+      [3,r`@\textcolor{#bb1552}{AB}/\textcolor{#274bcc}{CB}@=@\textcolor{#bb1552}{6}/\textcolor{#274bcc}{3}@=2`,"AB is twice CB."],
+      [4,r`@\textcolor{#bb1552}{BD}/\textcolor{#274bcc}{BA}@=@\textcolor{#bb1552}{12}/\textcolor{#274bcc}{6}@=2`,"Add BC and CD. BD is twice BA."],
       [5,r`\angle ABD=\angle CBA\quad\text{(common }\angle\text{)}`,"BC and BD point along the same ray. Both angles use BA."],
       [0,r`\triangle ABD\sim\triangle CBA\quad\text{(SAS)}`,"Both ratios are 2 and the included angle is shared. Flip and halve the copy."]
     ];
@@ -735,7 +771,7 @@ function player(m,q,frames,eq,selected){
         const [old,j,,p]=frames[i-1],a=ease(f/.16);
         inside=group(draw(old,q,j,1,p,i-1>=fitIndex),1-a)+group(inside,a);
       }
-      return `<svg class="j20-art" viewBox="0 0 480 396" role="img" aria-label="${cue}">${inside}</svg>`;
+      return `<svg class="j20-art jm17-art" viewBox="0 0 480 396" role="img" aria-label="${cue}">${inside}</svg>`;
     }
   };
 }
