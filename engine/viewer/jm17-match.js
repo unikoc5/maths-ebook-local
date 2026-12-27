@@ -461,6 +461,40 @@ function measureLabel(g,n,f,k,pos,v,size=17,angleMode=false){
   });
   return val;
 }
+// Q1 uses the same rays at B in both triangles. Keep the included angle
+// visible through the fit, and draw each length in its fraction colour.
+function includedAngle(g,n,f){
+  const {A,B,C,D}=g.pts;
+  const top="#007163",bottom="#274bcc",amber="#b84a00";
+  const sweep=(a,b,c,u)=>{
+    const t=ease(u*2),end=mix(a,b,t);
+    return group(line(a,end,c,19,.17)+line(a,end,"white",12)+line(a,end,c,8+3*Math.sin(Math.PI*t)),t);
+  };
+  const sector=(a,b,c,r,u)=>{
+    const t=ease(u*2),p=add(b,scale(sub(a,b),r/Math.hypot(...sub(a,b))));
+    const x=Math.atan2(a[1]-b[1],a[0]-b[0]),y=Math.atan2(c[1]-b[1],c[0]-b[0]);
+    const d=t*Math.atan2(Math.sin(y-x),Math.cos(y-x)),q=add(b,polar(r,(x+d)/rad));
+    const arc="M"+xy(p)+"A"+r+" "+r+" 0 0 "+(d>0?1:0)+" "+xy(q);
+    return group('<path d="'+arc+'L'+xy(b)+'Z" fill="#ffb11a" fill-opacity=".58"/><path d="'+arc+'" fill="none" stroke="'+amber+'" stroke-width="6" stroke-linecap="round"/>',t);
+  };
+  let s="",footer="";
+  if(n===3||n===4){
+    const first=n===3,ab=first?top:bottom,base=first?bottom:top;
+    s=sweep(B,A,ab,first?f:f-.23)+sweep(B,first?C:D,base,first?f-.23:f);
+    s+=group(text([62,157],"6",ab,24),ease(6*f));
+    if(first)s+=group(text([78,303],"3",bottom,24),ease((f-.23)*6));
+    else footer=group(line([30,327],[414,327],top,3)+line([30,318],[30,336],top,3)+line([414,318],[414,336],top,3)+text([222,357],"BD = 3 + 9 = 12",top,23),ease((f-.2)*4));
+  }else if(n===5||n===0){
+    const t=n===5?f:1;
+    s=sweep(B,A,bottom,t*2)+sweep(B,C,top,t*2)+sector(A,B,C,55,(t-.12)*1.55);
+    footer=group(text([240,356],"Common ∠ at B",amber,23),ease((t-.25)*5));
+  }else if(n===7){
+    s=sector(C,A,B,48,f)+sector(A,D,B,62,f-.23);
+  }else if(n===8){
+    s=sector(A,C,D,43,f);
+  }
+  return {s,footer};
+}
 function extras(g,n,f){
   const {pts,p,id}=g,step=n-2;
   const t=ease(f*1.6);
@@ -513,7 +547,10 @@ function extras(g,n,f){
     const d=sub(centre(i<3?g.points:g.target),v);
     s+=measureLabel(g,n,f,Object.keys(pts)[i],add(v,scale(d,Math.min(.56,41/Math.hypot(...d)))),g.angleValues[i],15,true);
   });
-  if(n>=3){
+  if(id==="D1"&&(n>=3||n===0)){
+    const detail=includedAngle(g,n,f);
+    s+=detail.s;footer=detail.footer;
+  }else if(n>=3){
     const key=g.focus?.[step-1]||"";
     words(key).forEach((k,i)=>{s+=group(stroke(k,accents[i%4]),t)});
     if(id==="D8"&&step===6)s+=group(stroke("EH",gold),t);
@@ -651,6 +688,18 @@ function player(m,q,frames,eq,selected){
     frames=order.map(i=>frames[i]);
     eq=order.map(i=>eq[i]);
   }
+  if(m.id==="17D1"&&!selected){
+    const g=frames[0][0];
+    const proof=[
+      [3,r`@\textcolor{#007163}{AB}/\textcolor{#274bcc}{CB}@=@\textcolor{#007163}{6}/\textcolor{#274bcc}{3}@=2`,"AB is twice CB."],
+      [4,r`@\textcolor{#007163}{BD}/\textcolor{#274bcc}{BA}@=@\textcolor{#007163}{12}/\textcolor{#274bcc}{6}@=2`,"Add BC and CD. BD is twice BA."],
+      [5,r`\angle ABD=\angle CBA\quad\text{(common }\angle\text{)}`,"BC and BD point along the same ray. Both angles use BA."],
+      [0,r`\triangle ABD\sim\triangle CBA\quad\text{(SAS)}`,"Both ratios are 2 and the included angle is shared. Flip and halve the copy."]
+    ];
+    frames.splice(2,frames.length-2,...proof.map(([n,,cue])=>[g,n,cue,0]));
+    eq.splice(2,eq.length-2,...proof.map(([,v])=>v));
+    m.note="Compare the two pairs of sides meeting at B and the angle between them.";
+  }
   const fitIndex=frames.findIndex(([,n])=>n===0);
   return {...m,eq,describe:i=>frames[i][2],
     pairRow(i,math){
@@ -678,7 +727,7 @@ function player(m,q,frames,eq,selected){
         el.style.backgroundColor=accents[j]+Math.round(36*pulse).toString(16).padStart(2,"0");
       });
     },
-    duration:i=>frames[i][0].from==="FGH"?(i===2?2200:i?1850:3150):frames[i][1]===-1?Math.max(1450,frames[i][0].measure.filter(Boolean).length*950):[1450,740*frames[i][0].from.length,790*frames[i][0].from.length][frames[i][1]]||2100,
+    duration:i=>m.id==="17D1"&&!selected&&i===5?2300:frames[i][0].from==="FGH"?(i===2?2200:i?1850:3150):frames[i][1]===-1?Math.max(1450,frames[i][0].measure.filter(Boolean).length*950):[1450,740*frames[i][0].from.length,790*frames[i][0].from.length][frames[i][1]]||2100,
     paint(i,f){
       const [g,n,cue,part]=frames[i];
       let inside=draw(g,q,n,f,part,i>=fitIndex);
