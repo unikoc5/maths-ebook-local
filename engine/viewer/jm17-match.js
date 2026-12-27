@@ -130,27 +130,41 @@ function testSides(g,n,f){
     }
     bars+=text([420,272],"7",blue)+text([420,306],"8",gold);
     out+=group(bars,n===1?ease(f*2):1);
-    out+=group(text([240,362],n===1?"14 × ½ = 7 ≠ 8":"Not similar",gold,21),ease(f*2));
+    out+=group(text([240,362],n===1?"14 × ½ = 7 ≠ 8":n===2?"K and L align. M′ misses M.":"Not similar",gold,21),ease(f*2));
+  }
+  if(n>=2){
+    const t=n===2?ease((f-.05)/.72):1;
+    const [l,k,h]=g.copy(t),u=ease((t-.74)*4);
+    out+=group(`<polygon points="${[l,k,h].map(xy).join(" ")}" fill="${blue}" fill-opacity=".08" stroke="${blue}" stroke-width="3" stroke-dasharray="6 4"/>`+dot(h,5,blue),ease(t*7));
+    out+=group(line(k,l,green,5)+line(h,add(h,[15,-34]),blue,1.7)+text(add(h,[15,-48]),"M′",blue,18),u);
   }
   return out;
 }
-function draw(g,q,n,f,part){
+function draw(g,q,n,f,part,fitShown){
   if(g.from==="FGH")return testSides(g,n,f);
   const {pts,from,to,points,target}=g;
   const {A,B,C,D,E,P,Q,R,S,T}=pts;
   const t=n?1:ease((f-.07)/.8),progress=i=>n>i?1:n<i?0:ease(f*1.7);
-  const copy=g.copy(t),show=ease((t-.64)/.36);
+  const copy=fitShown?g.copy(t):target,show=1;
   let bg="",front="",marks="",key="";
   const extra=g.id?extras(g,n,f):null;
-  if(extra)bg+=extra.base+polygon(target,ink,.02,2);
+  if(extra)bg+=extra.base;
+  bg+=polygon(target,ink,.02,2);
   if(q===24)bg+=line(A,E,ink);
   if(q===24&&n>=8)bg+=group(polygon([A,C,E],green,.18),progress(8));
-  if(q===13||q===6||q===18)bg+=polygon(target,ink,.015,2);
-  if(q===24)bg+=polygon(target,ink,.025,2);
   const fade=q===24?1-.7*progress(8):1;
   bg+=group(polygon(points,green,.095),fade);
   const a=n?1:ease(f*6);
-  bg+=group(polygon(copy,blue,.17,3.6)+copy.map(p=>dot(p,4.8,blue)).join(""),a*fade);
+  if(fitShown&&g.fail!==undefined){
+    bg+=group(`<polygon points="${copy.map(xy).join(" ")}" fill="${blue}" fill-opacity=".08" stroke="${blue}" stroke-width="3" stroke-dasharray="6 4"/>`,a);
+    copy.forEach((p,i)=>{if(Math.hypot(...sub(p,target[i]))>1)front+=group(dot(p,5,blue)+line(p,target[i],gold,3),ease((t-.8)*5))});
+  }else if(fitShown)bg+=group(polygon(copy,blue,.13,3)+copy.map(p=>dot(p,4,blue)).join(""),a*fade);
+  if(g.id==="C18"&&fitShown){
+    const u=ease((t-.64)*3);
+    const predicted=copy[0];
+    front+=group(line(predicted,[171,55],blue,1.8)+dot(predicted,5,blue)+text([202,43],"DA′ = 4.2",blue,18)
+      +line(E,[141,174],gold,1.8)+dot(E,4,gold)+text([160,188],"DE = 4",gold,18),u);
+  }
   if(n===0){
     const strength=ease(f*7)*(1-ease((f-.77)*5));
     points.forEach((p,i)=>{
@@ -160,21 +174,21 @@ function draw(g,q,n,f,part){
   const edge=(s,c,w=6)=>line(pts[s[0]],pts[s[1]],c,w);
   function mark(i,content){if(n>=i)marks+=group(content,progress(i))}
   if(q===6){
-    marks+=angle(B,A,C,34)+text(add(A,[29,-45]),"45°",ink,17);
-    marks+=angle(C,D,B,28)+text(add(D,[34,-30]),"62°",ink,17);
+    marks+=angle(B,A,C,34)+measureLabel(g,n,f,"A",add(A,[29,-45]),"45°",17,true);
+    marks+=angle(C,D,B,28)+measureLabel(g,n,f,"D",add(D,[34,-30]),"62°",17,true);
     marks+=angle(D,C,B,29)+group(text(add(C,[18,44]),"x",gold,19),1-progress(5))+group(text(add(C,[18,44]),"73°",gold,19),progress(5));
     mark(3,angle(C,B,D,34)+text(add(B,[-61,-10]),"45°",gold,18));
   }
   if(q===13){
-    marks+=text([212,317],"9 cm",ink,18)+text([415,178],"12 cm",ink,18);
+    marks+=measureLabel(g,n,f,"BC",[212,317],"9 cm",18,false)+measureLabel(g,n,f,"DC",[415,178],"12 cm",18,false);
     marks+=line([394,51],[334,295],ink,1.7)+line([387,49],[401,53],ink,2)+line([327,293],[341,297],ink,2);
     mark(3,edge("EC",gold)+edge("BC",blue));
     mark(5,text([259,254],"6.75",gold,18));
     mark(6,edge("DE",purple)+text([299,94],"5.25",purple,18));
   }
   if(q===16){
-    marks+=text([165,242],"28",ink,18)+line([246,193],[246,209],ink,1.3)+text([246,181],"18°",ink,17);
-    marks+=group(text(add(P,[-31,-24]),"122°",ink,17),show);
+    marks+=measureLabel(g,n,f,"BC",[165,242],"28",18,false)+line([246,193],[246,209],ink,1.3)+measureLabel(g,n,f,"C",[246,181],"18°",17,true);
+    marks+=group(measureLabel(g,n,f,"P",add(P,[-31,-24]),"122°",17,true),show);
     mark(3,edge("AB",green)+edge("PQ",blue));
     mark(4,edge("BC",green)+edge("QR",blue));
     mark(5,text(add(mix(Q,R,.5),[26,0]),"12",blue,18));
@@ -182,7 +196,7 @@ function draw(g,q,n,f,part){
     mark(8,angle(A,B,C,22)+line(add(B,[25,-22]),add(B,[16,-37]),gold,1.5)+text(add(B,[16,-49]),"40°",gold,18));
   }
   if(q===18){
-    marks+=text(add(mix(Q,R,.5),[0,18]),"5",ink,18)+text([249,315],"15",ink,18);
+    marks+=measureLabel(g,n,f,"QR",add(mix(Q,R,.5),[0,18]),"5",18,false)+measureLabel(g,n,f,"ST",[249,315],"15",18,false);
     mark(3,edge("PT",blue,8)+edge("PR",green,5));
     if(n===4)mark(4,edge("QR",gold)+edge("ST",gold));
     for(let i=0;i<3;i++){
@@ -193,7 +207,7 @@ function draw(g,q,n,f,part){
     mark(6,edge("RT",gold,7)+dot(mix(P,T,2/3),5,ink));
   }
   if(q===24){
-    marks+=text([166,315],"10 cm",ink,18)+text([357,315],"6 cm",ink,18)+text([455,196],"8 cm",ink,16);
+    marks+=measureLabel(g,n,f,"BC",[166,315],"10 cm",18,false)+measureLabel(g,n,f,"CD",[357,315],"6 cm",18,false)+measureLabel(g,n,f,"DE",[455,196],"8 cm",16,false);
     for(const x of [46,430])marks+=`<path d="M${x-6} 212l6 -10 6 10" stroke="${ink}" stroke-width="3" fill="none"/>`;
     if(n===3||n===4)mark(3,angle(A,B,C,30)+angle(C,D,E,30)+text([84,257],"x")+text([391,257],"x"));
     mark(5,`<path d="M46 276h17v17M430 276h-17v17" stroke="${ink}" stroke-width="2.5" fill="none"/>`);
@@ -381,7 +395,8 @@ function build(m,id,j){
   const p=s=>[...s].map(k=>pts[k]);
   const points=p(from),target=p(to);
   const anchor=[...from].find((x,i)=>x===to[i]);
-  const left=from==="FGH"?pts.G:anchor?pts[anchor]:centre(points),right=from==="FGH"?pts.K:anchor?left:centre(target);
+  const left=anchor?pts[anchor]:spec.fail!==undefined?points[1]:centre(points);
+  const right=anchor?left:spec.fail!==undefined?target[1]:centre(target);
   const v=sub(points[1],points[0]),w=sub(target[1],target[0]);
   const cross=(a,b)=>a[0]*b[1]-a[1]*b[0];
   const flip=cross(v,sub(points[2],points[0]))*cross(w,sub(target[2],target[0]))<0;
@@ -432,6 +447,20 @@ function build(m,id,j){
 
   return g;
 }
+function measureLabel(g,n,f,k,pos,v,size=17,angleMode=false){
+  const sides=!angleMode;
+  if(n!==(sides?2:1))return text(pos,v,ink,size);
+  const matches=pairs(g,sides);
+  let val=text(pos,v,ink,size);
+  matches.forEach((pair,i)=>{
+    if(!pair.some(a=>a===k||a===[...k].reverse().join("")))return;
+    const phase=f*matches.length-i;
+    if(phase<=0)return;
+    const pulse=Math.sin(Math.PI*Math.min(1,phase));
+    val=dot(pos,size+4*pulse,accents[i],.18*pulse)+text(pos,v,accents[i],size+4*pulse);
+  });
+  return val;
+}
 function extras(g,n,f){
   const {pts,p,id}=g,step=n-2;
   const t=ease(f*1.6);
@@ -445,7 +474,7 @@ function extras(g,n,f){
   }
   for(const part of words(g.labels)){
     const [key,xy]=part.split("@"),[src,v]=key.split("="),i=src.includes(":")?+src.split(":")[0]:0;
-    if(!i||step>=i)s+=group(text(xy.split(",").map(Number),v,i?blue:ink,17),i&&step===i?t:1);
+    if(!i||step>=i||n===0&&i<=g.knownStep)s+=group(i?text(xy.split(",").map(Number),v,blue,17):measureLabel(g,n,f,src,xy.split(",").map(Number),v),i&&step===i?t:1);
   }
   if(id==="B20"){
     base+=line([150,301],[150,32],ink,7)+dot([150,30],11,gold)+dot([270,260],5,ink)+line([270,267],[270,284],ink,6);
@@ -476,13 +505,13 @@ function extras(g,n,f){
         let normal=turn(sub(b,a),Math.PI/2);
         if(normal[0]*dir[0]+normal[1]*dir[1]<0)normal=scale(normal,-1);
         const pos=add(mid,scale(normal,18/Math.hypot(...normal)));
-        s+=group(text(pos,pair[i],n===2?accents[j]:ink,17),!i||n?1:ease((f-.64)*3.5));
+        s+=measureLabel(g,n,f,edge,pos,pair[i]);
       });
     });
   }
   if(g.angleValues)Object.values(pts).forEach((v,i)=>{
     const d=sub(centre(i<3?g.points:g.target),v);
-    s+=group(text(add(v,scale(d,Math.min(.56,41/Math.hypot(...d)))),g.angleValues[i],ink,15),n||i<3?1:ease((f-.69)*4));
+    s+=measureLabel(g,n,f,Object.keys(pts)[i],add(v,scale(d,Math.min(.56,41/Math.hypot(...d)))),g.angleValues[i],15,true);
   });
   if(n>=3){
     const key=g.focus?.[step-1]||"";
@@ -516,7 +545,7 @@ function logo(m){
     }
     const big=i<3?1.55:1.55-(1.55-1.57/6)*u;
     let s=emblem(240-181*u,127,big,1);
-    if(i<3)s+=["7","8","7"].map((v,j)=>text([240+116*(j-1),100],v)).join("");
+    if(i<3)s+=["7","8","7"].map((v,j)=>{const u=i===0?Math.sin(Math.PI*Math.max(0,Math.min(1,f*3-j))):0,x=240+116*(j-1);return line([x-53,127],[x+53,127],accents[j],6,u)+text([x,100],v,i===0?accents[j]:ink,21+5*u)}).join("");
     else s+=emblem(240+48*u,127,1.55+.02*u,u);
     s+=text([240,351],i<3?"7 + 8 + 7 = 22 cm":"Radius   11 cm   →   66 cm",ink,20);
     if(i>=3)s+=group(text([59,95],"X",green)+text([288,95],"Y",blue)+text([240,56],"× 6",gold,24),u);
@@ -526,16 +555,17 @@ function logo(m){
 function deck(m,id,j){
   const g=build(m,id,j),frames=[],eq=[];
   if(g.from==="FGH"){
-    const cues=["Compare the sides in order. Do all three lengths halve?","If the scale were one half, KM would be 7. It is 8.","The third ratio differs, so no single scale factor works."];
+    const cues=["Compare the sides in order. Do all three lengths halve?","If the scale were one half, KM would be 7. It is 8.","Align FG with LK at half size. The image of H misses M.","The third ratio differs, so no single scale factor works."];
     return {frames:cues.map((c,i)=>[g,i,c,j]),parts:["(a)","(b)","(c)","(d)","(e)","(f)"],
       note:"Check whether one scale factor works for all three pairs of sides.",
-      eq:[r`@6/12@=@5/10@\ne@8/14@`,r`14\times@1/2@=7\ne8`,r`\triangle FGH\not\sim\triangle LKM`]};
+      eq:[r`@6/12@=@5/10@\ne@8/14@`,r`14\times@1/2@=7\ne8`,r`KM^{\prime}=7\ne KM`,r`\triangle FGH\not\sim\triangle LKM`]};
   }
   const tri=g.from.length===3?"\\triangle ":"";
   const start=tri+g.from+"\\longrightarrow "+tri+g.to;
-  const caption=g.fail!==undefined?"Test a scaled copy against the orange outline.":g.flip?"Flip and scale the copy to align the matching vertices.":"Move the copy into position. Keep its shape unchanged.";
+  const caption=id==="C18"?"Keep D fixed. CD shrinks to GD, but A misses E.":g.fail!==undefined?"Test a scaled copy against the orange outline.":g.flip?"Flip and scale the copy to align the matching vertices.":"Move the copy into position. Keep its shape unchanged.";
   function frame(n,s,c){frames.push([g,n,c,j]);eq.push(s)}
-  frame(0,start,caption);
+  const trial=id==="C18"?r`6\times@7/10@=4.2\ne 4`:g.fail!==undefined?r`\angle P=50^\circ\ne60^\circ=\angle S`:start;
+  frame(0,trial,caption);
   frame(1,pairTex(g,false),g.fail!==undefined?"Test the proposed vertex pairing.":"Match the highlighted vertices in order.");
   frame(2,pairTex(g,true),g.fail!==undefined?"Compare the proposed pairs. Look for the mismatch.":"Follow the matching sides, one pair at a time.");
   if(g.measure?.length&&!(id==="B14"&&j===0)){
@@ -555,6 +585,7 @@ function deck(m,id,j){
     if(id==="D9"&&j===1)cue="Match the perpendicular DF with AB. Multiply across to recover the rectangle area.";
     if(id==="D11"&&i===3){
       const other=build(m,id,1);
+      other.knownStep=4;
       frames.push([other,0,"Now shrink CBD about C to the smaller triangle CGH.",j]);
       eq.push(r`\triangle CBD\longrightarrow\triangle CGH`);
     }
@@ -602,6 +633,25 @@ function player(m,q,frames,eq,selected){
     eq=eq.filter((_,i)=>keep(frames[i]));
     frames=frames.filter(keep);
   }
+  // Compare first. Check the fit immediately before the inference or application.
+  if(frames[0][0].from!=="FGH"){
+    const g=frames[0][0];
+    const order=frames.map((_,i)=>i).slice(1);
+    if(!g.angleValues&&q!==6) [order[0],order[1]]=[order[1],order[0]];
+    // In a proof, test the fit after the evidence. For a given similarity,
+    // show the fit before applying it to the unknown lengths or angles.
+    let at=order.findIndex(i=>frames[i][1]>=3&&eq[i].includes("\\sim"));
+    if(at<0)at=order.findIndex(i=>frames[i][1]>=3);
+    if(at<0)at=order.length;
+    g.knownStep=Math.max(0,...order.slice(0,at).map(i=>frames[i][1]-2));
+    order.splice(at,0,0);
+    // D11 compares a second, smaller triangle using a new pair of ratios.
+    const second=order.findIndex(i=>i!==0&&frames[i][1]===0);
+    if(second>0 && g.id==="D11") [order[second],order[second+1]]=[order[second+1],order[second]];
+    frames=order.map(i=>frames[i]);
+    eq=order.map(i=>eq[i]);
+  }
+  const fitIndex=frames.findIndex(([,n])=>n===0);
   return {...m,eq,describe:i=>frames[i][2],
     pairRow(i,math){
       const [g,n]=frames[i];
@@ -628,13 +678,13 @@ function player(m,q,frames,eq,selected){
         el.style.backgroundColor=accents[j]+Math.round(36*pulse).toString(16).padStart(2,"0");
       });
     },
-    duration:i=>frames[i][0].from==="FGH"?(i?1850:3150):frames[i][1]===-1?Math.max(1450,frames[i][0].measure.filter(Boolean).length*950):[1450,740*frames[i][0].from.length,790*frames[i][0].from.length][frames[i][1]]||2100,
+    duration:i=>frames[i][0].from==="FGH"?(i===2?2200:i?1850:3150):frames[i][1]===-1?Math.max(1450,frames[i][0].measure.filter(Boolean).length*950):[1450,740*frames[i][0].from.length,790*frames[i][0].from.length][frames[i][1]]||2100,
     paint(i,f){
       const [g,n,cue,part]=frames[i];
-      let inside=draw(g,q,n,f,part);
+      let inside=draw(g,q,n,f,part,i>=fitIndex);
       if(i&&f<.16){
         const [old,j,,p]=frames[i-1],a=ease(f/.16);
-        inside=group(draw(old,q,j,1,p),1-a)+group(inside,a);
+        inside=group(draw(old,q,j,1,p,i-1>=fitIndex),1-a)+group(inside,a);
       }
       return `<svg class="j20-art" viewBox="0 0 480 396" role="img" aria-label="${cue}">${inside}</svg>`;
     }
