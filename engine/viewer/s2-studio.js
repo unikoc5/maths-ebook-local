@@ -1,3 +1,4 @@
+import { lesson17 } from "./jm17-match.js";
 import { lesson20, lab20 } from "./jm20-studio.js";
 import { buildPlot, drawLesson, mountPlotGame } from "./jm19-plot.js";
 /**
@@ -399,8 +400,9 @@ function enterEquation(line, steps) {
 }
 
 export function openS2Film(qId, label, source, prime = false) {
-  const scene = lesson20(source, prime, math);
+  const scene = lesson17(source) || lesson20(source, prime, math);
   const m = scene || source;
+  if (!scene?.duration && filmSpeed > 1) filmSpeed = 1;
   ensureCss();
   if (!filmDialog) {
     filmDialog = document.createElement("dialog");
@@ -505,6 +507,7 @@ export function openS2Film(qId, label, source, prime = false) {
     }
     if (frameIndex !== cur || jump) {
       rowMotion?.(1);
+      if (scene?.highlight) for (const row of $(".s2s-steps").children) scene.highlight(row,1);
       rowMotion = null;
       const steps = $(".s2s-steps");
       const next = cur === frameIndex + 1;
@@ -513,7 +516,7 @@ export function openS2Film(qId, label, source, prime = false) {
       for (let i = steps.children.length; i <= cur; i++) {
         steps.insertAdjacentHTML(
           "beforeend",
-          `<button type="button" data-row="${i}" data-do="row:${i}" class="s2s-equation"><span>${i + 1}</span><div class="s2s-formula">${math(m.eq[i])}</div></button>`
+          `<button type="button" data-row="${i}" data-do="row:${i}" class="s2s-equation"><span>${i + 1}</span><div class="s2s-formula">${scene?.pairRow?.(i,math) || math(m.eq[i])}</div></button>`
         );
       }
       for (const x of steps.children) x.classList.toggle("s2s-current", +x.dataset.row === cur);
@@ -530,12 +533,13 @@ export function openS2Film(qId, label, source, prime = false) {
       if (f >= .61) rowMotion = null;
     }
     const lastChild = $(".s2s-steps").lastElementChild;
+    if (lastChild && scene?.highlight) scene.highlight(lastChild, reduceMotion ? 1 : f);
     if (lastChild) lastChild.style.setProperty("--pct", ease(f * 1.3) * 100 + "%");
   };
 
   function tick(time) {
     if (!playing || !filmDialog.open) return;
-    if (last) now = Math.min(stop, now + (clamp(time - last, 0, 90) * filmSpeed) / (plot ? 2800 : 3500 + Math.min(2200, m.eq[frameIndex].length * 31)));
+    if (last) now = Math.min(stop, now + (clamp(time - last, 0, 90) * filmSpeed) / (scene?.duration ? scene.duration(frameIndex) : plot ? 2800 : 3500 + Math.min(2200, m.eq[frameIndex].length * 31)));
     last = time;
     update();
     if (now >= stop) {
@@ -605,7 +609,7 @@ export function openS2Film(qId, label, source, prime = false) {
     }
     if (a === "row" || a === "repeat") return repeat(a === "row" ? +b : frameIndex);
     if (a === "speed") {
-      filmSpeed = filmSpeed === 1 ? 0.75 : filmSpeed === 0.75 ? 0.5 : 1;
+      filmSpeed = scene?.duration ? ({1:1.5,1.5:2,2:0.75,0.75:0.5}[filmSpeed] || 1) : filmSpeed === 1 ? 0.75 : filmSpeed === 0.75 ? 0.5 : 1;
       el.textContent = filmSpeed + "×";
       return;
     }
