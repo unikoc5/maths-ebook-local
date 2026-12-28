@@ -14,7 +14,7 @@ if (!/^[a-z0-9][a-z0-9-]*$/.test(BOOK_ID)) {
 /** Book folder relative to reader.html (for fetch, img and CSS urls). */
 export const BOOK_DIR = `books/${BOOK_ID}/`;
 const _cb = new URLSearchParams(location.search).get("cb");
-export const ASSET_Q = `?v=s2v8${_cb ? `&cb=${encodeURIComponent(_cb)}` : ""}`;
+export const ASSET_Q = `?v=s2v18${_cb ? `&cb=${encodeURIComponent(_cb)}` : ""}`;
 const moduleDir = new URL(`../books/${BOOK_ID}/`, import.meta.url);
 
 const res = await fetch(`${BOOK_DIR}book.json${ASSET_Q}`, { cache: "no-cache" });
