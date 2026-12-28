@@ -63,10 +63,10 @@ const toTex=s=>String(s).replace(/°/g,"^{\\circ}").replace(/θ|φ|α|β|ℓ|∠
  "θ":"\\theta ","φ":"\\phi ","α":"\\alpha ","β":"\\beta ","ℓ":"\\ell ","∠":"\\angle ","△":"\\triangle ","≈":"\\approx ","√":"\\sqrt","×":"\\times ","⊥":"\\perp ","π":"\\pi ","≠":"\\ne ","÷":"\\div ","⇒":"\\Rightarrow ","⁄":"/"
 })[x]).replace(/(^|[^a-z\\])(sin|cos|tan)/g,"$1\\$2 ").replace(/(\d+)\/(\d+)/g,"\\frac{$1}{$2}").replaceAll("§","\\");
 const rev22=s=>s[1]+s[0], key22=s=>s[0]<s[1]?s:rev22(s);
-function label22([x,y],s,c=night,size=19,source=""){
+function label22([x,y],s,c=night,size=19){
  const hit=/^(\d+)\/(\d+)$/.exec(String(s));
  if(hit)return txt(x,y-10,hit[1],c,16)+ln([x-12,y],[x+12,y],c,1.7)+txt(x,y+10,hit[2],c,16);
- return group(txt(x,y,s,c,size),1,source?'data-origin="'+source+'"':"");
+ return txt(x,y,s,c,size);
 }
 function square22(a,v,b,c,size=16,t=1){
  const u=pt(...v,size,dir22(v,a)),w=pt(...v,size,dir22(v,b)),k=[u[0]+w[0]-v[0],u[1]+w[1]-v[1]];
@@ -76,10 +76,8 @@ function wedge22(a,v,b,r,t,c=refInk){
  const d=dir22(v,a),delta=(dir22(v,b)-d+540)%360-180;
  return group(sector(...v,r,d,d+delta*t,"#ffe0ac",c)+arc(...v,r,d,d+delta*t,c,3),t);
 }
-// Fly copies of the actual typeset tokens to their slots, using current screen
-// coordinates. Seeking changes the same interpolation as normal playback.
-function sync22(row,f){
- const panel=row.closest(".s2s-panel"),visual=panel.querySelector(".s2s-visual");
+function fitPanel22(row){
+ const panel=row.closest(".s2s-panel");
  // Refit previously revealed lines after rotating a tablet or entering full screen.
  if(!panel.dataset.trigFit){
   panel.dataset.trigFit="1";
@@ -95,50 +93,10 @@ function sync22(row,f){
   });
   resize.observe(wrap);
  }
- const reset=()=>{for(const n of row.querySelectorAll("[data-inflight]")){n.style.opacity="";delete n.dataset.inflight}};
- if(f>=.99||!row.classList.contains("s2s-current")){
-  reset();panel.querySelector(".flight22")?.remove();return;
- }
- const tags=[refInk,opp,adj,hyp];
- let layer=panel.querySelector(".flight22");
- if(!layer){
-  layer=document.createElement("div");layer.className="flight22";layer.setAttribute("aria-hidden","true");
-  layer.style.cssText="position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:10";
-  panel.appendChild(layer);
- }
- const offset=layer.getBoundingClientRect(),pieces=[];
- const tokens=[...row.querySelectorAll(".katex-html [style*='color:']")];
- let count=0;
- for(const c of tags){
-  const source=visual.querySelector('[data-origin="'+c+'"]');
-  if(!source)continue;
-  const rgb=c.slice(1).match(/../g).map(v=>parseInt(v,16)).join(", ");
-  const targets=tokens.filter(n=>n.style.color==="rgb("+rgb+")"&&!n.parentElement.closest("[style*='color:']")?.classList.contains("mord"));
-  if(!targets.length)continue;
-  // Only move tokens that occur in this row. In a definition, a length
-  // must never turn into an unrelated word or an intermediate value.
-  const normalize=s=>s.replaceAll("∘","°").replace(/\s/g,"").toLowerCase();
-  const printed=normalize(targets.map(n=>n.textContent).join(""));
-  const token=normalize(source.textContent);
-  if(!printed.includes(token))continue;
-  const to=targets.at(-1),b=to.getBoundingClientRect(),a=source.getBoundingClientRect();
-  const t=ease((f-(c===refInk ? .18 : .20)-count++*.107)/.43);
-  if(!b.width||!a.width)continue;
-  for(const n of targets){n.dataset.inflight="";n.style.opacity=ease((t-.76)/.24)}
-  if(t<=0||t>=1)continue;
-  const x=mix(a.left+a.width/2,b.left+b.width/2,t)-offset.left;
-  const y=mix(a.top+a.height/2,b.top+b.height/2,t)-offset.top-35*Math.sin(Math.PI*t);
-  const node=document.createElement("div");
-  node.className="katex";
-  node.textContent=source.textContent;
-  node.style.cssText="position:absolute;white-space:nowrap;padding:1px 7px;border-radius:7px;font:650 "+Math.min(27,Math.max(17,b.height*.78))+"px 'Segoe UI',sans-serif;color:"+c+";background:white;box-shadow:0 1px 8px #17255424;transform:translate(-50%,-50%);left:"+x+"px;top:"+y+"px;opacity:"+Math.min(1,t*7,(1-t)*5);
-  pieces.push(node);
- }
- layer.replaceChildren(...pieces);
 }
 function screen22(m){
  return {id:m.id,title:m.title,note:m.note,parts:m.parts,eq:m.eq,describe:i=>m.cues[i],
-  duration:i=>m.time[i]||2150,highlight:sync22,
+  duration:i=>m.time[i]||2150,highlight:fitPanel22,
   paint:(i,f)=>svg(group(m.draw(i,f),i?1:ease(f*4))).replace("jm17-art","jm17-art trig22")};
 }
 // Place labels on clear parts of the figure, including rotated triangles.
@@ -210,11 +168,11 @@ function board22(id,title,coords,lines,givens={},opt={}){
   const visible=quiz==null?cur.stage===0?0:2:quiz;
   const same=cur.tri&&cur.tri===before?.tri;
   const tags=[],used=[],segments=edges.map(get);
-  function label(point,str,color,size,src=""){
+  function label(point,str,color,size){
    const len=String(str).length;
    const w=(len*.61+.32)*size,h=size*1.2;
    const p=[Math.max(w/2+2,Math.min(498-w/2,point[0])),Math.max(h/2+1,Math.min(288-h/2,point[1]))];
-   used.push([...p,w,h]);tags.push(label22(p,str,color,size,src));
+   used.push([...p,w,h]);tags.push(label22(p,str,color,size));
   }
   const choice=(candidates,str,size)=>{
    const w=(String(str).length*.61+.32)*size,h=size*1.20;
@@ -304,7 +262,7 @@ function board22(id,title,coords,lines,givens={},opt={}){
    if(visibleName===s[1])continue;
    const p=choice(positions,visibleName,19);
    if(dist22(v,p)>radius+57)g+=group(dash(pt(...v,radius,ray),p,refInk),progress);
-   label(p,visibleName,refInk,19,refInk);
+   label(p,visibleName,refInk,19);
    tags.push(group(tags.pop(),progress));
   }
   const vals=new Map();
@@ -321,7 +279,7 @@ function board22(id,title,coords,lines,givens={},opt={}){
    const font=String(val).length>5?16:19;
    const pos=opt.place?.[s]||choice(list,val,font);
    const color=hit?hit.color:night;
-   label(pos,val,color,font,hit?.role?color:"");
+   label(pos,val,color,font);
    if(hit)tags.push(group(tags.pop(),.4+.6*hit.t));
   }
   g+=tags.join("");
@@ -759,10 +717,10 @@ function projection22(id,eq){
    g+=poly([A,B,C],night,"#e3ebfc",2.4);
    for(const [e,c] of [[den,dc],[num,nc]])g+=ln(...E[e],c,6,t);
    g+=square22(A,B,C,night,Math.min(15,dist22(A,B)*.48,dist22(B,C)*.48))+wedge22(B,A,C,34,1);
-   g+=label22([65,244],(+a.toFixed(3))+"°",refInk,18,refInk);
+   g+=label22([65,244],(+a.toFixed(3))+"°",refInk,18);
    const length=+fun(a).toFixed(5);
-   if(!(id==="C7"&&j===1&&i>=2&&x==null))g+=label22(vertical?[B[0]+54,(B[1]+C[1])/2]:[Math.max(154,mid(A,B)[0]),275],length,nc,19,nc);
-   g+=label22(den==="a"?[Math.max(128,mid(A,B)[0]),275]:[mid(A,C)[0]-18,mid(A,C)[1]-16],"1",dc,20,dc);
+   if(!(id==="C7"&&j===1&&i>=2&&x==null))g+=label22(vertical?[B[0]+54,(B[1]+C[1])/2]:[Math.max(154,mid(A,B)[0]),275],length,nc,19);
+   g+=label22(den==="a"?[Math.max(128,mid(A,B)[0]),275]:[mid(A,C)[0]-18,mid(A,C)[1]-16],"1",dc,20);
    if(id==="C7"&&j===1&&x==null){
     const z=ease(i+f-2);
     g+=group(ln(B,C,opp,6,z)+txt(322,176,"sin 45°",opp,17)+txt(186,276,"cos 45°",adj,17),z);
