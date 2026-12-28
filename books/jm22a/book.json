@@ -1,0 +1,142 @@
+{
+  "id": "jm22a",
+  "form": "S2",
+  "code": "JM22 (A)",
+  "title": "Right-angled Triangles",
+  "topic": "Trigonometric Ratios",
+  "year": 2026,
+  "status": "ready",
+  "storage": "jm22a",
+  "sections": [
+    {
+      "id": "level1",
+      "label": "Level 1"
+    },
+    {
+      "id": "level2",
+      "label": "Level 2"
+    }
+  ],
+  "continuation": {
+    "top": 60,
+    "x": 48,
+    "width": 500,
+    "bottom": 810
+  },
+  "widgets": true,
+  "media": [],
+  "guides": [
+    {
+      "q": "q1",
+      "s2": true
+    },
+    {
+      "q": "q2",
+      "s2": true
+    },
+    {
+      "q": "q3",
+      "s2": true
+    },
+    {
+      "q": "q4",
+      "s2": true
+    },
+    {
+      "q": "q5",
+      "s2": true
+    },
+    {
+      "q": "q6",
+      "s2": true
+    },
+    {
+      "q": "q7",
+      "s2": true
+    },
+    {
+      "q": "q11",
+      "s2": true
+    },
+    {
+      "q": "q15",
+      "s2": true
+    },
+    {
+      "q": "q16",
+      "s2": true
+    },
+    {
+      "q": "q19",
+      "s2": true
+    },
+    {
+      "q": "q24",
+      "s2": true
+    },
+    {
+      "q": "q25",
+      "s2": true
+    },
+    {
+      "q": "q28",
+      "s2": true
+    },
+    {
+      "q": "q29",
+      "s2": true
+    },
+    {
+      "q": "q31",
+      "s2": true
+    },
+    {
+      "q": "q33",
+      "s2": true
+    },
+    {
+      "q": "q37",
+      "s2": true
+    },
+    {
+      "q": "q38",
+      "s2": true
+    },
+    {
+      "q": "q40",
+      "s2": true
+    },
+    {
+      "q": "q44",
+      "s2": true
+    },
+    {
+      "q": "q46",
+      "s2": true
+    },
+    {
+      "q": "q49",
+      "s2": true
+    },
+    {
+      "q": "q51",
+      "s2": true
+    },
+    {
+      "q": "q53",
+      "s2": true
+    },
+    {
+      "q": "q56",
+      "s2": true
+    },
+    {
+      "q": "q59",
+      "s2": true
+    },
+    {
+      "q": "q61",
+      "s2": true
+    }
+  ]
+}

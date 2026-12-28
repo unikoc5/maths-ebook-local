@@ -401,7 +401,7 @@ function enterEquation(line, steps) {
 }
 
 export function openS2Film(qId, label, source, prime = false, section = 0) {
-  const scene = lesson16(source) || lesson17(source, section) || lesson20(source, prime, math);
+  const scene = source.makeScene?.(section) || lesson16(source) || lesson17(source, section) || lesson20(source, prime, math);
   const m = scene || source;
   if (!scene?.duration && filmSpeed > 1) filmSpeed = 1;
   ensureCss();

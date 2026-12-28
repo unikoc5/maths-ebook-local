@@ -1,0 +1,102 @@
+{
+  "id": "jm23b",
+  "form": "S2",
+  "code": "JM23 (B)",
+  "title": "Areas of Circles and Sectors",
+  "topic": "Areas and Volumes II",
+  "year": 2026,
+  "status": "ready",
+  "storage": "jm23b",
+  "sections": [
+    {
+      "id": "level1",
+      "label": "Level 1"
+    },
+    {
+      "id": "level2",
+      "label": "Level 2"
+    }
+  ],
+  "continuation": {
+    "top": 60,
+    "x": 48,
+    "width": 500,
+    "bottom": 810
+  },
+  "widgets": true,
+  "media": [],
+  "guides": [
+    {
+      "q": "q1",
+      "s2": true
+    },
+    {
+      "q": "q3",
+      "s2": true
+    },
+    {
+      "q": "q7",
+      "s2": true
+    },
+    {
+      "q": "q9",
+      "s2": true
+    },
+    {
+      "q": "q12",
+      "s2": true
+    },
+    {
+      "q": "q13",
+      "s2": true
+    },
+    {
+      "q": "q18",
+      "s2": true
+    },
+    {
+      "q": "q22",
+      "s2": true
+    },
+    {
+      "q": "q25",
+      "s2": true
+    },
+    {
+      "q": "q26",
+      "s2": true
+    },
+    {
+      "q": "q31",
+      "s2": true
+    },
+    {
+      "q": "q32",
+      "s2": true
+    },
+    {
+      "q": "q34",
+      "s2": true
+    },
+    {
+      "q": "q36",
+      "s2": true
+    },
+    {
+      "q": "q39",
+      "s2": true
+    },
+    {
+      "q": "q41",
+      "s2": true
+    },
+    {
+      "q": "q42",
+      "s2": true
+    },
+    {
+      "q": "q47",
+      "s2": true
+    }
+  ]
+}

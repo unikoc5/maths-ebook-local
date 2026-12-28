@@ -1,0 +1,90 @@
+{
+  "id": "jm22b",
+  "form": "S2",
+  "code": "JM22 (B)",
+  "title": "Solving Geometric Problems",
+  "topic": "Trigonometric Ratios",
+  "year": 2026,
+  "status": "ready",
+  "storage": "jm22b",
+  "sections": [
+    {
+      "id": "level1",
+      "label": "Level 1"
+    },
+    {
+      "id": "level2",
+      "label": "Level 2"
+    }
+  ],
+  "continuation": {
+    "top": 60,
+    "x": 48,
+    "width": 500,
+    "bottom": 810
+  },
+  "widgets": true,
+  "media": [],
+  "guides": [
+    {
+      "q": "q1",
+      "s2": true
+    },
+    {
+      "q": "q4",
+      "s2": true
+    },
+    {
+      "q": "q12",
+      "s2": true
+    },
+    {
+      "q": "q13",
+      "s2": true
+    },
+    {
+      "q": "q14",
+      "s2": true
+    },
+    {
+      "q": "q15",
+      "s2": true
+    },
+    {
+      "q": "q16",
+      "s2": true
+    },
+    {
+      "q": "q18",
+      "s2": true
+    },
+    {
+      "q": "q19",
+      "s2": true
+    },
+    {
+      "q": "q23",
+      "s2": true
+    },
+    {
+      "q": "q26",
+      "s2": true
+    },
+    {
+      "q": "q29",
+      "s2": true
+    },
+    {
+      "q": "q33",
+      "s2": true
+    },
+    {
+      "q": "q34",
+      "s2": true
+    },
+    {
+      "q": "q38",
+      "s2": true
+    }
+  ]
+}

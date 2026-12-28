@@ -1,0 +1,94 @@
+{
+  "id": "jm22c",
+  "form": "S2",
+  "code": "JM22 (C)",
+  "title": "Applications of Trigonometry",
+  "topic": "Trigonometric Ratios",
+  "year": 2026,
+  "status": "ready",
+  "storage": "jm22c",
+  "sections": [
+    {
+      "id": "level1",
+      "label": "Level 1"
+    },
+    {
+      "id": "level2",
+      "label": "Level 2"
+    }
+  ],
+  "continuation": {
+    "top": 60,
+    "x": 48,
+    "width": 500,
+    "bottom": 810
+  },
+  "widgets": true,
+  "media": [],
+  "guides": [
+    {
+      "q": "q1",
+      "s2": true
+    },
+    {
+      "q": "q3",
+      "s2": true
+    },
+    {
+      "q": "q7",
+      "s2": true
+    },
+    {
+      "q": "q8",
+      "s2": true
+    },
+    {
+      "q": "q10",
+      "s2": true
+    },
+    {
+      "q": "q11",
+      "s2": true
+    },
+    {
+      "q": "q13",
+      "s2": true
+    },
+    {
+      "q": "q15",
+      "s2": true
+    },
+    {
+      "q": "q17",
+      "s2": true
+    },
+    {
+      "q": "q18",
+      "s2": true
+    },
+    {
+      "q": "q20",
+      "s2": true
+    },
+    {
+      "q": "q22",
+      "s2": true
+    },
+    {
+      "q": "q25",
+      "s2": true
+    },
+    {
+      "q": "q27",
+      "s2": true
+    },
+    {
+      "q": "q28",
+      "s2": true
+    },
+    {
+      "q": "q29",
+      "s2": true
+    }
+  ]
+}

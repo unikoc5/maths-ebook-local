@@ -948,6 +948,16 @@ function fit(page, q, qa) {
     // A line wider than its blank is shrunk until it stays inside that blank.
     for (const span of inner.querySelectorAll(".tbo.pin .tc > span")) {
       const w = span.clientWidth;
+      if (/^jm2[23]/.test(BOOK.id)) {
+        const math = span.querySelector(".katex-html");
+        if (math) {
+          const wRatio = (w-4) / Math.max(1,math.offsetWidth);
+          const hRatio = (span.clientHeight-1) / Math.max(1,math.offsetHeight);
+          const ratio = Math.min(1,wRatio,hRatio);
+          if (ratio < 1) span.style.fontSize = parseFloat(getComputedStyle(span).fontSize)*ratio+"px";
+        }
+        continue;
+      }
       if (w > 8 && span.scrollWidth > w + 2) {
         span.style.fontSize = `${Math.max(0.85, w / span.scrollWidth) * 12.5}px`;
       }

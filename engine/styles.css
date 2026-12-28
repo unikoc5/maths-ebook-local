@@ -375,7 +375,7 @@ body[data-book^="jm15"] .tbo.pin .tc > span,
 body[data-book^="jm16"] .tbo.pin .tc > span,
 body[data-book^="jm17"] .tbo.pin .tc > span,
 body[data-book^="jm19"] .tbo.pin .tc > span,
-body[data-book^="jm20"] .tbo.pin .tc > span {
+body:is([data-book^="jm20"],[data-book^="jm22"],[data-book^="jm23"]) .tbo.pin .tc > span {
   width: 100%;
   height: 100%;
   box-sizing: border-box;
@@ -396,7 +396,7 @@ body[data-book^="jm15"] .tbo.pin.left .tc > span,
 body[data-book^="jm16"] .tbo.pin.left .tc > span,
 body[data-book^="jm17"] .tbo.pin.left .tc > span,
 body[data-book^="jm19"] .tbo.pin.left .tc > span,
-body[data-book^="jm20"] .tbo.pin.left .tc > span {
+body:is([data-book^="jm20"],[data-book^="jm22"],[data-book^="jm23"]) .tbo.pin.left .tc > span {
   justify-content: flex-start;
 }
 /* JM07 & JM10(C): a hidden step keeps the dashed tap box. Once the step is shown, the working sits on the page with no red frame. */
@@ -408,7 +408,7 @@ body[data-book^="jm15"] .tbo.pin .tc > span,
 body[data-book^="jm16"] .tbo.pin .tc > span,
 body[data-book^="jm17"] .tbo.pin .tc > span,
 body[data-book^="jm19"] .tbo.pin .tc > span,
-body[data-book^="jm20"] .tbo.pin .tc > span {
+body:is([data-book^="jm20"],[data-book^="jm22"],[data-book^="jm23"]) .tbo.pin .tc > span {
   outline: none;
   background: transparent;
   border-radius: 0;
@@ -502,7 +502,7 @@ body[data-book^="jm10"] .qa .ln,
 body[data-book^="jm16"] .qa .ln.m,
 body[data-book^="jm17"] .qa .ln.m,
 body[data-book^="jm19"] .qa .ln.m,
-body[data-book^="jm20"] .qa .ln.m { white-space: nowrap; }
+body:is([data-book^="jm20"],[data-book^="jm22"],[data-book^="jm23"]) .qa .ln.m { white-space: nowrap; }
 body[data-book^="jm00"] .qa .abox,
 body[data-book^="jm02"] .qa .abox,
 body[data-book^="jm10"] .qa .abox { padding-right: 0; }
@@ -1126,4 +1126,16 @@ body[data-book="jm19b"] .sheet[data-key="p3"] .overlay:has(.ln[data-q="q4"][data
 }
 body[data-book="jm19b"] .sheet[data-key="p3"] .overlay:has(.ln[data-q="q4"][data-i="9"]:not(.hid))::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 110'%3E%3Cpath d='M35 0L90 110' stroke='%2318805b' stroke-width='0.85'/%3E%3Cg fill='%2318805b'%3E%3Ccircle cx='50' cy='30' r='1.4'/%3E%3Ccircle cx='70' cy='70' r='1.4'/%3E%3Ccircle cx='80' cy='90' r='1.4'/%3E%3C/g%3E%3Ccircle cx='60' cy='50' r='2.5' stroke='%23c0392b' stroke-width='0.85' fill='none'/%3E%3C/svg%3E");
+}
+
+/* Reveal the reachable region with JM23B Q39(a). */
+body[data-book="jm23b"] .overlay:has(.ln[data-q="q39"][data-i="0"]:not(.hid))::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  left: 65px;
+  top: 448px;
+  width: 131px;
+  height: 89px;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20108%22%3E%3Cg%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%2075H80V40H150V100H10Z%22%20fill%3D%22%23e2e8f0%22%20stroke%3D%22%231b3347%22%2F%3E%3Cpath%20d%3D%22M10%2075%20A70%2070%200%200%201%2080%205%20L80%2075Z%22%20fill%3D%22%23cce1ff%22%20stroke%3D%22%23204bb5%22%2F%3E%3Cpath%20d%3D%22M80%205%20A35%2035%200%200%201%20115%2040%20L80%2040Z%22%20fill%3D%22%23ffe0cb%22%20stroke%3D%22%23ac3a0d%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2275%22%20r%3D%223%22%20fill%3D%22%231b3347%22%2F%3E%3Cg%20font-family%3D%22Arial%22%20font-size%3D%2215%22%20font-weight%3D%22bold%22%3E%3Ctext%20x%3D%2237%22%20y%3D%2261%22%20fill%3D%22%23204bb5%22%3E2%20m%3C%2Ftext%3E%3Ctext%20x%3D%22113%22%20y%3D%2223%22%20fill%3D%22%23ac3a0d%22%3E1%20m%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E") center / contain no-repeat;
 }

@@ -1323,7 +1323,7 @@ function showBookName() {
   const brand = document.querySelector(".brand");
   const chapter = BOOK_ID.match(/^(jm(?:3031|\d{2}))(?:[a-z](?:-.*)?)?$/)?.[1];
   if (chapter) {
-    const hubs = new Set("00 01 02 05 07 08 09 10 12 13 14 15 16 17 19 20".split(" "));
+    const hubs = new Set("00 01 02 05 07 08 09 10 12 13 14 15 16 17 19 20 22 23".split(" "));
     if (!window.localVolume) {
       brand.href = hubs.has(chapter.slice(2)) ? chapter + ".html" : "./?chapter=" + chapter;
     } else if (window.localVolume.combined) {
