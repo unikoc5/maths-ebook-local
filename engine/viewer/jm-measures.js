@@ -49,238 +49,807 @@ function angle(a,v,b,t=1,c=red){
  }
  return group(sector(...v,r,start,start+delta*t,sun,c),t);
 }
-function triangles(id,eq){
- // Opposite, adjacent and hypotenuse, with the printed angle at the origin.
- const sets={
- "22A1":[["sin",5,"",9,"θ"],["sin",3,"",7,"θ","RPQ"],["sin",7,24,25,"θ","RQP"]],
- "22A2":[["sin",16,30,34,"θ","QRP"],["sin",30,16,34,"φ","PRQ"]],
- "22A3":[["cos","",4,7,"θ"],["cos","",9,15,"θ"],["cos",56,33,65,"θ","YXZ"]],
- "22A4":[["cos",21,20,29,"Q","QPR"],["cos",20,21,29,"R","RPQ"]],
- "22A5":[["tan",3,8,"","θ"],["tan",8,1.8,"","θ","NMV"],["tan",24,10,26,"θ","BCA"]],
- "22A6":[["tan",60,63,"","θ","CBA"],["tan",63,60,"","φ","ABC"]],
- "22A29":[["sin","x","",7,"48°","QRP",48]],
- "22A31":[["cos","","x",10,"53°","PQR",53]],
- "22A33":[["tan","x",6,"","25.2°","QRP",25.2]],
- "22A37":[["tan","15⁄2","10⁄3","","θ","YZX",66.04]],
- "22C11":[["sin","PQ","",7.5,"34°","RQP",34]],
- "22C13":[["cos","",1.5,3,"θ","CBA",60]],
- "22C29":[["tan","BC","a","AC","60°","ABC",60]]
- };
- if(!sets[id])return;
- return sets[id].map(([fn,o,a,h,ref,names="",d],j)=>{
-  const v=d||(o&&a?Math.atan(o/a):o?Math.asin(o/h):Math.acos(a/h))/deg;
-  const k=Math.min(316/cs(v),215/sn(v)),w=k*cs(v),ht=k*sn(v);
-  const sign=["22A1","22A3","22A29","22C11"].includes(id)?-1:1;
-  const A=[250-sign*w/2,168+ht/2],B=[250+sign*w/2,A[1]],C=[B[0],A[1]-ht];
-  const sides=[[B,C],[A,B],[A,C]],values=[o,a,h],roles=["opposite","adjacent","hypotenuse"],num=fn==="cos"?1:0,den=fn==="tan"?1:2;
-  const sideNames=names?[names[1]+names[2],names[0]+names[1],names[0]+names[2]]:roles;
-  const out=sets[id].length===1?eq: [eq[(id==="22A1"||id==="22A3")?j:2*j+(id==="22A5"&&j===0?0:id==="22A5"?0:1)]];
-  if(out[0]?.startsWith("="))out[0]=eq[eq.indexOf(out[0])-1]+out[0];
-  const m=/^[A-Z]$/.test(ref)?"\\angle "+ref:"\\mathrm{"+ref.replace("°","^{\\circ}").replace("φ","\\phi").replace("θ","\\theta")+"}";
-  const ratio="\\"+fn+" "+m+"=\\frac{\\text{"+roles[num]+"}}{\\text{"+roles[den]+"}}";
-  const question=id==="22C11"?"Lean the board against the stone":id==="22C13"?"Lean the ladder against the wall":id==="22C29"?"Cut the 50 cm splint":"Read the triangle from "+ref;
-  const cues=["Stand at "+ref+". The square marks the right angle.","Trace the "+roles[num]+" side first. It goes above the fraction bar.","Use the "+roles[den]+" below the bar. Keep the order.",...out.map((_,i)=>id==="22C29"?"The three pieces must total 50 cm.":i===out.length-1?"Use the marked lengths and simplify.":"Substitute the lengths without rounding.")];
-  const positions=sides.map(([u,v],s)=>{const [x,y]=mid(u,v);return [x+[sign*38,0,-sign*32][s],y+[0,26,-24][s]]});
-  function draw(i,f,select=false){
-   let g="";
-   if(id==="22C11")g+=poly([B,[B[0]-68,B[1]],[B[0]-78,B[1]-ht*.6],[C[0]-39,C[1]],C],grey,"#dce4eb");
-   if(id==="22C13")for(let z=1;z<10;z++)g+=ln(mid(A,C,z/10),mid(A,C,z/10+.046),red,11);
-   g+=poly([A,B,C],ink,"#f4f8ff")+angle(A,B,C,1,ink)+angle(B,A,C,select?1:serial(i,f,0));
-   if(!select){for(const [step,s,c]of [[1,num,blue],[2,den,purple]]){
-    const t=serial(i,f,step);g+=group(ln(...sides[s],c,7,t),t);
-   }}
-   sides.forEach(([u,v],s)=>{
-    let c=select?ink:i>=1&&s===num?blue:i>=2&&s===den?purple:ink;
-    let label=String(values[s]||"");
-    if(select)label=names?sideNames[s]:String(values[s]||"?");
-    if(label)g+=txt(...positions[s],label,c,21);
-   });
-   [A,B,C].forEach(([x,y],n)=>{if(names)g+=txt(x+[-sign*18,sign*17,0][n],y+[12,12,-23][n],names[n],ink,18)});
-   if(!names||!names.includes(ref))g+=txt(...pt(...A,Math.min(74,k*.39),sign<0?180+v/2:-v/2),ref,red,18);
-   if(!select)g+=group(marker(138,337,roles[num],blue),serial(i,f,1))+group(marker(362,337,roles[den],purple),serial(i,f,2));
-   return g;
-  }
-  const game={type:"pick",prompts:["From "+ref+", pick the numerator for "+fn+".","Now pick the denominator for "+fn+"."],targets:[num,den],options:sides.map(([u,v],s)=>[names?sideNames[s]:String(values[s]||"?"),ln(u,v,blue,9),ln(u,v,"transparent",36)]),base:()=>draw(0,1,true),why:["The side across from the angle is opposite.","The short side touching the angle is adjacent.","The longest side faces the right angle."]};
-  return lesson(question,"Read the sides relative to the marked angle.",[(names?"\\angle "+names[1]:"\\text{Right angle}")+"=90^{\\circ}","\\text{Numerator}\\quad\\text{"+roles[num]+"}",ratio,...out],cues,draw,game);
- });
+
+// JM22: an ordered triple is (reference vertex, right angle, remaining vertex).
+// Side roles, square corners, ratio slots and the workshop use this one order.
+const adj="#164bc5",opp="#bf1855",hyp="#7130bc",refInk="#b73d05",night="#142e52";
+const roles22={a:["adjacent",adj],o:["opposite",opp],h:["hypotenuse",hyp]};
+const rules22={sin:"oh",cos:"ah",tan:"oa"};
+const dist22=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const dir22=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0])/deg;
+const field22=(c,s)=>"\\mathord{\\textcolor{"+c+"}{"+s+"}}";
+const frac22=(a,b)=>"\\frac{"+a+"}{"+b+"}";
+const toTex=s=>String(s).replace(/°/g,"^{\\circ}").replace(/θ|φ|α|β|ℓ|∠|△|≈|√|×|⊥|π|≠|÷|⇒|⁄/g,x=>({
+ "θ":"\\theta ","φ":"\\phi ","α":"\\alpha ","β":"\\beta ","ℓ":"\\ell ","∠":"\\angle ","△":"\\triangle ","≈":"\\approx ","√":"\\sqrt","×":"\\times ","⊥":"\\perp ","π":"\\pi ","≠":"\\ne ","÷":"\\div ","⇒":"\\Rightarrow ","⁄":"/"
+})[x]).replace(/(^|[^a-z\\])(sin|cos|tan)/g,"$1\\$2 ").replace(/(\d+)\/(\d+)/g,"\\frac{$1}{$2}").replaceAll("§","\\");
+const rev22=s=>s[1]+s[0], key22=s=>s[0]<s[1]?s:rev22(s);
+function label22([x,y],s,c=night,size=19,source=""){
+ const hit=/^(\d+)\/(\d+)$/.exec(String(s));
+ if(hit)return txt(x,y-10,hit[1],c,16)+ln([x-12,y],[x+12,y],c,1.7)+txt(x,y+10,hit[2],c,16);
+ return group(txt(x,y,s,c,size),1,source?'data-origin="'+source+'"':"");
 }
-// Hinged triangles, lengths transferred through a shared side, and auxiliary lines.
-// The named edges and construction order also define the student's tracing challenge.
-const plans={
-"22A38":["Two views of the same triangle","B90,263 C386,263 A386,41","ABC","AC:21 BC:28 AB:35","BAC BC AC ABC AC","Start at A for φ.|The side across from φ is BC.|Subtract the two squares to recover AC.|Switch to B for θ.|Both ratios use AB. Add the two numerators."],
-"22A46":["Pass the height from Q to R","Q65,268 S314,268 R435,268 P314,59","QPR QS SR PS","QP:9","PQS PS PR PRS","Mark 40° at Q.|Use the sine to build the shared height.|Find the hypotenuse in the smaller triangle.|Keep PS fixed and use the 60° angle at R."],
-"22A49":["Two triangles on one upright","A82,86 B82,270 C177,270 D451,270","ABC ACD BD","AB:16 AC:18 AD:x","ACB AB ADB AD","Identify θ at C.|AB is opposite θ. Divide by AC.|At D the same height faces 23°.|Solve for the longer hypotenuse."],
-"22A51":["Build the whole vertical","P63,275 Q329,275 T329,92 S329,37 R451,37","PQT TS SR RQ PT","PQ:16 ST:4 SR:9","QPT QT ST SQ QRS","Use the angle of elevation at P.|Find the vertical rise to T.|The extra 4 cm belongs above T.|Combine the two pieces before using tangent.|Read the angle at R from the complete triangle."],
-"22A53":["Double the half-height","B123,268 D123,160 A123,52 C335,268","ABC CD","CD:15 CA:19","BCD BD AB AC ACB DCB","Locate the smaller 27° angle.|Its sine gives the half-height x.|D is the midpoint. Double BD.|The 19 cm side belongs to the outer triangle.|Find the entire angle at C.|Subtract the lower angle to leave θ."],
-"22A56":["Find the leftover length","B126,269 A126,45 C225,269 D337,269 E284.3,213.1","ABD BC CD CE","AB:8 AD:11 CD:4","BAD ADB CD ED AE","Use the 8 cm side and the 11 cm hypotenuse.|The other acute angle is complementary.|CD is the small hypotenuse.|Project CD onto the sloping line.|Remove ED from the whole 11 cm."],
-"22A59":["Bisect the angle, then test the midpoint","A139,40 B139,200 C139,275 D405,275","ACD BD AB BC","CD:14","ADB BDC BC AC AB","The bisector divides the angle at D evenly.|Subtract 26° from 90° and halve the result.|Use the smaller triangle to get BC.|Find the full height with the 26° angle.|Subtract BC. Equal angles do not force equal lengths."],
-"22A61":["Drop the altitude outside the base","B52,258 C326,258 D418,258 A418,47","ABC CD AD BD","BA:5","ABD AD BD ACD CD BC","Use the 30° angle at B.|Drop AD beyond C.|Project the 5 cm side onto BD.|The exterior angle at C is 70°.|Use the short right triangle to get CD.|Subtract to get BC, then use AD as its height."],
-"22B1":["Carry the diagonal across","Q67,254 P67,90 R215,254 S438,53","PQR PRS","PQ:9 PR:x RS:15","QPR PQ PR PSR RS","Mark the 42° angle.|PQ is adjacent. PR is the hypotenuse.|Use the unrounded PR in the next triangle.|At S, PR has changed roles. It is opposite θ.|Divide by the 15 cm adjacent side and invert tangent."],
-"22B4":["One height, two sight lines","Q59,270 R252,270 S446,270 P59,42","QPS QR RS RP","QR:9 PS:19","PSQ PQ QR PRQ","Use the wide triangle first.|Build its height using 19 and sin 31°.|Use the shorter 9 cm run.|Take the inverse tangent at R."],
-"22B12":["Transfer the altitude","A60,261 B273,261 C442,261 D273,54","ABD BCD","AB:ℓ","DAB BD BCD CD","Start at α on the left.|Tangent converts the given base into BD.|At β the altitude is opposite.|Divide by sin β to recover the hypotenuse."],
-"22B13":["Cancel the shared side","A96,47 B96,193 D405,193 C335,291","ABD BCD","","BDC BC BD BAD AB","Use y in the lower triangle.|Project BD to get BC.|BD links both right triangles.|Use x to recover the upper vertical.|Divide by AB. The common BD cancels."],
-"22B14":["Stitch two projections","P50,76 S293,76 R447,76 Q293,274","PQRS PS SQ","","PQS PS QRS SR PR","Start at θ beside the vertical.|Project PQ onto the left part of PR.|Use φ at R.|Project QR onto the right part.|Join the two lengths along the straight line."],
-"22B15":["Cancel a side of the square","P118,43 Q118,277 R352,277 S352,43 T192,277 U352,182","PQRSP PT PU QT SU","","PTQ PT SPU SU PS","Choose the triangle containing θ.|Use sine to recover PT.|Move to the angle φ.|Project the rise SU using tangent.|PS and PQ are equal, so the side length cancels."],
-"22B16":["Split the top edge","A71,71 B71,273 C293,215 D415,71 E71,215 F293,71","ABCD AD CE CF AF FD","","CE CF EC AF FD AD","Draw a horizontal through C.|Raise a perpendicular to the top edge.|Project BC horizontally using sin θ.|Slide that width up to AF.|Project CD using cos φ.|Join AF and FD to make AD."],
-"22B18":["Which lengths must agree?","P67,267 Q388,267 R388,175 S388,40 T294,40","PQR QS ST TQ PR QR","","PQ QS QR ST QT","Read the projection on PQ.|The given equality transfers it to QS.|The second statement compares QR with ST.|There is no equal-length condition for these two.|Multiply the tangents. The equal sides cancel."],
-"22B19":["Find the overlapping thirds","P55,65 Q55,265 T185,265 U315,265 R445,265 S445,143","PQRSP PU ST QT TU UR QU RT","","QU RT PQ RS","QU spans two equal intervals.|RT spans two intervals too. The projections agree.|Transfer the common run through tangent.|The two upright sides can differ. Only I and II hold."],
-"22B23":["Split the 42 cm slope","A64,76 D156,76 C439,76 B156,268","ABC AD DC BD","","BD DC BC DB AD AC","Drop a perpendicular from B.|Project the 42 cm side onto DC.|Use the same slope with sine.|This is the common height.|Pythagoras gives the missing short run.|Join AD and DC."],
-"22B26":["Cut off a circular segment","A69,129 D250,129 B431,129 O250,217","AOB AB OD AD","","OD AOD AD OD AB","Bisect the chord with a perpendicular.|Each central angle is half of 128°.|Find half the chord using sine.|Use cosine for the perpendicular height.|Remove the triangle from the sector."],
-"22B29":["Carry the level across","P80,42 T80,113 Q80,277 U315,277 S315,113 R446,277","PQRS SP ST SU PT TQ","","ST PT TQ SU SR SRU","Draw a horizontal through S.|Project the 14 cm slope onto the vertical.|Subtract PT from the 19 cm height.|Transfer TQ across to SU.|Use the 15 cm hypotenuse.|Take inverse sine for the angle at R."],
-"22B33":["Cancel the common altitude","A62,161 C425,161 D425,226 B425,309","ACB AD CD DB","","CAD CD CAB CB DB","Use 20° for the narrow triangle.|Get CD as a multiple of AC.|The entire angle is 40°.|Get the whole BC in the same units.|Subtract CD. Both areas have height AC, so compare bases."],
-"22B34":["Slice the trapezium","B56,264 F145,264 C234,264 D433,264 A145,109 E234,109","BAEDC CB AF EC AC FC","","AF BF FC AE EC CD BD","Drop the altitude in the equilateral triangle.|It bisects BC.|The other half has the same length.|Slide FC up to get AE.|Use the 60° triangle for the height.|Use the 30° triangle for CD.|Combine the parallel sides and halve their product with the height."],
-"22B38":["Use the crossing to scale","A205,30 E205,237 C205,306 D274,237 B274,306 H256.75,237 K274,214","AE EC CB BD AB CK EH HD","","AEH AHE EAH AE BD ECH DBH","Mark the two right angles.|Use the vertically opposite angles at H.|The parallel edges give equal alternate angles.|AE spans three squares. Compare it with BD.|BD spans one square. The matching widths are in the same 3 to 1 ratio.|EH spans three quarters of a square. Use EC as the adjacent side.|HD spans one quarter of a square. Use DB as the adjacent side."],
-"22C15":["Measure the minibus","A138,44 C138,161 B259,161 D138,284","ACB AB CD","AB:4.2","CAB AC CD","The 46° angle is measured from vertical.|The cosine gives the drop to the roof.|Subtract that drop from the 6 m post."],
-"22C20":["Separate the lightning rod","S139,285 R388,285 Q388,76 P388,69","SRQ QS PS QP","RQ:35","QSR SR PSR PR PQ","Aim at the roof at 40°.|Find the horizontal distance once.|Raise the sight line by one degree.|Use the same run for the complete height.|Subtract the building height to isolate the rod."],
-"22C25":["Trace the water slide","A42,53 E42,135 F42,279 B179,135 C319,135 H319,279 D463,279","ABCD DFE EA EB CH AD AF","AB:20 BC:20 HD:14","AE CH AF EB FD ADF","Resolve the first slope vertically.|The 45° slope rises as far as its run.|Stack both drops to get AF.|Project the first slope horizontally.|Add the three horizontal runs.|Compare total height with total run."],
-"22C28":["Tilt the box against the wall","R155,281 S339,115 P265,33 Q81,199 T265,281","RSPQR PR PT RT","RS:65 SP:30","PT PR PRS SRT PRT","Project the upper corner onto the ground.|Use the two box dimensions to get its diagonal.|Find the angle within the box.|Add the tilt of the lower edge.|Project the diagonal vertically to obtain the height."]
-};
-
-
-const graphExtras={
- "22C15":()=>rect(259,161,198,111,"#f49039",ink,16)+[282,341,400].map(x=>rect(x,179,43,34,white,ink)).join("")+dot(303,274,17)+dot(424,274,17)+txt(365,240,"MINIBUS",ink,16)+txt(54,165,"6 m"),
- "22C20":()=>rect(388,76,72,209,"#d4dfef",ink,0)+Array.from({length:18},(_,i)=>rect(399+i%3*19,91+Math.floor(i/3)*30,12,17,white,grey,1)).join("")+ln([388,69],[388,76],ink,4),
- "22C25":()=>poly([[42,53],[179,135],[319,135],[463,279],[42,279]],grey,sky),
- "22B26":(i,f)=>sector(250,217,201,-154,-26,sky)+group(poly([[69,129],[250,217],[431,129]],red,sun),serial(i,f,4)),
- "22B23":()=>txt(68,160,"26 cm")+txt(342,178,"42 cm"),
- "22B38":()=>[0,1,2,3].map(k=>rect(205,30+k*69,69,69,white,grey,0)).join("")+rect(136,99,69,69,white,grey,0)+rect(274,99,69,69,white,grey,0)+txt(113,136,"3x")+txt(311,271,"x")
-};
-function graph(id,eq){
- const [title,coord,outline,values,order,notes]=plans[id];
- const P=Object.fromEntries(coord.split(" ").map(s=>[s[0],s.slice(1).split(",").map(Number)]));
- const focus=order.split(" "),cues=pairs(notes),edges=new Set();
- outline.split(" ").forEach(s=>{for(let i=1;i<s.length;i++)edges.add(s.slice(i-1,i+1))});
- const measure=values?Object.fromEntries(values.split(" ").map(s=>s.split(":"))):{};
- const edge=(s,c=ink,w=3,t=1)=>ln(P[s[0]],P[s[1]],c,w,t);
- function draw(i,f,quiz=false){
-  let g=graphExtras[id]?.(i,f)||"";
-  for(const ab of edges){
-   const added=({"22B23":"BD","22B16":"CE CF","22B26":"OD","22B29":"ST SU","22B34":"AF","22C28":"PT","22A61":"AD"})[id]?.split(" ").includes(ab);
-   if(added)g+=group(dash(P[ab[0]],P[ab[1]]),quiz?.7:serial(i,f,Math.max(0,focus.indexOf(ab))));
-   else g+=edge(ab);
+function square22(a,v,b,c,size=16,t=1){
+ const u=pt(...v,size,dir22(v,a)),w=pt(...v,size,dir22(v,b)),k=[u[0]+w[0]-v[0],u[1]+w[1]-v[1]];
+ return poly([v,u,k,w],"none","#fff3cd",0)+ln(u,k,c,3.5,2*t)+ln(k,w,c,3.5,2*t-1);
+}
+function wedge22(a,v,b,r,t,c=refInk){
+ const d=dir22(v,a),delta=(dir22(v,b)-d+540)%360-180;
+ return group(sector(...v,r,d,d+delta*t,"#ffe0ac",c)+arc(...v,r,d,d+delta*t,c,3),t);
+}
+// Fly copies of the actual typeset tokens to their slots, using current screen
+// coordinates. Seeking changes the same interpolation as normal playback.
+function sync22(row,f){
+ const panel=row.closest(".s2s-panel"),visual=panel.querySelector(".s2s-visual");
+ // Refit previously revealed lines after rotating a tablet or entering full screen.
+ if(!panel.dataset.trigFit){
+  panel.dataset.trigFit="1";
+  panel.style.setProperty("--s2-accent","#4540a4");
+  const wrap=panel.querySelector(".s2s-steps");
+  const resize=new ResizeObserver(()=>{
+   if(!panel.isConnected){resize.disconnect();return}
+   for(const el of wrap.querySelectorAll(".s2s-formula .katex")){
+    el.style.fontSize="";
+    const width=el.parentElement.clientWidth;
+    if(width>0&&el.scrollWidth>width-4)el.style.fontSize=Math.floor(parseFloat(getComputedStyle(el).fontSize)*(width-4)/el.scrollWidth)+"px";
+   }
+  });
+  resize.observe(wrap);
+ }
+ const reset=()=>{for(const n of row.querySelectorAll("[data-inflight]")){n.style.opacity="";delete n.dataset.inflight}};
+ if(f>=.99||!row.classList.contains("s2s-current")){
+  reset();panel.querySelector(".flight22")?.remove();return;
+ }
+ const tags=[refInk,opp,adj,hyp];
+ let layer=panel.querySelector(".flight22");
+ if(!layer){
+  layer=document.createElement("div");layer.className="flight22";layer.setAttribute("aria-hidden","true");
+  layer.style.cssText="position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:10";
+  panel.appendChild(layer);
+ }
+ const offset=layer.getBoundingClientRect(),pieces=[];
+ const tokens=[...row.querySelectorAll(".katex-html [style*='color:']")];
+ let count=0;
+ for(const c of tags){
+  const source=visual.querySelector('[data-origin="'+c+'"]');
+  if(!source)continue;
+  const rgb=c.slice(1).match(/../g).map(v=>parseInt(v,16)).join(", ");
+  const targets=tokens.filter(n=>n.style.color==="rgb("+rgb+")"&&!n.parentElement.closest("[style*='color:']")?.classList.contains("mord"));
+  if(!targets.length)continue;
+  // Only move tokens that occur in this row. In a definition, a length
+  // must never turn into an unrelated word or an intermediate value.
+  const normalize=s=>s.replaceAll("∘","°").replace(/\s/g,"").toLowerCase();
+  const printed=normalize(targets.map(n=>n.textContent).join(""));
+  const token=normalize(source.textContent);
+  if(!printed.includes(token))continue;
+  const to=targets.at(-1),b=to.getBoundingClientRect(),a=source.getBoundingClientRect();
+  const t=ease((f-(c===refInk ? .18 : .20)-count++*.107)/.43);
+  if(!b.width||!a.width)continue;
+  for(const n of targets){n.dataset.inflight="";n.style.opacity=ease((t-.76)/.24)}
+  if(t<=0||t>=1)continue;
+  const x=mix(a.left+a.width/2,b.left+b.width/2,t)-offset.left;
+  const y=mix(a.top+a.height/2,b.top+b.height/2,t)-offset.top-35*Math.sin(Math.PI*t);
+  const node=document.createElement("div");
+  node.className="katex";
+  node.textContent=source.textContent;
+  node.style.cssText="position:absolute;white-space:nowrap;padding:1px 7px;border-radius:7px;font:650 "+Math.min(27,Math.max(17,b.height*.78))+"px 'Segoe UI',sans-serif;color:"+c+";background:white;box-shadow:0 1px 8px #17255424;transform:translate(-50%,-50%);left:"+x+"px;top:"+y+"px;opacity:"+Math.min(1,t*7,(1-t)*5);
+  pieces.push(node);
+ }
+ layer.replaceChildren(...pieces);
+}
+function screen22(m){
+ return {id:m.id,title:m.title,note:m.note,parts:m.parts,eq:m.eq,describe:i=>m.cues[i],
+  duration:i=>m.time[i]||2150,highlight:sync22,
+  paint:(i,f)=>svg(group(m.draw(i,f),i?1:ease(f*4))).replace("jm17-art","jm17-art trig22")};
+}
+// Place labels on clear parts of the figure, including rotated triangles.
+// A single diagram coordinate space is used for both projections and hit tests.
+function board22(id,title,coords,lines,givens={},opt={}){
+ const pts=Object.values(coords),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
+ const cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2;
+ const scale=Math.min((opt.width||370)/(Math.max(...xs)-Math.min(...xs)),(opt.height||213)/(Math.max(...ys)-Math.min(...ys)));
+ const fit=([x,y])=>[250+(x-cx)*scale+(opt.dx||0),148+(y-cy)*scale+(opt.dy||0)];
+ const P=Object.fromEntries(Object.entries(coords).map(([s,p])=>[s,fit(p)]));
+ const get=s=>[...s].map(v=>P[v]);
+ const edges=lines.split(" ").flatMap(s=>[...s.slice(1)].map((_,i)=>s.slice(i,i+2)));
+ const bare=!!opt.bare, names={...opt.names}, nm=e=>bare?"":names[key22(e)]||key22(e);
+ const phases=[],trials=[],corners=new Map();
+ const put=(expr,cue,focus={},ms=2150)=>phases.push({expr:toTex(expr),cue,ms,...focus});
+ const last=()=>phases.at(-1);
+ const addCorner=s=>{
+  const [a,v,b]=get(s);
+  if(Math.abs(Math.cos((dir22(v,a)-dir22(v,b))*deg))>.001)throw Error(id+" invalid right angle "+s);
+  corners.set(s[1]+[s[0],s[2]].sort().join(""),s);
+ };
+ (opt.corners||[]).forEach(addCorner);
+ function mark(expr,cue,sides="",angles="",fill="",effect=""){
+  const bars=sides?sides.split(" ").map((e,i)=>[e,[adj,hyp,opp][i%3]]):[];
+  const arcs=angles?angles.split(" ").map(e=>e.split(":")):[];
+  const code=expr.replace(/~([^~]+)~/g,(_,s)=>field22(refInk,s)).replace(/\[([^\]]+)\]/g,(_,s)=>field22(adj,s)).replace(/\{!([^!]+)!\}/g,(_,s)=>field22(hyp,s));
+  put(code,cue,{bars,arcs,fill,effect});
+ }
+ function trig(tri,ang,fn,n,d,why,opts={}){
+  addCorner(tri);
+  const [v,r,b]=tri,edge={a:v+r,o:r+b,h:v+b},[up,down]=rules22[fn];
+  const [nu,de]=[up,down].map((k,i)=>({role:roles22[k][0],color:roles22[k][1],edge:edge[k],value:String(i?d:n)}));
+  for(const side of [nu,de]){
+   if(/^[A-Z]{2}$/.test(side.value)&&key22(side.value)===key22(side.edge))names[key22(side.edge)]=side.value;
   }
-  const current=focus[i];
-  if(!quiz){
-   const mark=(s,t,c)=>s.length===3?angle(...s.split("").map(x=>P[x]),t,c):edge(s,c,8,t);
-   if(i)g+=group(mark(focus[i-1],1,colors[(i-1)%3]),1-ease(f*3));
-   if(id==="22B38"&&!i)g+=group(mark("BDH",ease(f*1.65),red),ease(f*4));
-   g+=group(mark(current,ease(f*1.65),current.length===3?red:colors[i%3]),ease(f*4));
+  const readable=ang.startsWith("∠")?ang:ang+(bare?"":" at "+v);
+  const aTex=field22(refInk,ang);
+  const context={tri,ang,fn,edge,nu,de,arcs:[[r+v+b,ang]],fill:tri};
+  const L="\\"+fn+" "+aTex;
+  const F=(x,y)=>frac22(field22(nu.color,x),field22(de.color,y));
+  const line=bare?"\\text{Right angle}=90°":(ang.includes("°")?"":"△"+tri+"\\quad ")+"∠"+v+r+b+"=90°";
+  put(line+(ang.startsWith("∠")||bare||!/°/.test(ang)?"":"\\quad ∠"+r+v+b+"="+aTex),why||("Find the square at "+r+". Use "+readable+" as the reference angle."),{...context,stage:0},2000);
+  const call=e=>nm(e.edge)||"The side of length "+e.value;
+  const whyRatio=opts.why||call(nu)+" is "+nu.role+". "+call(de)+" is "+(down==="h"?"the ":"")+de.role+". Use "+({sin:"sine",cos:"cosine",tan:"tangent"})[fn]+".";
+  put(L+"="+F("\\text{"+nu.role+"}","\\text{"+de.role+"}"),whyRatio,{...context,stage:1},2650);
+  const labels=F(n,d);
+  const named=!bare&&(nm(nu.edge)!==String(n)||nm(de.edge)!==String(d))&&!opts.short;
+  const symbol=key=>nm(key.edge);
+  put(L+"="+(named?F(symbol(nu),symbol(de))+"=":"")+labels,
+   opts.sub||(id==="A37"?"Divide the opposite length by the adjacent length. Both are fractions.":"Put "+n+" above the bar and "+d+" below it. Keep the same reference angle."),{...context,stage:2},2500);
+  trials.push({...context,reason:whyRatio,equation:last().expr,step:phases.length-1});
+ }
+ function solve(expr,why,update={}){
+  const {tri,ang,fn,edge,nu,de,arcs,fill}=last();
+  // Preserve side colours after rearranging. Match whole quantities only,
+  // so e.g. the 9 from a length never highlights the 9 in 90 degrees.
+  const palette=new Map([[nu.value,nu.color],[de.value,de.color],[ang,refInk]]);
+  const base=expr.replace(/∠[A-Z]+|[A-Z]{2,3}|[αβθφℓ]|[a-z]+|\d+(?:\.\d+)?°?/g,(s,offset)=>{
+   if(["$","[","~","^"].includes(expr[offset-1])||!palette.has(s))return s;
+   return field22(palette.get(s),s);
+  });
+  const latex=base.replaceAll("$A",field22(refInk,ang)).replaceAll("$N",field22(nu.color,nu.value)).replaceAll("$D",field22(de.color,de.value)).replace(/~([^~]+)~/g,(_,s)=>field22(nu.color,s)).replace(/\[([^\]]+)\]/g,(_,s)=>field22(de.color,s));
+  const answer=expr.match(/^([A-Z]{2}|x|θ|∠[A-Z]{1,3}).*≈([\d.]+°?)/);
+  const solved=answer&&id!=="B1"?[answer[1],answer[2]]:null;
+  put(latex,why,{tri,ang,fn,edge,nu,de,arcs,fill,stage:3,update,solved});
+ }
+ function draw(i,f,quiz){
+  const cur=phases[i],before=phases[i-1],a=ease(f*2.5);
+  const visible=quiz==null?cur.stage===0?0:2:quiz;
+  const same=cur.tri&&cur.tri===before?.tri;
+  const tags=[],used=[],segments=edges.map(get);
+  function label(point,str,color,size,src=""){
+   const len=String(str).length;
+   const w=(len*.61+.32)*size,h=size*1.2;
+   const p=[Math.max(w/2+2,Math.min(498-w/2,point[0])),Math.max(h/2+1,Math.min(288-h/2,point[1]))];
+   used.push([...p,w,h]);tags.push(label22(p,str,color,size,src));
   }
-  for(let [s,val] of Object.entries(measure)){
-   let a=P[s[0]],b=P[s[1]], [x,y]=mid(a,b),D=Math.hypot(b[0]-a[0],b[1]-a[1]),nx=(a[1]-b[1])/D,ny=(b[0]-a[0])/D;
-   const sign=(x-250)*nx+(y-160)*ny>0?1:-1;
-   g+=txt(Math.max(25,Math.min(475,x+nx*sign*27)),Math.max(17,y+ny*sign*24),val,!quiz&&(current===s||current===s[1]+s[0])?colors[i%3]:ink,18)
+  const choice=(candidates,str,size)=>{
+   const w=(String(str).length*.61+.32)*size,h=size*1.20;
+   const cost=([x,y],j)=>{
+    let n=j*.22+(x<w/2+2||x>498-w/2||y<h/2||y>289-h/2?300:0);
+    for(const [u,v,W,H] of used)if(Math.abs(u-x)<(w+W)/2+2&&Math.abs(v-y)<(h+H)/2+1)n+=1000;
+    for(const [p,q] of segments){
+     const dx=(q[0]-p[0])/w,dy=(q[1]-p[1])/h,tx=(x-p[0])/w,ty=(y-p[1])/h;
+     const k=clamp((dx*tx+dy*ty)/(dx*dx+dy*dy||1));
+     if(Math.hypot(tx-k*dx,ty-k*dy)<.68)n+=50;
+    }
+    return n;
+   };
+   return candidates.map((p,j)=>[cost(p,j),p]).sort((a,b)=>a[0]-b[0])[0][1];
+  };
+  const at=(s,c,w,t=1)=>ln(...get(s),c,w,t);
+  const show=(state,t)=>state?.fill?state.fill.split(" ").map(tr=>group(poly(get(tr),"none","#cedffa",0),t*.78)).join(""):"";
+  let g=opt.back?.(P,cur,i,f,fit,quiz)||"";
+  g+=same?show(cur,1):show(before,1-a)+show(cur,a);
+  const hidden=opt.build||{};
+  const birth=s=>hidden[s]==null?1:quiz!=null?1:ease((i+f-hidden[s])*1.55);
+  for(const edge of edges){
+   const t=birth(edge);
+   if(hidden[edge]!=null||opt.dash?.includes(edge))g+=group(dash(P[edge[0]],mid(...get(edge),t),night),t);
+   else g+=at(edge,night,2.8);
   }
-  for(const [s,[x,y]] of Object.entries(P)){
-   let dx=x<200?-15:x>300?15:0,dy=y<140?-17:y>227?20:0;
-   if(!dx&&!dy)dy=-19;
-   if(id==="22B38")[dx,dy]=({A:[-16,0],E:[-16,0],H:[-20,-12],K:[15,-6],D:[16,4],B:[16,0],C:[-16,0]})[s];
-   if(id==="22C20"&&s==="Q")[dx,dy]=[-18,17];
-   if(id==="22C20"&&s==="P")[dx,dy]=[10,-18];
-   if(id==="22C15"&&s==="B")[dx,dy]=[13,-15];
-   g+=dot(x,y,4)+txt(Math.max(13,x+dx),Math.max(13,y+dy),s,ink,18);
+  if(cur.tri){
+   const [v,r,b]=cur.tri;
+   for(const e of [v+r,r+b,b+v])g+=group(at(e,night,3.2,same?1:f*2),same?1:a);
   }
-  if(!quiz)g+=group(marker(250,342,(current.length===3?"∠":"")+current,current.length===3?red:colors[i%3]),ease(f*3));
+  const active=[];
+  function stroke(e,c,t,role){
+   if(!t)return;
+   const halo=at(e,c,14,t);
+   g+=group(halo,.14)+at(e,c,6.5,t);
+   active.push({edge:e,color:c,t,role});
+  }
+  if(before&&quiz==null&&(!same||cur.stage===0)){
+   const prior=before.bars||(!before.stage?[]:[[before.nu.edge,before.nu.color],[before.de.edge,before.de.color]]);
+   for(const [s,c]of prior)g+=group(at(s,c,6),1-a);
+   if(before.arcs)for(const [s] of before.arcs)g+=group(wedge22(...get(s),31,1),1-a);
+  }
+  if(id==="B1"&&i===5&&quiz==null){
+   const shift=ease(f*1.6);
+   g+=at("PR",hyp,6)+at("RP",opp,7,shift);
+  }
+  if(cur.tri){
+   if(visible>0)stroke(cur.nu.edge,cur.nu.color,quiz!=null||cur.stage>1?1:ease(f*2.4),cur.nu);
+   if(visible>1)stroke(cur.de.edge,cur.de.color,quiz!=null||cur.stage>1?1:ease((f-.31)*2.5),cur.de);
+  }else (cur.bars||[]).forEach(([e,c],j)=>stroke(e,c,ease((f-j*.12)*2)));
+  for(const s of corners.values()){
+   if(opt.cornerAfter?.[s]>i&&quiz==null)continue;
+   const [p,v,b]=get(s),hit=cur.tri===s||cur.fill===s;
+   const l=Math.min(17,dist22(p,v)*.32,dist22(v,b)*.32);
+   const t=hit&&!same?ease(f*2.4):1;
+   g+=square22(p,v,b,hit?refInk:night,l,t);
+   const u=pt(...v,l*.7,dir22(v,p)),w=pt(...v,l*.7,dir22(v,b));
+   used.push([u[0]+w[0]-v[0],u[1]+w[1]-v[1],l,l]);
+  }
+  const arcs=[];
+  for(const [s,tag]of opt.fixedAngles||[]){
+   if((cur.arcs||[]).some(([p])=>p[1]===s[1]))continue;
+   const [p,v,b]=get(s);
+   g+=group(wedge22(p,v,b,25,1,"#526178"),.58);
+   const start=dir22(v,p),sweep=(dir22(v,b)-start+540)%360-180;
+   label(pt(...v,51,start+sweep/2),tag,"#59677d",17);
+  }
+  for(const [s,name] of cur.arcs||[]){
+   const [p,v,b]=get(s),start=dir22(v,p),sweep=(dir22(v,b)-start+540)%360-180;
+   const radius=Math.min(36,.37*dist22(p,v),.37*dist22(v,b));
+   const progress=same||quiz!=null?1:ease((f-.20)*1.65);
+   g+=wedge22(p,v,b,radius,progress);
+   if(name)arcs.push({s,name,v,ray:start+sweep/2,radius,progress});
+  }
+  const centre=[250+(opt.dx||0),148+(opt.dy||0)];
+  for(const [v,p] of Object.entries(P)){
+   if(opt.hide?.includes(v)||bare||quiz==null&&opt.reveal?.[v]>i)continue;
+   const d=dir22(centre,p);
+   const cand=[0,33,-33,65,-65,95,-95,130,-130,180].map(t=>pt(...p,21,d+t));
+   const pos=opt.pos?.[v]?mid(p,[p[0]+opt.pos[v][0],p[1]+opt.pos[v][1]],1):choice(cand,v,18);
+   g+=dot(...p,3.6,night);
+   label(pos,v,night,18);
+  }
+  for(const {s,name,v,ray,radius,progress} of arcs){
+   const positions=[radius+19,radius+34,radius+52,radius+76,radius+97].flatMap(d=>[0,8,-8].map(a=>pt(...v,d,ray+a)));
+   const visibleName=name.startsWith("∠")?s[1]:name;
+   if(visibleName===s[1])continue;
+   const p=choice(positions,visibleName,19);
+   if(dist22(v,p)>radius+57)g+=group(dash(pt(...v,radius,ray),p,refInk),progress);
+   label(p,visibleName,refInk,19,refInk);
+   tags.push(group(tags.pop(),progress));
+  }
+  const vals=new Map();
+  for(const [s,v] of Object.entries(givens))vals.set(key22(s),v);
+  for(const b of active)if(b.role)vals.set(key22(b.edge),b.role.value);
+  for(const [s,val] of Object.entries(cur.update||{}))vals.set(key22(s),val);
+  for(const [s,val] of vals){
+   if(quiz==null&&opt.labelAfter?.[s]>i)continue;
+   if(!val||(!bare&&nm(s)===val&&id==="B38"))continue;
+   const hit=active.find(z=>key22(z.edge)===s);
+   const [u,v]=get(s),dir=dir22(u,v),c=mid(u,v);
+   const large=dist22(centre,pt(...c,22,dir+90))>dist22(centre,pt(...c,22,dir-90))?90:-90;
+   const list=[.5,.35,.65,.25,.75].flatMap(t=>[large,-large].flatMap(d=>[22,31,43].map(h=>pt(...mid(u,v,t),h,dir+d))));
+   const font=String(val).length>5?16:19;
+   const pos=opt.place?.[s]||choice(list,val,font);
+   const color=hit?hit.color:night;
+   label(pos,val,color,font,hit?.role?color:"");
+   if(hit)tags.push(group(tags.pop(),.4+.6*hit.t));
+  }
+  g+=tags.join("");
+  if(id==="B1"&&quiz==null){
+   if(i>=4){
+    const t=i===4?ease((f-.52)*2.2):1;
+    g+=group(rect(180,88,138,38,white,i===4?hyp:opp,12)+txt(249,107,"PR ≈ 12.1",i===4?hyp:opp,19),t);
+   }
+   if(i===9)g+=group(txt(427,166,"θ ≈ 38.9°",refInk,20),ease((f-.47)*2.2));
+  }
+  if(cur.tri){
+   const [v,r,b]=cur.tri;
+   if(!visible&&!(id==="B1"&&i===5&&quiz==null)){
+    const name=bare?"Right triangle":"△"+cur.tri;
+    g+=group(marker(121,331,name,night)+marker(375,331,bare?"90°":"∠"+r+" = 90°",refInk),a);
+   }else if(visible)for(const [k,e] of [cur.nu,cur.de].entries()){
+    const t=active.find(h=>h.role===e)?.t||0,x=6+247*k;
+    const val=cur.update?.[e.edge]||cur.update?.[rev22(e.edge)]||e.value;
+    const cap=String(val).includes("/")?nm(e.edge):bare?val:nm(e.edge)+(nm(e.edge)===val?"":" = "+val);
+    const answer=cur.solved?.[0]===e.value?cur.solved[1]:null;
+    const z=answer?ease((f-.45)*2.2):0;
+    g+=group(rect(x,298,241,63,"white",e.color,12)+txt(x+120,315,e.role.toUpperCase(),e.color,14)+group(txt(x+120,343,cap,e.color,21),1-z)+
+      (answer?group(txt(x+120,343,cap+" ≈ "+answer,e.color,19),z):""),t);
+   }
+  }else if(cur.effect)g+=group(txt(250,332,cur.effect,night,18),a);
+  else if(cur.bars?.length)cur.bars.forEach(([e,c],j)=>{g+=group(marker((j+.5)*500/cur.bars.length,332,e,c),a)});
+  if(id==="B1"&&i===5&&quiz==null){
+   g+=rect(4,298,492,66,white,"#a5b6dd",12)+txt(106,331,"PR  ·  hypotenuse",hyp,18)+ln([208,331],[286,331],night,2.5,f*1.5)+group(path("M275 323L286 331L275 339",night,2.5)+txt(392,331,"PR  ·  opposite",opp,18),ease((f-.38)*2.3));
+  }
   return g;
  }
- // Follow actual edges with a two-endpoint construction. Reversed order is accepted.
- const targets=[...new Set(focus.filter(s=>s.length===2))];
- const ix=targets.map(s=>focus.indexOf(s));
- const game={type:"connect",P,base:()=>draw(0,1,true),targets, prompts:ix.map((r,i)=>cues[r]+" Which segment do you need?")};
- const ranges={
- "22A38":[0,0,2,3,6],"22A46":[0,1,3,5],"22A49":[0,1,2,3],"22A51":[0,2,3,4,5],"22A53":[0,1,2,4,5,6],"22A56":[0,3,4,5,6],"22A59":[0,1,3,6,7],"22A61":[0,1,2,3,4,5],
- "22B1":[0,1,2,3,5],"22B4":[0,1,2,4],"22B12":[0,1,2,3],"22B13":[0,0,1,1,2],"22B14":[0,0,1,1,3],"22B15":[0,1,2,3,5],"22B16":[0,0,1,2,3,5],"22B18":[0,1,2,3,5],"22B19":[0,1,4,5],"22B23":[0,2,3,3,5,6],"22B26":[0,2,3,4,7],"22B29":[0,2,3,4,4,5],"22B33":[0,0,1,1,5],"22B34":[0,2,2,3,5,6,8],"22B38":[0,1,2,4,5,6,8],
- "22C15":[0,2,3],"22C20":[0,1,3,4,5],"22C25":[0,1,2,3,4,6],"22C28":[0,1,2,4,5]
- };
- const rows=[],stages=[],notesForRows=[];
- // Keep every algebra line between consecutive geometric checkpoints.
- const offsets=ranges[id];
- focus.forEach((s,j)=>{
-  const a=offsets[j],b=offsets[j+1]??eq.length;
-  const add=expr=>{rows.push(expr);stages.push(j);notesForRows.push(cues[j])};
-  if(a===b)add(s.length===3?"\\angle "+s:"\\overline{"+s+"}");
-  for(let n=a;n<b;n++){
-   if(/^\\,\\text\{[A-D]\}$/.test(eq[n])&&rows.length)rows[rows.length-1]+="\\quad"+eq[n];
-   else add(eq[n]);
-  }
- });
- return lesson(title,cues[0],rows,notesForRows,(i,f)=>draw(stages[i],i&&stages[i]===stages[i-1]?1:f),game);
+ function finish(){
+  return {id,title,note:opt.note||"Find the right angle first. The hypotenuse faces it. The other two sides depend on the angle you choose.",
+   eq:phases.map(p=>p.expr),cues:phases.map(p=>p.cue),time:phases.map(p=>p.ms),draw,trials,bare,nm,P};
+ }
+ return {trig,solve,mark,finish};
 }
+
+
+function basic22(id){
+ // vertex order, angle, ratio, numerator, denominator, coordinates, extra steps
+ const specs={
+ A1:[["XYZ","θ","sin",5,9,{X:[Math.sqrt(56),0],Y:[0,0],Z:[0,-5]}],
+ ["RPQ","θ","sin",3,7,{Q:[0,0],R:[7,0],P:[9/7,-3*Math.sqrt(40)/7]}],
+ ["RQP","θ","sin",7,25,{R:[24,0],Q:[0,0],P:[0,-7]},[],25]],
+ A2:[["QRP","θ","sin",16,34,{Q:[0,0],R:[30,0],P:[30,-16]},["sin$A=8/17"]],
+ ["PRQ","φ","sin",30,34,{Q:[0,0],R:[30,0],P:[30,-16]},["sin$A=15/17"]]],
+ A3:[["XYZ","θ","cos",4,7,{X:[4,0],Y:[0,0],Z:[0,-Math.sqrt(33)]}],
+ ["XYZ","θ","cos",9,15,{X:[0,-9],Y:[0,0],Z:[12,0]},["cos$A=3/5"]],
+ ["YXZ","θ","cos",33,65,{Z:[0,0],Y:[65,0],X:[3136/65,1848/65]}]],
+ A4:["QPR","RPQ"].map((s,j)=>[s,"∠"+s[0],"cos",20+j,29,{Q:[0,0],P:[400/29,-420/29],R:[29,0]}]),
+ A5:[["XYZ","θ","tan",3,8,{X:[0,0],Y:[8,0],Z:[8,-3]}],
+ ["NMV","θ","tan",8,1.8,{N:[0,1.8],M:[0,0],V:[8,0]},["tan$A=80/18=40/9"]],
+ ["BCA","θ","tan",24,10,{A:[0,0],B:[26,0],C:[576/26,-240/26]},["tan$A=12/5"]]],
+ A6:["CBA","ABC"].map((s,j)=>[s,j?"φ":"θ","tan",j?63:60,j?60:63,{A:[0,-60],B:[0,0],C:[63,0]},[j?"tan$A=21/20":"tan$A=20/21"]]),
+ A29:[["QRP","48°","sin","x",7,{P:[0,0],Q:[7,0],R:[7*sn(48)**2,-7*cs(48)*sn(48)]},["x=7sin$A≈5.20"]]],
+ A31:[["PQR","53°","cos","x",10,{P:[0,0],Q:[0,10*cs(53)],R:[10*sn(53),10*cs(53)]},["x=10cos$A≈6.02"],-14]],
+ A33:[["QRP","25.2°","tan","x",6,{Q:[0,0],R:[6,0],P:[6,-6*tan(25.2)]},["x=6tan$A≈2.82"],-9]],
+ A37:[["YZX","θ","tan","15/2","10/3",{Y:[0,0],Z:[0,10/3],X:[7.5,10/3]},["tan$A=15/2÷10/3","tan$A=15/2×3/10=9/4","θ=tan^{-1}(9/4)≈66°"],14]],
+ C11:[["RQP","34°","sin","PQ",7.5,{Q:[0,0],P:[0,-7.5*sn(34)],R:[7.5*cs(34),0]},["PQ=7.5sin$A","PQ≈4.19§,§mathrm{m}"]]],
+ C13:[["CBA","θ","cos",1.5,3,{C:[0,0],B:[1.5,0],A:[1.5,-Math.sqrt(6.75)]},["cos$A=1/2","θ=cos^{-1}(1/2)=60°"]]]
+ };
+ return specs[id]?.map(([tri,ang,fn,n,d,p,more=[],rot=0],j)=>{
+  const [v,r,b]=tri,[u,w]=rules22[fn],edge={a:v+r,o:r+b,h:v+b};
+  const bare=tri==="XYZ",given={[edge[u]]:n,[edge[w]]:d,...({A2:{PR:16,QR:30},A4:{QP:20,PR:21},A6:{AB:60,BC:63}})[id]};
+  if(id==="A1"&&j===2)given.QR=24;
+  if(id==="A3"&&j===2)given.ZX=56;
+  if(id==="A5"&&j===2)given.AB=26;
+  const opt={bare,names:{MN:"MN",MV:"MV"},height:202};
+  if(id==="C11")opt.back=({P,Q,R})=>poly([Q,[Q[0]-52,Q[1]],mid(P,[Q[0]-96,Q[1]],.6),P,mid(P,[Q[0]+74,Q[1]],.6),[Q[0]+36,Q[1]]],grey,"#d4dce9")+ln([Q[0]-74,Q[1]],[R[0]+30,Q[1]],grey,3);
+  if(id==="C13")opt.back=({A,B,C})=>rect(B[0],A[1]-23,36,B[1]-A[1]+23,"#d1dbed",grey,0)+ln([C[0]-52,C[1]],[B[0]+55,B[1]],grey)+Array.from({length:9},(_,k)=>{let [x,y]=mid(A,C,(k+1)/10);return ln([x-7,y-4],[x+7,y+4],grey,3)}).join("");
+  const data=Object.fromEntries(Object.entries(p).map(([s,[x,y]])=>[s,[x*cs(rot)-y*sn(rot),x*sn(rot)+y*cs(rot)]]));
+  const q=board22(id,({C11:"Measure the stone",C13:"The ladder and the wall",A37:"Divide two fractional lengths"})[id]||"Read the sides from "+ang,data,tri+v,given,opt);
+  q.trig(tri,ang,fn,n,d,bare?"Find the small square. The longest side lies directly across from it.":id==="A6"?"Use the two perpendicular legs. The third length is not needed for tangent.":"Find the square at "+r+". Look from "+v+" to decide which side is opposite.",{short:id==="A37"});
+  more.forEach((expr,k)=>q.solve(expr,expr.includes("^{-1}")?"Use the inverse function in degree mode to find the angle.":id==="A37"?k?"Multiply by the reciprocal. Cancel common factors.":"The fraction bar divides the two lengths.":expr.includes("≈")&&!expr.includes("sin")&&!expr.includes("cos")&&id==="C11"?"Round the height to three significant figures.":String(n)==="x"||id==="C11"?"Multiply both sides by "+d+" to isolate the unknown length.":"Divide the top and bottom by the same factor."));
+  return q.finish();
+ });
+}
+
+
+function compound22(id){
+ let q,T,S,M;
+ const start=(...args)=>{q=board22(id,...args);T=q.trig;S=q.solve;M=q.mark};
+ const cm="§,§mathrm{cm}",m="§,§mathrm{m}",mc=l=>"§quad§text{("+l+")}";
+ const inv="Use the inverse function in degree mode. Round only the final answer.";
+ switch(id){
+ case "A38":
+  start("Look from both ends",{B:[0,0],C:[28,0],A:[28,-21]},"ABCA",{AB:35,BC:28});
+  T("ACB","φ","sin",28,35);S("sin$A=4/5","Divide both numbers by 7.");
+  M("[AC]^2=35^2-28^2=441","The missing leg is opposite θ. Subtract the squares to find its length.","AC AB BC","","ACB");
+  M("[AC]=21"+cm,"Take the positive square root of 441.","AC");
+  T("BCA","θ","sin",21,35,"Move to B. AC is now opposite. AB is still the hypotenuse.");
+  S("sin$A=3/5","Divide both numbers by 7.");
+  M("sinθ+sinφ=3/5+4/5=7/5","The two fractions have the same denominator.","AC BC","ABC:θ BAC:φ","ACB");break;
+ case "A46":
+  start("Use the height twice",{Q:[0,0],S:[9*cs(40),0],R:[9*cs(40)+9*sn(40)/tan(60),0],P:[9*cs(40),-9*sn(40)]},"QPRQ PS",{PQ:9});
+  T("QSP","40°","sin","PS",9);S("PS=9sin$A≈5.79"+cm,"Multiply by 9. Save the exact expression for the next part.");
+  T("RSP","60°","sin","PS","PR","The height PS faces both 40° and 60°. Move to R.");
+  S("PR=§frac{9sin40°}{sin$A}≈6.68"+cm,"Multiply by PR and divide by sin 60°.");break;
+ case "A49":
+  start("Compare two sight lines",{A:[0,-16],B:[0,0],C:[Math.sqrt(68),0],D:[16/tan(23),0]},"ABD ACD DA",{AB:16,AC:18,AD:"x"});
+  T("CBA","θ","sin",16,18);S("θ=sin^{-1}(16/18)≈62.7°",inv);
+  T("DBA","23°","sin",16,"x","Move from C to D. The opposite side stays 16 cm, but the hypotenuse is longer.");
+  S("x=§frac{$N}{sin$A}≈40.9","Multiply by x, then divide by sin 23°.");break;
+ case "A51":{
+  const h=16*tan(40);
+  start("Join the vertical lengths",{P:[0,0],Q:[16,0],T:[16,-h],S:[16,-h-4],R:[25,-h-4]},"PQTSRQ PT",{PQ:16,ST:4,SR:9});
+  T("PQT","40°","tan","QT",16);S("QT=16tan$A≈13.4","Multiply the 16 cm run by the tangent.");
+  M("SQ=[QT]+{!4!}","Add the short top section to the height you just found.","QT ST");
+  T("RSQ","∠QRS","tan","SQ",9,"At R use the full opposite side SQ, including the extra 4 cm.");
+  S("tan$A=§frac{16tan40°+4}{$D}","Substitute the full height without rounding.");
+  S("∠QRS≈62.7°",inv);break}
+ case "A53":{
+  const h=15*sn(27);
+  start("From half the height to the full angle",{B:[0,0],D:[0,-h],A:[0,-2*h],C:[15*cs(27),0]},"ABCA DC",{BD:"x",DC:15,AC:19},{back:({B,D,A})=>[mid(B,D),mid(D,A)].map(([x,y])=>ln([x-6,y],[x+6,y])).join("")});
+  T("CBD","27°","sin","x",15);S("x=15sin$A≈6.81","BD is the lower half of AB.");
+  M("[AB]=2BD=30sin27°","The tick marks give AD = DB. Double the height.","AB");
+  T("CBA","∠ACB","sin","AB",19,"Use the full height in the outer triangle. Its hypotenuse is 19 cm.");
+  S("∠ACB=sin^{-1}(§frac{30sin27°}{19})≈45.7931°","Find the whole angle before removing the lower part.");
+  M("~θ~=∠ACB-27°≈18.8°","The small wedge between CA and CD is what remains.","","ACD:θ","ACD");break}
+ case "A56":{
+  const w=Math.sqrt(57),a=[0,-8],d=[w,0];
+  start("Project onto the slope",{A:a,B:[0,0],C:[w-4,0],D:d,E:mid(d,a,4*w/121)},"ABDA CE",{AB:8,AD:11,CD:4});
+  T("ABD","∠BAD","cos",8,11);S("∠BAD=cos^{-1}(8/11)≈43.3°",inv);
+  M("~∠D~=90°-∠BAD≈46.6582°","The two acute angles in ABD add to 90°. Use the unrounded value.","","ADB","ABD");
+  T("DEC","∠D","cos","ED",4,"In the smaller triangle the right angle is at E. CD is its hypotenuse.");
+  S("ED=4cos$A","Project CD onto the sloping side.");
+  M("[AE]=11-{!ED!}≈8.25"+cm,"Subtract the short section ED from AD.","AE ED");break}
+ case "A59":{
+  start("Does the bisector halve the side?",{A:[0,-14/tan(26)],B:[0,-14*tan(32)],C:[0,0],D:[14,0]},"ACDA BD",{CD:14});
+  M("∠ADC=90°-26°=64°","First find the full angle at D.","","ADC:64°","ACD");
+  M("∠ADB=∠BDC=64°÷2=32°","BD halves the angle at D.","","ADB BDC:32°");
+  T("DCB","32°","tan","BC",14);S("BC=14tan$A≈8.75"+cm,"Use the small right triangle for BC.");
+  T("ACD","26°","tan",14,"AC","Look from A in the full triangle to find the whole height.");
+  S("AC=§frac{14}{tan$A}","AC is below the fraction bar. Divide 14 by the tangent.");
+  M("[AB]=AC-{!BC!}≈19.96"+cm,"Remove the lower section from AC.","AB BC");
+  M("[AB]≠{!BC!}§quad§text{B is not the midpoint}","Equal angles at D do not make the two vertical lengths equal.","AB BC");break}
+ case "A61":{
+  const w=5*cs(30);
+  start("Drop an outside altitude",{A:[w,-2.5],B:[0,0],C:[w-2.5/tan(70),0],D:[w,0]},"ABCA CD AD",{AB:5},{dash:["CD","AD"],build:{CD:0,AD:0}});
+  T("BDA","30°","sin","AD",5,"Extend BC to D and drop AD at right angles to the extension.");
+  S("AD=5sin$A=2.5"+cm,"This height also works for triangle ABC.");
+  T("BDA","30°","cos","BD",5,"The horizontal projection of BA is BD. Now use cosine.");
+  S("BD=5cos$A","Keep this exact length for the subtraction.");
+  M("~∠ACD~=180°-110°=70°","Adjacent angles on a straight line add to 180°.","","ACD:70°");
+  T("CDA","70°","tan",2.5,"CD");S("CD=§frac{2.5}{tan$A}","Find the part outside the original base.");
+  M("BC=[BD]-{!CD!}≈3.4"+cm,"Take the extension away. Keep the full value for area.","BD CD");
+  M("A=1/2×[BC]×{!AD!}≈4.3"+cm+"^2","Use the original base with its perpendicular height.","BC AD","","ABC");break}
+
+
+ case "B1":{
+  const w=9*tan(42);
+  start("One diagonal, two different roles",{P:[0,-9],Q:[0,0],R:[w,0],S:[w+15*cs(42),-15*sn(42)]},"PQRSP PR",{PQ:9,PR:"x",RS:15},{fixedAngles:[["QPR","42°"],["RSP","θ"]],note:"First find PR in △PQR. Then use the same length in △PRS to find θ.",pos:{P:[-14,-17],S:[17,-11],Q:[-16,15],R:[0,21]}});
+  T("PQR","42°","cos",9,"x","Start in △PQR. The square at Q tells us that PR is the hypotenuse.",{why:"PQ is the leg touching 42°. PR faces the right angle. Adjacent over hypotenuse gives cosine.",sub:"At 42°, PQ is the adjacent leg. Put 9 above the bar and x below it."});
+  S("$D cos$A=$N","Multiply both sides by x. The denominator cancels.");
+  S("$D=§frac{$N}{cos$A}≈12.1","Divide by cos 42°. Keep the full value of x for the next triangle.");
+  T("SRP","θ","tan","x",15,"Switch to △PRS. Its right angle is at R. From S, the same PR is now opposite θ.",{why:"PR faces θ. RS is the leg touching θ. Opposite over adjacent gives tangent.",sub:"PR is still x. RS is the adjacent leg, so divide x by 15."});
+  S("tan$A=§frac{9}{[15]cos42°}","Replace x with the exact length from the first triangle.");
+  S("$A=tan^{-1}§left(§frac{9}{[15]cos42°}§right)≈38.9°","Inverse tangent turns this ratio back into an angle.");break}
+ case "B4":
+  start("Share the vertical height",{P:[0,-19*sn(31)],Q:[0,0],R:[9,0],S:[19*cs(31),0]},"PQSP PR",{QR:9,PS:19});
+  T("SQP","31°","sin","PQ",19,"Look from S along the whole base. The side opposite 31° is PQ.");
+  S("PQ=19sin$A","Multiply by the long hypotenuse.");
+  T("RQP","θ","tan","PQ",9,"Now stand at R. Keep PQ and use only the 9 cm run.");
+  S("tan$A=§frac{19sin31°}{9}","Substitute the height from the first triangle.");S("θ≈47.4°",inv);break;
+ case "B12":
+  start("Carry the altitude across",{A:[0,0],B:[6,0],C:[10,0],D:[6,-5]},"ACDA DB",{AB:"ℓ"},{names:{BD:"DB",CD:"DC"}});
+  T("ABD","α","tan","DB","ℓ");S("DB=ℓtan$A","The left base is ℓ. Multiply it by tan α.");
+  T("CBD","β","sin","DB","DC","Move to C. The same height is opposite β.");
+  S("DC=§frac{ℓtanα}{sin$A}"+mc("B"),"Use DB from the first triangle and divide by sin β.");break;
+ case "B13":{
+  const D=[10,0];
+  start("Eliminate the common side",{A:[0,-6],B:[0,0],C:[7.5,Math.sqrt(18.75)],D},"ABCDA BD");
+  T("DCB","y","sin","BC","BD","Start at D in the lower triangle. Its right angle is at C.");
+  S("BC=BD sin$A","Multiply by BD to write BC in terms of the shared side.");
+  T("ABD","x","tan","BD","AB","From A, BD is opposite and AB is adjacent.");
+  S("AB=§frac{BD}{tan$A}","Isolate AB by dividing by tan x.");
+  M("§frac{[BC]}{{!AB!}}=§frac{BD sin y}{§frac{BD}{tan x}}","Substitute both lengths. Each contains the same factor BD.","BC AB");
+  M("§frac{BC}{AB}=tan x sin y"+mc("A"),"Cancel BD. Dividing by the reciprocal multiplies by tan x.","BD");break}
+ case "B14":
+  start("Join two projections",{P:[0,0],Q:[6,5],S:[6,0],R:[10,0]},"PQRP QS");
+  T("QSP","θ","sin","PS","PQ");S("PS=PQ sin$A","Project the left slope onto PS.");
+  T("RSQ","φ","cos","RS","QR");S("RS=QR cos$A","Project the right slope onto RS.");
+  M("PR=[PS]+{!RS!}","S lies between P and R. Join the two pieces.","PS RS");
+  M("PR=[PQ sinθ]+{!QR cosφ!}"+mc("C"),"Replace both pieces by their projections.","PS RS");break;
+ case "B15":
+  start("Use equal sides of the square",{P:[0,0],Q:[0,6],R:[6,6],S:[6,0],T:[1.7,6],U:[6,3.5]},"PQRSP PT PU");
+  T("TQP","θ","sin","PQ","PT");S("PT=§frac{PQ}{sin$A}","Solve for the left hypotenuse.");
+  T("PSU","φ","tan","SU","PS");S("SU=PS tan$A","Use the side of the square as the adjacent leg.");
+  M("[PS]={!PQ!}","Both are sides of the same square.","PS PQ");
+  M("§frac{SU}{PT}=§frac{PS tanφ}{§frac{PQ}{sinθ}}","Put the two expressions into the requested fraction.","SU PT");
+  M("§frac{SU}{PT}=sinθ tanφ"+mc("A"),"Cancel the equal side lengths. Divide by the reciprocal.","PS PQ");break;
+ case "B16":
+  start("Project both slopes onto AD",{A:[0,0],B:[0,6],C:[5,4.4],D:[8,0],E:[0,4.4],F:[5,0]},"ABCDA EC CF",{},{build:{EC:0,CF:0},corners:["BAD"]});
+  M("[CE]⊥AB,§quad{!CF!}⊥AD","Construct the two perpendiculars through C.","CE CF");
+  T("BEC","θ","sin","EC","BC");S("EC=BC sin$A","EC is the horizontal part of BC.");
+  M("[AF]={!EC!}","Opposite sides of rectangle AECF have equal length.","AF EC","","AECF");
+  T("DFC","φ","cos","FD","CD");S("FD=CD cos$A","FD is the horizontal part of CD.");
+  M("AD=[AF]+{!FD!}","Join the horizontal lengths.","AF FD");
+  M("AD=[BC sinθ]+{!CD cosφ!}"+mc("C"),"Replace AF with EC and insert both projections.","AF FD");break;
+ case "B18":
+  start("Test the three statements",{P:[0,0],Q:[10,0],R:[10,-4],S:[10,-10],T:[7,-10]},"PQRP QS ST TQ",{},{names:{QS:"QS"}});
+  T("PQR","θ","cos","PQ","PR","Test I. Find PQ using the lower triangle.");
+  S("PQ=PR cos$A","Multiply by PR.");
+  T("TSQ","φ","sin","QS","QT","In the upper triangle QS is opposite φ.");S("QS=QT sin$A","Multiply by QT.");
+  M("PR cosθ=[PQ]={!QS!}=QT sinφ","I holds because PQ = QS is given.","PQ QS");
+  T("PQR","θ","sin","QR","PR","For II, look for the vertical leg QR.");S("QR=PR sin$A","Multiply by PR.");
+  T("TSQ","φ","cos","ST","QT","The adjacent leg at T is ST.");S("ST=QT cos$A","II would require QR = ST. No such equality is given.");
+  T("PQR","θ","tan","QR","PQ","For III, compare the perpendicular legs at Q.");
+  T("TSQ","φ","tan","QS","ST","Write the second tangent from T.");
+  M("tanθ tanφ=§frac{QR}{[PQ]}×§frac{{!QS!}}{ST}","Cancel the equal factors PQ and QS.","PQ QS");
+  M("tanθ tanφ=§frac{QR}{ST}"+mc("B"),"Only statements I and III must be true.","QR ST");break;
+ case "B19":
+  start("Use the two equal runs",{P:[0,-5],Q:[0,0],T:[3,0],U:[6,0],R:[9,0],S:[9,-3]},"PQRSP PU ST",{},{back:P=>["QT","TU","UR"].map(e=>{const [x,y]=mid(P[e[0]],P[e[1]]);return ln([x,y-6],[x,y+6])}).join("")});
+  T("PQU","θ","sin","QU","PU","For I, project PU onto the base.");S("QU=PU sin$A","QU spans two thirds of QR.");
+  T("TRS","φ","cos","RT","ST","Look from T to find the other two thirds.");S("RT=ST cos$A","RT also spans two thirds of QR.");
+  M("PU sinθ=QU=RT=ST cosφ","I holds. Both horizontal runs cover two equal intervals.","QU RT");
+  T("PQU","θ","tan","QU","PQ","For II, use tangent in the left triangle.");S("QU=PQ tan$A","Multiply by PQ.");
+  T("TRS","φ","tan","RS","RT","For the right triangle, RT is the adjacent leg.");S("RT=§frac{RS}{tan$A}","Divide by tan φ.");
+  M("PQ tanθ=§frac{RS}{tanφ}","Use QU = RT again.","QU RT");
+  M("PQ tanφ=§frac{RS}{tanθ}","Multiply by tan φ, then divide by tan θ. II holds.","PQ RS");
+  M("PU cosθ=[PQ],§quad ST sinφ={!RS!}","III compares the vertical sides. They need not be equal.","PQ RS","","","I and II only");
+  M("§text{I and II only}"+mc("A"),"The equal thirds constrain the horizontal runs only.","QU RT");break;
+ case "B23":{
+  const h=42*sn(34),w=Math.sqrt(26**2-h*h);
+  start("Split the unknown base",{A:[-w,0],B:[0,h],C:[42*cs(34),0],D:[0,0]},"ABCA BD",{AB:26,BC:42},{build:{BD:0},corners:["ADB"]});
+  M("[BD]⊥AC","Drop a perpendicular from B to AC.","BD");
+  T("CDB","34°","cos","DC",42);S("DC=42cos$A","Find the longer part of the base.");
+  T("CDB","34°","sin","DB",42,"Keep the same angle and hypotenuse. Find the height this time.");S("DB=42sin$A","Use this height in the left triangle.");
+  M("AD=√{26^2-{!DB!}^2}≈11.1536"+cm,"Use Pythagoras with hypotenuse 26.","AB DB","","ADB");
+  M("AC=[AD]+{!DC!}≈46.0"+cm,"Add the two parts of the base and round to three significant figures.","AD DC");break}
+ case "B26":{
+  const w=5*sn(64),h=5*cs(64);
+  start("Subtract the triangle from the sector",{A:[-w,-h],B:[w,-h],D:[0,-h],O:[0,0]},"AOBA OD",{OA:5,OB:5},{height:146,dy:49,build:{OD:0},corners:["BDO"],back:({O,A},state,i,f)=>sector(...O,dist22(A,O),-154,-26,sky,adj)+group(poly([A,O,[500-A[0],A[1]]],night,white),i>=13?ease((i+f-13)*1.6):0)});
+  M("[OD]⊥AB","Drop the radius line perpendicular to chord AB.","OD");
+  M("△AOD≅△BOD§quad§text{RHS}","Equal radii and a shared leg give two congruent right triangles.","OA OB","","ADO BDO");
+  M("∠AOD=128°÷2=64°","The perpendicular bisects the central angle.","","AOD:64° DOB","ADO");
+  T("ODA","64°","sin","AD",5);S("AD=5sin$A","Half the chord is opposite 64°.");
+  T("ODA","64°","cos","OD",5,"Now take the adjacent leg to get the height.");S("OD=5cos$A","The height and half-chord give the whole triangle area.");
+  M("A_{AOB}=1/2×2[AD]×{!OD!}","The full base is twice AD.","AD OD","","AOB");
+  M("A_{AOB}=25sin64°cos64°≈9.85"+cm+"^2","Multiply the two projections.","AD OD","","AOB");
+  M("A=§frac{128}{360}π(5^2)-A_{AOB}","Remove triangle AOB. The curved cap remains.","AB");
+  M("A≈18.1"+cm+"^2","Round the segment area to three significant figures.","AB");break}
+ case "B29":{
+  const x=14*sn(65),h=19-14*cs(65);
+  start("Transfer the horizontal level",{P:[0,-19],Q:[0,0],R:[x+Math.sqrt(225-h*h),0],S:[x,-h],T:[0,-h],U:[x,0]},"PQRSP ST SU",{PS:14,PQ:19,RS:15},{build:{ST:0,SU:0},corners:["PQR"]});
+  M("[ST]⊥PQ,§quad{!SU!}⊥QR","Complete rectangle TQUS with a horizontal and a vertical.","ST SU");
+  T("PTS","65°","cos","PT",14);S("PT=14cos$A","This is the vertical drop from P to T.");
+  M("[SU]=TQ=19-{!PT!}","Subtract PT, then transfer the remaining height across the rectangle.","SU PT","","TQUS");
+  T("RUS","θ","sin","SU",15);S("sin$A=§frac{19-14cos65°}{15}","Insert the exact vertical height.");S("θ≈60.7°",inv);break}
+ case "B33":{
+  const p={A:[0,0],C:[1,0],D:[1,tan(20)],B:[1,tan(40)]};
+  start("Compare bases with a shared height",Object.fromEntries(Object.entries(p).map(([k,[x,y]])=>[k,[x*cs(16)+y*sn(16),y*cs(16)-x*sn(16)]])),"ACBA AD");
+  T("ACD","20°","tan","CD","AC");S("CD=AC tan$A","Use the smaller angle for the short base.");
+  M("~∠CAB~=20°+20°=40°","The whole angle consists of two 20° wedges.","","CAD:20° DAB:20°");
+  T("ACB","40°","tan","BC","AC");S("BC=AC tan$A","Use the entire angle to find BC.");
+  M("§frac{A_{ABD}}{A_{ADC}}=§frac{[BD]}{{!CD!}}","Both heights equal AC. Only the two bases differ.","BD CD","","ABD");
+  M("§frac{BC-CD}{CD}=§frac{tan40°-tan20°}{tan20°}","Replace BD by BC minus CD and cancel AC.","BC CD");
+  M("A_{ABD}:A_{ADC}≈1.31:1","Express the result as n to 1.","BD CD");break}
+ case "B34":{
+  const h=8*sn(60);
+  start("Find both parallel sides",{A:[4,-h],B:[0,0],C:[8,0],D:[20,0],E:[8,-h],F:[4,0]},"BAEDB AC EC AF",{AB:8},{build:{AF:0},corners:["AFC"]});
+  M("[AF]⊥BC","Drop the height of the equilateral triangle.","AF");
+  M("△ABF≅△ACF§quad§text{RHS}","Both right triangles share AF and have equal hypotenuses.","AB AC","","ABF ACF");
+  M("AE=FC=BF=8÷2=4"+cm,"F bisects BC. FC and AE are opposite sides of a rectangle.","FC AE","","AFCE");
+  T("BFA","60°","sin","AF",8,"Each angle of the equilateral triangle is 60°.");
+  S("EC=AF=8sin$A","Carry this height across to EC.");
+  T("DCE","30°","tan","EC","CD","Find the last horizontal run from the angle at D.");
+  S("CD=§frac{8sin60°}{tan$A}=12","Divide the height by tan 30°.");
+  M("A=1/2([4]+{!8+12!})×EC","Average the parallel sides, then multiply by the height.","AE BD EC","","BAED");
+  M("A≈83.1"+cm+"^2","Use the exact height before rounding.","AE BD EC","","BAED");break}
+ case "B38":{
+  start("Use the crossing of the diagonals",{A:[0,0],E:[0,3],C:[0,4],D:[1,3],B:[1,4],H:[.75,3],K:[1,8/3]},"ACBD AB CK ED",{},{height:244,corners:["AEH","BDH"],pos:{H:[-17,-14],D:[19,6],K:[19,-7],E:[-16,0]},back:(P,s,i,f,fit)=>[[0,0],[0,1],[0,2],[0,3],[-1,1],[1,1]].map(a=>rect(...fit(a),61,61,white,grey,0)).join("")});
+  M("∠AEH=∠BDH=90°","The corners of the squares give two right angles.","","","AEH BDH");
+  M("∠AHE=∠BHD","The two lines cross at H. Vertically opposite angles are equal.","","AHE BHD");
+  M("∠EAH=∠DBH","AE and DB are parallel. These are alternate angles.","","EAH DBH");
+  M("△AEH§sim△BDH§quad§text{AAA}","Match A with B, E with D and H with H.","AE BD","","AEH BDH");
+  M("§frac{EH}{HD}=§frac{[AE]}{{!BD!}}=§frac{3x}{x}=3","Count three square sides on the left and one on the right.","AE BD");
+  M("EH:HD=3:1","Divide ED into four equal parts. EH gets three and HD gets one.","EH HD");
+  T("CEH","∠ECH","tan","EH","EC");S("tan$A=3/4","EH is three quarters of a square side. EC is one whole side.");S("∠ECH≈36.9°",inv);
+  T("BDH","∠DBH","tan","HD","DB");S("tan$A=1/4","HD is one quarter of DB.");S("∠DBH≈14.0°",inv);break}
+
+
+ case "C15":{
+  const h=4.2*cs(46),x=4.2*sn(46);
+  start("Find the roof level",{A:[0,0],B:[x,h],C:[0,h],D:[0,6]},"AD AB BC",{AB:4.2,AD:6},{dx:-68,dash:["AB","BC"],pos:{B:[15,-17]},back:({B:[x,y],D:[u,v]})=>rect(x,y,168,v-y-11,"#ffbd63",night,12)+[10,63,116].map(o=>rect(x+o,y+10,42,36,white,night,5)).join("")+[32,133].map(o=>dot(x+o,v-11,12)).join("")+ln([u-35,v],[x+172,v],grey)});
+  T("ACB","46°","cos","AC",4.2,"Draw a horizontal from the roof to C. The angle is measured from the vertical post.");
+  S("AC=4.2cos$A"+m,"This gives the drop to the roof, not the height of the bus.");
+  M("h=6-[AC]≈3.08"+m,"Subtract the drop from the 6 m post. CD is the roof height.","AC CD");break}
+ case "C17":case "C18":case "C27":{
+  const met=id==="C18",sw=id==="C27",l=met?9:sw?1.8:30,sign=met?-1:1;
+  const turn=sw?65:Math.acos((l-(met?1:7))/l)/deg;
+  const [v,h,b,r]=met?"BDCA":sw?"OSQP":"RSQP",pos=t=>[l*sn(t)*(sw?1:-1),sign*l*cs(t)];
+  const B=pos(turn),p={[v]:[0,0],[r]:pos(0),[b]:B,[h]:[0,B[1]]};
+  const unit=sw?m:cm;
+  start(met?"Follow the metronome tip":sw?"Measure the swing":"Follow the pendulum",p,v+r+" "+v+b+" "+h+b+(sw?" PQ":""),{[v+b]:l,...(!sw?{[h+r]:met?1:7}:{})},
+   {labelAfter:{[key22(h+r)]:1},dash:[h+b],build:{[v+b]:.78,[h+b]:1,...(sw?{PQ:5}:{})},reveal:{[b]:1,[h]:1},cornerAfter:{[v+h+b]:1,...(sw?{PSQ:5}:{})},back:(P,state,i,f,fit,quiz)=>{
+    const z=quiz!=null?1:ease(i+f),u=P[v],w=fit(pos(turn*z));
+    return arc(...u,dist22(u,P[r]),sign*90,sign*90+turn*z*(sw?-1:sign),grey,2)+ln(u,w,night,4)+dot(...w,8,hyp)+dot(...P[r],6,white,grey,2);
+   }});
+  M(v+r+"="+v+b+"="+l+unit,"Watch the tip sweep an arc. The distance from the pivot stays fixed.","","","","Fixed length  ·  "+l+(sw?" m":" cm"));
+  if(!sw)M("["+v+h+"]="+l+"-"+(met?"1=8":"7=23")+cm,"Draw the horizontal from the moving tip. Subtract the vertical change from the full length.",v+h+" "+h+r);
+  T(v+h+b,sw?"65°":"θ","cos",sw?"OS":met?8:23,l,"The vertical projection touches the angle. The moving arm is the hypotenuse.");
+  if(!sw){S(met?"θ=cos^{-1}(8/9)≈27°":"θ=cos^{-1}(23/30)≈39.9°",inv);break}
+  S("OS=1.8cos65°","Project the chain onto the starting vertical.");
+  M("PS=1.8-[OS]≈1.04"+m,"The vertical rise is the part of OP left below S.","OS PS");
+  M("[OP]={!OQ!}","Join the two positions. The two equal chain lengths make an isosceles triangle.","OP OQ","","OPQ");
+  M("∠OPQ=§frac{180°-65°}{2}=57.5°","Subtract the angle at O and share the rest equally.","","OPQ:57.5° OQP","OPQ");
+  T("PSQ","57.5°","cos","PS","PQ","Now look from P. PQ faces the right angle at S.");
+  S("PQ=§frac{1.8-1.8cos65°}{cos57.5°}≈1.93"+m,"Use the exact rise from the first part.");break}
+ case "C20":{
+  const w=35/tan(40),h=w*tan(41);
+  start("Isolate the lightning conductor",{S:[0,0],R:[w,0],Q:[w,-35],P:[w,-h]},"SRP SQ SP",{RQ:35},{dx:-30,width:307,pos:{Q:[21,14],P:[0,-23]},back:({Q:[x,y],R:[u,v]})=>rect(x,y,79,v-y,"#dce6f6",grey,0)+Array.from({length:18},(_,i)=>rect(x+12+i%3*21,y+29+Math.floor(i/3)*27,11,16,white,grey,1)).join("")});
+  T("SRQ","40°","tan",35,"SR","Sight the roof at Q. Ignore the conductor above it for now.");
+  S("SR=§frac{35}{tan40°}≈41.7"+m,"Save the exact horizontal distance.");
+  T("SRP","41°","tan","PR","SR","Raise the line of sight by just 1°. The distance SR stays fixed.");
+  S("PR=§frac{35tan41°}{tan40°}"+m,"Multiply the same run by tan 41°.");
+  M("PQ=[PR]-{!35!}≈1.26"+m,"The tiny part above the roof is the difference in heights.","PR QR","","","Conductor  ·  1.26 m");break}
+ case "C22":{
+  const a=Math.asin(sn(35)+.1)/deg,tip=d=>[10*cs(d),-10*sn(d)],B=tip(35),D=tip(a);
+  start("Raise the balloon by one metre",{A:[0,0],B,C:[B[0],0],D,E:[D[0],0]},"AC AB BC AD DE",{},{height:183,dy:19,build:{AD:3.6,DE:3.6},reveal:{D:4,E:4},cornerAfter:{ADE:4},pos:{D:[-20,-4],B:[18,9],E:[-12,20],C:[12,20]},back:(P,state,i,f,fit,quiz)=>{
+   const z=quiz!=null&&i>3?1:ease(i+f-3),q=fit(tip(35+(a-35)*z));
+   return ln([38,P.A[1]],[461,P.A[1]],grey)+ellipse(q[0],q[1]-20,16,20,red,"#ffc386")+ln(P.A,q,night);
+  }});
+  T("ACB","35°","sin","BC",10,"The taut rope is the hypotenuse. Drop a vertical from B.");
+  S("BC=10sin35°≈5.74"+m,"Keep the exact height before raising the balloon.");
+  M("h=10sin35°+1","The rope stays 10 m long. Its upper end rises by 1 m and moves towards A.","","","","Same rope  ·  higher balloon");
+  T("AED","θ","sin","h",10,"D is the new position. Its vertical height DE is h.");
+  S("sinθ=§frac{10sin35°+1}{10}","Replace h with the new height.");S("θ≈42.3°",inv);break}
+ case "C25":{
+  const w=20*cs(30),x=w+20;
+  start("Resolve the two slopes",{A:[0,-24],E:[0,-14],F:[0,0],B:[w,-14],G:[w,0],C:[x,-14],H:[x,0],D:[x+14,0]},"ABCDFA EB BG CH AD",{AB:20,BC:20,HD:14},{dash:["EB","BG","CH","AD"],back:P=>poly([P.A,P.B,P.C,P.D,P.F],"none","#e0e8f4",0),build:{AD:14},corners:["BGH"]});
+  T("BEA","30°","sin","AE",20);S("AE=20sin30°=10"+m,"Find the vertical drop along the first slope.");
+  T("DHC","45°","tan","CH",14);S("CH=14tan45°=14"+m,"The rise equals the run at 45°.");
+  M("AF=[AE]+{!CH!}=24"+m,"The flat section adds no height.","AE CH");
+  T("BEA","30°","cos","EB",20,"Now project the first slope horizontally.");S("EB=20cos30°"+m,"This equals the horizontal distance FG.");
+  M("FD=20cos30°+20+14≈51.32"+m,"Join the three horizontal runs.","FG GH HD");
+  T("DFA","θ","tan",24,"FD","Join D to A. Use the complete height and the full ground distance.");S("θ≈25.1°",inv);break}
+ case "C28":{
+  const corner=[65*cs(42),-65*sn(42)],Q=[-30*sn(42),-30*cs(42)],P=Q.map((v,j)=>v+corner[j]);
+  start("Project the box diagonal",{R:[0,0],S:corner,Q,P,T:[P[0],0],U:[corner[0]+6,0]},"RSPQR RU PR PT",{RS:65,SP:30},{dash:["PR","PT"],build:{PT:0,PR:1},hide:"U",corners:["RQP"]});
+  M("[PT]⊥RT","Project P onto the ground. The bottom edge makes 42° with the ground.","PT","SRU:42°");
+  M("PR=√{30^2+65^2}=√{5125}"+cm,"Draw the diagonal and use Pythagoras inside the rectangle.","PS SR","","RSP");
+  T("RSP","∠PRS","tan",30,65,"Use the angle between the diagonal and the long edge.");S("∠PRS≈24.7751°","Take inverse tangent and keep the full angle.");
+  M("∠PRT=∠PRS+42°≈66.7751°","Add the tilt of the box to the angle inside the box.","","PRS SRU:42°");
+  T("RTP","∠PRT","sin","PT","PR","PT is opposite the full angle. PR is now the hypotenuse.");
+  S("PT=√{5125}sin$A≈65.8"+cm,"Multiply the diagonal length by the sine of the full angle.");break}
+ case "C29":
+  start("Cut the 50 cm splint",{A:[0,0],B:[1,0],C:[1,-Math.sqrt(3)]},"ABCA",{AB:"a"});
+  M("[AB]=a"+cm,"Call the shortest piece a. The three lengths must total 50 cm.","AB","BAC:60° ACB:30°");
+  T("ABC","60°","cos","a","AC");S("AC=§frac{a}{cos60°}=2a","The hypotenuse is twice the short leg.");
+  T("ABC","60°","tan","BC","a","Use the same angle. Now find the remaining leg.");S("BC=a tan60°","Multiply the short leg by tan 60°.");
+  M("[a]+{!a tan60°!}+2a=50","Lay the three pieces end to end.","AB BC AC");
+  M("a=§frac{50}{3+tan60°}≈10.6"+cm,"Collect the three multiples of a and divide.","AB");
+  M("BC≈18.3"+cm+",§quad AC≈21.1"+cm,"Substitute the unrounded value of a. Check the three lengths total 50 cm.","BC AC");break;
+ default:return;
+ }
+ return [q.finish()];
+}
+
+
+function projection22(id,eq){
+ const asin=v=>Math.asin(v)/deg,acos=v=>Math.acos(v)/deg,atan=v=>Math.atan(v)/deg;
+ const sets={
+ A7:[["sin",70]],A11:[["cos",81]],A15:[["tan",72]],A16:[["sin",55]],
+ A19:[["sin",asin(.9)]],A24:[["tan",atan(11/5)]],A25:[["sin",asin(Math.sqrt(7)/3)]],
+ A28:[["sin",asin(6*cs(84))],["cos",acos(4*sn(12))]],
+ A40:[["sin",22,75],["sin",11]],A44:[["cos",77,23,acos(5*cs(77)-cs(23))],["cos",38,52,acos(Math.sqrt(3)/2/cs(38)-cs(52))]],
+ C1:[["sin",30],["cos",60,80,89],["tan",45,80,atan(100)]],
+ C3:[["sin",9,37,81],["cos",84,56,12],["tan",13,49,78]],
+ C7:[["tan",31,56],["cos",45]],C8:[["sin",20,40,70]],C10:[["cos",45],["tan",60],["cos",45,50,55,60]]
+ };
+ return sets[id]?.map(([fn,...angles],j)=>{
+  const [num,den]=rules22[fn], [name,nc]=roles22[num],[base,dc]=roles22[den];
+  const fun={sin:sn,cos:cs,tan}[fn],goal=angles.at(-1);
+  const inverse=["A19","A24","A25","A28"].includes(id),vertical=fn!=="cos";
+  const title=({sin:"Watch the height",cos:"Watch the horizontal length",tan:"Watch the rise per unit run"})[fn];
+  const note="Keep the "+base+" at 1. As the angle grows, the "+name+(vertical?" length grows.":" length shrinks.");
+  const rows=[],cues=[],values=[],time=[];
+  function push(expr,cue,v=values.at(-1)||30,ms=2100){
+   rows.push(toTex(expr));cues.push(cue);values.push(v);time.push(ms);
+  }
+  const F=field22;
+  push(fn+F(refInk,"θ")+"="+frac22(F(nc,"§text{"+name+"}"),F(dc,"§text{"+base+"}")),"Start with a right triangle. Fix the "+base+" at one unit and trace the "+name+" side.",30);
+  if(inverse){
+   const target={A19:"sinθ=0.9",A24:"tanθ=11/5",A25:"3sinθ=√7",A28:j?"cosθ=4sin12°":"sinθ=6cos84°"}[id];
+   push(target,"Find the ratio first. Then turn the ray until its "+name+" length matches.");
+   if(id==="A25")push("sinθ=§frac{√7}{3}","Divide both sides by 3.");
+   if(id==="A28")push(fn+"θ≈"+fun(goal).toFixed(5),"Evaluate the right side in degree mode. Keep the full calculator value.");
+  }
+  for(const [k,v] of angles.entries()){
+   if(id==="A44"&&k===2)push(eq[j*2],"Use both measurements to calculate the cosine of the unknown angle.");
+   const precise=inverse||id==="A44"&&k===2;
+   const val=+v.toFixed(3),r=+fun(v).toFixed(5);
+   const formula=precise?"θ="+fn+"^{-1}("+ (id==="A25"?"§frac{√7}{3}":id==="A24"?"11/5":r)+")":fn+F(refInk,val+"°")+"≈"+F(nc,r);
+   push(precise?formula.replace("θ=",id==="A44"||id==="A28"?"θ≈":"θ="):formula,precise?"Use inverse "+fn+" in degree mode to recover the angle.":id==="C1"&&j===1?"The horizontal leg shrinks towards zero. It stays positive for every acute angle.":id==="C1"&&j===2?"Keep the run at 1. As the ray approaches vertical, the rise has no upper limit.":(k?"Turn the ray again. ":"")+"At "+val+"°, the "+name+" length is about "+r+".",v,2300);
+  }
+  const end=(expr,cue)=>push(expr,cue);
+  if(id==="C1"){
+   end(["sin30°=1/2","0°<θ<90°⇒cosθ>0","θ=tan^{-1}(100)≈89.427°"][j],["One example is enough. Half a unit is possible.","A horizontal length of zero requires 90°. That is not an acute angle.","The run can be 1 and the rise 100. This angle is still less than 90°."][j]);
+   end(eq[j],"Check the claim against the measured triangle.");
+  }else if(id==="C3")end(eq[j],"Read the three measured values in increasing order.");
+  else if(id==="C7"){
+   if(!j){end("tan56°-tan31°>0","The larger angle gives a larger rise at the same run.");end("§text{Incorrect}","The question claims the difference is negative.")}
+   else{end("sin45°=cos45°<1","The equal legs are both shorter than the hypotenuse.");end("cos45°+sin45°<2§quad§text{Correct}","Each term is less than 1.");}
+  }else if(id==="C8"){
+   end("0<sinα<1","The opposite leg is positive and shorter than the hypotenuse for every acute angle.");
+   end("0<sin^2α<1","Squaring a positive fraction below 1 keeps it below 1.");
+   end("1-sin^2α>0§quad§text{Disagree}","Subtracting less than one from one leaves a positive result.");
+  }else if(id==="C10"){
+   if(j===0)end("cosθ=§frac{1}{√2}⇒θ=45°","The horizontal projection matches the given cosine.");
+   if(j===1)end("tanφ=√3⇒φ=60°","A rise of √3 for a unit run gives 60°.");
+   if(j===2){
+    end("cosα<cos45°⇒α>45°","Cosine decreases as the angle increases.");
+    end("tanα<tan60°⇒α<60°","Tangent increases as the angle increases. Stop before 60°.");
+    push("45°<α<60°","Keep the angle inside the shaded interval.",50);
+    push("α=50°§quad§text{or}§quad55°","Both examples lie strictly between the two limits.",55);
+   }
+  }else{
+   const finalIndex=({A28:2*j+1,A40:j,A44:2*j+1})[id]??eq.length-1;
+   if(id==="A11")end("7/5×cos81°","Multiply the measured horizontal length by seven fifths.");
+   if(id==="A15")end("5÷(3×tan72°)","Multiply the rise by 3 before dividing 5 by the product.");
+   if(id==="A16")end("sin55°+2","Add two whole units to the height.");
+   if(id==="A40")end(j?"8+2sin11°":"§frac{4-sin22°}{sin75°}",j?"Double the height and add eight.":"Subtract the first height from four, then divide by the second height.");
+   const out=eq[finalIndex].replace(/^\\text\{\([ab]\)\}\\quad\s*/,"");
+   end((out.startsWith("\\approx")?"θ":"")+out,"Round only the final result to the accuracy requested.");
+  }
+  function draw(i,f,x){
+   const a=x??mix(values[i-1]??24,values[i],ease(f*1.32)),t=ease((i+f)*2.2);
+   const rise=fn==="tan"?tan(a):sn(a),run=fn==="tan"?1:cs(a);
+   const k=fn==="tan"?Math.min(215,205/rise):207;
+   const A=[114,250],B=[114+k*run,250],C=[B[0],250-k*rise],E={o:[B,C],a:[A,B],h:[A,C]};
+   let g=arc(...A,207,0,-90,"#b8c7e2",2)+ln(A,[417,250],grey,2)+ln(A,[114,29],grey,2);
+   if(id==="C10"&&j===2)g+=sector(...A,206,-60,-45,"#f7cede",opp);
+   g+=poly([A,B,C],night,"#e3ebfc",2.4);
+   for(const [e,c] of [[den,dc],[num,nc]])g+=ln(...E[e],c,6,t);
+   g+=square22(A,B,C,night,Math.min(15,dist22(A,B)*.48,dist22(B,C)*.48))+wedge22(B,A,C,34,1);
+   g+=label22([65,244],(+a.toFixed(3))+"°",refInk,18,refInk);
+   const length=+fun(a).toFixed(5);
+   if(!(id==="C7"&&j===1&&i>=2&&x==null))g+=label22(vertical?[B[0]+54,(B[1]+C[1])/2]:[Math.max(154,mid(A,B)[0]),275],length,nc,19,nc);
+   g+=label22(den==="a"?[Math.max(128,mid(A,B)[0]),275]:[mid(A,C)[0]-18,mid(A,C)[1]-16],"1",dc,20,dc);
+   if(id==="C7"&&j===1&&x==null){
+    const z=ease(i+f-2);
+    g+=group(ln(B,C,opp,6,z)+txt(322,176,"sin 45°",opp,17)+txt(186,276,"cos 45°",adj,17),z);
+   }
+   if(id==="C8"&&x==null){
+    const z=ease(i+f-4);
+    g+=group(rect(371,68,106,106,"#edf3ff",adj,0)+rect(371,174-106*rise,106*rise,106*rise,"#fad2de",opp,0)+txt(424,46,"Area = 1",adj,16)+txt(416,123,"sin² α",opp,17)+txt(424,195,"Remainder",adj,16)+txt(424,218,+(1-rise**2).toFixed(4),adj,17),z);
+   }
+   if(run*k<28||rise*k<15){
+    const z=Math.max(ease((28-run*k)/14),ease((15-rise*k)/12));
+    g+=group(rect(307,89,156,129,white,"#ced9ed",12)+txt(385,110,"Corner detail",night,16)+ln([335,190],[430,190],fn==="tan"?dc:nc,5)+ln([430,190],[430,132],fn==="tan"?nc:night,5)+square22([335,190],[430,190],[430,132],night,17),z);
+   }
+   if(x==null&&angles.length>1){
+    angles.forEach((v,r)=>{
+     const pos=(r+.5)*500/angles.length,idx=values.indexOf(v,1);
+     g+=group(txt(pos,314,(+v.toFixed(2))+"°",refInk,17)+txt(pos,342,+fun(v).toFixed(4),nc,19),ease((i+f-idx-.36)*2));
+    });
+   }else g+=marker(128,329,name+" = "+length,nc)+marker(377,329,base+" = 1",dc);
+   return g;
+  }
+  return {id,title,note,eq:rows,cues,time,draw,tab:id==="C10"?["(a) θ","(a) φ","(b)"][j]:null,
+   game:{type:"dial",min:.1,max:89.999,step:.001,target:goal,prompt:"Adjust the angle until "+fn+" is about "+(+fun(goal).toFixed(4))+".",unit:"°",draw:x=>draw(0,1,x)}};
+ });
+}
+function chapter22(id,eq){
+ const key=id.slice(2);
+ return basic22(key)||compound22(key)||projection22(key,eq);
+}
+
+
+// Students build the ratio directly on the same diagram as the film.
+function practice22(root,id,eq){
+ const items=chapter22(id,eq);
+ root.innerHTML='<style>'+labCSS+'.mlab .history .katex span{padding:0;background:none;color:inherit;font:inherit}.mlab .saved22{font-size:19px;color:#17334f}.mlab .saved22 .katex{font-size:1.05em}.mlab .choices button.act{color:#fff}</style><div class="mlab"></div>';
+ const lab=root.querySelector(".mlab"),math=s=>window.katex.renderToString(s,{throwOnError:false});
+ let part=0,k=0,levels=[],m;
+ function init(j){
+  m=selectPart(items,j);part=j;k=0;
+  levels=m.trials.flatMap((t,round)=>{
+   const edges=Object.values(t.edge);
+   const name=e=>m.nm(e)||String(e===t.nu.edge?t.nu.value:e===t.de.edge?t.de.value:"Unlabelled side");
+   const options=edges.map(e=>[e,name(e)]).sort((a,b)=>a[1].localeCompare(b[1]));
+   return [t.nu,t.de,null].map((side,phase)=>({t,round,phase,side,options:side?options:["sin","cos","tan"].map(x=>[x,x]),target:side?side.edge:t.fn}));
+  });
+  draw();
+ }
+ function draw(message="",motion=false){
+
+  const end=k===levels.length,{t,round,phase,side,options}=levels[Math.min(k,levels.length-1)];
+  const origin=t.ang+(m.bare||t.ang.startsWith("∠")?"":" at "+t.tri[0]);
+  const prompt=end?"All ratios built":side?"From "+origin+", select the "+side.role+" side.":"Which ratio uses these two sides in this order?";
+  const log=m.trials.slice(0,Math.floor(k/3)).map(u=>'<div>'+math(u.equation)+'</div>').join("");
+  const ratio=phase&&!end?frac22(field22(t.nu.color,t.nu.value),phase===1?"?":field22(t.de.color,t.de.value)):"";
+  lab.innerHTML='<div class="mtop"><strong>'+m.title+'</strong>'+(m.parts||[]).map((v,i)=>button("tab"+i,v,part===i?"act":"")).join("")+'</div><div class="mwrap"><div class="board"></div><div class="work"><div class="badge">TRIANGLE '+(round+1)+' OF '+m.trials.length+'</div><div class="saved22">'+log+(ratio?math(ratio):"")+'</div><div class="problem">'+prompt+'</div><div class="choices">'+(end?(part+1<items.length?button("tab"+(part+1),"Next part","act"):""):options.map(([key,label])=>button("side"+key,label.includes("/")?math(toTex(label)):label)).join(""))+'</div><div class="info" aria-live="polite"></div></div></div><div class="controls">'+button("undo","Undo")+button("restart","Start again")+(!end?button("help","Hint"):"")+'</div>';
+  lab.querySelector('[data-m="undo"]').disabled=!k;
+  lab.querySelector(".info").textContent=message||(end?"Replay the animation to use these ratios.":side?"Tap a side in the shaded triangle or choose its label.":"Read the coloured lengths from top to bottom.");
+  const art=m.draw(t.step,1,end?2:phase);
+  const targets=side&&!end?options.map(([s])=>group(ln(m.P[s[0]],m.P[s[1]],"transparent",27),1,'data-hit="'+s+'"')).join(""):"";
+  const board=lab.querySelector(".board");board.innerHTML=svg(art+targets);
+  if(motion)board.animate([{opacity:.4},{opacity:1}],{duration:340});
+ }
+ lab.onclick=e=>{
+  const b=e.target.closest("[data-m],[data-hit]");if(!b)return;
+  const cmd=b.dataset.m||"side"+b.dataset.hit;
+  if(cmd.startsWith("tab"))return init(+cmd.slice(3));
+  if(cmd==="restart")return init(part);
+  if(cmd==="undo"){if(k){k--;draw()}return}
+  if(k===levels.length)return;
+  const {target,side,t,options}=levels[k],val=cmd.slice(4),v=t.tri;
+  const hint=side?({adjacent:"Choose the leg joining the reference angle to the square.",opposite:"Look for the only side that does not touch the reference angle.",hypotenuse:"Look across from the right-angle square."})[side.role]:"Sine uses opposite over hypotenuse. Cosine uses adjacent over hypotenuse. Tangent uses opposite over adjacent.";
+  if(cmd==="help")return draw(hint);
+  if(val!==target){
+   const role=Object.keys(t.edge).find(k=>t.edge[k]===val);
+   const explain=role?"That is the "+roles22[role][0]+" side. ":val+" uses "+roles22[rules22[val][0]][0]+" over "+roles22[rules22[val][1]][0]+". ";
+   return draw(explain+hint);
+  }
+  k++;
+  draw(side?"Correct. You found the "+side.role+" side.":t.reason,true);
+ };
+ init(0);
+}
+
 function dialLesson(title,note,rows,cues,paint,value,unit,prompt,min=0,max=90,step=1,format=x=>String(+x.toFixed(2))){
  const target=+value.toFixed(3);
  const game={type:"dial",min,max,step,target,prompt,unit,format,draw:x=>paint(rows.length-1,1,x)};
  return lesson(title,note,rows,cues,paint,game);
 }
-function swing(id,eq){
- const [title,len,loss,up,ang]=({
- "22C17":["Lift the pendulum",30,7,1,Math.acos(23/30)/deg],
- "22C18":["Tilt the metronome",9,1,-1,Math.acos(8/9)/deg],
- "22C27":["Swing through 65°",1.8,1.8*(1-cs(65)),1,65],
- "22C22":["Raise the balloon",10,1,-1,Math.asin(sn(35)+.1)/deg]
- })[id];
- const balloon=id==="22C22",swing=id==="22C27",u=balloon||swing?" m":" cm",L=225,p=[balloon?96:swing?128:354,up===1?56:287];
- const cues=balloon?["Keep the 10 m rope taut.","Project the first height at 35°.","Lift the balloon by 1 m along the circular path.","Divide the new height by 10.","Read the new angle."]:swing?["The chain turns about O.","Project the chain onto the vertical.","Subtract to measure the rise.","Both positions are one chain length from O.","Split the two equal base angles.","Join P and Q to form the chord.","Use the vertical rise and the base angle."]:["Keep the pivot fixed. The length stays constant.","Mark the change in vertical height.","Subtract the change from the full length.","Compare the vertical projection with the fixed length.","Use inverse cosine to recover the turn."];
- const target=ang;
- function draw(i,f,x){
-  let a=x??(balloon?35*serial(i,f,0)+(ang-35)*serial(i,f,2):ang*serial(i,f,0));
-  const base=balloon?0:up*90,turn=balloon?-a:(swing?-a:up*a);
-  const A=pt(...p,L,base),B=pt(...p,L,base+turn),H=balloon?[B[0],p[1]]:[p[0],B[1]];
-  let g=arc(...p,L,base,base+turn,grey,2)+dash(p,A)+ln(p,B,ink,5)+angle(A,p,B,1,red);
-  if(balloon)g+=ln([52,287],[441,287])+ellipse(B[0],B[1]-18,15,20,red,"#ffae83")+dot(...p);
-  else g+=dot(...p,7)+dot(...B,12,purple)+dot(...A,9,white,grey);
-  const at=x!=null?1:serial(i,f,1);
-  const height=balloon?len*sn(a):len*(1-cs(a));
-  g+=group(dash(B,H)+ln(H,balloon?B:A,red,6,at)+(!balloon?ln(p,H,blue,5,at):""),at);
-  g+=txt(...mid(p,B,.53).map((v,j)=>v+(j?-19:0)),len+u,ink,18);
-  if(!balloon)g+=group(txt(H[0]+(swing?-19:19),H[1],swing||up===1?"S":"D",blue,17),at);
-  if(swing)g+=group(ln(A,B,purple,5,serial(i,f,4)),serial(i,f,4));
-  if(!balloon)g+=txt(p[0]+(swing?-25:25),p[1]-13,up<0?"B":swing?"O":"R")+txt(B[0]-18,B[1]-17,up<0?"C":"Q")+txt(A[0]-18,A[1]+up*18,up<0?"A":"P");
-  return g+marker(134,339,(balloon?"Height ":"Change ")+height.toFixed(2)+u,red)+marker(374,339,a.toFixed(1)+"°",blue)
- }
- const rows=eq.slice();
- if(swing)cues.splice(4,0,"Subtract the turn at O from 180°.");
- if(!swing&&!balloon)cues.splice(4,0,"Substitute the two lengths into the ratio.");
- return dialLesson(title,"A fixed length sweeps a circular arc. Read its vertical projection.",rows,cues,draw,target,"°",balloon?"Raise the initial 5.74 m height by 1 m.":swing?"Swing the chain through 65° and read the rise.":"Turn the arm until the vertical change is "+loss+u+".",0,85,.1);
-}
-function wheel(id,eq){
- const maps={
- "22A7":[["sin",70]],"22A11":[["cos",81]],"22A15":[["tan",72]],"22A16":[["sin",55]],
- "22A19":[["sin",64.158]],"22A24":[["tan",65.556]],"22A25":[["sin",61.874]],
- "22A28":[["sin",Math.asin(6*cs(84))/deg],["cos",Math.acos(4*sn(12))/deg]],"22A40":[["sin",22,75],["sin",11]],
- "22A44":[["cos",77,23],["cos",38,52]],
- "22C1":[["sin",30],["cos",89],["tan",89.42706]],"22C3":[["sin",9,37,81],["cos",84,56,12],["tan",13,49,78]],
- "22C7":[["tan",31,56],["cos",45]],"22C8":[["sin",40]],"22C10":[["cos",45],["tan",60],["cos",52]]
- };
- return maps[id].map(([fn,...vals],j)=>{
-  const fun={sin:sn,cos:cs,tan}[fn], name={sin:"Vertical projection",cos:"Horizontal projection",tan:"Rise per unit run"}[fn];
-  const inverse=["22A19","22A24","22A25","22A28"].includes(id);
-  const goal=vals.at(-1),parts=maps[id].length;
-  let last=eq[Math.ceil((j+1)*eq.length/parts)-1];
-  if(id==="22C1")last=eq[j];
-  if(id==="22C7")last=j?"\\cos45^\\circ+\\sin45^\\circ<2":"\\tan56^\\circ-\\tan31^\\circ>0";
-  if(id==="22C10")last=["\\theta=45^\\circ","\\phi=60^\\circ","45^\\circ<\\alpha<60^\\circ"][j];
-  const rows=vals.map(a=>"\\"+fn+" "+(+a.toFixed(2))+"^\\circ\\approx"+fun(a).toFixed(4));
-  const cues=vals.map(a=>"Turn to "+(+a.toFixed(2))+"°. Read the "+name.toLowerCase()+".");
-  if(inverse){rows.unshift(eq[parts===1?0:2*j]);cues.unshift("Start from the given ratio. Rotate until the projection matches it.")}
-  if(id==="22A44"){rows.push(eq[2*j]);cues.push("Substitute both projections before taking inverse cosine.")}
-  if(id==="22C8"){rows.push("1-\\sin^2\\alpha=\\cos^2\\alpha");cues.push("The remaining square has positive area for an acute angle.")}
-  rows.push(last);cues.push(id==="22C3"?"Compare the recorded values from left to right.":id==="22C1"&&j===1?"Zero requires 90°. That endpoint is excluded.":id==="22C10"&&j===2?"Choose any two angles strictly between the two limits.":id==="22C8"?"The expression cannot be negative.":inverse?"Read the angle, then round as requested.":"Keep the unrounded ratio for the final calculation.");
-  function draw(i,f,x){
-   const index=i-(inverse?1:0),a=x??(index<0?0:index>=vals.length?goal:mix(vals[index-1]||0,vals[index],ease(f*1.3)));
-   const S=fn==="tan"?Math.min(209,212/Math.max(1,...vals.map(fun),fun(a))):211;
-   const p=[115,267],q=[115+S*(fn==="tan"?1:cs(a)),267-S*(fn==="tan"?tan(a):sn(a))],h=[q[0],267];
-   let g=arc(...p,211,0,-90,"#a4b7cf",2)+ln([82,267],[414,267],grey,2)+ln([115,31],[115,280],grey,2);
-   g+=poly([p,h,q],ink,sky)+angle(h,p,q,1,red)+ln(...(fn==="cos"?[p,h]:[h,q]),blue,7)+dot(...q,6,blue);
-   if(id==="22C8")g+=group(rect(350,85,113*cs(a),113*cs(a),iris,purple,1)+txt(395,64,"cos² α",purple),x!=null?1:serial(i,f,1));
-   g+=txt(258,20,name,blue,19)+marker(250,302,(+a.toFixed(2))+"°    "+fn+" = "+fun(a).toFixed(4));
-   if(x==null&&vals.length>1)vals.forEach((v,l)=>g+=group(txt(250+(l-(vals.length-1)/2)*157,342,v+"°  "+fun(v).toFixed(3),colors[l],16),serial(index,f,l)));
-   return g;
-  }
-  return dialLesson(name,"Measure in degrees. Keep the reference length fixed.",rows,cues,draw,goal,"°","Find the acute angle where "+fn+" is about "+fun(goal).toFixed(3)+".",.1,89.99,.01);
- });
-}
-
-
 // Circular measurements. The generated traces use the same radius for the arc
 // and its straightened strip. Areas use filled regions rather than outlines.
 function circleLab(id,eq){
@@ -600,15 +1169,14 @@ function solids(id,e){
 }
 const arcEllipse=(x,y,r)=>path("M"+[x-r,y]+"a"+r+" "+r*.24+" 0 0 0 "+2*r+" 0",blue,1.6);
 function scenes(id,eq){
- if(plans[id])return [graph(id,eq)];
- if(/^22C(17|18|22|27)$/.test(id))return [swing(id,eq)];
- if(id.startsWith("22"))return triangles(id,eq)||wheel(id,eq);
+ if(id.startsWith("22"))return chapter22(id,eq);
  if(id.startsWith("23C"))return solids(id,eq);
  if(/^23A(7|23|32|34)$/.test(id))return motion(id,eq);
  return circleLab(id,eq)||[regions(id,eq)];
 }
 export function makeLesson(id,eq,j=0){
  const m=selectPart(scenes(id,eq),j);
+ if(id.startsWith("22"))return screen22(m);
  return {id,title:m.title,note:m.note,parts:m.parts,eq:m.eq,describe:i=>m.cues[i]||m.cues.at(-1),duration:i=>i===0?1850:2300,
  paint:(i,f)=>svg(group(m.draw(i,f),i?1:ease(f*4)))};
 }
@@ -644,6 +1212,7 @@ const labCSS=`
 `;
 const button=(act,label,cls="")=>'<button type="button" data-m="'+act+'" class="'+cls+'">'+label+'</button>';
 export function activity(root,id,eq){
+ if(id.startsWith("22") && !projection22(id.slice(2),eq))return practice22(root,id,eq);
  const all=scenes(id,eq);
  let part=0,g,m,k,first,value,history,request,order;
  root.innerHTML='<style>'+labCSS+'</style><div class="mlab"></div>';
