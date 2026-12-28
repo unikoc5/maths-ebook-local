@@ -1052,7 +1052,7 @@ export const SOLUTIONS = [
 /* ── LEFT-MARGIN CONTROLS ── */
 const UNDER = {
   q1: [23.9, 539.9, 3, 0.68],
-  q2: [23.9, 626.3, 2, 0.68],
+  q2: [23.9, 626.3, 3, 0.68],
   q3: [23.9, 721.2, 3, 0.68],
   q4: [23.9, 80.9, 3, 0.68],
   q5: [23.9, 169.6, 2, 0.68],
@@ -1107,7 +1107,7 @@ const UNDER = {
   q54: [11.6, 649.6, 3, 0.68],
   q55: [231.8, 649.1, 6, 0.72],
   q56: [412.5, 649.1, 4, 0.72],
-  q57: [45.3, 117.3, 4, 0.72],
+  q57: [23.9, 117.3, 3, 0.68],
   q58: [45.3, 246.6, 6, 0.72],
   q59: [45.3, 393.3, 4, 0.72],
   q60: [45.3, 516.3, 6, 0.72],
@@ -1171,5 +1171,6 @@ if(typeof document!=="undefined"){
     return 'body[data-book="jm20e"] .qa[data-q="q'+q+'"]:has(.ln[data-i="'+i+'"]:not(.hid))::'+(i?'after':'before')+
     '{content:"";position:absolute;pointer-events:none;z-index:1;width:48px;height:34px;left:calc('+((699+88.6*x)*595.32/1489-24)+'px - var(--qx));top:calc('+((q===8?1415:1762)*841.92/2105-29)+'px - var(--qy));background:url("data:image/svg+xml,'+encodeURIComponent(art)+'") center/contain no-repeat}';
   }).join("\n");
+  style.textContent+='body[data-book="jm20e"] .s2s-dialog [data-do="try-lab"]{display:none}';
   document.head.append(style);
 }

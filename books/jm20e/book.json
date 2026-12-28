@@ -42,7 +42,20 @@
   },
   "widgets": true,
   "media": [],
-  "guides": [],
+  "guides": [
+    {
+      "q": "q1",
+      "s2": true
+    },
+    {
+      "q": "q2",
+      "s2": true
+    },
+    {
+      "q": "q57",
+      "s2": true
+    }
+  ],
   "graphicOnly": [
     "q1",
     "q3",

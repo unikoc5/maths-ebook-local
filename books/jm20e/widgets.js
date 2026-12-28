@@ -81,9 +81,7 @@ const sq=(a,b,s)=>({mode:"square",a,b,s});
 const line=(n,label)=>({mode:"line",n,label});
 const rootpair=(a,b,n,answer)=>pair(a,b,"r"+n,[String(n),"r"+n,"1"],answer);
 const actual={
-1:[
- kind("Move the decimal point","9.825",[need("Multiply by 10 until there are no decimal places. How many places must the point move?","9.825",3,"Read the three digits to the right of the point.","9.825=@9825/1000@","places"),need("Divide both parts by 25. What is the new numerator?","@9825\\div25/1000\\div25@",393,"Split 9825 into 9800 and 25.","@393/40@")],"9.825=@393/40@","A terminating decimal is rational."),
- kind("Line up the repeating tails","0.\\dot4",[choose("Which copy has the same tail one place to the left?","x=0.444\\ldots",["x+4","10x","100x"],1,"Shift the decimal point one place by multiplying.","10x=4.444\\ldots"),need("Subtract the lower row. How many copies of x remain?","\\begin{aligned}10x&=4.444\\ldots\\\\x&=0.444\\ldots\\end{aligned}",9,"Subtract the coefficients. The identical tails cancel.","9x=4")],"x=@4/9@","A recurring decimal is rational.")],
+1:kind("(a) Move the decimal point","9.825",[need("Multiply by 10 until there are no decimal places. How many places must the point move?","9.825",3,"Read the three digits to the right of the point.","9.825=@9825/1000@","places"),need("Divide both parts by 25. What is the new numerator?","@9825\\div25/1000\\div25@",393,"Split 9825 into 9800 and 25.","@393/40@")],"9.825=@393/40@","A terminating decimal is rational."),
 3:[kind("Build a square","r7",[sq(7,2,"r7"),test("r7",false,"Seven lies between two consecutive perfect squares.")],"#Irrational","No whole-number square has area 7."),kind("Keep the minus sign","-r169",[sq(169,10,"r169"),test("-13",true,"Every integer is a fraction with denominator 1.")],"-r169=-13","The minus sign is outside the square root.")],
 4:[kind("Can ten tiles make a square?","r10",[sq(10,2,"r10"),test("3<r10<4",false,"10 is a whole number but not a perfect square.")],"#Irrational","The square root of a positive whole number that is not a perfect square is irrational."),kind("Undo the multiplication","4π",[choose("Suppose the whole strip is a fraction. How could you recover one piece?","π+π+π+π",["-4","÷4","×4"],1,"The strip contains four equal pieces.","@4π/4@=π"),test("4π",false,"A fraction divided by 4 is still a fraction. But π cannot be a fraction.")],"#Irrational","If 4π were a fraction, dividing by 4 would make π a fraction too.")],
 8:[kind("Locate the negative fraction","-@18/7@",[line(-18/7,"-@18/7@")],"-@18/7@=-2.571428\\ldots","The point is just right of −2.6."),kind("Locate the recurring decimal","1.\\dot8",[line(17/9,"1.\\dot8")],"1.\\dot8=@17/9@","The dot means that the 8 repeats. This is just left of 1.9.")],
@@ -407,4 +405,123 @@ export function mountGraphic(id,root){
  host.onclick=e=>{const b=e.target.closest('[data-j]');if(b)events[b.dataset.j]?.()};
  host.onsubmit=e=>{e.preventDefault();events.submit?.()};
  start(0);
+}
+
+
+// JM20E recurring decimals. The same time parameter drives the place-value
+// columns, equation rows and captions, including when scrubbing backwards.
+const repeats={
+ q1:{part:"b",whole:0,block:"4",notation:"0.\\dot{4}"},
+ q2:{part:"a",whole:1,block:"325",notation:"1.\\dot{3}2\\dot{5}"},
+ q57:{part:"b",whole:2,block:"8",notation:"2.\\dot{8}"}
+};
+export function getS2Lesson(id){
+ return repeats[id]?{makeScene:()=>decimalScene(id)}:null;
+}
+function decimalScene(id){
+ const {part,whole,block,notation}=repeats[id];
+ const k=block.length,base=10**k,top=Number(String(whole)+block),num=top-whole,den=base-1;
+ const tail=block.repeat(6/k),digits=String(whole)+tail+block;
+ const fraction="\\frac{"+num+"}{"+den+"}";
+ const eq=[],cues=[],times=[];
+ const add=(line,why,ms=2250)=>{eq.push(line);cues.push(why);times.push(ms)};
+ add("x="+notation+"="+whole+"."+tail+"\\ldots",k===1?"The dot tells us that "+block+" repeats forever.":"The dots mark the first and last digits of the repeating block, 325.",2350);
+ add("10^{"+k+"}="+base,k===1?"One digit repeats. Make a copy and shift it one place by multiplying by 10.":"One block has three digits. Move a copy three places, multiplying by 10 at each move.",2250);
+ for(let j=1;j<=k;j++){
+  const m=10**j;
+  const v=Number(digits.slice(0,j+1))+"."+digits.slice(j+1,j+7);
+  add(m+"x="+v+"\\ldots",j===k?"The digits after the decimal points now match forever. Subtract the original row.":"The top row starts with ."+digits.slice(j+1,j+4)+"… and the bottom with .325… Move one more place.",j===k?2850:2100);
+ }
+ const subtract=eq.length;
+ add(base+"x-x="+top+"-"+whole,"Each matching pair gives zero. The dots stand for more identical pairs, so the entire decimal part cancels.",3350);
+ add(den+"x="+num,"Subtract the whole numbers and the coefficients. "+base+" copies of x minus one copy leave "+den+" copies.",2100);
+ add("x="+fraction,"Divide both sides by "+den+". We have written the recurring decimal as a fraction.",2550);
+ if(id==="q57"){
+  add("x-50\\%="+fraction+"-\\frac{1}{2}","The question subtracts 50%. Replace it with one half.");
+  add("=\\frac{52}{18}-\\frac{9}{18}=\\frac{43}{18}","Use 18 as a common denominator. The difference is rational.",2750);
+ }else add(notation+"="+fraction+"\\quad\\text{Rational}","A fraction of two integers with a non-zero denominator is a rational number.",1900);
+ const navy="#122e50",blue="#234fbb",rust="#b33616",plum="#663ba5";
+ const smooth=v=>{v=Math.min(1,Math.max(0,v));return v*v*(3-2*v)};
+ const g=(a,s)=>'<g opacity="'+a+'">'+s+'</g>';
+ const rect=(x,y,w,h,c,r=8)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>';
+ const txt=(x,y,s,size=28,c=navy,align="middle",weight=600)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'" font-size="'+size+'" font-weight="'+weight+'" fill="'+c+'">'+s+'</text>';
+ const line=(x,y,X,Y,c,w=2)=>'<path d="M'+x+' '+y+'L'+X+' '+Y+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>';
+ const frac=(x,y,a,b,c)=>txt(x,y-7,a,24,c)+line(x-30,y,x+30,y,c)+txt(x,y+25,b,24,c);
+ function paint(i,f){
+  const t=i+f,at=(start,d=.65)=>smooth((t-start)/d);
+  const copy=at(1.13),cancel=at(subtract+.12),sub=at(subtract+1.07),divide=at(subtract+2),finish=at(subtract+3),diff=at(subtract+4);
+  let s=rect(3,3,534,356,"#ffffff",18);
+  const cy=194,topY=cy-copy*78,px=305,dx=29;
+  const X=j=>px+dx*(j-.5);
+  const dp=y=>'<circle cx="'+px+'" cy="'+(y-3)+'" r="3.1" fill="'+navy+'"/>';
+  let shift=0;
+  for(let j=0;j<k;j++)shift+=at(2+j+.08,.52);
+  const columns=at(2+k-1+.61,.32),marked=at(.05,.46);
+  const explain=(opacity,label,color=navy)=>g(smooth(2*opacity-1),txt(270,37,label,21,color));
+  s+=explain(1-at(1,.26),k===1?"One digit repeats":"Three digits repeat");
+  s+=explain(at(1,.26)*(1-at(2,.25)),k===1?"1 place    × 10":"3 places    × 10 × 10 × 10",blue);
+  for(let j=1;j<=k;j++){
+   const time=j+1;
+   s+=explain(at(time,.25)*(1-at(time+1,.25)),"× "+10**j+"     ·     "+(j===k?"Matching decimals":"Still different"),j===k?blue:rust);
+  }
+  s+=explain(at(subtract,.25)*(1-at(subtract+1,.25)),"Subtract matching digits",rust);
+  s+=explain(at(subtract+1,.25)*(1-at(subtract+2,.25)),"Only whole numbers remain");
+  s+=explain(at(subtract+2,.25)*(1-at(subtract+3,.25)),"Divide both sides by "+den,blue);
+  s+=explain(at(subtract+3,.25),id==="q57"?"Subtract one half":"The decimal is rational",plum);
+
+  // Leave the original in its own row. Lift a copy and slide its digits
+  // past a fixed decimal point, just as on a place-value chart.
+  s+=g(copy*(1-sub),line(px,71,px,207,"#c4cfdf",1.6));
+  const startBlock=1-at(subtract,.45);
+  for(let j=1;j<=6;j+=k){
+   const active=at((j-1)*.07,.39);
+   s+=g(active*startBlock,rect(X(j)-13,163,dx*k-3,42,((j-1)/k)%2?"#ece5fc":"#dce9ff"));
+  }
+  s+=g(copy*(1-sub),rect(47,topY-31,87,41,"#e6efff"));
+  const badge=(m,y,c)=>txt(126,y,(m===1?"":m)+'<tspan font-family="Georgia,serif" font-style="italic">x</tspan>',27,c,"end")+txt(155,y,"=",26,navy);
+  s+=g(marked,badge(1,cy,navy)+txt(X(0),cy,whole,31)+dp(cy));
+  for(let j=1;j<=6;j++)s+=g(at((j-1)*.07,.36),txt(X(j),cy,digits[j],30,Math.floor((j-1)/k)%2?plum:blue));
+  s+=g(at(.55,.25),txt(506,cy,"…",29,blue));
+  for(let j=0;j<=k;j++)s+=g(copy*Math.max(0,1-Math.abs(shift-j)),badge(10**j,topY,blue));
+  // Fade the leading zero only when it has moved out of the units column.
+  for(let j=0;j<digits.length;j++){
+   const place=j-shift,x=X(place);
+   let v=copy*smooth(7-place);
+   if(!j&&!whole)v*=1-smooth(shift);
+   if(Math.abs(place-.5)<.5)v*=.52+Math.abs(place-.5)*.96;
+   if(v)s+=g(v,txt(x,topY,digits[j],30,place<.5?navy:blue));
+  }
+  s+=g(copy,dp(topY)+txt(506,topY,"…",29,blue));
+  for(let j=1;j<=k;j++){
+   const move=at(j+1,.3)*(1-at(j+1+.68,.3));
+   const x=X(1)-shift*dx+dx*(j-1);
+   s+=g(move,line(x+11,68,x-10,68,blue,3)+line(x-10,68,x-4,62,blue,3)+line(x-10,68,x-4,74,blue,3));
+   const fade=at(j+1+.60,.25)*(1-at(j+2,.22));
+   if(j!==k)s+=g(fade,rect(317,130,79,28,"#ffebde")+txt(357,151,"≠",23,rust));
+  }
+  for(let j=1;j<=7;j++){
+   const x=j===7?506:X(j);
+   const cut=at(subtract+.09+.086*(j-1),.17);
+   s+=g(columns*(1-cut),line(x,127,x,155,"#6a8ed5",2));
+   for(const y of [116,cy])s+=g(cut,line(x-10,y+3,x-10+21*cut,y+3-29*cut,rust,3.2));
+   s+=g(cut*(1-divide),txt(x,261,j===7?"…":"0",27,rust));
+  }
+  s+=g(cancel,txt(26,cy,"−",32,rust)+line(19,219,19+500*cancel,219,navy,2.5));
+  s+=g(at(subtract+.17,.26)*(1-divide),dp(261));
+  s+=g(sub,badge(den,261,blue)+txt(301,261,num,29,blue,"end"));
+  s+=g(at(subtract+.55,.22)*(1-at(subtract+1,.12)),txt(164,261,"Matching digits cancel",18,rust));
+  const result=rect(47,280,446,70,"#edf1ff",13);
+  const val=txt(219,324,'<tspan font-family="Georgia,serif" font-style="italic">x</tspan> =',27,navy)+frac(289,313,num,den,blue);
+  s+=g(divide,result);
+  if(id==="q57"){
+   s+=g(divide*(1-finish),val);
+   s+=g(finish*(1-diff),frac(102,313,num,den,blue)+txt(152,322,"−",25)+txt(210,322,"50%",24)+txt(272,322,"=",25)+frac(330,313,num,den,blue)+txt(383,322,"−",25)+frac(436,313,1,2,plum));
+   s+=g(diff,frac(127,313,52,18,blue)+txt(182,322,"−",26)+frac(237,313,9,18,plum)+txt(293,322,"=",26)+frac(353,313,43,18,navy)+txt(441,320,"Rational",18,blue));
+  }else{
+   s+=g(divide*(1-finish),val);
+   s+=g(finish,txt(159,322,whole+"."+tail+"…",23)+txt(254,322,"=",24)+frac(310,313,num,den,blue)+txt(426,320,"Rational",19,plum));
+  }
+  return '<svg class="j20-art" viewBox="0 0 540 362" role="img" aria-label="'+cues[i]+'">'+s+'</svg>';
+ }
+ return {id:"20E"+id.slice(1),title:"("+part+")   Why multiply by "+base+"?",note:"Shift one full repeating block so the decimal parts match. Then subtract.",eq,describe:i=>cues[i],duration:i=>times[i],paint};
 }
