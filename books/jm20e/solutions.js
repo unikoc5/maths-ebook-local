@@ -47,8 +47,8 @@ export const SOLUTIONS = [
     boxes: [{
       bare: true,
       steps: [
-        t(`**(a)** $\\sqrt{10}$ is a surd, which is an **irrational number**.`),
-        t(`**(b)** $\\pi$ is an irrational number, therefore $4\\pi$ is an **irrational number**.`),
+        t(`**(a)** $3^2 < 10 < 4^2$. Since 10 is not a perfect square, $\\sqrt{10}$ is **irrational**.`),
+        t(`**(b)** $4\\pi$ is **irrational**. If it were a fraction, dividing by 4 would make $\\pi$ a fraction too.`),
       ],
     }],
   },
@@ -107,8 +107,8 @@ export const SOLUTIONS = [
     boxes: [{
       bare: true,
       steps: [
-        m(`-\\frac{18}{7} = -2.571\\ldots \\quad\\text{and}\\quad 1.\\dot{8} = 1.888\\ldots`),
-        t(`Mark $-\\frac{18}{7}$ between $-3$ and $-2$ (closer to $-2.6$), and $1.\\dot{8}$ just left of $+2$.`),
+        m(`-\\frac{18}{7}=-2.571428\\ldots`),
+        m(`1.\\dot{8}=1.888\\ldots=\\frac{17}{9}`),
       ],
     }],
   },
@@ -117,8 +117,8 @@ export const SOLUTIONS = [
     boxes: [{
       bare: true,
       steps: [
-        m(`-\\frac{\\sqrt{3}}{3} = -0.577\\ldots \\quad\\text{and}\\quad \\frac{2\\pi}{3} = 2.094\\ldots`),
-        t(`Mark $-\\frac{\\sqrt{3}}{3}$ between $-1$ and $0$ (near $-0.6$), and $\\frac{2\\pi}{3}$ just right of $+2$.`),
+        m(`-\\frac{\\sqrt{3}}{3}=-0.57735\\ldots`),
+        m(`\\frac{2\\pi}{3}=2.09439\\ldots`),
       ],
     }],
   },
@@ -151,7 +151,7 @@ export const SOLUTIONS = [
     boxes: [{
       bare: true,
       steps: align([
-        m(`\\sqrt{441} = \\sqrt{3^2 \\times 7^2}`),
+        m(`\\sqrt{441} = \\sqrt{9 \\times 49}`),
         m(`= 3 \\times 7 = ${uu(`21`)}`),
       ]),
     }],
@@ -161,7 +161,7 @@ export const SOLUTIONS = [
     boxes: [{
       bare: true,
       steps: align([
-        m(`\\sqrt{676} = \\sqrt{2^2 \\times 13^2}`),
+        m(`\\sqrt{676} = \\sqrt{4 \\times 169}`),
         m(`= 2 \\times 13 = ${uu(`26`)}`),
       ]),
     }],
@@ -328,7 +328,7 @@ export const SOLUTIONS = [
     boxes: [{
       bare: true,
       steps: align([
-        m(`\\sqrt{24} = \\sqrt{2^2 \\times 6}`),
+        m(`\\sqrt{24} = \\sqrt{4 \\times 6}`),
         m(`= ${uu(`2\\sqrt{6}`)}`),
       ]),
     }],
@@ -338,7 +338,7 @@ export const SOLUTIONS = [
     boxes: [{
       bare: true,
       steps: align([
-        m(`\\sqrt{117} = \\sqrt{3^2 \\times 13}`),
+        m(`\\sqrt{117} = \\sqrt{9 \\times 13}`),
         m(`= ${uu(`3\\sqrt{13}`)}`),
       ]),
     }],
@@ -348,7 +348,7 @@ export const SOLUTIONS = [
     boxes: [{
       bare: true,
       steps: align([
-        m(`-\\sqrt{275} = -\\sqrt{5^2 \\times 11}`),
+        m(`-\\sqrt{275} = -\\sqrt{25 \\times 11}`),
         m(`= ${uu(`-5\\sqrt{11}`)}`),
       ]),
     }],
@@ -515,7 +515,7 @@ export const SOLUTIONS = [
     boxes: [{
       bare: true,
       steps: align([
-        m(`\\sqrt{14} \\times \\sqrt{7} = \\sqrt{2 \\times 7^2}`),
+        m(`\\sqrt{14} \\times \\sqrt{7} = \\sqrt{49 \\times 2}`),
         m(`= ${uu(`7\\sqrt{2}`)}`),
       ]),
     }],
@@ -557,8 +557,8 @@ export const SOLUTIONS = [
     boxes: [{
       bare: true,
       steps: align([
-        m(`\\sqrt{12} \\times \\sqrt{75} = \\sqrt{2^2 \\times 3^2 \\times 5^2}`),
-        m(`= 2 \\times 3 \\times 5 = ${uu(`30`)}`),
+        m(`\\sqrt{12} \\times \\sqrt{75} = \\sqrt{900}`),
+        m(`= ${uu(`30`)}`),
       ]),
     }],
   },
@@ -720,8 +720,8 @@ export const SOLUTIONS = [
     boxes: [{
       bare: true,
       steps: align([
-        m(`\\sqrt{5 \\times 45 \\times 64} = \\sqrt{5^2 \\times 3^2 \\times 8^2}`),
-        m(`= 5 \\times 3 \\times 8 = ${uu(`120`)}`),
+        m(`\\sqrt{5 \\times 45 \\times 64} = \\sqrt{225 \\times 64}`),
+        m(`= 15 \\times 8 = ${uu(`120`)}`),
       ]),
     }],
   },
@@ -763,8 +763,8 @@ export const SOLUTIONS = [
     boxes: [{
       bare: true,
       steps: align([
-        m(`= \\sqrt{2}\\sqrt{5} \\times 4\\sqrt{2} \\times (-2\\sqrt{5})`),
-        m(`= -8 \\times 2 \\times 5 = ${uu(`-80`)}`),
+        m(`= \\sqrt{10} \\times 4\\sqrt{2} \\times (-2\\sqrt{5})`),
+        m(`= -8\\sqrt{100} = ${uu(`-80`)}`),
       ]),
     }],
   },
@@ -1151,4 +1151,25 @@ for (const s of SOLUTIONS) {
     s.ctlScale = u[3];
     s.pack = true;
   }
+}
+
+// The photographed scale on page 2 has zero at pixel 699 and 88.6 pixels per unit.
+// Match each mark to its own revealed row, with no hit target on the scale.
+if(typeof document!=="undefined"){
+  const style=document.createElement("style");
+  const fraction=(top,bottom,minus=false)=>
+    (minus?'<text x="9" y="15">−</text>':"")+
+    '<text x="26" y="9">'+top+'</text><path d="M17 12H35" stroke="#153ea0"/><text x="26" y="22">'+bottom+'</text>';
+  const marks=[
+    [8,0,-18/7, fraction("18","7",true)],
+    [8,1,17/9,'<text x="24" y="19" font-size="15">1.8</text><circle cx="29.7" cy="6" r="1.3"/>'],
+    [9,0,-Math.sqrt(3)/3, fraction("√3","3",true)],
+    [9,1,2*Math.PI/3,fraction("2π","3")]
+  ];
+  style.textContent=marks.map(([q,i,x,label])=>{
+    const art='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 34" text-anchor="middle" font-family="Times New Roman,serif" font-weight="bold" font-size="12" fill="#153ea0">'+label+'<path d="M20 25l8 8m0-8l-8 8" stroke="#c12d18" stroke-width="2.2" stroke-linecap="round"/></svg>';
+    return 'body[data-book="jm20e"] .qa[data-q="q'+q+'"]:has(.ln[data-i="'+i+'"]:not(.hid))::'+(i?'after':'before')+
+    '{content:"";position:absolute;pointer-events:none;z-index:1;width:48px;height:34px;left:calc('+((699+88.6*x)*595.32/1489-24)+'px - var(--qx));top:calc('+((q===8?1415:1762)*841.92/2105-29)+'px - var(--qy));background:url("data:image/svg+xml,'+encodeURIComponent(art)+'") center/contain no-repeat}';
+  }).join("\n");
+  document.head.append(style);
 }
