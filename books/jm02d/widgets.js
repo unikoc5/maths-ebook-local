@@ -13,160 +13,12 @@ const SW = 660;
 const mkSlider = (label, min, max, value, step = 1, unit = "") =>
   slider({ label, min, max, step, value, fmt: (v) => `${v}${unit}`, play: false });
 
-function addArrowDef(svg, id, color) {
-  let defs = svg.querySelector("defs");
-  if (!defs) defs = S("defs", {}, svg);
-  const m = S("marker", { id, viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto" }, defs);
-  S("path", { d: "M 0 1 L 10 5 L 0 9 z", fill: color }, m);
-}
-
-/* ── Q6: SVG Number-Line + Mean-Center Shift (x + (x+1) + (x+2) = −99 → x = −34) ── */
-function q6() {
-  const { root, stage } = shell("📍 Mean-Shift Line", "lab", [
-    "Slide smallest integer ", tex("x"), " until sum = ", tex("-99"),
-    ". Toggle ", H("b", {}, ["Shift +1 to Center"]), " to prove all 3 balance at ", tex("-33"), "!",
-  ]);
-  const svg = scene(SW, 212); svg.classList.add("x2-svg");
-  const canvas = H("div", { class: "x2-canvas" }, [svg]);
-  const xSl = mkSlider("Smallest x", -38, -28, -31, 1, "");
-  let shifted = false;
-  const shBtn = H("button", { class: "x2-btn amb sm", type: "button" }, ["⇄ Shift +1 to Center"]);
-  shBtn.onclick = () => { shifted = !shifted; shBtn.classList.toggle("on", shifted); render(); };
-  const bannerSlot = H("div");
-  stage.append(canvas, H("div", { class: "x2-between" }, [xSl.el, shBtn]), bannerSlot);
-
-  function render() {
-    clear(svg);
-    addArrowDef(svg, "q6-arr", "#d97706");
-    const x = xSl.get(), vals = [x, x + 1, x + 2], sum = 3 * x + 3, ok = sum === -99;
-    const minN = -40, maxN = -25;
-    const X = (v) => 56 + ((v - minN) / (maxN - minN)) * (SW - 112);
-
-    // Top sum status
-    T(svg, SW / 2, 26, ok
-      ? `SUM = −34 + (−33) + (−32) = −99  (3 × middle −33 = −99!)`
-      : `Sum = ${x} + (${x + 1}) + (${x + 2}) = ${sum}   (target: −99, off by ${sum + 99})`, {
-      "text-anchor": "middle", "font-size": 14, "font-weight": 800, fill: ok ? "#047857" : "#0f172a",
-    });
-
-    // Bar heights representing shifted vs unshifted magnitudes relative to x-1
-    const baseLine = 148;
-    const disp = shifted ? [x + 1, x + 1, x + 1] : vals;
-    const lbls = shifted ? ["mean (x+1)", "mean (x+1)", "mean (x+1)"] : ["x", "x + 1", "x + 2"];
-    vals.forEach((v, i) => {
-      const bx = 136 + i * 144;
-      const units = disp[i] - (x - 1); // 1, 2, 3 or 2, 2, 2
-      const bh = 32 + units * 20;
-      S("rect", {
-        x: bx, y: baseLine - bh, width: 100, height: bh, rx: 10,
-        fill: ok ? "#d1fae5" : shifted ? "#fef3c7" : "#dbeafe",
-        stroke: ok ? "#059669" : shifted ? "#d97706" : "#2563eb", "stroke-width": 2.4,
-      }, svg);
-      T(svg, bx + 50, baseLine - bh + 22, String(disp[i]), {
-        "text-anchor": "middle", "font-size": 21, "font-weight": 800,
-        fill: ok ? "#065f46" : shifted ? "#92400e" : "#1d4ed8",
-      });
-      T(svg, bx + 50, baseLine - 10, lbls[i], {
-        "text-anchor": "middle", "font-size": 10.5, "font-weight": 700, fill: "#475569",
-      });
-    });
-
-    // Curved shift arrow from right bar to left bar
-    if (shifted) {
-      S("path", { d: "M 474 58 Q 330 30 186 64", fill: "none", stroke: "#d97706", "stroke-width": 2.8, "stroke-dasharray": "5,3", "marker-end": "url(#q6-arr)" }, svg);
-      S("rect", { x: 282, y: 36, width: 96, height: 20, rx: 10, fill: "#fef3c7", stroke: "#d97706", "stroke-width": 1.4 }, svg);
-      T(svg, 330, 50, "Move 1 unit ←", { "text-anchor": "middle", "font-size": 10.5, "font-weight": 800, fill: "#92400e" });
-    }
-
-    // Real horizontal number line below
-    const ny = 182;
-    S("line", { x1: 42, y1: ny, x2: SW - 42, y2: ny, stroke: "#475569", "stroke-width": 2.6 }, svg);
-    for (let t = minN; t <= maxN; t += 1) {
-      const tx = X(t);
-      const major = t % 5 === 0 || t === -33;
-      S("line", { x1: tx, y1: ny - (major ? 7 : 4), x2: tx, y2: ny + (major ? 7 : 4), stroke: t === -33 ? "#059669" : "#64748b", "stroke-width": t === -33 ? 2.4 : 1.4 }, svg);
-      if (major) T(svg, tx, ny + 21, String(t), { "text-anchor": "middle", "font-size": 11, "font-weight": 800, fill: t === -33 ? "#047857" : "#64748b" });
-    }
-    // Plot dots on number line
-    vals.forEach((v, i) => {
-      S("circle", { cx: X(v), cy: ny, r: 7, fill: ok ? "#059669" : "#2563eb", stroke: "#fff", "stroke-width": 2 }, svg);
-      if (i === 1) T(svg, X(v), ny - 12, `mid=${v}`, { "text-anchor": "middle", "font-size": 10, "font-weight": 800, fill: ok ? "#047857" : "#1d4ed8" });
-    });
-
-    bannerSlot.replaceChildren(ok
-      ? banner("done", "Exact match! Middle integer = −99 ÷ 3 = −33, so smallest = −34!", [
-          tex("x + (x+1) + (x+2) = -99 \\implies 3x = -102 \\implies x = -34"),
-        ], "x = -34")
-      : banner("wait", "Slide x left/right until the 3 dots sum to −99 (try 'Shift +1 to Center'!).", null, null));
-  }
-  xSl.on(render); render();
+function buildBalance(id) {
+  const root=document.createElement("div");
+  investigate(root,id);
   return root;
 }
-
-/* ── Q7: SVG 3-Bar Tape Diagram + "+6 Leveling Blocks" (sum = 84 → largest x = 30) ── */
-function q7() {
-  const { root, stage } = shell("🧱 Tape Leveling", "lab", [
-    "Slide largest even ", tex("x"), " until sum = ", tex("84"),
-    ". Toggle ", H("b", {}, ["Fill +6 Gaps"]), " to turn all 3 bars into equal ", tex("x"), " bars!",
-  ]);
-  const svg = scene(SW, 212); svg.classList.add("x2-svg");
-  const canvas = H("div", { class: "x2-canvas" }, [svg]);
-  const xSl = mkSlider("Largest x", 22, 36, 26, 2, "");
-  let fill = false;
-  const fBtn = H("button", { class: "x2-btn amb sm", type: "button" }, ["+ Fill Gaps (+4 & +2 = +6)"]);
-  fBtn.onclick = () => { fill = !fill; fBtn.classList.toggle("on", fill); render(); };
-  const bannerSlot = H("div");
-  stage.append(canvas, H("div", { class: "x2-between" }, [xSl.el, fBtn]), bannerSlot);
-
-  function render() {
-    clear(svg);
-    const x = xSl.get(), arr = [x - 4, x - 2, x], sum = 3 * x - 6, ok = sum === 84;
-    const ox = 110, maxW = 460, sc = maxW / 38;
-
-    T(svg, SW / 2, 26, fill
-      ? `Leveled total = ${sum} + 6 = ${sum + 6}  (= 3 equal bars of ${x})`
-      : `Current sum = (${x - 4}) + (${x - 2}) + ${x} = ${sum}   (target: 84)`, {
-      "text-anchor": "middle", "font-size": 14.5, "font-weight": 800, fill: ok ? "#047857" : "#0f172a",
-    });
-
-    const rows = [
-      { lbl: "x − 4", v: x - 4, gap: 4, y: 50 },
-      { lbl: "x − 2", v: x - 2, gap: 2, y: 102 },
-      { lbl: "x (max)", v: x, gap: 0, y: 154 },
-    ];
-    rows.forEach((r) => {
-      T(svg, ox - 14, r.y + 24, r.lbl, { "text-anchor": "end", "font-size": 13, "font-weight": 800, fill: "#334155" });
-      const bw = Math.max(40, r.v * sc);
-      S("rect", { x: ox, y: r.y, width: bw, height: 36, rx: 8, fill: ok ? "#d1fae5" : "#dbeafe", stroke: ok ? "#059669" : "#2563eb", "stroke-width": 2.2 }, svg);
-      T(svg, ox + bw / 2, r.y + 24, String(r.v), { "text-anchor": "middle", "font-size": 17, "font-weight": 800, fill: ok ? "#065f46" : "#1d4ed8" });
-
-      if (r.gap > 0) {
-        const gw = r.gap * sc;
-        S("rect", {
-          x: ox + bw + 2, y: r.y, width: gw, height: 36, rx: 7,
-          fill: fill ? "#fef3c7" : "#fff", stroke: "#d97706", "stroke-width": 2,
-          "stroke-dasharray": fill ? "" : "5,3",
-        }, svg);
-        T(svg, ox + bw + 2 + gw / 2, r.y + 23, `+${r.gap}`, {
-          "text-anchor": "middle", "font-size": 12.5, "font-weight": 800, fill: fill ? "#92400e" : "#d97706",
-        });
-      }
-    });
-
-    // Vertical guide line at largest x
-    const gx = ox + x * sc + 2;
-    S("line", { x1: gx, y1: 42, x2: gx, y2: 196, stroke: ok ? "#059669" : "#94a3b8", "stroke-width": 2, "stroke-dasharray": "4,3" }, svg);
-    T(svg, gx + 8, 124, `x=${x}`, { "font-size": 12, "font-weight": 800, fill: ok ? "#047857" : "#64748b" });
-
-    bannerSlot.replaceChildren(ok
-      ? banner("done", "3x = 84 + 6 = 90 → Largest even integer is 30!", [
-          tex("(x-4)+(x-2)+x = 84 \\implies 3x = 90 \\implies x = 30"),
-        ], "\\text{Largest} = 30")
-      : banner("wait", "Slide x until the 3 blue bars add to 84 (26 + 28 + 30 = 84)!", null, null));
-  }
-  xSl.on(render); render();
-  return root;
-}
+const q6=()=>buildBalance("q6"),q7=()=>buildBalance("q7");
 
 /* ── Q9: Scaled Rectangle + Unrolled Perimeter Wire Track (P = 32 → x = 5, A = 15) ── */
 function q9() {
@@ -670,4 +522,37 @@ export const hasGraphic = (id) => id in WIDGETS;
 export function mountGraphic(id, root) {
   const fn = WIDGETS[id]; if (!fn) return null;
   const el = fn(); if (el && root) root.append(el); return el;
+}
+
+import {run as explore, step as decide, select as mark, label as caption, svg as diagram, panel as barBlock, hot as selectable} from '../../engine/widgets/s1-workbench.js';
+function investigate(root,id){
+ const odd=id==='q6';
+ const notes=odd?[
+  mark('The outer terms balance. Select the term that stays fixed.','1','It is exactly one from each end.','The middle number is $x+1$.'),
+  decide('Move one unit from the largest number to the smallest. What is the new value of each?',-33,'The sum stays the same. Divide it equally among three numbers.','$3(x+1)=-99\\Rightarrow x+1=-33$.'),
+  decide('Undo that move. What was the smallest integer?',-34,'Step back one from the middle.','$x=-33-1=-34$.')
+ ]:[
+  mark('Select the two shorter bars.','0,1','The largest number is x. Adjacent even numbers differ by two.','The shortfalls are 4 and 2.'),
+  decide('Fill both gaps. What is the new total?',90,'You added six units to the given sum.','$84+4+2=90$.'),
+  decide('What is the largest even number?',30,'The three bars now have the same length.','$3x=90\\Rightarrow x=30$.')
+ ];
+ return explore(root,{title:odd?'Balance three integers':'Level three even numbers',
+ given:odd?'Three consecutive integers total −99. The smallest is x.':'Three consecutive even numbers total 84. The largest is x.',steps:notes,
+ paint:(i,chosen)=>{
+  let s='';
+  for(let j=0;j<3;j++){
+   const c=chosen.includes(String(j))?'#bb450b':'#254dc1',x=47+j*155;
+   if(odd){
+    const v=i===3?j-34:i===2?-33:i===1?'x + 1':['x','x + 1','x + 2'][j];
+    const box=barBlock(x,104,118,62,c,9)+caption(x+59,135,v,'white',20);
+    s+=i?box:selectable(j,box,'Term '+(j+1));
+   }else{
+    const y=33+(2-j)*29,box=barBlock(x,y,116,180-y,c,6)+caption(x+58,128,i===3?30:i===2?'x':['x − 4','x − 2','x'][j],'white',19);
+    s+=i?box:selectable(j,box,'Bar '+(j+1));
+    if(j<2&&i>0)s+=barBlock(x,33,116,y-33,'#bb450b',4)+caption(x+58,(y+33)/2,'+'+(4-2*j),'white',17);
+   }
+  }
+  if(odd&&i>0)s+=caption(104,72,'+1','#bb450b',21)+caption(414,72,'−1','#bb450b',21)+caption(259,33,'One unit changes hands','#152f51',18);
+  return diagram(s,213);
+ },summary:odd?'Check the three integers $-34-33-32=-99$.':'The original lengths are $26,28,30$. Remove the added six units to check the sum.'});
 }

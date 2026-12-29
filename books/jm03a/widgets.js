@@ -36,14 +36,13 @@ function fmtMoney(n) {
 
 /* ======================================================================== Q4 */
 function q4a(root) {
-  let x = 5.0;
+  let x = 4.0;
   let showUnit = false;
   const svg = scene(W, HH);
-  const sld = slider({ label: "Trial x (100%)", min: 2.0, max: 8.0, step: 0.2, value: 5.0, fmt: (v) => fmt(v, 1), play: false })
+  const sld = slider({ label: "Trial x (100%)", min: 2.0, max: 8.0, step: 0.2, value: 4.0, fmt: (v) => fmt(v, 1), play: false })
     .on((v) => { x = v; draw(); });
   const bar = tools([
     ["Highlight 1% tile", () => { showUnit = !showUnit; draw(); }],
-    ["Snap x = 5", () => { x = 5.0; sld.set(5.0); }],
   ]);
 
   function draw() {
@@ -115,13 +114,12 @@ function q4a(root) {
 
 function q4b(root) {
   let converted = true;
-  let vK = 30; // in thousands of cm² (30 => 30,000)
+  let vK = 20; // in thousands of cm² (30 => 30,000)
   const svg = scene(W, HH);
-  const sld = slider({ label: "Trial V (cm²)", min: 10000, max: 50000, step: 2000, value: 30000, fmt: (v) => v.toLocaleString("en-US"), play: false })
+  const sld = slider({ label: "Trial V (cm²)", min: 10000, max: 50000, step: 2000, value: 20000, fmt: (v) => v.toLocaleString("en-US"), play: false })
     .on((v) => { vK = v / 1000; draw(); });
   const bar = tools([
     ["Toggle m² → cm² unit grid", () => { converted = !converted; draw(); }],
-    ["Snap V = 30,000", () => { vK = 30; sld.set(30000); }],
   ]);
 
   function draw() {
@@ -368,14 +366,13 @@ function q8(root) {
 
 /* ======================================================================== Q10 */
 function q10(root) {
-  let total = 700;
+  let total = 600;
   let showOne = false;
   const svg = scene(W, HH);
-  const sld = slider({ label: "Trial original apples (n)", min: 450, max: 900, step: 10, value: 700, fmt: (v) => String(v), play: false })
+  const sld = slider({ label: "Trial original apples (n)", min: 450, max: 900, step: 10, value: 600, fmt: (v) => String(v), play: false })
     .on((v) => { total = v; draw(); });
   const bar = tools([
-    ["Show 1% = 7 apples", () => { showOne = !showOne; draw(); }],
-    ["Snap n = 700", () => { total = 700; sld.set(700); }],
+    ["Inspect one percent", () => { showOne = !showOne; draw(); }],
   ]);
 
   let knobPos = [310, 134];
@@ -886,12 +883,12 @@ function q29(root) {
 
 /* ======================================================================== Q31 */
 function q31(root) {
-  let n = 240; // VIP members last year
+  let n = 180; // VIP members last year
   const svg = scene(W, HH);
-  const sld = slider({ label: "Trial VIP last year (n)", min: 120, max: 340, step: 10, value: 240, fmt: (v) => String(v), play: false })
+  const sld = slider({ label: "Trial VIP last year (n)", min: 120, max: 340, step: 10, value: 180, fmt: (v) => String(v), play: false })
     .on((v) => { n = v; draw(); });
   const bar = tools([
-    ["Snap n = 240", () => { n = 240; sld.set(240); }],
+    ["Restart comparison", () => { n = 180; sld.set(n); }],
   ]);
 
   function draw() {
@@ -963,14 +960,13 @@ function q31(root) {
 
 /* ======================================================================== Q33 (BLUE DIAMOND) */
 function q33(root) {
-  let red = 30; // original red balls
+  let red = 60; // original red balls
   let showMC = false;
   const svg = scene(W, HH);
-  const sld = slider({ label: "Original red balls (a)", min: 10, max: 90, step: 5, value: 30, fmt: (v) => String(v), play: false })
+  const sld = slider({ label: "Original red balls (a)", min: 10, max: 90, step: 5, value: 60, fmt: (v) => String(v), play: false })
     .on((v) => { red = v; draw(); });
   const bar = tools([
-    ["Toggle MC Shortcut (W = 5R)", () => { showMC = !showMC; draw(); }],
-    ["Snap a = 30", () => { red = 30; sld.set(30); }],
+    ["Compare the replaced groups", () => { showMC = !showMC; draw(); }],
   ]);
 
   function draw() {

@@ -81,10 +81,10 @@ function q5(root) {
     label(svg, [542, 102], "= 9 m²", C.red, 14);
     label(svg, [542, 132], "4 Walls (blue): 2(1.5+3) × 2", C.blue, 13.5);
     label(svg, [542, 154], "= 18 m²", C.blue, 14);
-    tag(svg, [542, 188], "TSA = 9 + 18 = 27 m²", C.green, 15);
+    tag(svg, [542, 188], "TSA = 9 + 18 = 27 m²", "#7035bb", 15);
     seg(svg, [446, 212], [638, 212], { stroke: "#e4dccd", "stroke-width": 1.2 });
     label(svg, [542, 234], `(b) Cost of ${nBox} boxes (@ $150/m²):`, C.ink, 13);
-    tag(svg, [542, 266], `$${(150 * 27 * nBox).toLocaleString("en-US")}`, nBox === 6 ? C.green : C.ink, 16);
+    tag(svg, [542, 266], `$${(150 * 27 * nBox).toLocaleString("en-US")}`, nBox === 6 ? "#7035bb" : C.ink, 16);
 
     r.set(
       `\\text{(a) } 2(1.5\\times 3) + 2(1.5+3)\\times 2 = 27\\text{ m}^2,\\quad \\text{(b) } \\$150\\times 27\\times ${nBox} = \\$${(150 * 27 * nBox).toLocaleString("en-US")}`,
@@ -149,12 +149,12 @@ function q6(root) {
     // Right paint-beaker & breakdown card
     S("rect", { x: 405, y: 24, width: 248, height: 256, rx: 12, fill: "#fff", stroke: "#e4dccd" }, svg);
     label(svg, [529, 48], "(a) Base = 9² − 3² = 72 cm²", C.ink, 13.5);
-    label(svg, [529, 70], "216 = 72x  ⇒  x = 3 cm", C.green, 14);
+    label(svg, [529, 70], "216 = 72x  ⇒  x = 3 cm", "#7035bb", 14);
     seg(svg, [420, 86], [638, 86], { stroke: "#e4dccd", "stroke-width": 1.2 });
     label(svg, [424, 108], `• 2 Bases: ${aBases} cm²`, painted.bases ? C.red : C.grey, 13.5, { "text-anchor": "start" });
     label(svg, [424, 132], `• 4 Outer walls: ${aOuter} cm²`, painted.outer ? C.red : C.grey, 13.5, { "text-anchor": "start" });
     label(svg, [424, 156], `• 4 Inner walls: ${aInner} cm²`, painted.inner ? C.red : C.grey, 13.5, { "text-anchor": "start" });
-    tag(svg, [529, 192], `Painted = ${total} cm²`, total === 288 ? C.green : C.amber, 15);
+    tag(svg, [529, 192], `Painted = ${total} cm²`, total === 288 ? "#7035bb" : C.amber, 15);
     // Paint beaker bar
     const bx = 430, by = 224, bw = 198, bh = 24;
     S("rect", { x: bx, y: by, width: bw, height: bh, rx: 6, fill: "#f2ece2", stroke: "#d5cbb8" }, svg);
@@ -234,7 +234,7 @@ function q8(root) {
             const nbIn = inGrid(nx, ny, nz);
             const nbRem = nbIn && removed.has(nk);
             if (!isRem) {
-              // Remaining cube: draw outer boundary faces (white/grey) + newly EXPOSED cavity faces (bright GREEN!)
+              // Remaining cube: draw outer boundary faces (white/grey) + newly EXPOSED cavity faces (bright PURPLE!)
               if (!nbIn) {
                 faces.push({
                   pts: d.face(ox, oy, oz),
@@ -248,8 +248,8 @@ function q8(root) {
               } else if (nbRem && pull > 0.05) {
                 faces.push({
                   pts: d.face(ox, oy, oz),
-                  fill: "#48c774",
-                  stroke: "#116632",
+                  fill: "#9564dc",
+                  stroke: "#4c247c",
                   sw: 1.5,
                 });
               }
@@ -281,10 +281,10 @@ function q8(root) {
     label(svg, [538, 78], "Each small square = 4 × 4 = 16 cm²", C.grey, 12.5);
     seg(svg, [438, 96], [638, 96], { stroke: "#e4dccd", "stroke-width": 1.2 });
     tag(svg, [538, 126], `Removed (red):  −${cur.rem} squares`, C.red, 13.5);
-    tag(svg, [538, 164], `Exposed (green): +${cur.exp} squares`, C.green, 13.5);
+    tag(svg, [538, 164], `Exposed (purple): +${cur.exp} squares`, "#7035bb", 13.5);
     label(svg, [538, 202], `Net change = (${cur.exp} − ${cur.rem}) × 16`, C.ink, 14);
-    tag(svg, [538, 240], cur.inc === 0 ? "Unchanged (0 cm²)" : `+${cur.inc} cm²`, C.green, 16);
-    label(svg, [538, 274], "(Drag cuboid to count green faces!)", C.grey, 11.5);
+    tag(svg, [538, 240], cur.inc === 0 ? "Unchanged (0 cm²)" : `+${cur.inc} cm²`, "#7035bb", 16);
+    label(svg, [538, 274], "(Drag cuboid to count purple faces!)", C.grey, 11.5);
 
     r.set(
       `(${cur.exp} - ${cur.rem}) \\times (4 \\times 4) = ${cur.inc === 0 ? "0\\text{ (unchanged)}" : `+${cur.inc}\\text{ cm}^2`}`,
@@ -295,7 +295,7 @@ function q8(root) {
   };
   orbit(svg, cam, draw);
 
-  const sPull = slider({ label: "Pull removed cubes out (count RED lost vs GREEN exposed!)", min: 0, max: 1, step: 0.05, value: 1, fmt: (v) => `${Math.round(v * 100)}%` });
+  const sPull = slider({ label: "Pull removed cubes out (count RED lost vs PURPLE exposed!)", min: 0, max: 1, step: 0.05, value: 1, fmt: (v) => `${Math.round(v * 100)}%` });
   sPull.on((v) => { pull = v; draw(); });
 
   const tabBtns = tools(SETS.map((st, i) => [st.name, (_, b) => {
@@ -306,7 +306,7 @@ function q8(root) {
   tabBtns.children[0].classList.add("on");
 
   root.append(
-    question("Q8. Cuboid of 32 small cubes ($4$ cm each). Pull the cubes out and rotate in 3D to count every RED lost face vs GREEN newly exposed face!"),
+    question("Q8. Cuboid of 32 small cubes ($4$ cm each). Pull the cubes out and rotate in 3D to count every RED lost face vs PURPLE newly exposed face!"),
     tabBtns, svg, sPull.el, r.el,
   );
   draw();
@@ -316,7 +316,7 @@ function q8(root) {
 /* ================================================================ Q11 (a)-(c) Composite Prisms */
 
 function q11(root) {
-  return tabbed(root, ["(a) 592 cm²", "(b) 1592 cm²", "(c) 840 cm²"], [
+  return tabbed(root, ["(a)", "(b)", "(c)"], [
     // (a) Trapezium ABGF + square CDEG, height 8 cm
     (host) => {
       const svg = scene(670, 305);
@@ -349,7 +349,7 @@ function q11(root) {
         label(svg, M([10, 2]), "16", C.red, 13);
         label(svg, [515, 42], "Base = 88 + 16 = 104 cm²", C.red, 14);
         label(svg, [515, 66], "Perimeter = 14+12+4+4+4+10 = 48 cm", C.blue, 13);
-        tag(svg, [515, 265], "TSA = 48×8 + 104×2 = 592 cm²", C.green, 14.5);
+        tag(svg, [515, 265], "TSA = 48×8 + 104×2 = 592 cm²", "#7035bb", 14.5);
       };
       orbit(svg, cam, draw);
       const tRow = tools([
@@ -390,7 +390,7 @@ function q11(root) {
         label(svg, M([13.5, 7.5]), "= 432 cm²", C.red, 14);
         label(svg, [520, 42], "Outer rect 27×18 = 486; notches −30, −24", C.red, 12.5);
         label(svg, [520, 64], "Perimeter (blue outline) = 104 cm", C.blue, 13.5);
-        tag(svg, [520, 265], "TSA = 104×7 + 432×2 = 1592 cm²", C.green, 14.5);
+        tag(svg, [520, 265], "TSA = 104×7 + 432×2 = 1592 cm²", "#7035bb", 14.5);
       };
       orbit(svg, cam, draw);
       const tRow = tools([
@@ -430,7 +430,7 @@ function q11(root) {
         label(svg, M([8, 6]), "Hole: 54", C.red, 12.5);
         label(svg, [520, 38], "Base = 15×18 − ½(12)(9) = 216 cm²", C.ink, 13.5);
         label(svg, [520, 62], "Outer peri = 66  +  Inner peri = 36  →  102 cm", C.red, 12.5);
-        tag(svg, [520, 265], "TSA = 102×4 + 216×2 = 840 cm²", C.green, 14.5);
+        tag(svg, [520, 265], "TSA = 102×4 + 216×2 = 840 cm²", "#7035bb", 14.5);
       };
       orbit(svg, cam, draw);
       const tRow = tools([["Highlight 3 Inner Tunnel Walls (36×4 = 144)", (on) => { showInner = on; draw(); }, true]]);
@@ -444,7 +444,7 @@ function q11(root) {
 /* ================================================================ Q12 Right Trapezium Prism */
 
 function q12(root) {
-  return tabbed(root, ["(a) Find BC from Volume = 1248", "(b) Unfold Net → TSA = 736"], [
+  return tabbed(root, ["(a) Volume", "(b) Unfold net"], [
     // (a) Live 3D resizing trapezium prism
     (host) => {
       const svg = scene(670, 295);
@@ -457,19 +457,19 @@ function q12(root) {
         const base = [[-8, -4], [x - 8, -4], [8, 4], [-8, 4]]; // AD=16 at y=4, BC=x at y=-4, AB=8 perpendicular!
         const vol = 48 * (x + 16);
         const ok = x === 10;
-        drawFaces(svg, cam, prism(base, 12, { fill: ok ? "#9fdcb8" : "#a8cdf7", top: ok ? "#6bc991" : "#7cb4f5", stroke: C.line }));
+        drawFaces(svg, cam, prism(base, 12, { fill: ok ? "#c5acef" : "#a8cdf7", top: ok ? "#ab85de" : "#7cb4f5", stroke: C.line }));
         label3(svg, cam, [0, 5.2, 12], "AD = 16 cm", { color: C.ink, size: 13 });
         label3(svg, cam, [-10.2, 0, 12], "AB = 8", { color: C.ink, size: 13 });
-        label3(svg, cam, [(x - 16) / 2, -5.8, -1.6], `BC = ${x} cm`, { color: ok ? C.green : C.red, size: 14 });
+        label3(svg, cam, [(x - 16) / 2, -5.8, -1.6], `BC = ${x} cm`, { color: ok ? "#7035bb" : C.red, size: 14 });
         label3(svg, cam, [10.5, 4, 6], "DE = 12", { color: C.ink, size: 13 });
 
         S("rect", { x: 405, y: 28, width: 248, height: 235, rx: 12, fill: "#fff", stroke: "#e4dccd" }, svg);
         label(svg, [529, 56], "Volume = Base Area × 12", C.ink, 14.5);
         label(svg, [529, 88], `= ½(${x} + 16) × 8 × 12`, C.line, 14);
         label(svg, [529, 118], `= 48 × (${x} + 16)`, C.line, 14);
-        tag(svg, [529, 160], `= ${vol} cm³`, ok ? C.green : C.red, 17);
+        tag(svg, [529, 160], `= ${vol} cm³`, ok ? "#7035bb" : C.red, 17);
         label(svg, [529, 204], "Target volume = 1248 cm³", C.ink, 13.5);
-        label(svg, [529, 236], ok ? "✓ Exact match: BC = 10 cm!" : "Slide BC until volume = 1248", ok ? C.green : C.grey, 13);
+        label(svg, [529, 236], ok ? "✓ Exact match: BC = 10 cm!" : "Slide BC until volume = 1248", ok ? "#7035bb" : C.grey, 13);
 
         r.set(
           `\\tfrac{1}{2}(${x}+16)\\times 8\\times 12 = ${vol}\\text{ cm}^3`,
@@ -481,7 +481,7 @@ function q12(root) {
       orbit(svg, cam, draw);
       const s = slider({ label: "Length BC = x (book: 10 cm)", min: 4, max: 16, step: 1, value: 10, fmt: (v) => `${v} cm` });
       s.on((v) => { x = v; draw(); });
-      host.append(question("Q12 (a). Resize $BC = x$ on the 3D trapezium prism until its volume hits $1248\\text{ cm}^3$!"), svg, s.el, buttonRow([["Book value: BC = 10 cm", () => s.set(10)]]), r.el);
+      host.append(question("Q12 (a). Resize $BC = x$ on the 3D trapezium prism until its volume hits $1248\\text{ cm}^3$!"), svg, s.el, r.el);
       draw();
       return () => s.stop();
     },
@@ -520,7 +520,7 @@ function q12(root) {
         label(svg, [541, 110], "2 × 104 = 208 cm²", C.red, 14.5);
         label(svg, [541, 144], "4 Lateral Faces (blue):", C.blue, 13.5);
         label(svg, [541, 166], "(8+10+10+16) × 12 = 528 cm²", C.blue, 13.5);
-        tag(svg, [541, 214], "TSA = 528 + 208 = 736 cm²", C.green, 14.5);
+        tag(svg, [541, 214], "TSA = 528 + 208 = 736 cm²", "#7035bb", 14.5);
         label(svg, [541, 252], "(Unfold to see the 44 × 12 strip!)", C.grey, 11.5);
 
         r.set(
@@ -587,13 +587,13 @@ function q14(root) {
     S("rect", { x: 400, y: 24, width: 254, height: 262, rx: 12, fill: "#fff", stroke: "#e4dccd" }, svg);
     label(svg, [527, 50], "Base = ½(5+9)×3 = 21 cm²", C.ink, 13.5);
     label(svg, [527, 74], `Total V = 126 + ${balls}×42 = ${vol} cm³`, C.blue, 13.5);
-    tag(svg, [527, 106], `(a) Depth h = ${vol} ÷ 21 = ${fmt(h)} cm`, balls === 4 ? C.green : C.blue, 14);
+    tag(svg, [527, 106], `(a) Depth h = ${vol} ÷ 21 = ${fmt(h)} cm`, balls === 4 ? "#7035bb" : C.blue, 14);
     seg(svg, [416, 128], [638, 128], { stroke: "#e4dccd", "stroke-width": 1.2 });
     label(svg, [527, 150], "(b) Wetted Surface (NO top!):", C.ink, 13.5);
     label(svg, [527, 174], `4 Wet Walls = (5+3+9+5) × ${fmt(h)} = ${fmt(22 * h, 0)}`, "#126b65", 13);
     label(svg, [527, 196], "+ 1 Wet Bottom = 21 cm²", "#126b65", 13);
-    tag(svg, [527, 230], `Wet Area = ${fmt(wetArea, 0)} cm²`, agree ? C.red : C.green, 15.5);
-    label(svg, [527, 266], agree ? "> 330 cm² (Candy right)" : "< 330 cm² → Disagree with Candy!", agree ? C.red : C.green, 13);
+    tag(svg, [527, 230], `Wet Area = ${fmt(wetArea, 0)} cm²`, agree ? C.red : "#7035bb", 15.5);
+    label(svg, [527, 266], agree ? "> 330 cm² (Candy right)" : "< 330 cm² → Disagree with Candy!", agree ? C.red : "#7035bb", 13);
 
     r.set(
       `\\text{(a) } h = \\tfrac{${vol}}{21} = ${fmt(h)}\\text{ cm},\\quad \\text{(b) Wet} = 22\\times ${fmt(h)} + 21 = ${fmt(wetArea, 0)}\\text{ cm}^2`,
@@ -623,7 +623,7 @@ function q14(root) {
 /* ================================================================ Q17 (Challenge) Intersecting Tunnels */
 
 function q17(root) {
-  return tabbed(root, ["(a) Volume: Overlapping Tunnels (3344 cm³)", "(b) Surface Area: Outer + Inner ①②③ ($1140)"], [
+  return tabbed(root, ["(a) Volume", "(b) Surface area"], [
     // (a) Interactive 3D X-Ray Cuboid with tunnel toggles + hole size slider!
     (host) => {
       const svg = scene(670, 315);
@@ -668,7 +668,7 @@ function q17(root) {
         label(svg, [535, 108], `Horiz hole:  −${sHole}²×25 = −${vH}`, vis.h ? C.blue : C.grey, 13.5);
         label(svg, [535, 136], `Vert hole:   −${sHole}²×20 = −${vV}`, vis.v ? "#b36b00" : C.grey, 13.5);
         label(svg, [535, 166], `Red overlap: +${sHole}³ = +${vC}`, vC > 0 ? C.red : C.grey, 13.5);
-        tag(svg, [535, 214], `Volume = ${net} cm³`, sHole === 4 && vC > 0 ? C.green : C.ink, 16);
+        tag(svg, [535, 214], `Volume = ${net} cm³`, sHole === 4 && vC > 0 ? "#7035bb" : C.ink, 16);
         label(svg, [535, 256], "(Rotate 3D to see glowing red cube!)", C.grey, 11.5);
 
         r.set(
@@ -763,7 +763,7 @@ function q17(root) {
         label(svg, [422, 154], `② Vert arms:  4×4×(20−4) = ${a2}`, show.arm2 ? "#b36b00" : C.grey, 12.5, { "text-anchor": "start" });
         label(svg, [422, 178], `③ Centre (2 faces ONLY!): = ${a3}`, show.mid3 ? C.red : C.grey, 12.5, { "text-anchor": "start" });
         label(svg, [530, 208], `Inner total = ${inner} cm²`, C.ink, 14);
-        tag(svg, [530, 240], `All = ${total} cm²  →  $${fmt(total * 0.5, 0)}`, inner === 624 ? C.green : C.amber, 15);
+        tag(svg, [530, 240], `All = ${total} cm²  →  $${fmt(total * 0.5, 0)}`, inner === 624 ? "#7035bb" : C.amber, 15);
         label(svg, [530, 278], "(Rotate 3D to see ③ has only 2 walls!)", C.grey, 11.5);
 
         r.set(

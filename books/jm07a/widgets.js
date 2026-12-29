@@ -36,7 +36,7 @@ function distSeg(P, A, B) {
 }
 
 /** Clean right-hand calculation card inside an SVG (x0..x0+w). */
-function calcCard(svg, x0, y0, w, h, title, rows, totalText, totalColor = C.green) {
+function calcCard(svg, x0, y0, w, h, title, rows, totalText, totalColor = "#7035bb") {
   S("rect", { x: x0, y: y0, width: w, height: h, rx: 12, fill: "#fff", stroke: "#e4dccd", "stroke-width": 1.4 }, svg);
   label(svg, [x0 + w / 2, y0 + 24], title, C.ink, 14.5);
   seg(svg, [x0 + 14, y0 + 40], [x0 + w - 14, y0 + 40], { stroke: "#ece4d6", "stroke-width": 1.2 });
@@ -162,7 +162,7 @@ function makeSplitLab(host, cfg) {
         active: sel === i,
       })),
       `Total = ${fmt(total)} cm²`,
-      param == null || param === cfg.param.book ? C.green : C.ink,
+      param == null || param === cfg.param.book ? "#7035bb" : C.ink,
     );
 
     const ok = param == null || param === cfg.param.book;
@@ -230,7 +230,7 @@ function makeSplitLab(host, cfg) {
 }
 
 function q2(root) {
-  return tabbed(root, ["(a) 166 cm²", "(b) 144 cm²", "(c) 29 cm²", "(d) 76 cm²"], [
+  return tabbed(root, ["(a)", "(b)", "(c)", "(d)"], [
     // (a) Parallelogram ABEF + Trapezium BCDE (with live ED width slider too!)
     (host) => makeSplitLab(host, {
       q: "Q2 (a). Drag the pieces apart (or click a piece) to split polygon $ABCDEF$ along $BE$ into a parallelogram and a trapezium.",
@@ -426,7 +426,7 @@ function q2(root) {
           },
         },
         {
-          dir: [1.0, 0], fill: C.greenSoft, color: C.green,
+          dir: [1.0, 0], fill: "#eee7ff", color: "#7035bb",
           pts: (g) => [g.D, g.E, g.F],
           center: () => [10.6, 2.0],
           area: () => 24,
@@ -437,7 +437,7 @@ function q2(root) {
             rightMark(svg, sh(g.D), sh(g.E), sh(g.F), 7);
             letter(svg, sh(g.E), "E", 11, 6);
             letter(svg, sh(g.F), "F", 10, -8);
-            dim(svg, sh(g.D), sh(g.E), "8 cm", { off: 16, color: C.green, size: 12 });
+            dim(svg, sh(g.D), sh(g.E), "8 cm", { off: 16, color: "#7035bb", size: 12 });
             label(svg, sh([8, 4.3]), "6", C.red, 12, { "text-anchor": "start", dx: 6 });
           },
         },
@@ -504,7 +504,7 @@ function makeFillLab(host, cfg) {
         })),
       ],
       allOut ? `Shaded = ${fmt(wholeArea - cfg.cuts.reduce((a, c) => a + c.area(g), 0))} cm²` : `Current = ${fmt(shown)} cm²`,
-      allOut ? C.green : C.ink,
+      allOut ? "#7035bb" : C.ink,
     );
 
     r.set(
@@ -581,14 +581,14 @@ function makeFillLab(host, cfg) {
 }
 
 function q4(root) {
-  return tabbed(root, ["(a) 50 cm²", "(b) 39 cm²", "(c) 69 cm²", "(d) 216 cm²"], [
+  return tabbed(root, ["(a)", "(b)", "(c)", "(d)"], [
     // (a) Big triangle ABD - corner CDE
     (host) => makeFillLab(host, {
       q: "Q4 (a). Drag the red corner $\\triangle CDE$ IN to complete big $\\triangle ABD$, then drag it OUT to subtract!",
       M: frame(17.2, 74, 246),
       geom: () => ({ A: [0, 8], C: [11, 8], D: [14, 8], B: [5.5, 0], E: [9.75, 4] }),
       drawShaded(svg, M, g) {
-        poly(svg, [g.A, g.C, g.E, g.B].map(M), { fill: C.greenSoft, stroke: C.line, "stroke-width": 2.2 });
+        poly(svg, [g.A, g.C, g.E, g.B].map(M), { fill: "#eee7ff", stroke: C.line, "stroke-width": 2.2 });
         seg(svg, M(g.C), M(g.D), { stroke: C.grey, "stroke-width": 1.3, "stroke-dasharray": "4 4" });
         seg(svg, M(g.D), M(g.E), { stroke: C.grey, "stroke-width": 1.3, "stroke-dasharray": "4 4" });
         letter(svg, M(g.A), "A", -12, -2);
@@ -628,7 +628,7 @@ function q4(root) {
       }),
       drawShaded(svg, M, g) {
         const d = `M${[g.A, g.B, g.C, g.D].map(M).map((p) => p.join(",")).join("L")}Z M${[g.E, g.H, g.G, g.F].map(M).map((p) => p.join(",")).join("L")}Z`;
-        S("path", { d, "fill-rule": "evenodd", fill: C.greenSoft, stroke: C.line, "stroke-width": 2.2 }, svg);
+        S("path", { d, "fill-rule": "evenodd", fill: "#eee7ff", stroke: C.line, "stroke-width": 2.2 }, svg);
         rightMark(svg, M(g.D), M(g.A), M(g.C), 7);
         rightMark(svg, M(g.C), M(g.B), M(g.D), 7);
         letter(svg, M(g.A), "A", -10, -8);
@@ -667,7 +667,7 @@ function q4(root) {
       M: frame(14.0, 62, 246),
       geom: () => ({ B: [0, 0], C: [6, 0], D: [12, 0], A: [0, 5], E: [12, 13] }),
       drawShaded(svg, M, g) {
-        poly(svg, [g.A, g.B, g.C, g.E].map(M), { fill: C.greenSoft, stroke: C.line, "stroke-width": 2.2 });
+        poly(svg, [g.A, g.B, g.C, g.E].map(M), { fill: "#eee7ff", stroke: C.line, "stroke-width": 2.2 });
         seg(svg, M(g.C), M(g.D), { stroke: C.grey, "stroke-width": 1.3, "stroke-dasharray": "4 4" });
         seg(svg, M(g.D), M(g.E), { stroke: C.grey, "stroke-width": 1.3, "stroke-dasharray": "4 4" });
         rightMark(svg, M(g.B), M(g.C), M(g.A), 8);
@@ -711,8 +711,8 @@ function q4(root) {
       geom: (E) => ({ B: [0, 0], C: [18, 0], D: [18, 24], A: [0, 24], E, F: [18, E[1]] }),
       drawShaded(svg, M, g) {
         poly(svg, [g.A, g.B, g.C, g.D].map(M), { fill: "#faf7f0", stroke: C.grey, "stroke-width": 1.3, "stroke-dasharray": "4 4" });
-        poly(svg, [g.A, g.E, g.D].map(M), { fill: C.greenSoft, stroke: C.line, "stroke-width": 2 });
-        poly(svg, [g.B, g.C, g.E].map(M), { fill: C.greenSoft, stroke: C.line, "stroke-width": 2 });
+        poly(svg, [g.A, g.E, g.D].map(M), { fill: "#eee7ff", stroke: C.line, "stroke-width": 2 });
+        poly(svg, [g.B, g.C, g.E].map(M), { fill: "#eee7ff", stroke: C.line, "stroke-width": 2 });
         knob(svg, M(g.E), C.blue);
         letter(svg, M(g.A), "A", -11, -6);
         letter(svg, M(g.D), "D", 11, -6);
@@ -802,13 +802,13 @@ function q6(root) {
       seg(svg, A, Cc, { stroke: C.ink, "stroke-width": 4 });
       seg(svg, B, D, { stroke: C.red, "stroke-width": 2.8, "stroke-dasharray": "6 4" });
     } else {
-      seg(svg, B, Cc, { stroke: book ? C.green : C.line, "stroke-width": book ? 3.8 : 2.3 });
+      seg(svg, B, Cc, { stroke: book ? "#7035bb" : C.line, "stroke-width": book ? 3.8 : 2.3 });
       seg(svg, A, B, { stroke: book ? C.red : C.line, "stroke-width": book ? 3.0 : 2.3 });
       seg(svg, B, D, { stroke: C.red, "stroke-width": 2.0, "stroke-dasharray": "5 4" });
     }
     rightMark(svg, D, A, B, 9);
-    if (book) rightMark(svg, B, A, Cc, 10, { stroke: C.green, "stroke-width": 2 });
-    knob(svg, B, book ? C.green : C.amber);
+    if (book) rightMark(svg, B, A, Cc, 10, { stroke: "#7035bb", "stroke-width": 2 });
+    knob(svg, B, book ? "#7035bb" : C.amber);
 
     const outOf = (P, Q, R, dist) => {
       const m = mid(Q, R);
@@ -826,15 +826,15 @@ function q6(root) {
       label(svg, [m[0] + (dx / n) * 20, m[1] + (dy / n) * 20], txt, col, 13.5, { "paint-order": "stroke", stroke: "#fbf8f2", "stroke-width": 4 });
     };
     sideOut(A, Cc, B, "10 cm", C.ink);
-    sideOut(B, Cc, A, book ? "8 cm" : `${fmt(bc, 1)} cm`, book ? C.green : C.line);
+    sideOut(B, Cc, A, book ? "8 cm" : `${fmt(bc, 1)} cm`, book ? "#7035bb" : C.line);
     sideOut(A, B, Cc, book ? "x = 6 cm" : `${fmt(ab, 1)} cm`, book ? C.red : C.line);
     label(svg, mid(B, D), "4.8", C.red, 13, { "paint-order": "stroke", stroke: "#fbf8f2", "stroke-width": 4 });
 
     calcCard(svg, 424, 18, 232, 268, "Two Base-Height Pairs", [
       { head: "(a) Base AC & Height BD", sub: "½ × 10 × 4.8 = 24 cm²", color: C.ink, active: turn > 0.5 },
-      { head: `∠ABC = ${fmt(ang, 1)}°`, sub: book ? "Right angle! AB ⊥ BC" : "Drag B until ∠ABC = 90°", color: book ? C.green : C.amber, active: false },
-      { head: "(b) Base BC & Height AB", sub: book ? "½ × 8 × x = 24 ⇒ x = 6" : "Needs ∠ABC = 90°", color: book ? C.green : C.grey, active: turn <= 0.5 && book },
-    ], "Area = 24 cm² (Always!)", C.green);
+      { head: `∠ABC = ${fmt(ang, 1)}°`, sub: book ? "Right angle! AB ⊥ BC" : "Drag B until ∠ABC = 90°", color: book ? "#7035bb" : C.amber, active: false },
+      { head: "(b) Base BC & Height AB", sub: book ? "½ × 8 × x = 24 ⇒ x = 6" : "Needs ∠ABC = 90°", color: book ? "#7035bb" : C.grey, active: turn <= 0.5 && book },
+    ], "Area = 24 cm² (Always!)", "#7035bb");
 
     r.set(
       book
@@ -903,8 +903,8 @@ function q11(root) {
       poly(svg, [A, B, Cc], { fill: C.blueSoft, stroke: C.line, "stroke-width": 2.2 });
       tag(svg, [(A[0] + B[0] + Cc[0]) / 3, by - (by - A[1]) * 0.3], `${5 * ratio} cm²`, C.blue, 14);
     }
-    poly(svg, [A, Cc, D], { fill: C.greenSoft, stroke: C.line, "stroke-width": 2.2 });
-    label(svg, [(A[0] + Cc[0] + D[0]) / 3, by - (by - A[1]) * 0.28], "5", C.green, 13.5, { "paint-order": "stroke", stroke: "#fbf8f2", "stroke-width": 3 });
+    poly(svg, [A, Cc, D], { fill: "#eee7ff", stroke: C.line, "stroke-width": 2.2 });
+    label(svg, [(A[0] + Cc[0] + D[0]) / 3, by - (by - A[1]) * 0.28], "5", "#7035bb", 13.5, { "paint-order": "stroke", stroke: "#fbf8f2", "stroke-width": 3 });
     poly(svg, [A, B, D], { fill: "none", stroke: C.line, "stroke-width": 2.2 });
 
     seg(svg, A, foot, { stroke: C.red, "stroke-width": 2, "stroke-dasharray": "5 4" });
@@ -916,13 +916,13 @@ function q11(root) {
     letter(svg, Cc, "C", 0, 15);
     letter(svg, D, "D", 13, 6);
     dim(svg, B, Cc, `BC = ${ratio}x`, { off: 26, color: C.blue, size: 13 });
-    dim(svg, Cc, D, "CD = x", { off: 26, color: C.green, size: 13 });
+    dim(svg, Cc, D, "CD = x", { off: 26, color: "#7035bb", size: 13 });
 
     calcCard(svg, 424, 18, 232, 264, "Common Height h", [
       { head: `h = ${fmt(h, 1)} cm  ⇒  x = ${fmt(x, 2)} cm`, sub: "½ · x · h = 5  ⇒  xh = 10", color: C.red, active: false },
       { head: `(a) △ABC = ${ratio} × △ACD`, sub: `½(${ratio}x)h = ${ratio} × 5 = ${5 * ratio} cm²`, color: C.blue, active: true },
-      { head: "(b) Whole △ABD", sub: `${5 * ratio} + 5 = ${5 * (ratio + 1)} cm²`, color: C.green, active: false },
-    ], `△ABC = ${5 * ratio},  △ABD = ${5 * (ratio + 1)}`, ratio === 3 ? C.green : C.ink);
+      { head: "(b) Whole △ABD", sub: `${5 * ratio} + 5 = ${5 * (ratio + 1)} cm²`, color: "#7035bb", active: false },
+    ], `△ABC = ${5 * ratio},  △ABD = ${5 * (ratio + 1)}`, ratio === 3 ? "#7035bb" : C.ink);
 
     r.set(
       `\\triangle ABC = \\tfrac{1}{2}(${ratio}x)h = ${ratio}\\left(\\tfrac{1}{2}xh\\right) = ${ratio}\\times 5 = ${5 * ratio}\\text{ cm}^2,\\quad \\triangle ABD = ${5 * (ratio + 1)}\\text{ cm}^2`,
@@ -1021,7 +1021,7 @@ function q14(root) {
     const wCost = Math.min(maxW, (cost / maxVal) * maxW);
     const wBud = (28000 / maxVal) * maxW;
     S("rect", { x: bx, y: by, width: maxW, height: 24, rx: 6, fill: "#efe9dd", stroke: "#d5cbb8" }, svg);
-    S("rect", { x: bx, y: by, width: wCost, height: 24, rx: 6, fill: ok ? C.green : C.red, "fill-opacity": 0.85 }, svg);
+    S("rect", { x: bx, y: by, width: wCost, height: 24, rx: 6, fill: ok ? "#7035bb" : C.red, "fill-opacity": 0.85 }, svg);
     seg(svg, [bx + wBud, by - 6], [bx + wBud, by + 30], { stroke: C.ink, "stroke-width": 2.4, "stroke-dasharray": "4 3" });
     label(svg, [bx + wBud, by - 14], "Budget $28 000", C.ink, 12);
     label(svg, [bx + wCost / 2, by + 12], `$${cost.toLocaleString("en-US")}`, "#fff", 12.5);
@@ -1031,8 +1031,8 @@ function q14(root) {
     calcCard(svg, 430, 18, 226, 276, "Floor Plans & Cost", [
       { head: "Courtyard (55 m²)", sub: cDesc, color: C.blue, active: true },
       { head: "Garage (29 m²)", sub: "6×4 + ½(3+2)×2 = 24 + 5", color: "#b36b00", active: false },
-      { head: "Total = 55 + 29 = 84 m²", sub: `$${rate} × 84 = $${cost.toLocaleString("en-US")}`, color: ok ? C.green : C.red, active: false },
-    ], ok ? `✓ Enough ($${(28000 - cost).toLocaleString("en-US")} left)` : `✗ Short by $${(cost - 28000).toLocaleString("en-US")}`, ok ? C.green : C.red);
+      { head: "Total = 55 + 29 = 84 m²", sub: `$${rate} × 84 = $${cost.toLocaleString("en-US")}`, color: ok ? "#7035bb" : C.red, active: false },
+    ], ok ? `✓ Enough ($${(28000 - cost).toLocaleString("en-US")} left)` : `✗ Short by $${(cost - 28000).toLocaleString("en-US")}`, ok ? "#7035bb" : C.red);
 
     r.set(
       `\\text{Total} = 55 + 29 = 84\\text{ m}^2,\\quad \\text{Cost} = \\$${rate}\\times 84 = \\$${cost.toLocaleString("en-US")}\\ ${ok ? "<" : "\\ge"}\\ \\$28\\,000`,
@@ -1088,7 +1088,7 @@ function q17(root) {
     poly(svg, [A, B, Cc, G].map(M), { fill: C.blueSoft, "fill-opacity": 0.32, stroke: C.line, "stroke-width": 1.6 });
     poly(svg, [Cc, D, E, F].map(M), { fill: C.amberSoft, "fill-opacity": 0.32, stroke: C.line, "stroke-width": 1.6 });
     // Shaded region AGFDH
-    poly(svg, [A, G, F, D, Hpt].map(M), { fill: C.greenSoft, stroke: C.green, "stroke-width": 2.4 });
+    poly(svg, [A, G, F, D, Hpt].map(M), { fill: "#eee7ff", stroke: "#7035bb", "stroke-width": 2.4 });
 
     // Draggable/clickable cutaway triangles
     const sh1 = (p) => M([p[0] - 3.6 * out[0], p[1] - 2.0 * out[0]]);
@@ -1114,7 +1114,7 @@ function q17(root) {
       { head: "Square ABCG + Rect CDEF", sub: `81 + 14×${hRect} = ${81 + rcA} cm²`, color: C.ink, active: !bothOut },
       { head: "− Triangle ABD (click red)", sub: "− ½(9+14)×9 = −103.5 cm²", color: C.red, bg: "#fff5f5", active: out[0] > 0.5 },
       { head: "− Triangle DEF (click pink)", sub: `− ½×14×${hRect} = −${t2A} cm²`, color: C.pink, bg: "#fff5fa", active: out[1] > 0.5 },
-    ], `Shaded = ${fmt(shA)} cm²`, hRect === 20 && bothOut ? C.green : C.ink);
+    ], `Shaded = ${fmt(shA)} cm²`, hRect === 20 && bothOut ? "#7035bb" : C.ink);
 
     r.set(
       `81 + ${rcA} - 103.5 - ${t2A} = ${fmt(shA)}\\text{ cm}^2`,
@@ -1181,7 +1181,7 @@ function q18(root) {
 
     poly(svg, [A, B, G, Hpt].map(M), { fill: C.blueSoft, "fill-opacity": 0.35, stroke: C.line, "stroke-width": 1.6 });
     poly(svg, [B, Cc, E, F].map(M), { fill: C.amberSoft, "fill-opacity": 0.35, stroke: C.line, "stroke-width": 1.6 });
-    poly(svg, [A, D, F, G, Hpt].map(M), { fill: C.greenSoft, stroke: C.green, "stroke-width": 2.4 });
+    poly(svg, [A, D, F, G, Hpt].map(M), { fill: "#eee7ff", stroke: "#7035bb", "stroke-width": 2.4 });
     seg(svg, M(B), M(G), { stroke: C.grey, "stroke-width": 1.4, "stroke-dasharray": "4 4" });
 
     // Equal double-ticks on CD, DE, EF
@@ -1215,8 +1215,8 @@ function q18(root) {
     calcCard(svg, 424, 14, 232, 280, "Equal Ticks & Subtraction", [
       { head: `(a) BC = FE = DE = ½(${ce}) = ${fmt(w)} m`, sub: `AC = 6 + ${fmt(w)} = ${fmt(ac)} m`, color: C.ink, active: true },
       { head: `Square (36) + Rect (${fmt(rcA)})`, sub: `− △ACD (${fmt(t1A)}) − △DEF (${fmt(t2A)})`, color: C.red, active: bothOut },
-      { head: "(b) Shaded Polygon ADFGH", sub: `${36 + rcA} − ${fmt(t1A + t2A)} = ${fmt(polyA)} m²`, color: C.green, active: false },
-    ], `AC = ${fmt(ac)} m,  Area = ${fmt(polyA)} m²`, ce === 16 && bothOut ? C.green : C.ink);
+      { head: "(b) Shaded Polygon ADFGH", sub: `${36 + rcA} − ${fmt(t1A + t2A)} = ${fmt(polyA)} m²`, color: "#7035bb", active: false },
+    ], `AC = ${fmt(ac)} m,  Area = ${fmt(polyA)} m²`, ce === 16 && bothOut ? "#7035bb" : C.ink);
 
     r.set(
       `\\text{(a) } AC = 6 + ${fmt(w)} = ${fmt(ac)}\\text{ m},\\qquad \\text{(b) } 36 + ${fmt(rcA)} - ${fmt(t1A)} - ${fmt(t2A)} = ${fmt(polyA)}\\text{ m}^2`,
@@ -1285,7 +1285,7 @@ function q19(root) {
     seg(svg, sh(F, offR), sh(F0, offR), { stroke: C.red, "stroke-width": 1.6, "stroke-dasharray": "4 3" });
     rightMark(svg, sh(F0, offR), sh(B, offR), sh(F, offR), 7);
     rightMark(svg, sh(B, offR), sh(Cc, offR), sh(A, offR), 7);
-    knob(svg, sh(B, offR), book ? C.green : C.amber);
+    knob(svg, sh(B, offR), book ? "#7035bb" : C.amber);
 
     letter(svg, sh(D, offL), "D", 0, -12);
     letter(svg, sh(E, offL), "E", 0, -12);
@@ -1299,13 +1299,13 @@ function q19(root) {
     dim(svg, sh([y + 0.8, 8], offR), sh([y + 0.8, 0], offR), "8 cm", { off: -14, size: 12 });
     label(svg, sh([y - 1, 8], offR), "2 cm", C.line, 12, { dy: -11 });
     label(svg, sh([fx + 0.9, 3.0], offR), "6", C.red, 12, { "text-anchor": "start" });
-    dim(svg, sh(Cc, offR), sh(B, offR), `y = ${fmt(y)} cm`, { off: 20, color: book ? C.green : C.red, size: 13 });
+    dim(svg, sh(Cc, offR), sh(B, offR), `y = ${fmt(y)} cm`, { off: 20, color: book ? "#7035bb" : C.red, size: 13 });
 
     calcCard(svg, 424, 16, 232, 276, "Overlap Inclusion-Exclusion", [
       { head: "Trapezium ABCG = 8 + 4y", sub: `½(2 + ${fmt(y)}) × 8 = ${fmt(trap)} cm²`, color: C.blue, active: false },
       { head: "Parallelogram BCDE = 12y", sub: `${fmt(y)} × 12 = ${fmt(para)} cm²`, color: "#b36b00", active: false },
       { head: "− Overlap △BCF = −3y", sub: `− ½ × ${fmt(y)} × 6 = −${fmt(tri)} cm²`, color: C.red, bg: "#fff5f5", active: sep > 0.2 },
-    ], `8 + 13y = ${fmt(total)} cm²`, book ? C.green : C.red);
+    ], `8 + 13y = ${fmt(total)} cm²`, book ? "#7035bb" : C.red);
 
     r.set(
       `(8 + 4y) + 12y - 3y = 8 + 13(${fmt(y)}) = ${fmt(total)}\\text{ cm}^2`,
@@ -1370,7 +1370,7 @@ function q23(root) {
         poly(svg, [P, Q, S0, Tt].map(M), { fill: "#f7f4ec", stroke: C.line, "stroke-width": 2.2 });
 
         if (folded) {
-          poly(svg, [P, Q, R, U1].map(M), { fill: C.greenSoft, "fill-opacity": sel === 1 ? 0.95 : 0.72, stroke: sel === 1 ? C.green : C.line, "stroke-width": sel === 1 ? 3 : 1.6 });
+          poly(svg, [P, Q, R, U1].map(M), { fill: "#eee7ff", "fill-opacity": sel === 1 ? 0.95 : 0.72, stroke: sel === 1 ? "#7035bb" : C.line, "stroke-width": sel === 1 ? 3 : 1.6 });
           poly(svg, [U1, R, S0, Tt].map(M), { fill: C.amberSoft, "fill-opacity": sel === 2 ? 0.95 : 0.72, stroke: sel === 2 ? "#b36b00" : C.line, "stroke-width": sel === 2 ? 3 : 1.6 });
           seg(svg, M(U1), M(R), { stroke: C.red, "stroke-width": 1.8 });
           rightMark(svg, M(R), M(Q), M(U1), 7);
@@ -1394,9 +1394,9 @@ function q23(root) {
 
         calcCard(svg, 416, 14, 240, 282, "Click Any Piece in Fig. B", [
           { head: "① Folded △PUT = 3750 cm²", sub: "½ × (108 − 33) × 100", color: C.blue, active: sel === 0 },
-          { head: "② Trapezium PQRU = 60x", sub: "½(12 + 108) × x", color: C.green, active: sel === 1 },
+          { head: "② Trapezium PQRU = 60x", sub: "½(12 + 108) × x", color: "#7035bb", active: sel === 1 },
           { head: "③ Trapezium URST = 2250−22.5x", sub: "½(12 + 33)(100 − x)", color: "#b36b00", active: sel === 2 },
-        ], "PQST = 7050 ⇒ x = 28 cm", C.green);
+        ], "PQST = 7050 ⇒ x = 28 cm", "#7035bb");
 
         r.set(
           `3750 + 60x + (2250 - 22.5x) = 7050 \\implies 37.5x = 1050 \\implies QR = 28,\\ RS = 72`,
@@ -1459,27 +1459,27 @@ function q23(root) {
         const pqru = 60 * x, urst = 2250 - 22.5 * x, sum = 3750 + pqru + urst;
         const pu = Math.hypot(x, 96);
 
-        poly(svg, [P, Q, R, U].map(M), { fill: C.greenSoft, stroke: C.line, "stroke-width": 1.8 });
+        poly(svg, [P, Q, R, U].map(M), { fill: "#eee7ff", stroke: C.line, "stroke-width": 1.8 });
         poly(svg, [U, R, S0, Tt].map(M), { fill: C.amberSoft, stroke: C.line, "stroke-width": 1.8 });
         poly(svg, [P, U, Tt].map(M), { fill: C.blueSoft, stroke: C.line, "stroke-width": 2 });
         seg(svg, M(U), M(R), { stroke: C.red, "stroke-width": 2 });
         rightMark(svg, M(R), M(Q), M(U), 7);
-        if (book) rightMark(svg, M(U), M(P), M(Tt), 8, { stroke: C.green, "stroke-width": 2 });
-        knob(svg, M(R), book ? C.green : C.amber);
+        if (book) rightMark(svg, M(U), M(P), M(Tt), 8, { stroke: "#7035bb", "stroke-width": 2 });
+        knob(svg, M(R), book ? "#7035bb" : C.amber);
 
         letter(svg, M(P), "P", -12, -4);
         letter(svg, M(Q), "Q", -12, 8);
         letter(svg, M(S0), "S", 12, 8);
         letter(svg, M(Tt), "T", 13, 0);
         letter(svg, M(U), "U", -11, -8);
-        dim(svg, M(Q), M(R), `${x}`, { off: 20, color: book ? C.green : C.red, size: 12.5 });
-        dim(svg, M(R), M(S0), `${100 - x}`, { off: 20, color: book ? C.green : "#b36b00", size: 12.5 });
+        dim(svg, M(Q), M(R), `${x}`, { off: 20, color: book ? "#7035bb" : C.red, size: 12.5 });
+        dim(svg, M(R), M(S0), `${100 - x}`, { off: 20, color: book ? "#7035bb" : "#b36b00", size: 12.5 });
 
         calcCard(svg, 416, 14, 240, 282, `Test QR = x = ${x} cm`, [
-          { head: `PQRU = 60(${x}) = ${fmt(pqru)} cm²`, sub: `URST = ${fmt(urst)} cm²`, color: C.green, active: false },
-          { head: `Sum = 3750 + ${fmt(pqru + urst)}`, sub: `= ${fmt(sum)} cm²  (need 7050)`, color: book ? C.green : C.red, active: true },
-          { head: `Check PU = ${fmt(pu, 1)} cm`, sub: book ? "✓ Matches unfolded 100 cm!" : "✗ Unfolded PU must be 100 cm", color: book ? C.green : C.grey, active: false },
-        ], book ? "✓ QR = 28, RS = 72 cm" : "Drag R until sum = 7050", book ? C.green : C.red);
+          { head: `PQRU = 60(${x}) = ${fmt(pqru)} cm²`, sub: `URST = ${fmt(urst)} cm²`, color: "#7035bb", active: false },
+          { head: `Sum = 3750 + ${fmt(pqru + urst)}`, sub: `= ${fmt(sum)} cm²  (need 7050)`, color: book ? "#7035bb" : C.red, active: true },
+          { head: `Check PU = ${fmt(pu, 1)} cm`, sub: book ? "✓ Matches unfolded 100 cm!" : "✗ Unfolded PU must be 100 cm", color: book ? "#7035bb" : C.grey, active: false },
+        ], book ? "✓ QR = 28, RS = 72 cm" : "Drag R until sum = 7050", book ? "#7035bb" : C.red);
 
         r.set(
           `x = ${x}:\\ 6000 + 37.5(${x}) = ${fmt(sum)}\\ ${book ? "=" : "\\ne"}\\ 7050`,
@@ -1493,7 +1493,7 @@ function q23(root) {
       sX.on((v) => { x = v; draw(); });
       dragPoint(svg, () => M([x, 0]), (p) => sX.set(Math.round(Math.max(10, Math.min(60, (p[0] - 88) / 2.05)))));
 
-      host.append(question("Drag point $R$ along $QS$ to solve $3750 + 60x + (2250 - 22.5x) = 7050$!"), svg, sX.el, buttonRow([["Book answer: x = 28 cm", () => sX.set(28)]]), r.el);
+      host.append(question("Drag point $R$ along $QS$ to solve $3750 + 60x + (2250 - 22.5x) = 7050$!"), svg, sX.el, r.el);
       draw();
       return () => sX.stop();
     },
@@ -1523,16 +1523,16 @@ function q24(root) {
       L, Q, U, R, V, N, A, B, Cc,
       tris: [
         { pts: [Pv, Q, R], fill: "#4f86f7", name: "△PQR" },
-        { pts: [L, Mv, N], fill: "#2db36b", name: "△LMN" },
+        { pts: [L, Mv, N], fill: "#713ab6", name: "△LMN" },
         { pts: [U, V, Wv], fill: "#f29d35", name: "△UVW" },
       ],
       regs: [
         { pts: [Pv, L, A, U], mask: [0], sym: "x", col: C.pink, desc: "Top shaded corner (x): inside △PQR ONLY → 1 layer!" },
         { pts: [Mv, Q, B, V], mask: [1], sym: "x", col: C.pink, desc: "Left shaded corner (x): inside △LMN ONLY → 1 layer!" },
         { pts: [Wv, R, Cc, N], mask: [2], sym: "x", col: C.pink, desc: "Right shaded corner (x): inside △UVW ONLY → 1 layer!" },
-        { pts: [L, A, B, Q], mask: [0, 1], sym: "y", col: C.green, desc: "White piece (y): shared by △PQR & △LMN → 2 layers!" },
-        { pts: [U, A, Cc, R], mask: [0, 2], sym: "y", col: C.green, desc: "White piece (y): shared by △PQR & △UVW → 2 layers!" },
-        { pts: [V, B, Cc, N], mask: [1, 2], sym: "y", col: C.green, desc: "White piece (y): shared by △LMN & △UVW → 2 layers!" },
+        { pts: [L, A, B, Q], mask: [0, 1], sym: "y", col: "#7035bb", desc: "White piece (y): shared by △PQR & △LMN → 2 layers!" },
+        { pts: [U, A, Cc, R], mask: [0, 2], sym: "y", col: "#7035bb", desc: "White piece (y): shared by △PQR & △UVW → 2 layers!" },
+        { pts: [V, B, Cc, N], mask: [1, 2], sym: "y", col: "#7035bb", desc: "White piece (y): shared by △LMN & △UVW → 2 layers!" },
         { pts: [A, B, Cc], mask: [0, 1, 2], sym: "ABC", col: C.blue, desc: "Centre △ABC: covered by ALL THREE triangles → 3 layers!" },
       ],
     };
@@ -1567,7 +1567,7 @@ function q24(root) {
       const c = mid(...rg.pts);
       const cnt = rg.mask.filter((i) => on[i]).length;
       if (method === 0) {
-        if (cnt > 0) tag(svg, c, `${cnt}×`, cnt === 1 ? C.pink : cnt === 2 ? C.green : C.blue, 13);
+        if (cnt > 0) tag(svg, c, `${cnt}×`, cnt === 1 ? C.pink : cnt === 2 ? "#7035bb" : C.blue, 13);
       } else {
         label(svg, c, rg.sym === "ABC" ? fmt(abc, 1) : rg.sym, rg.col, rg.sym === "ABC" ? 15 : 18, { "font-style": rg.sym === "ABC" ? "normal" : "italic", "font-family": "Times New Roman, serif" });
       }

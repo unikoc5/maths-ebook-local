@@ -68,7 +68,7 @@ function waterLevelForArea(pts, targetArea) {
 /* ================================================================ Q1 (a)-(b) Layer Stacking */
 
 function q1(root) {
-  return tabbed(root, ["(a) Hexagonal prism (360 cm³)", "(b) Tree prism (500 cm³)"], [
+  return tabbed(root, ["(a) Hexagonal prism", "(b) Tree prism"], [
     (host) => {
       const svg = scene(660, 290);
       const cam = camera({ yaw: -28, pitch: 24, scale: 11, cx: 215, cy: 205 });
@@ -101,7 +101,7 @@ function q1(root) {
         label(svg, [513, 66], "Stacking 1-cm Slices", C.ink, 16);
         label(svg, [513, 100], "1 slice = 30 cm² × 1 cm = 30 cm³", C.line, 13.5);
         label(svg, [513, 134], `Stack ${h} slices high:`, C.blue, 14);
-        tag(svg, [513, 174], `30 × ${h} = ${30 * h} cm³`, h === 12 ? C.green : C.ink, 17);
+        tag(svg, [513, 174], `30 × ${h} = ${30 * h} cm³`, h === 12 ? "#7035bb" : C.ink, 17);
         label(svg, [513, 218], "(Drag the prism to rotate 3D)", C.grey, 12);
 
         r.set(
@@ -140,21 +140,21 @@ function q1(root) {
         for (let i = 0; i < L; i++) {
           faces.push(...horizPrism(tree, 1, {
             y0: i - L / 2,
-            fill: i % 2 === 0 ? "#b8e6c9" : "#95d9b0",
-            front: i === 0 ? "#48b375" : "#b8e6c9",
+            fill: i % 2 === 0 ? "#ddd0fa" : "#c9b0ee",
+            front: i === 0 ? "#8350c1" : "#ddd0fa",
             sw: 0.9,
-            stroke: "#1d6e3c",
+            stroke: "#7035bb",
           }));
         }
         drawFaces(svg, cam, faces);
-        label3(svg, cam, [0, -L / 2, 5.2], "50 cm²", { color: "#124d29", size: 14 });
+        label3(svg, cam, [0, -L / 2, 5.2], "50 cm²", { color: "#422264", size: 14 });
         label3(svg, cam, [3.2, 0, 11.4], `${L} cm`, { color: L === 10 ? C.ink : C.red, size: 15 });
 
         S("rect", { x: 390, y: 36, width: 246, height: 210, rx: 12, fill: "#fff", stroke: "#e4dccd" }, svg);
         label(svg, [513, 66], "Lying-Down Right Prism", C.ink, 16);
         label(svg, [513, 100], "Even if a prism lies sideways,", C.line, 13.5);
-        label(svg, [513, 122], "the uniform face is the BASE!", C.green, 13.5);
-        tag(svg, [513, 168], `50 × ${L} = ${50 * L} cm³`, L === 10 ? C.green : C.ink, 17);
+        label(svg, [513, 122], "the uniform face is the BASE!", "#7035bb", 13.5);
+        tag(svg, [513, 168], `50 × ${L} = ${50 * L} cm³`, L === 10 ? "#7035bb" : C.ink, 17);
         label(svg, [513, 218], "(Drag the tree prism to rotate 3D)", C.grey, 12);
 
         r.set(
@@ -180,7 +180,7 @@ function q1(root) {
 /* ================================================================ Q3 (b) & (e) Composite Bases */
 
 function q3(root, part) {
-  return tabbed(root, ["(b) Two-triangle base (3072 cm³)", "(e) Hollow square prism (306 m³)"], [
+  return tabbed(root, ["(b) Two-triangle base", "(e) Hollow square prism"], [
     // (b) Interactive 3D prism + Cross-section splitter + Length slider
     (host) => {
       const svg = scene(660, 300);
@@ -205,7 +205,7 @@ function q3(root, part) {
         ]);
         label3(svg, cam, [-2.4, 0, 9], "18 cm", { color: C.ink, size: 13 });
         label3(svg, cam, [7, 0, -2.0], "14 cm", { color: C.ink, size: 13 });
-        label3(svg, cam, [14, L / 2, -1.8], `${L} cm`, { color: L === 16 ? C.green : C.red, size: 13.5 });
+        label3(svg, cam, [14, L / 2, -1.8], `${L} cm`, { color: L === 16 ? "#7035bb" : C.red, size: 13.5 });
 
         // Interactive 2D Cross-Section on right (slides the two triangles apart!)
         const M = frame(7.4, 430, 232);
@@ -221,7 +221,7 @@ function q3(root, part) {
         label(svg, sh2([tip[0] + 2.6, tip[1] + 1.4]), "h=6, base=22", "#b36b00", 12);
         tag(svg, sh1([4.6, 5.2]), "126", C.blue, 13);
         tag(svg, sh2([9.6, 10.6]), "66", "#b36b00", 13);
-        tag(svg, [525, 272], `V = 192 × ${L} = ${vol} cm³`, L === 16 ? C.green : C.ink, 14.5);
+        tag(svg, [525, 272], `V = 192 × ${L} = ${vol} cm³`, L === 16 ? "#7035bb" : C.ink, 14.5);
 
         r.set(
           `\\left(\\tfrac{1}{2}\\times 14\\times 18 + \\tfrac{1}{2}\\times 6\\times 22\\right)\\times ${L} = 192\\times ${L} = ${vol}\\text{ cm}^3`,
@@ -257,22 +257,22 @@ function q3(root, part) {
         clear(svg);
         const zLift = lift * (H * 0.75 + 1.6);
         drawHollowSquarePrism(svg, cam, 10, 7, H, {
-          outer: "#a9d9bd",
-          inner: "#8ec9a7",
-          top: "#73c697",
+          outer: "#d8c8fa",
+          inner: "#bfa1eb",
+          top: "#a37dd9",
           stroke: C.line,
           core: { z0: zLift, h: H, fill: "#f7b4ad", top: "#ee867b", stroke: C.red, op: lift > 0.05 ? 0.92 : 0.45 },
         });
         label3(svg, cam, [0, -6.2, 0], "10 m", { color: C.ink, size: 13.5 });
-        label3(svg, cam, [6.2, 0, H / 2], `${H} m`, { color: H === 6 ? C.green : C.red, size: 13.5 });
+        label3(svg, cam, [6.2, 0, H / 2], `${H} m`, { color: H === 6 ? "#7035bb" : C.red, size: 13.5 });
         label3(svg, cam, [0, 0, zLift + H + 0.8], "7 m × 7 m core", { color: C.red, size: 13 });
 
         S("rect", { x: 420, y: 34, width: 222, height: 222, rx: 12, fill: "#fff", stroke: "#e4dccd" }, svg);
         label(svg, [531, 62], "Hollow Base (Filling)", C.ink, 15);
-        label(svg, [531, 94], "Outer: 10 × 10 = 100 m²", C.green, 13.5);
+        label(svg, [531, 94], "Outer: 10 × 10 = 100 m²", "#7035bb", 13.5);
         label(svg, [531, 120], "− Hole: 7 × 7 = −49 m²", C.red, 13.5);
         tag(svg, [531, 158], "Base = 51 m²", C.ink, 14.5);
-        tag(svg, [531, 206], `V = 51 × ${H} = ${51 * H} m³`, H === 6 ? C.green : C.ink, 15);
+        tag(svg, [531, 206], `V = 51 × ${H} = ${51 * H} m³`, H === 6 ? "#7035bb" : C.ink, 15);
         label(svg, [531, 240], "(Drag 3D solid to rotate)", C.grey, 11.5);
 
         r.set(
@@ -323,15 +323,15 @@ function q5(root) {
     label3(svg, cam, [0, -W / 2 - 1.1, 0], "10 m", { color: C.ink, size: 14 });
     label3(svg, cam, [L / 2 + 1.2, 0, 0], "8 m", { color: C.ink, size: 14 });
     label3(svg, cam, [-L / 2 - 1.5, -W / 2, h1 / 2], "h₁ = 4.5 m", { color: C.blue, size: 13 });
-    if (h2 > 0.25) label3(svg, cam, [-L / 2 - 1.5, -W / 2, h1 + h2 / 2], `+${fmt(h2)} m`, { color: "#0f7a75", size: 14 });
+    if (h2 > 0.25) label3(svg, cam, [-L / 2 - 1.5, -W / 2, h1 + h2 / 2], `+${fmt(h2)} m`, { color: "#7035bb", size: 14 });
 
     // Side gauge
     S("rect", { x: 400, y: 28, width: 242, height: 242, rx: 12, fill: "#fff", stroke: "#e4dccd" }, svg);
     label(svg, [521, 56], "Base Area = 10 × 8 = 80 m²", C.ink, 14.5);
     label(svg, [521, 92], "(a) Original water: 360 m³", C.blue, 14);
     tag(svg, [521, 124], "h₁ = 360 ÷ 80 = 4.5 m", C.blue, 14.5);
-    label(svg, [521, 164], `(b) Added water: +${extra} m³`, "#0f7a75", 14);
-    tag(svg, [521, 196], `Rise h₂ = ${extra} ÷ 80 = ${fmt(h2)} m`, extra === 240 ? C.green : C.ink, 14.5);
+    label(svg, [521, 164], `(b) Added water: +${extra} m³`, "#7035bb", 14);
+    tag(svg, [521, 196], `Rise h₂ = ${extra} ÷ 80 = ${fmt(h2)} m`, extra === 240 ? "#7035bb" : C.ink, 14.5);
     label(svg, [521, 240], `Total depth = ${fmt(h1 + h2)} m`, C.grey, 13);
 
     r.set(
@@ -397,7 +397,7 @@ function q6(root) {
     label(svg, [521, 120], `(b) ${n} brick${n === 1 ? "" : "s"} submerged:`, C.ink, 14);
     label(svg, [521, 145], `Displaced = ${n * 1000} cm³`, "#b36b00", 14);
     label(svg, [521, 170], "Tank base = 80 × 30 = 2400 cm²", C.line, 13);
-    tag(svg, [521, 208], `Rise = ${fmt(rise)} cm`, n === 6 ? C.green : C.ink, 16);
+    tag(svg, [521, 208], `Rise = ${fmt(rise)} cm`, n === 6 ? "#7035bb" : C.ink, 16);
     label(svg, [521, 250], "(Amber layer = displaced volume)", C.grey, 12);
 
     r.set(
@@ -438,7 +438,7 @@ function q7(root) {
     if (hWater > 0.05) {
       const h1 = Math.min(hWater, 4);
       faces.push(...box3(-L / 2, -W / 2, 0, L, W, h1, { fill: "#6baef7", top: "#95c7fa", op: 0.78, stroke: "#2662ad" }));
-      if (hWater > 4.02) faces.push(...box3(-L / 2, -W / 2, 4, L, W, hWater - 4, { fill: "#8de0b2", top: "#b5f0cf", op: 0.75, stroke: C.green }));
+      if (hWater > 4.02) faces.push(...box3(-L / 2, -W / 2, 4, L, W, hWater - 4, { fill: "#bfa8f0", top: "#ded2fc", op: 0.75, stroke: "#7035bb" }));
     }
     drawFaces(svg, cam, faces);
     wire(svg, cam, box3(-L / 2, -W / 2, 0, L, W, H), { color: C.line, sw: 1.8 });
@@ -451,7 +451,7 @@ function q7(root) {
     }
     label3(svg, cam, [0, -W / 2 - 0.9, 0], "8 cm", { color: C.ink, size: 14 });
     label3(svg, cam, [L / 2 + 1.0, 0, 0], "5 cm", { color: C.ink, size: 14 });
-    label3(svg, cam, [-L / 2 - 1.3, -W / 2, 3], "h = 6 cm", { color: C.green, size: 14.5 });
+    label3(svg, cam, [-L / 2 - 1.3, -W / 2, 3], "h = 6 cm", { color: "#7035bb", size: 14.5 });
 
     // 3-bar fraction meter on right
     const bx = 425, bw = 185, bh = 52;
@@ -460,9 +460,9 @@ function q7(root) {
       const fillRatio = Math.max(0, Math.min(1, (vol - i * 80) / 80));
       S("rect", { x: bx, y, width: bw, height: bh, rx: 8, fill: "#f4f1ea", stroke: "#ccc", "stroke-width": 1.6 }, svg);
       if (fillRatio > 0) {
-        S("rect", { x: bx, y: y + bh * (1 - fillRatio), width: bw, height: bh * fillRatio, rx: 8, fill: i < 2 ? C.blueSoft : C.greenSoft, stroke: i < 2 ? C.blue : C.green, "stroke-width": 1.8 }, svg);
+        S("rect", { x: bx, y: y + bh * (1 - fillRatio), width: bw, height: bh * fillRatio, rx: 8, fill: i < 2 ? C.blueSoft : "#eee7ff", stroke: i < 2 ? C.blue : "#7035bb", "stroke-width": 1.8 }, svg);
       }
-      label(svg, [bx + bw / 2, y + bh / 2], "⅓  =  80 cm³  (2 cm)", fillRatio > 0.5 ? (i < 2 ? C.blue : C.green) : C.grey, 13.5);
+      label(svg, [bx + bw / 2, y + bh / 2], "⅓  =  80 cm³  (2 cm)", fillRatio > 0.5 ? (i < 2 ? C.blue : "#7035bb") : C.grey, 13.5);
     }
     label(svg, [bx + bw / 2, 56], `Filled: ${vol} / 240 cm³ (${Math.round(frac * 100)}%)`, C.ink, 14.5);
 
@@ -533,14 +533,14 @@ function q10(root) {
     S("rect", { x: tx + 1, y: yOf(17), width: tw - 2, height: ty + th - yOf(17) - 1, fill: C.blueSoft }, svg);
     // Displaced rise 17..depth
     const yTop = yOf(depth);
-    S("rect", { x: tx + 1, y: yTop, width: tw - 2, height: yOf(17) - yTop, fill: overflow ? C.redSoft : "#89e0b4", stroke: overflow ? C.red : C.green, "stroke-width": 1.5 }, svg);
+    S("rect", { x: tx + 1, y: yTop, width: tw - 2, height: yOf(17) - yTop, fill: overflow ? C.redSoft : "#b096ed", stroke: overflow ? C.red : "#7035bb", "stroke-width": 1.5 }, svg);
     // Overflow spill animation on both sides when n >= 52!
     if (overflow) {
       S("path", { d: `M${tx - 2},${ty} Q${tx - 16},${ty + 18} ${tx - 14},${ty + 75}`, fill: "none", stroke: C.red, "stroke-width": 6, "stroke-linecap": "round" }, svg);
       S("path", { d: `M${tx + tw + 2},${ty} Q${tx + tw + 16},${ty + 18} ${tx + tw + 14},${ty + 75}`, fill: "none", stroke: C.red, "stroke-width": 6, "stroke-linecap": "round" }, svg);
       tag(svg, [tx + tw / 2, ty - 16], `OVERFLOW! (+${used - cap} cm³ spills)`, C.red, 14);
     } else {
-      tag(svg, [tx + tw / 2, ty - 16], `SAFE (${cap - used} cm³ headroom left)`, C.green, 14);
+      tag(svg, [tx + tw / 2, ty - 16], `SAFE (${cap - used} cm³ headroom left)`, "#7035bb", 14);
     }
 
     // Dashed original 17 cm line
@@ -549,7 +549,7 @@ function q10(root) {
     label(svg, [tx - 8, ty], "20 cm", C.ink, 12.5, { "text-anchor": "end" });
     label(svg, [tx + tw / 2, yOf(8.5)], "Tank: 40 × 30 × 20 cm", C.ink, 14);
     label(svg, [tx + tw / 2, yOf(5.2)], "(0.4 m = 40 cm, 0.3 m = 30 cm)", C.grey, 12);
-    label(svg, [tx + tw / 2, ty + th + 20], `n = ${n}: ${used} cm³ / 3600 cm³  (depth ${fmt(depth, 2)} cm)`, overflow ? C.red : C.green, 14);
+    label(svg, [tx + tw / 2, ty + th + 20], `n = ${n}: ${used} cm³ / 3600 cm³  (depth ${fmt(depth, 2)} cm)`, overflow ? C.red : "#7035bb", 14);
 
     r.set(
       `n = ${n}:\\ ${n}\\times 70 = ${used}\\text{ cm}^3\\ ${overflow ? ">" : "\\le"}\\ 3600\\text{ cm}^3`,
@@ -618,8 +618,8 @@ function q12(root) {
     label(svg, [x0 + sz / 2, y0 - 16], "Cross-Section (No Lid!)", C.ink, 14.5);
     label(svg, [x0 + sz / 2, y0 + 26], `Width: 32 − ${fmt(t)} − ${fmt(t)}`, C.red, 12);
     tag(svg, [x0 + sz / 2, y0 + 54], `${fmt(inner)} cm`, C.red, 14);
-    label(svg, [x0 + sz / 2, y0 + 96], `Height: 32 − ${fmt(t)}`, C.green, 12);
-    tag(svg, [x0 + sz / 2, y0 + 124], `${fmt(innerH)} cm`, C.green, 14);
+    label(svg, [x0 + sz / 2, y0 + 96], `Height: 32 − ${fmt(t)}`, "#7035bb", 12);
+    tag(svg, [x0 + sz / 2, y0 + 124], `${fmt(innerH)} cm`, "#7035bb", 14);
     label(svg, [x0 + wallPx / 2, y0 + sz / 2], `${fmt(t)}`, C.ink, 11.5);
     label(svg, [x0 + sz - wallPx / 2, y0 + sz / 2], `${fmt(t)}`, C.ink, 11.5);
     label(svg, [x0 + sz / 2, y0 + sz - wallPx / 2], `${fmt(t)} cm base`, C.ink, 11.5);
@@ -692,8 +692,8 @@ function q13(root) {
     label(svg, [x0 + wPx / 2, yBot - 1.5 * kZ], "Original: 45 000 m³", C.blue, 13);
     if (rise > 0.8) label(svg, [x0 + wPx / 2, yBot - (2.5 + rise / 2) * kZ], `Added: +${fmt(45000 * (mult - 1), 0)} m³  (h = ${fmt(rise)} m)`, "#0f6e68", 12.5);
     // Gap indicator inside the empty headroom (never clipped!)
-    seg(svg, [x0 + wPx - 24, pW1R[1]], [x0 + wPx - 24, pTopR[1]], { stroke: mult === 4 ? C.green : C.red, "stroke-width": 2, "stroke-dasharray": "4 3" });
-    tag(svg, [x0 + wPx / 2, (pW1R[1] + pTopR[1]) / 2], `Gap to edge = ${fmt(gap)} m`, mult === 4 ? C.green : C.red, 13);
+    seg(svg, [x0 + wPx - 24, pW1R[1]], [x0 + wPx - 24, pTopR[1]], { stroke: mult === 4 ? "#7035bb" : C.red, "stroke-width": 2, "stroke-dasharray": "4 3" });
+    tag(svg, [x0 + wPx / 2, (pW1R[1] + pTopR[1]) / 2], `Gap to edge = ${fmt(gap)} m`, mult === 4 ? "#7035bb" : C.red, 13);
     label(svg, [x0 - 16, yBot - 2.2 * kZ], "0.5 m", C.blue, 11.5);
     label(svg, [x0 + wPx / 2, yBot + 18], "Side Profile (300 m long × 100 m wide)", C.ink, 13);
 
@@ -752,9 +752,9 @@ function q14(root) {
     // Clean vertical depth indicator on left (never clips at 90°!)
     const xLeft = Math.min(...R.map((p) => p[0])) - 1.2;
     const pBot = M([xLeft, yMin]), pTop = M([xLeft, yWater]);
-    seg(svg, pBot, pTop, { stroke: deg === 180 ? C.green : C.blue, "stroke-width": 2 });
-    seg(svg, [pBot[0] - 5, pBot[1]], [pBot[0] + 5, pBot[1]], { stroke: deg === 180 ? C.green : C.blue, "stroke-width": 2 });
-    seg(svg, [pTop[0] - 5, pTop[1]], [pTop[0] + 5, pTop[1]], { stroke: deg === 180 ? C.green : C.blue, "stroke-width": 2 });
+    seg(svg, pBot, pTop, { stroke: deg === 180 ? "#7035bb" : C.blue, "stroke-width": 2 });
+    seg(svg, [pBot[0] - 5, pBot[1]], [pBot[0] + 5, pBot[1]], { stroke: deg === 180 ? "#7035bb" : C.blue, "stroke-width": 2 });
+    seg(svg, [pTop[0] - 5, pTop[1]], [pTop[0] + 5, pTop[1]], { stroke: deg === 180 ? "#7035bb" : C.blue, "stroke-width": 2 });
 
     if (deg === 0) {
       seg(svg, M([-6, -3]), M([-2, -3]), { stroke: C.red, "stroke-width": 2, "stroke-dasharray": "5 4" });
@@ -765,7 +765,7 @@ function q14(root) {
       const notch = [[-6, -5], [2, -5], [2, 3], [-6, 3]];
       poly(svg, notch.map(M), { fill: C.redSoft, "fill-opacity": 0.75, stroke: C.red, "stroke-width": 1.8, "stroke-dasharray": "5 4" });
       tag(svg, M([-2, -1]), "Dry: 8×8 = 64", C.red, 12);
-      label(svg, [200, 286], "Fig. B (Upside Down — h = 13⅓ cm)", C.green, 13.5);
+      label(svg, [200, 286], "Fig. B (Upside Down — h = 13⅓ cm)", "#7035bb", 13.5);
     } else {
       label(svg, [200, 286], `Rotating ${deg}° — Depth h = ${fmt(depth, 2)} cm`, C.blue, 13.5);
     }
@@ -778,7 +778,7 @@ function q14(root) {
     seg(svg, [402, 128], [634, 128], { stroke: "#e4dccd", "stroke-width": 1.2 });
     label(svg, [518, 152], deg < 90 ? "Fig. A (0°): thick 6 cm bottom" : "Fig. B (180°): thin 4 cm bottom", C.ink, 14);
     label(svg, [518, 180], deg === 180 ? "12h − 64 = 96  ⇒  12h = 160" : "Depth adapts by gravity!", deg === 180 ? C.red : C.line, 13.5);
-    tag(svg, [518, 224], deg === 180 ? "New depth = 13⅓ cm" : `Depth = ${fmt(depth, 2)} cm`, deg === 180 || deg === 0 ? C.green : C.blue, 16);
+    tag(svg, [518, 224], deg === 180 ? "New depth = 13⅓ cm" : `Depth = ${fmt(depth, 2)} cm`, deg === 180 || deg === 0 ? "#7035bb" : C.blue, 16);
     label(svg, [518, 258], `Angle: ${deg}°`, C.grey, 12.5);
 
     r.set(
@@ -832,7 +832,7 @@ function q15(root) {
     line3(svg, cam, [-30, -30, 30], [30, -30, 30], { stroke: C.red, "stroke-width": 1.8, "stroke-dasharray": "5 4" });
     label3(svg, cam, [0, -36, 0], "60 cm", { color: C.ink, size: 13 });
     label3(svg, cam, [36, 0, 0], "60 cm", { color: C.ink, size: 13 });
-    label3(svg, cam, [-39, -30, depth], `${fmt(depth, 1)} cm`, { color: rise > 0.1 ? C.green : C.blue, size: 13.5 });
+    label3(svg, cam, [-39, -30, depth], `${fmt(depth, 1)} cm`, { color: rise > 0.1 ? "#7035bb" : C.blue, size: 13.5 });
 
     // Right: Top-down base plan view (shows WHY free water area = 3600 - 600 = 3000 cm²!)
     const px = 415, py = 46, ps = 162;
@@ -846,7 +846,7 @@ function q15(root) {
     }
     label(svg, [px + ps / 2, py - 16], "Top-Down Water Surface View", C.ink, 14);
     label(svg, [px + ps / 2, py + ps + 18], "Free base = 3600 − 600 = 3000 cm²", C.blue, 13.5);
-    tag(svg, [px + ps / 2, py + ps + 48], `Depth = ${fmt(depth, 1)} cm  (Rise = +${fmt(rise, 1)} cm)`, dip === 1 ? C.green : C.ink, 14);
+    tag(svg, [px + ps / 2, py + ps + 48], `Depth = ${fmt(depth, 1)} cm  (Rise = +${fmt(rise, 1)} cm)`, dip === 1 ? "#7035bb" : C.ink, 14);
 
     r.set(
       dip === 1
@@ -918,12 +918,12 @@ function q16(root) {
 
     // Status card far right
     const cx = 566;
-    label(svg, [cx, 66], flush ? "EXACTLY AT TOP!" : partial ? "PARTIAL Immersion" : "FULLY Submerged", flush ? C.green : partial ? C.ink : "#b36b00", 14.5);
+    label(svg, [cx, 66], flush ? "EXACTLY AT TOP!" : partial ? "PARTIAL Immersion" : "FULLY Submerged", flush ? "#7035bb" : partial ? C.ink : "#b36b00", 14.5);
     label(svg, [cx, 96], flush ? "d = 19.2 cm (Part a)" : partial ? `d = ${fmt(d, 1)} < 19.2` : `d = ${fmt(d, 1)} > 19.2`, C.grey, 13);
     label(svg, [cx, 130], partial ? "Free base = 90 − 26" : "Prism V = 26 × 27", C.line, 13);
     label(svg, [cx, 152], partial ? "= 64 cm²" : "= 702 cm³", C.line, 13);
     tag(svg, [cx, 194], `New depth = ${fmt(newH, 1)} cm`, C.blue, 14);
-    tag(svg, [cx, 234], `Rise = +${fmt(rise, 1)} cm`, Math.abs(d - 16) < 0.1 || flush ? C.green : C.ink, 15);
+    tag(svg, [cx, 234], `Rise = +${fmt(rise, 1)} cm`, Math.abs(d - 16) < 0.1 || flush ? "#7035bb" : C.ink, 15);
 
     r.set(
       flush
@@ -1008,7 +1008,7 @@ function q17(root) {
     label(svg, M([-13.5, 6]), "12 cm", C.ink, 12);
     if (V > 5) {
       label(svg, M([0, Math.max(2.5, h - 2.6)]), `width x = ${fmt(x, 1)} cm`, C.blue, 12.5);
-      tag(svg, [475, 284], `Depth h = ${fmt(h, 2)} cm  |  Surface = ${fmt(surfArea, 0)} cm²`, C.green, 13.5);
+      tag(svg, [475, 284], `Depth h = ${fmt(h, 2)} cm  |  Surface = ${fmt(surfArea, 0)} cm²`, "#7035bb", 13.5);
     }
 
     const isB1 = Math.abs(V - 1344) < 2;

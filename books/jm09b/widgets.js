@@ -53,14 +53,14 @@ function q6a(root) {
     if (mode === "st") {
       highlightPattern(svg, [[E, Hpt]], C.amber, { width: 10, opacity: 0.35 });
     } else if (mode === "f") {
-      highlightPattern(svg, [[F, Hpt], [F, B], [G, D]], C.green, { width: 10, opacity: 0.32 });
+      highlightPattern(svg, [[F, Hpt], [F, B], [G, D]], "#7035bb", { width: 10, opacity: 0.32 });
     }
 
     // Angle wedges
     angleBetween(svg, F, E, B, { r: 24, fill: C.amberSoft, stroke: C.amber, text: `${th}°`, textR: 43, textColor: "#9a5d00" });
     angleBetween(svg, F, B, G, { r: 26, fill: C.blueSoft, stroke: C.blue, text: `a=${a}°`, textR: 52, textColor: C.ink });
     if (mode !== "st") {
-      angleBetween(svg, G, D, Hpt, { r: 26, fill: C.greenSoft, stroke: C.green, text: `b=${b}°`, textR: 52, textColor: C.green });
+      angleBetween(svg, G, D, Hpt, { r: 26, fill: "#eee7ff", stroke: "#7035bb", text: `b=${b}°`, textR: 52, textColor: "#7035bb" });
     }
 
     // Lines
@@ -84,7 +84,7 @@ function q6a(root) {
 
     calcCard(svg, {
       title: "Q6 (a) — Adj. & Corr. ∠s",
-      accent: th === 65 ? C.green : C.ink,
+      accent: th === 65 ? "#7035bb" : C.ink,
       lines: [
         { text: `Given: ∠EFB = ${th}°`, color: "#9a5d00", bold: true },
         { text: "1. Straight line EFGH:", bold: true, gap: 4 },
@@ -92,7 +92,7 @@ function q6a(root) {
         { text: "(adj. ∠s on st. line)", sub: true },
         { text: `a = ${a}°`, color: C.ink, bold: true },
         { text: "2. F-pattern (AB ∥ CD):", bold: true, rule: true },
-        { text: `b = a = ${b}°`, color: C.green, bold: true },
+        { text: `b = a = ${b}°`, color: "#7035bb", bold: true },
         { text: "(corr. ∠s, AB ∥ CD)", sub: true },
       ],
       badge: th === 65
@@ -150,13 +150,13 @@ function q6b(root) {
     knobPos = polar(B, dirBC - 180, 50);
 
     if (mode === "z") {
-      highlightPattern(svg, [[P, B], [B, Cpt], [Cpt, Spt]], C.green, { width: 10, opacity: 0.34 });
+      highlightPattern(svg, [[P, B], [B, Cpt], [Cpt, Spt]], "#7035bb", { width: 10, opacity: 0.34 });
     } else if (mode === "st") {
       highlightPattern(svg, [[A, D]], C.blue, { width: 10, opacity: 0.3 });
     }
 
     angleBetween(svg, B, P, Cpt, { r: 25, fill: C.amberSoft, stroke: C.amber, text: `${th}°`, textR: 46, textColor: "#9a5d00" });
-    angleBetween(svg, Cpt, B, Spt, { r: 26, fill: C.greenSoft, stroke: C.green, text: `y=${yVal}°`, textR: 54, textColor: C.green });
+    angleBetween(svg, Cpt, B, Spt, { r: 26, fill: "#eee7ff", stroke: "#7035bb", text: `y=${yVal}°`, textR: 54, textColor: "#7035bb" });
     if (mode !== "z") {
       angleBetween(svg, Cpt, Spt, D, { r: 24, fill: C.blueSoft, stroke: C.blue, text: `z=${zVal}°`, textR: 50, textColor: C.ink });
     }
@@ -181,11 +181,11 @@ function q6b(root) {
 
     calcCard(svg, {
       title: "Q6 (b) — Alt. & Adj. ∠s",
-      accent: th === 110 ? C.green : C.ink,
+      accent: th === 110 ? "#7035bb" : C.ink,
       lines: [
         { text: `Given: ∠PBC = ${th}°`, color: "#9a5d00", bold: true },
         { text: "1. Z-pattern (PQ ∥ RS):", bold: true, gap: 4 },
-        { text: `y = ${yVal}°`, color: C.green, bold: true },
+        { text: `y = ${yVal}°`, color: "#7035bb", bold: true },
         { text: "(alt. ∠s, PQ ∥ RS)", sub: true },
         { text: "2. Straight line ABCD:", bold: true, rule: true },
         { text: `y + z = 180°`, color: C.ink },
@@ -244,15 +244,15 @@ function q6c(root) {
     if (mode === "c") {
       highlightPattern(svg, [[B, N], [N, Cpt], [Cpt, D]], C.blue, { width: 10, opacity: 0.34 });
     } else if (mode === "pt") {
-      S("circle", { cx: Cpt[0], cy: Cpt[1], r: 30, fill: "none", stroke: C.green, "stroke-width": 7, opacity: 0.25 }, svg);
+      S("circle", { cx: Cpt[0], cy: Cpt[1], r: 30, fill: "none", stroke: "#7035bb", "stroke-width": 7, opacity: 0.25 }, svg);
     }
 
     angleBetween(svg, N, B, Cpt, { r: 24, fill: C.amberSoft, stroke: C.amber, text: `${th}°`, textR: 45, textColor: "#9a5d00" });
     angleBetween(svg, Cpt, N, D, { r: 24, fill: C.blueSoft, stroke: C.blue, text: `${ncd}°`, textR: 47, textColor: C.ink });
     if (mode !== "c") {
       angleBetween(svg, Cpt, N, D, {
-        reflex: true, r: 30, fill: C.greenSoft, stroke: C.green, opacity: 0.55,
-        text: `p=${pVal}°`, textR: 56, textColor: C.green,
+        reflex: true, r: 30, fill: "#eee7ff", stroke: "#7035bb", opacity: 0.55,
+        text: `p=${pVal}°`, textR: 56, textColor: "#7035bb",
       });
     }
 
@@ -273,7 +273,7 @@ function q6c(root) {
 
     calcCard(svg, {
       title: "Q6 (c) — Int. ∠s & Reflex p",
-      accent: th === 80 ? C.green : C.ink,
+      accent: th === 80 ? "#7035bb" : C.ink,
       lines: [
         { text: `Given: ∠BNC = ${th}°`, color: "#9a5d00", bold: true },
         { text: "1. C-pattern (AB ∥ CD):", bold: true, gap: 4 },
@@ -281,7 +281,7 @@ function q6c(root) {
         { text: "(int. ∠s, AB ∥ CD)", sub: true },
         { text: `∠NCD = ${ncd}°`, color: C.ink, bold: true },
         { text: "2. Angles at a point C:", bold: true, rule: true },
-        { text: `p = 360° − ${ncd}° = ${pVal}°`, color: C.green, bold: true },
+        { text: `p = 360° − ${ncd}° = ${pVal}°`, color: "#7035bb", bold: true },
         { text: "(∠s at a pt.)", sub: true },
       ],
       badge: th === 80
@@ -349,7 +349,7 @@ function q7(root) {
     if (mode === "c") {
       highlightPattern(svg, [[A, B], [B, F], [F, E]], C.amber, { width: 10, opacity: 0.34 });
     } else if (mode === "f") {
-      highlightPattern(svg, [[Cpt, D], [D, F], [F, E]], C.green, { width: 10, opacity: 0.34 });
+      highlightPattern(svg, [[Cpt, D], [D, F], [F, E]], "#7035bb", { width: 10, opacity: 0.34 });
     }
 
     angleBetween(svg, B, A, F, {
@@ -358,8 +358,8 @@ function q7(root) {
     });
     if (mode !== "c") {
       angleBetween(svg, D, Cpt, B, {
-        r: 22, fill: C.greenSoft, stroke: C.green,
-        text: `y=${a3}°`, textR: 46, textColor: C.green, textDy: 4,
+        r: 22, fill: "#eee7ff", stroke: "#7035bb",
+        text: `y=${a3}°`, textR: 46, textColor: "#7035bb", textDy: 4,
       });
     }
     angleBetween(svg, F, E, B, {
@@ -369,11 +369,11 @@ function q7(root) {
 
     seg(svg, A, B, { "stroke-width": 2.2 });
     seg(svg, Cpt, D, { "stroke-width": 2.2 });
-    seg(svg, E, F, { stroke: ok ? C.green : C.red, "stroke-width": 2.4 });
+    seg(svg, E, F, { stroke: ok ? "#7035bb" : C.red, "stroke-width": 2.4 });
     seg(svg, B, F, { "stroke-width": 2.2 });
     parArrow(svg, A, B, { t: 0.45 });
     parArrow(svg, Cpt, D, { t: 0.45 });
-    if (ok) parArrow(svg, E, F, { t: 0.45, color: C.green });
+    if (ok) parArrow(svg, E, F, { t: 0.45, color: "#7035bb" });
 
     vLetter(svg, A, "A", -14, 0);
     vLetter(svg, B, "B", 14, -2);
@@ -386,15 +386,15 @@ function q7(root) {
 
     calcCard(svg, {
       title: "Q7 — Algebraic Angle Tuner",
-      accent: ok ? C.green : C.red,
+      accent: ok ? "#7035bb" : C.red,
       lines: [
         { text: `Trial: x = ${x}°`, bold: true, color: C.ink },
         { text: `2x = ${a2}°,   3x = ${a3}°`, color: "#9a5d00" },
         { text: "1. Int. ∠s (AB ∥ EF):", bold: true, rule: true },
-        { text: `2x + 3x = ${sum}°`, color: ok ? C.green : C.red, bold: true },
-        { text: ok ? "5x = 180°  ⇒  x = 36°" : `Need 180° (off by ${sum > 180 ? "+" : ""}${sum - 180}°)`, sub: !ok, color: ok ? C.green : C.red },
+        { text: `2x + 3x = ${sum}°`, color: ok ? "#7035bb" : C.red, bold: true },
+        { text: ok ? "5x = 180°  ⇒  x = 36°" : `Need 180° (off by ${sum > 180 ? "+" : ""}${sum - 180}°)`, sub: !ok, color: ok ? "#7035bb" : C.red },
         { text: "2. Corr. ∠s (CD ∥ EF):", bold: true, rule: true },
-        { text: `y = 3x = ${a3}°`, color: ok ? C.green : C.grey, bold: true },
+        { text: `y = 3x = ${a3}°`, color: ok ? "#7035bb" : C.grey, bold: true },
       ],
       badge: ok
         ? { text: "✓ Solved: x = 36°, y = 108°", tone: "ok" }
@@ -442,7 +442,7 @@ function q10(root) {
     knobPos = Cpt;
 
     if (step === "s1") {
-      highlightPattern(svg, [[B, D], [D, Cpt], [Cpt, F]], C.green, { width: 10, opacity: 0.34 });
+      highlightPattern(svg, [[B, D], [D, Cpt], [Cpt, F]], "#7035bb", { width: 10, opacity: 0.34 });
     } else if (step === "s2") {
       highlightPattern(svg, [[A, B], [B, D], [D, Cpt]], C.blue, { width: 10, opacity: 0.34 });
     } else if (step === "s3") {
@@ -456,8 +456,8 @@ function q10(root) {
     });
     // x at D (between DB and DC)
     angleBetween(svg, D, B, Cpt, {
-      r: 23, fill: C.greenSoft, stroke: C.green,
-      text: `x=${xVal}°`, textR: 50, textColor: C.green,
+      r: 23, fill: "#eee7ff", stroke: "#7035bb",
+      text: `x=${xVal}°`, textR: 50, textColor: "#7035bb",
     });
     // ∠ABD at B (between BA and BD)
     if (step !== "s1") {
@@ -498,10 +498,10 @@ function q10(root) {
 
     calcCard(svg, {
       title: "Q10 — 3-Step Angle Chain",
-      accent: th === 112 ? C.green : C.ink,
+      accent: th === 112 ? "#7035bb" : C.ink,
       lines: [
         { text: `Given: ∠DCF = ${th}°`, color: "#9a5d00", bold: true },
-        { text: `1. x = ${xVal}°  (alt. ∠s, BD∥CF)`, color: C.green, bold: step === "s1" || step === "all", gap: 4 },
+        { text: `1. x = ${xVal}°  (alt. ∠s, BD∥CF)`, color: "#7035bb", bold: step === "s1" || step === "all", gap: 4 },
         { text: "2. ∠ABD + x = 180°", color: C.ink, rule: true },
         { text: `∠ABD = ${abd}°  (int. ∠s)`, color: C.ink, bold: step === "s2" },
         { text: "3. y + ∠ABD = 180°", color: C.pink, rule: true },
@@ -578,7 +578,7 @@ function q12(root) {
       }, svg);
     }
     if (mode === "z") {
-      highlightPattern(svg, [[B, A], [A, D], [D, Cpt]], C.green, { width: 10, opacity: 0.35 });
+      highlightPattern(svg, [[B, A], [A, D], [D, Cpt]], "#7035bb", { width: 10, opacity: 0.35 });
     }
 
     angleBetween(svg, A, B, D, {
@@ -586,8 +586,8 @@ function q12(root) {
       text: `${bad}°`, textR: 48, textColor: "#9a5d00",
     });
     angleBetween(svg, D, E, Cpt, {
-      r: 24, fill: C.greenSoft, stroke: C.green,
-      text: `x=${xVal}°`, textR: 48, textColor: C.green, textDy: -4,
+      r: 24, fill: "#eee7ff", stroke: "#7035bb",
+      text: `x=${xVal}°`, textR: 48, textColor: "#7035bb", textDy: -4,
     });
     if (mode !== "z") {
       angleBetween(svg, E, Cpt, D, {
@@ -616,11 +616,11 @@ function q12(root) {
     const exact = bad === 59 && ced === 92;
     calcCard(svg, {
       title: "Q12 — Z-Angle + △CDE",
-      accent: exact ? C.green : C.ink,
+      accent: exact ? "#7035bb" : C.ink,
       lines: [
         { text: `Given: ∠BAD=${bad}°, ∠CED=${ced}°`, color: "#9a5d00", bold: true, size: 12.2 },
         { text: "1. Z-pattern (AB ∥ CD):", bold: true, gap: 4 },
-        { text: `x = ${xVal}°`, color: C.green, bold: true },
+        { text: `x = ${xVal}°`, color: "#7035bb", bold: true },
         { text: "(alt. ∠s, AB ∥ CD)", sub: true },
         { text: "2. In △CDE (∠ sum of △):", bold: true, rule: true },
         { text: `y + ${xVal}° + ${ced}° = 180°`, color: C.ink },
@@ -678,7 +678,7 @@ function q15(root) {
     if (mode === "z") {
       highlightPattern(svg, [[Cpt, D], [D, A], [A, B]], C.amber, { width: 10, opacity: 0.34 });
     } else if (mode === "x") {
-      highlightPattern(svg, [[D, G], [E, F]], C.green, { width: 9, opacity: 0.32 });
+      highlightPattern(svg, [[D, G], [E, F]], "#7035bb", { width: 9, opacity: 0.32 });
     }
 
     // 115° at D
@@ -693,8 +693,8 @@ function q15(root) {
     });
     // ∠DAF at A
     angleBetween(svg, A, D, F, {
-      r: 34, fill: C.greenSoft, stroke: C.green,
-      text: `${daf}°`, textR: 58, textColor: C.green,
+      r: 34, fill: "#eee7ff", stroke: "#7035bb",
+      text: `${daf}°`, textR: 58, textColor: "#7035bb",
     });
     // ∠EAG at A (vertically opposite!)
     angleBetween(svg, A, G, E, {
@@ -722,13 +722,13 @@ function q15(root) {
 
     calcCard(svg, {
       title: "Q15 — Z-Angle & Vert. Opp.",
-      accent: baf === 84 ? C.green : C.ink,
+      accent: baf === 84 ? "#7035bb" : C.ink,
       lines: [
         { text: `Given: ∠CDG = 115°, ∠BAF = ${baf}°`, color: "#9a5d00", bold: true, size: 12 },
         { text: "1. Z-pattern (AB ∥ CD):", bold: true, gap: 4 },
         { text: `∠DAF + ${baf}° = 115°`, color: C.ink },
         { text: "(alt. ∠s, AB ∥ CD)", sub: true },
-        { text: `∠DAF = ${daf}°`, color: C.green, bold: true },
+        { text: `∠DAF = ${daf}°`, color: "#7035bb", bold: true },
         { text: "2. Crossing lines DAG & EAF:", bold: true, rule: true },
         { text: `∠EAG = ∠DAF = ${eag}°`, color: C.pink, bold: true },
         { text: "(vert. opp. ∠s)", sub: true },
@@ -798,7 +798,7 @@ function q17(root) {
     } else if (hop === "h2") {
       highlightPattern(svg, [[B, D], [D, E], [E, G]], C.amber, { width: 10, opacity: 0.34 });
     } else if (hop === "h3") {
-      highlightPattern(svg, [[D, E], [E, G], [G, Hpt]], C.green, { width: 10, opacity: 0.34 });
+      highlightPattern(svg, [[D, E], [E, G], [G, Hpt]], "#7035bb", { width: 10, opacity: 0.34 });
     }
 
     // Given 65° at B
@@ -823,8 +823,8 @@ function q17(root) {
     // Hop 3: m = ∠HGE
     if (hop === "h3" || hop === "all") {
       angleBetween(svg, G, Hpt, E, {
-        r: 22, fill: C.greenSoft, stroke: C.green,
-        text: `m=${mVal}°`, textR: 50, textColor: C.green,
+        r: 22, fill: "#eee7ff", stroke: "#7035bb",
+        text: `m=${mVal}°`, textR: 50, textColor: "#7035bb",
       });
     }
 
@@ -851,14 +851,14 @@ function q17(root) {
 
     calcCard(svg, {
       title: "Q17 — 3-Hop Angle Relay",
-      accent: th === 65 ? C.green : C.ink,
+      accent: th === 65 ? "#7035bb" : C.ink,
       lines: [
         { text: `Given: ∠CBD = ${th}°`, color: "#9a5d00", bold: true },
         { text: `Hop 1: ∠BDE = 180°−${th}° = ${mVal}°`, color: C.ink, bold: hop === "h1", gap: 4, size: 12.3 },
         { text: "(int. ∠s, ED ∥ CA)", sub: true },
         { text: `Hop 2: ∠DEG = ∠BDE = ${mVal}°`, color: C.pink, bold: hop === "h2", rule: true, size: 12.3 },
         { text: "(alt. ∠s, EG ∥ BD)", sub: true },
-        { text: `Hop 3: m = ∠DEG = ${mVal}°`, color: C.green, bold: true, rule: true, size: 12.5 },
+        { text: `Hop 3: m = ∠DEG = ${mVal}°`, color: "#7035bb", bold: true, rule: true, size: 12.5 },
         { text: "(alt. ∠s, HF ∥ ED)", sub: true },
       ],
       badge: th === 65
@@ -921,7 +921,7 @@ function q19(root) {
     if (mode === "c") {
       highlightPattern(svg, [[A, B], [B, D], [D, Cpt]], C.blue, { width: 10, opacity: 0.34 });
     } else if (mode === "z") {
-      highlightPattern(svg, [[B, D], [D, Cpt], [Cpt, E]], C.green, { width: 10, opacity: 0.34 });
+      highlightPattern(svg, [[B, D], [D, Cpt], [Cpt, E]], "#7035bb", { width: 10, opacity: 0.34 });
     }
 
     // 96° at B
@@ -939,8 +939,8 @@ function q19(root) {
     // a at C
     if (mode !== "c") {
       angleBetween(svg, Cpt, E, D, {
-        r: 21, fill: C.greenSoft, stroke: C.green,
-        text: `a=${aVal}°`, textR: 42, textColor: C.green,
+        r: 21, fill: "#eee7ff", stroke: "#7035bb",
+        text: `a=${aVal}°`, textR: 42, textColor: "#7035bb",
       });
     }
     // b at D and ced at E
@@ -978,12 +978,12 @@ function q19(root) {
 
     calcCard(svg, {
       title: "Q19 — Parallel + △CED",
-      accent: ced === 36 ? C.green : C.ink,
+      accent: ced === 36 ? "#7035bb" : C.ink,
       lines: [
         { text: "1. Int. ∠s (AB ∥ CD):", bold: true },
         { text: "∠BDC = 180° − 96° = 84°", color: C.ink },
         { text: "2. Alt. ∠s (CE ∥ BF):", bold: true, rule: true },
-        { text: `a = ∠BDC = ${aVal}°`, color: C.green, bold: true },
+        { text: `a = ∠BDC = ${aVal}°`, color: "#7035bb", bold: true },
         { text: "3. In △CED (∠ sum of △):", bold: true, rule: true },
         { text: `${ced}° + 84° + b = 180°`, color: C.pink },
         { text: `b = ${bVal}°`, color: C.pink, bold: true },
@@ -1050,7 +1050,7 @@ function q21(root) {
     const A = polar(B, tilt + 180, 96);
 
     // Highlight straight line CGD
-    highlightPattern(svg, [[Cpt, D]], ok ? C.green : C.red, { width: 9, opacity: 0.25 });
+    highlightPattern(svg, [[Cpt, D]], ok ? "#7035bb" : C.red, { width: 9, opacity: 0.25 });
 
     // Angles at B and E
     angleBetween(svg, B, A, G, {
@@ -1069,8 +1069,8 @@ function q21(root) {
     });
     // Middle wedge shown at exact algebraic size `x` starting CCW from GE!
     angleWedge(svg, G, tilt + dge, x, {
-      r: 34, fill: ok ? C.greenSoft : C.redSoft, stroke: ok ? C.green : C.red,
-      text: `x=${x}°`, textR: 58, textColor: ok ? C.green : C.red,
+      r: 34, fill: ok ? "#eee7ff" : C.redSoft, stroke: ok ? "#7035bb" : C.red,
+      text: `x=${x}°`, textR: 58, textColor: ok ? "#7035bb" : C.red,
     });
     angleBetween(svg, G, D, E, {
       r: 28, fill: C.blueSoft, stroke: C.blue,
@@ -1099,7 +1099,7 @@ function q21(root) {
 
     calcCard(svg, {
       title: "Q21 — Packing 180° at G",
-      accent: ok ? C.green : C.red,
+      accent: ok ? "#7035bb" : C.red,
       lines: [
         { text: `Trial: x = ${x}°`, bold: true, color: C.ink },
         { text: `∠CGB = 170°−2x = ${cgb}°`, color: "#9a5d00", gap: 3 },
@@ -1107,7 +1107,7 @@ function q21(root) {
         { text: "∠DGE = 180°−113° = 67°", color: C.ink },
         { text: "(int. ∠s, EF ∥ CD)", sub: true },
         { text: "On straight line CGD:", bold: true, rule: true },
-        { text: `${cgb}° + ${x}° + 67° = ${sumG}°`, color: ok ? C.green : C.red, bold: true },
+        { text: `${cgb}° + ${x}° + 67° = ${sumG}°`, color: ok ? "#7035bb" : C.red, bold: true },
       ],
       badge: ok
         ? { text: "✓ Exact fit! x = 57°", tone: "ok" }
@@ -1188,9 +1188,9 @@ function q22(root) {
 
     // Auxiliary dashed line
     const Lstart = snapped ? E : [76, drawY];
-    auxLine(svg, Lstart, F, C.green, 2.4);
-    parArrow(svg, Lstart, F, { t: 0.56, color: C.green });
-    vLetter(svg, F, "F", 16, 0, C.green);
+    auxLine(svg, Lstart, F, "#7035bb", 2.4);
+    parArrow(svg, Lstart, F, { t: 0.56, color: "#7035bb" });
+    vLetter(svg, F, "F", 16, 0, "#7035bb");
 
     // Main figure
     seg(svg, A, B, { "stroke-width": 2.3 });
@@ -1207,24 +1207,24 @@ function q22(root) {
     vLetter(svg, D, "D", 15, 2);
 
     knob(svg, knobPos, C.amber);
-    dragHint(svg, snapped ? "✓ EF splits x into two Z-angles!" : "Drag green line EF down onto vertex E!");
+    dragHint(svg, snapped ? "✓ EF splits x into two Z-angles!" : "Drag purple line EF down onto vertex E!");
 
     const xVal = a1 + a2;
     const exact = a1 === 42 && a2 === 28;
     calcCard(svg, {
       title: "Q22 — Auxiliary Line Splitter",
-      accent: snapped ? C.green : C.ink,
+      accent: snapped ? "#7035bb" : C.ink,
       lines: snapped ? [
-        { text: "Draw EF ∥ AB ∥ CD through E:", bold: true, color: C.green, size: 12.2 },
+        { text: "Draw EF ∥ AB ∥ CD through E:", bold: true, color: "#7035bb", size: 12.2 },
         { text: `∠BEF = ${a1}°`, color: "#9a5d00", bold: true, gap: 4 },
         { text: "(alt. ∠s, AB ∥ EF)", sub: true },
         { text: `∠DEF = ${a2}°`, color: C.ink, bold: true, gap: 2 },
         { text: "(alt. ∠s, EF ∥ CD)", sub: true },
-        { text: `x = ${a1}° + ${a2}° = ${xVal}°`, color: C.green, bold: true, rule: true, size: 14.5 },
+        { text: `x = ${a1}° + ${a2}° = ${xVal}°`, color: "#7035bb", bold: true, rule: true, size: 14.5 },
       ] : [
         { text: `Given: ∠ABE = ${a1}°, ∠CDE = ${a2}°`, color: "#9a5d00", bold: true, size: 12 },
         { text: "No direct Z or C pattern yet!", color: C.red, bold: true, gap: 6 },
-        { text: "Drag the green dashed line", gap: 4 },
+        { text: "Drag the purple dashed line", gap: 4 },
         { text: "down to touch bend vertex E", },
         { text: "to split x into 2 Z-angles.", },
       ],
@@ -1242,7 +1242,7 @@ function q22(root) {
 
   draw();
   root.append(
-    question("In Q22, $AB \\parallel CD$. Drag the green parallel line $EF$ onto bend $E$ to split $x$ into two alternate angles, then test other values of $\\angle ABE$ and $\\angle CDE$."),
+    question("In Q22, $AB \\parallel CD$. Drag the purple parallel line $EF$ onto bend $E$ to split $x$ into two alternate angles, then test other values of $\\angle ABE$ and $\\angle CDE$."),
     svg, bar, sld1.el, sld2.el,
   );
 }
@@ -1281,7 +1281,7 @@ function q25(root) {
 
     if (hit) {
       highlightPattern(svg, [[A, B], [B, P], [P, E]], C.blue, { width: 9, opacity: 0.25 });
-      highlightPattern(svg, [[B, P], [P, F], [Hpt, E]], C.green, { width: 9, opacity: 0.25 });
+      highlightPattern(svg, [[B, P], [P, F], [Hpt, E]], "#7035bb", { width: 9, opacity: 0.25 });
     }
 
     // Reflex 310° at G (and interior 50° when showA)
@@ -1312,14 +1312,14 @@ function q25(root) {
         text: "68°", textR: 43, textColor: C.ink,
       });
       angleBetween(svg, E, Hpt, F, {
-        r: 24, fill: C.greenSoft, stroke: C.green,
-        text: "b=68°", textR: 50, textColor: C.green,
+        r: 24, fill: "#eee7ff", stroke: "#7035bb",
+        text: "b=68°", textR: 50, textColor: "#7035bb",
       });
     }
 
     // Produced dashed ray G -> curP
     if (ext > 0.02) {
-      auxLine(svg, G, curP, C.green, 2.4);
+      auxLine(svg, G, curP, "#7035bb", 2.4);
     }
 
     // Main lines
@@ -1342,22 +1342,22 @@ function q25(root) {
     vLetter(svg, F, "F", 12, 10);
     vLetter(svg, G, "G", 0, -16);
     vLetter(svg, Hpt, "H", -14, 12);
-    if (hit) vLetter(svg, P, "P", 16, -2, C.green);
+    if (hit) vLetter(svg, P, "P", 16, -2, "#7035bb");
 
     knob(svg, knobPos, C.amber);
     dragHint(svg, hit ? "✓ Produced BG meets DF at P!" : "Drag orange dot rightwards to produce BG to DF");
 
     calcCard(svg, {
       title: "Q25 — Produce BG to P",
-      accent: hit ? C.green : C.ink,
+      accent: hit ? "#7035bb" : C.ink,
       lines: [
         { text: "1. Find a (∠s at a pt. G):", bold: true },
         { text: "∠BGH = 360° − 310° = 50°", color: C.pink },
         { text: "a = ∠BGH = 50°  (alt. ∠s)", color: C.pink, bold: true },
-        { text: "2. Produce BG to meet DF at P:", bold: true, rule: true, color: hit ? C.green : C.amber, size: 12.2 },
+        { text: "2. Produce BG to meet DF at P:", bold: true, rule: true, color: hit ? "#7035bb" : C.amber, size: 12.2 },
         ...(hit ? [
           { text: "∠BPE = ∠ABG = 68° (alt.)", color: C.ink },
-          { text: "b = ∠BPE = 68° (corr.)", color: C.green, bold: true },
+          { text: "b = ∠BPE = 68° (corr.)", color: "#7035bb", bold: true },
         ] : [
           { text: "Drag the orange dot right", sub: true },
           { text: "until ray BG hits DF at P.", sub: true },
@@ -1424,9 +1424,9 @@ function q28(root) {
 
     // Highlight C-shape or Z-chain at x=60
     if (showCJ) {
-      auxLine(svg, Cpt, J, C.green, 2.2);
-      parArrow(svg, Cpt, J, { t: 0.56, color: C.green });
-      vLetter(svg, J, "J", 12, -10, C.green);
+      auxLine(svg, Cpt, J, "#7035bb", 2.2);
+      parArrow(svg, Cpt, J, { t: 0.56, color: "#7035bb" });
+      vLetter(svg, J, "J", 12, -10, "#7035bb");
       angleBetween(svg, Cpt, D, J, {
         r: 22, fill: C.blueSoft, stroke: C.blue,
         text: `${dcj}°`, textR: 46, textColor: C.ink, size: 12,
@@ -1448,12 +1448,12 @@ function q28(root) {
       text: `${2 * x}°`, textR: 42, textColor: "#9a5d00", size: 12.5,
     });
     angleBetween(svg, Cpt, B, D, {
-      r: 24, fill: ok ? C.greenSoft : C.redSoft, stroke: ok ? C.green : C.red,
-      text: `${x}°`, textR: 45, textColor: ok ? C.green : C.red, size: 12.5,
+      r: 24, fill: ok ? "#eee7ff" : C.redSoft, stroke: ok ? "#7035bb" : C.red,
+      text: `${x}°`, textR: 45, textColor: ok ? "#7035bb" : C.red, size: 12.5,
     });
     angleBetween(svg, F, E, G, {
-      r: 23, fill: C.greenSoft, stroke: C.green,
-      text: `${ok ? "60°" : `${x}°`}`, textR: 44, textColor: C.green, size: 13,
+      r: 23, fill: "#eee7ff", stroke: "#7035bb",
+      text: `${ok ? "60°" : `${x}°`}`, textR: 44, textColor: "#7035bb", size: 13,
     });
 
     // Main segments
@@ -1480,13 +1480,13 @@ function q28(root) {
 
     calcCard(svg, {
       title: "Q28 — Two Auxiliary Lines",
-      accent: ok ? C.green : C.red,
+      accent: ok ? "#7035bb" : C.red,
       lines: [
         { text: `Let ∠BCD = x = ${x}°`, bold: true, color: C.ink },
         { text: `∠ABC = ∠CDE = 2x = ${lhs}°`, color: "#9a5d00", size: 12.2 },
-        { text: "1. Draw CJ ∥ DE:", bold: true, rule: true, color: C.green },
+        { text: "1. Draw CJ ∥ DE:", bold: true, rule: true, color: "#7035bb" },
         { text: `∠DCJ = 180° − 2x = ${dcj}°`, color: C.ink, size: 12.3 },
-        { text: `∠BCJ = x + ∠DCJ = ${rhs}°`, color: ok ? C.green : C.red, bold: true, size: 12.3 },
+        { text: `∠BCJ = x + ∠DCJ = ${rhs}°`, color: ok ? "#7035bb" : C.red, bold: true, size: 12.3 },
         { text: `Need ∠BCJ = ∠ABC (${lhs}°)!`, sub: true },
         { text: "2. Draw DH ∥ BC:", bold: true, rule: true, color: C.pink },
         { text: `∠EFG = ∠EDH = x = ${x}°`, color: C.pink, bold: true, size: 12.5 },
@@ -1554,9 +1554,9 @@ function q29(root) {
     knobPos = E;
 
     if (showAux) {
-      auxLine(svg, F, E, C.green, 2.3);
-      parArrow(svg, F, E, { t: 0.45, color: C.green });
-      vLetter(svg, F, "F", 0, -15, C.green);
+      auxLine(svg, F, E, "#7035bb", 2.3);
+      parArrow(svg, F, E, { t: 0.45, color: "#7035bb" });
+      vLetter(svg, F, "F", 0, -15, "#7035bb");
       angleBetween(svg, E, B, F, {
         r: 30, fill: C.amberSoft, stroke: C.amber,
         text: `${bef}°`, textR: 52, textColor: "#9a5d00", size: 12,
@@ -1567,8 +1567,8 @@ function q29(root) {
       });
     } else {
       angleBetween(svg, E, B, D, {
-        r: 22, fill: allObtuse ? C.greenSoft : C.redSoft, stroke: allObtuse ? C.green : C.red,
-        text: `y=${y}°`, textR: 38, textColor: allObtuse ? C.green : C.red,
+        r: 22, fill: allObtuse ? "#eee7ff" : C.redSoft, stroke: allObtuse ? "#7035bb" : C.red,
+        text: `y=${y}°`, textR: 38, textColor: allObtuse ? "#7035bb" : C.red,
       });
     }
 
@@ -1600,15 +1600,15 @@ function q29(root) {
 
     calcCard(svg, {
       title: "Q29 — Obtuse Sandbox",
-      accent: allObtuse ? C.green : C.red,
+      accent: allObtuse ? "#7035bb" : C.red,
       lines: [
-        { text: "Draw vertical FE ∥ AB ∥ CD:", bold: true, color: C.green, size: 12.2 },
+        { text: "Draw vertical FE ∥ AB ∥ CD:", bold: true, color: "#7035bb", size: 12.2 },
         { text: `∠BEF = 180° − x = ${bef}°`, color: "#9a5d00", gap: 3 },
         { text: `∠DEF = 180° − z = ${def}°`, color: C.ink },
-        { text: `y = ${bef}° + ${def}° = ${y}°`, color: allObtuse ? C.green : C.red, bold: true, rule: true },
+        { text: `y = ${bef}° + ${def}° = ${y}°`, color: allObtuse ? "#7035bb" : C.red, bold: true, rule: true },
         { text: `Always: x + y + z = 360°`, bold: true, color: C.ink, gap: 4 },
         { text: `Check obtuse (90° < ∠ < 180°):`, sub: true },
-        { text: `x=${x}°, y=${y}°, z=${z}°`, color: allObtuse ? C.green : C.red, bold: true },
+        { text: `x=${x}°, y=${y}°, z=${z}°`, color: allObtuse ? "#7035bb" : C.red, bold: true },
       ],
       badge: allObtuse
         ? { text: "✓ Valid! All 3 angles obtuse", tone: "ok" }

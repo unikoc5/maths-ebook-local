@@ -233,7 +233,7 @@
       }
     }
   },
-  "widgets": false,
+  "widgets": true,
   "infographics": true,
   "media": [
     {

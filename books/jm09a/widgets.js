@@ -1,437 +1,128 @@
-/**
- * Interactive graphics for the green-diamond questions in JM09 (A).
- * Each one lets the unknown move, and checks the same relation as the ANS.
- */
-
-import { C, S, T, H, tex, scene, clear, slider } from "../../engine/widgets/kit.js";
-import { shell, banner } from "../../engine/widgets/studio.js";
-
-const DEG = Math.PI / 180;
-
-function xy(cx, cy, deg, r) {
-  const a = -deg * DEG;
-  return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
-}
-
-function ray(svg, cx, cy, deg, r, color, width = 2.4) {
-  const [x, y] = xy(cx, cy, deg, r);
-  S("line", {
-    x1: cx, y1: cy, x2: x, y2: y,
-    stroke: color, "stroke-width": width, "stroke-linecap": "round",
-  }, svg);
-  return [x, y];
-}
-
-function arc(svg, cx, cy, r, a0, a1, fill) {
-  const span = ((a1 - a0) % 360 + 360) % 360;
-  const large = span > 180 ? 1 : 0;
-  const [x0, y0] = xy(cx, cy, a0, r);
-  const [x1, y1] = xy(cx, cy, a1, r);
-  S("path", {
-    d: `M${cx},${cy} L${x0},${y0} A${r},${r} 0 ${large} 0 ${x1},${y1} Z`,
-    fill, stroke: "none", opacity: 0.9,
-  }, svg);
-}
-
-function tag(svg, cx, cy, deg, r, text, color = C.ink) {
-  const [x, y] = xy(cx, cy, deg, r);
-  T(svg, x, y, text, { fill: color, "font-size": 20, "font-weight": 700, "text-anchor": "middle" });
-}
-
-function rightAngle(svg, cx, cy, deg, size = 12) {
-  const [x1, y1] = xy(cx, cy, deg, size);
-  const [x2, y2] = xy(cx, cy, deg + 90, size);
-  const [x3, y3] = xy(cx, cy, deg + 45, size * Math.SQRT2);
-  S("polyline", {
-    points: `${x1},${y1} ${x3},${y3} ${x2},${y2}`,
-    fill: "none", stroke: C.ink, "stroke-width": 1.4,
-  }, svg);
-}
-
-function mount(root, spec) {
-  const { root: wrap, stage } = shell("Angle Explorer", "lab", [
-    "Slide ", H("b", {}, [spec.slider]), " until the geometric condition balances — then check your exact answer!",
-  ]);
-  const promptEl = H("div", { style: "background:#fff;border:1.5px solid #cbd5e1;border-radius:10px;padding:8px 12px;font-size:13.5px;font-weight:700;color:#0f172a;text-align:center" }, [spec.title.replace(/\$([^$]+)\$/g, "$1")]);
-  const svg = scene(640, 300); svg.classList.add("x2-svg");
-  const canvas = H("div", { class: "x2-canvas" }, [svg]);
-  const s = slider({ label: spec.slider, min: spec.min, max: spec.max, step: spec.step ?? 1, value: spec.value, play: false });
-  const bannerSlot = H("div");
-  const tabSlot = H("div");
-  const actRow = H("div", { style: "display:flex;gap:8px;justify-content:center;flex-wrap:wrap" });
-  const checkBtn = H("button", { class: "x2-btn amb" }, ["Hint: Snap to Solution"]);
-  checkBtn.addEventListener("click", () => { s.set(spec.book); redraw(spec.book); });
-  actRow.append(checkBtn);
-
-  const redraw = (v) => {
-    clear(svg);
-    spec.draw(svg, v);
-    const res = spec.check(v);
-    bannerSlot.replaceChildren(
-      res.ok
-        ? banner("done", res.caption, [tex(res.tex)], tex(`${spec.slider.split(" ")[0]} = ${v}`))
-        : banner("wait", res.caption, [tex(res.tex)], null),
-    );
-  };
-
-  if (spec.parts) {
-    let active = 0;
-    const bar = H("div", { class: "x2-segs" });
-    const drawTabs = () => {
-      bar.replaceChildren(...spec.parts.map((p, i) => {
-        const b = H("button", { class: `x2-seg${i === active ? " on" : ""}` }, [`Part ${p.name}`]);
-        b.addEventListener("click", () => {
-          active = i;
-          Object.assign(spec, spec.parts[i]);
-          promptEl.textContent = spec.title.replace(/\$([^$]+)\$/g, "$1");
-          const inp = s.el.querySelector("input[type='range']");
-          if (inp) { inp.min = String(spec.min); inp.max = String(spec.max); inp.step = String(spec.step ?? 1); }
-          s.set(spec.value);
-          drawTabs();
-          redraw(s.get());
-        });
-        return b;
-      }));
-    };
-    drawTabs();
-    tabSlot.append(bar);
+import { run, step, pick, select, svg, line, label, ink, blue, orange, violet, hot, math } from '../../engine/widgets/s1-workbench.js';
+const rad=a=>a*Math.PI/180;
+const at=(a,r)=>[260+r*Math.cos(rad(a)),148-r*Math.sin(rad(a))];
+const notation=(x,y,s,c)=>'<foreignObject x="'+(x-62)+'" y="'+(y-20)+'" width="124" height="40" pointer-events="none"><div xmlns="http://www.w3.org/1999/xhtml" style="display:grid;place-items:center;height:100%;font-size:15px;color:'+c+'">'+math(s)+'</div></foreignObject>';
+// Directions in degrees, measured anticlockwise. A sector can cross 0°.
+// A square marks a given right angle, never merely a near-right angle.
+function fan(rays,wedges,focus=[],extra=''){
+ return (i,chosen)=>{
+  const names=Object.keys(rays);
+  const active=focus[Math.min(i,focus.length-1)]||[];
+  let areas='',edges='',terms='';
+  for(const [a,b,t,known,from,details={}] of wedges){
+   const key=a+b,start=rays[a],span=(rays[b]-start+360)%360,mid=start+span/2;
+   const selected=chosen.includes(key)||active.includes(key),color=selected?(active.indexOf(key)===1?orange:blue):ink;
+   const r=details.r||61, right=t==='square';
+   const p=at(start,r),q=at(start+span,r);
+   const path=right?'M260,148 L'+at(start,26)+' L'+at(mid,26*Math.SQRT2)+' L'+at(start+span,26)+' Z':
+    'M260,148 L'+p+' A'+r+','+r+' 0 '+(span>180?1:0)+' 0 '+q+' Z';
+   const fill=selected?(color===orange?'#ffdebc':'#c6d8ff'):'#e6ebf6';
+   const arc='M'+p+' A'+r+','+r+' 0 '+(span>180?1:0)+' 0 '+q;
+   const shape='<path d="'+path+'" fill="'+fill+'" stroke="'+(right?color:'none')+'" stroke-width="2.3"/>'+
+    (right?'':'<path d="'+arc+'" stroke="'+(selected?color:'#758aa7')+'" stroke-width="'+(selected?4:1.6)+'" fill="none"/>');
+   const loc=at(mid+(details.shift||0),details.offset||85);
+   areas+='<g class="'+(selected?'s1-in':'')+'">'+shape+'</g>';
+   const text=known!=null&&i>=from?known+'^\\circ':t;
+   if(text&&text!=='square')terms+=notation(...loc,text,color);
+   if(active.includes('tap')){
+    const end=at(start+span,115);
+    terms+=hot(key,'<path d="M260 148 L'+at(start,115)+' A115 115 0 '+(span>180?1:0)+' 0 '+end+' Z" fill="transparent"/>','Sector '+a+' O '+b);
+   }
   }
-
-  stage.append(tabSlot, promptEl, canvas, s.el, actRow, bannerSlot);
-  root.append(wrap);
-  s.on(redraw);
-  redraw(s.get());
-  return { setSpec(next) { Object.assign(spec, next); } };
+  for(const n of names){
+   const length=extra&&n==='B'?114*Math.sin(rad(50))/Math.sin(rad(60)):114;
+   edges+=line(at(0,0),at(rays[n],length),ink,2.1);
+   if(!n.startsWith('_'))edges+=label(...at(rays[n],length+17),n,ink,17);
+  }
+  return svg(areas+edges+extra+label(260,148,'O',ink,14,'stroke="white" stroke-width="6" paint-order="stroke"')+terms,300);
+ };
 }
-
-function near(v, book) {
-  return Math.abs(v - book) < 0.051;
-}
-
-/* ---------- Q2: adjacent angles on a straight line ---------- */
-function q2(root) {
-  const parts = [
-    {
-      name: "(a)",
-      title: "AOD is a straight line. The two marked angles are equal, and one angle is a right angle. Find $x$.",
-      lets: ["$x + x + 90^\\circ = 180^\\circ$", "adj. ∠s on st. line"],
-      slider: "x (°)", min: 15, max: 75, value: 30, book: 45,
-      draw(svg, x) {
-        const cx = 230, cy = 168;
-        // Straight line AOD. From OD: x, then x, then 90°. The 90° ray lands on OA only when x = 45.
-        ray(svg, cx, cy, 180, 150, C.line);
-        ray(svg, cx, cy, 0, 150, C.line);
-        ray(svg, cx, cy, x, 130, C.blue);
-        ray(svg, cx, cy, 2 * x, 125, C.green);
-        ray(svg, cx, cy, 2 * x + 90, 115, C.amber);
-        arc(svg, cx, cy, 42, 0, x, C.blueSoft);
-        arc(svg, cx, cy, 58, x, 2 * x, C.greenSoft);
-        arc(svg, cx, cy, 74, 2 * x, 2 * x + 90, C.amberSoft);
-        rightAngle(svg, cx, cy, 2 * x);
-        tag(svg, cx, cy, x / 2, 80, `${x}°`, C.blue);
-        tag(svg, cx, cy, x + x / 2, 96, `${x}°`, C.green);
-        tag(svg, cx, cy, 2 * x + 45, 112, "90°", C.amber);
-      },
-      check(x) {
-        const ok = near(x, 45);
-        return { tex: `${x} + ${x} + 90 = ${2 * x + 90}`, ok, caption: ok ? "The straight line is filled: x = 45°." : "These three angles must add to 180°." };
-      },
-    },
-    {
-      name: "(b)",
-      title: "AOD is a straight line. Find $x$.",
-      lets: ["$55^\\circ + 30^\\circ + (x + 15^\\circ) = 180^\\circ$"],
-      slider: "x (°)", min: 40, max: 110, value: 60, book: 80,
-      draw(svg, x) {
-        const cx = 250, cy = 185;
-        const c = x + 15;
-        ray(svg, cx, cy, 180, 160, C.line);
-        ray(svg, cx, cy, 0, 160, C.line);
-        ray(svg, cx, cy, 55, 130, C.blue);
-        ray(svg, cx, cy, 85, 125, C.green);
-        ray(svg, cx, cy, 85 + c, 120, C.amber);
-        arc(svg, cx, cy, 44, 0, 55, C.blueSoft);
-        arc(svg, cx, cy, 60, 55, 85, C.greenSoft);
-        arc(svg, cx, cy, 76, 85, 85 + c, C.amberSoft);
-        tag(svg, cx, cy, 27, 82, "55°", C.blue);
-        tag(svg, cx, cy, 70, 96, "30°", C.green);
-        tag(svg, cx, cy, 85 + c / 2, 112, `${c}°`, C.amber);
-      },
-      check(x) {
-        const sum = 55 + 30 + x + 15;
-        const ok = near(sum, 180);
-        return { tex: `55 + 30 + (${x} + 15) = ${sum}`, ok, caption: ok ? "x = 80°." : "Move x until the three angles make a straight line." };
-      },
-    },
-  ];
-  const spec = { ...parts[0], parts };
-  mount(root, spec);
-}
-
-/* ---------- Q5: angles at a point ---------- */
-function q5(root) {
-  mount(root, {
-    title: "The angles meet at a point. Find $x$ in figure (a).",
-    lets: ["$60^\\circ + x + 90^\\circ + (x - 14^\\circ) = 360^\\circ$", "∠s at a pt."],
-    slider: "x (°)", min: 70, max: 150, value: 90, book: 112,
-    draw(svg, x) {
-      const cx = 250, cy = 155;
-      const bits = [
-        [60, "60°", C.blue, C.blueSoft],
-        [x, `${x}°`, C.green, C.greenSoft],
-        [90, "90°", C.amber, C.amberSoft],
-        [Math.max(0, x - 14), `${x - 14}°`, C.pink, C.pinkSoft],
-      ];
-      let a = 0;
-      for (const [size, label, stroke, fill] of bits) {
-        ray(svg, cx, cy, a, 125, stroke);
-        arc(svg, cx, cy, 72, a, a + size, fill);
-        tag(svg, cx, cy, a + size / 2, 100, label, stroke);
-        a += size;
-      }
-      ray(svg, cx, cy, a, 125, C.line);
-      rightAngle(svg, cx, cy, 60 + x);
-    },
-    check(x) {
-      const sum = 60 + x + 90 + (x - 14);
-      const ok = near(sum, 360);
-      return { tex: `60 + ${x} + 90 + (${x} - 14) = ${sum}`, ok, caption: ok ? "A full turn: x = 112°." : "Angles at a point add to 360°." };
-    },
-  });
-}
-
-/* ---------- Q7: vertically opposite ---------- */
-function q7(root) {
-  mount(root, {
-    title: "AB and CD intersect at O. The vertically opposite angles are $y$ and $3y - 80^\\circ$.",
-    lets: ["$y = 3y - 80^\\circ$", "vert. opp. ∠s"],
-    slider: "y (°)", min: 20, max: 70, value: 30, book: 40,
-    draw(svg, y) {
-      const other = 3 * y - 80;
-      const cx = 230, cy = 155;
-      // Both lines stay straight, so the opposite angle is really y. The algebra is the caption.
-      ray(svg, cx, cy, 0, 150, C.line);
-      ray(svg, cx, cy, 180, 150, C.line);
-      ray(svg, cx, cy, y, 140, C.blue);
-      ray(svg, cx, cy, 180 + y, 140, C.blue);
-      arc(svg, cx, cy, 46, 0, y, C.blueSoft);
-      arc(svg, cx, cy, 46, 180, 180 + y, C.greenSoft);
-      tag(svg, cx, cy, y / 2, 78, `${y}°`, C.blue);
-      tag(svg, cx, cy, 180 + y / 2, 86, `${y}°`, C.green);
-      const ok = near(y, other);
-      T(svg, 390, 56, `3y − 80 = ${other}°`, {
-        fill: ok ? C.green : C.red, "font-size": 22, "font-weight": 700,
-      });
-    },
-    check(y) {
-      const other = 3 * y - 80;
-      const ok = near(y, other);
-      return { tex: `y = ${y},\\quad 3y - 80 = ${other}`, ok, caption: ok ? "Vertically opposite angles match: y = 40°." : "These two angles have to be equal." };
-    },
-  });
-}
-
-/* ---------- Q10: a ratio across vertically opposite angles ---------- */
-function q10(root) {
-  mount(root, {
-    title: "AB and CD intersect at O, and $\\angle BOC = 5\\angle AOE$. The given angle on the straight line is $55^\\circ$.",
-    lets: ["$\\angle BOC + 55^\\circ = 180^\\circ$", "$\\angle AOE = \\angle BOC / 5$"],
-    slider: "∠BOC (°)", min: 80, max: 160, value: 100, book: 125,
-    draw(svg, boc) {
-      const aoe = boc / 5;
-      const adj = 180 - boc;
-      const cx = 250, cy = 155;
-      ray(svg, cx, cy, 0, 145, C.line);
-      ray(svg, cx, cy, 180, 145, C.line);
-      ray(svg, cx, cy, boc, 130, C.blue);
-      ray(svg, cx, cy, 180 + aoe, 120, C.green);
-      arc(svg, cx, cy, 50, 0, boc, C.blueSoft);
-      arc(svg, cx, cy, 68, boc, 180, C.amberSoft);
-      arc(svg, cx, cy, 64, 180, 180 + aoe, C.greenSoft);
-      tag(svg, cx, cy, boc / 2, 86, `${Math.round(boc)}°`, C.blue);
-      tag(svg, cx, cy, boc + adj / 2, 104, `${Math.round(adj)}°`, C.amber);
-      tag(svg, cx, cy, 180 + aoe / 2, 96, `${+(aoe).toFixed(1)}°`, C.green);
-    },
-    check(boc) {
-      const rest = 180 - boc;
-      const ok = near(boc, 125);
-      return { tex: `\\angle BOC + 55 = ${boc} + 55 = ${boc + 55}`, ok, caption: ok ? "∠BOC = 125°, so ∠AOE = 25° and ∠DOE = 100°." : "∠BOC and 55° are adjacent on a straight line." };
-    },
-  });
-}
-
-/* ---------- Q12: angles subtracted along a straight line ---------- */
-function q12(root) {
-  mount(root, {
-    title: "$\\angle AOD = 161^\\circ$, $\\angle AOC = 138^\\circ$ and $\\angle AOB = 2\\angle COD$.",
-    lets: ["(a) $\\angle COD = 161^\\circ - 138^\\circ$", "(b) $\\angle BOC = 138^\\circ - 2\\angle COD$"],
-    slider: "∠COD (°)", min: 8, max: 40, value: 15, book: 23,
-    draw(svg, cod) {
-      const cx = 250, cy = 175;
-      const aod = 138 + cod;
-      ray(svg, cx, cy, 180, 150, C.line);
-      ray(svg, cx, cy, 0, 150, C.line);
-      ray(svg, cx, cy, aod, 130, C.ink);
-      ray(svg, cx, cy, 138, 125, C.blue);
-      ray(svg, cx, cy, 138 - 2 * cod, 115, C.green);
-      arc(svg, cx, cy, 72, 0, aod, C.amberSoft);
-      arc(svg, cx, cy, 48, 138, aod, C.blueSoft);
-      tag(svg, cx, cy, 138 + cod / 2, 84, `${cod}°`, C.blue);
-      tag(svg, cx, cy, aod / 2, 112, `${aod}°`, C.amber);
-    },
-    check(cod) {
-      const ok = near(cod, 23);
-      const boc = 138 - 2 * cod;
-      return { tex: `161 - 138 = ${161 - 138},\\quad \\angle BOC = 138 - 2(${cod}) = ${boc}`, ok, caption: ok ? "∠COD = 23° and ∠BOC = 92°." : "∠COD is the gap between 161° and 138°." };
-    },
-  });
-}
-
-/* ---------- Q14: two straight lines overlapping ---------- */
-function q14(root) {
-  mount(root, {
-    title: "AOD is a straight line. $\\angle AOC = 123^\\circ$ and $\\angle BOD = 135^\\circ$. Find $\\angle BOC$.",
-    lets: ["$\\angle COD = 180^\\circ - 123^\\circ$", "$\\angle BOC + \\angle COD = 135^\\circ$"],
-    slider: "∠BOC (°)", min: 40, max: 110, value: 60, book: 78,
-    draw(svg, boc) {
-      const cx = 250, cy = 175;
-      ray(svg, cx, cy, 180, 155, C.line);
-      ray(svg, cx, cy, 0, 155, C.line);
-      ray(svg, cx, cy, 123, 130, C.blue);
-      ray(svg, cx, cy, 123 - boc, 120, C.green);
-      arc(svg, cx, cy, 74, 0, 123, C.blueSoft);
-      arc(svg, cx, cy, 50, 123 - boc, 123, C.greenSoft);
-      arc(svg, cx, cy, 36, 123, 180, C.amberSoft);
-      tag(svg, cx, cy, 60, 114, "123°", C.blue);
-      tag(svg, cx, cy, 123 - boc / 2, 74, `${boc}°`, C.green);
-      tag(svg, cx, cy, 151, 70, "57°", C.ink);
-    },
-    check(boc) {
-      const ok = near(boc, 78);
-      return { tex: `\\angle COD = 57,\\quad ${boc} + 57 = ${boc + 57}`, ok, caption: ok ? "∠BOC = 78°. The 135° angle is ∠BOC + ∠COD." : "∠BOD is 135°, so ∠BOC + 57° should be 135°." };
-    },
-  });
-}
-
-/* ---------- Q18: equal angles on a straight line ---------- */
-function q18(root) {
-  mount(root, {
-    title: "AOB, COD and EOF are straight lines, and $\\angle AOC = \\angle BOE$. The vertically opposite angle is $104^\\circ$.",
-    lets: ["$\\angle COE = 104^\\circ$", "$2\\angle AOC + 104^\\circ = 180^\\circ$"],
-    slider: "∠AOC (°)", min: 15, max: 60, value: 25, book: 38,
-    draw(svg, aoc) {
-      const cx = 250, cy = 155;
-      ray(svg, cx, cy, 0, 145, C.line);
-      ray(svg, cx, cy, 180, 145, C.line);
-      ray(svg, cx, cy, aoc, 125, C.blue);
-      ray(svg, cx, cy, 180 - aoc, 125, C.blue);
-      ray(svg, cx, cy, 180 + 104, 120, C.amber);
-      arc(svg, cx, cy, 46, 0, aoc, C.blueSoft);
-      arc(svg, cx, cy, 46, 180 - aoc, 180, C.blueSoft);
-      arc(svg, cx, cy, 64, 180, 180 + 104, C.amberSoft);
-      tag(svg, cx, cy, aoc / 2, 78, `${aoc}°`, C.blue);
-      tag(svg, cx, cy, 180 - aoc / 2, 78, `${aoc}°`, C.blue);
-      tag(svg, cx, cy, 180 + 52, 100, "104°", C.amber);
-    },
-    check(aoc) {
-      const sum = 2 * aoc + 104;
-      const ok = near(sum, 180);
-      return { tex: `2(${aoc}) + 104 = ${sum}`, ok, caption: ok ? "∠AOC = 38°." : "The two equal angles and 104° make a straight line." };
-    },
-  });
-}
-
-/* ---------- Q23: bisector of a reflex angle ---------- */
-function q23(root) {
-  mount(root, {
-    title: "In $\\triangle AOB$, the angles at A and B are $50^\\circ$ and $60^\\circ$. OC bisects reflex $\\angle AOB$.",
-    lets: ["$\\angle AOB = 70^\\circ$", "$70^\\circ + 2\\angle AOC = 360^\\circ$"],
-    slider: "∠AOC (°)", min: 100, max: 180, value: 120, book: 145,
-    draw(svg, aoc) {
-      const cx = 280, cy = 170;
-      ray(svg, cx, cy, 110, 150, C.line);
-      ray(svg, cx, cy, 180, 150, C.line);
-      ray(svg, cx, cy, 180 + aoc, 140, C.green);
-      ray(svg, cx, cy, 180 + 2 * aoc, 130, C.blue);
-      arc(svg, cx, cy, 40, 110, 180, C.amberSoft);
-      arc(svg, cx, cy, 78, 180, 180 + aoc, C.greenSoft);
-      arc(svg, cx, cy, 78, 180 + aoc, 180 + 2 * aoc, C.blueSoft);
-      tag(svg, cx, cy, 145, 62, "70°", C.amber);
-      tag(svg, cx, cy, 180 + aoc / 2, 112, `${aoc}°`, C.green);
-      tag(svg, cx, cy, 180 + aoc + aoc / 2, 112, `${aoc}°`, C.blue);
-    },
-    check(aoc) {
-      const ok = near(aoc, 145);
-      return { tex: `70 + 2(${aoc}) = ${70 + 2 * aoc}`, ok, caption: ok ? "Each half of the reflex angle is 145°." : "The 70° angle and the two equal halves make 360°." };
-    },
-  });
-}
-
-/* ---------- Q27: a ratio of angles at a point ---------- */
-function q27(root) {
-  mount(root, {
-    title: "$\\angle AOC = \\angle BOC$ and $\\angle AOB = \\dfrac{8}{11}\\angle AOC$. One angle at the point is a right angle.",
-    lets: ["$\\dfrac{8}{11}\\angle AOC + \\angle AOC + \\angle AOC = 360^\\circ$"],
-    slider: "∠AOC (°)", min: 90, max: 170, value: 110, book: 132,
-    draw(svg, aoc) {
-      const aob = (8 / 11) * aoc;
-      const cx = 250, cy = 155;
-      ray(svg, cx, cy, 0, 140, C.line);
-      ray(svg, cx, cy, 90, 120, C.ink);
-      ray(svg, cx, cy, 90 + aob, 130, C.blue);
-      ray(svg, cx, cy, 90 + aob + aoc, 130, C.green);
-      rightAngle(svg, cx, cy, 0);
-      arc(svg, cx, cy, 48, 90, 90 + aob, C.blueSoft);
-      arc(svg, cx, cy, 64, 90 + aob, 90 + aob + aoc, C.greenSoft);
-      tag(svg, cx, cy, 90 + aob / 2, 86, `${Math.round(aob)}°`, C.blue);
-      tag(svg, cx, cy, 90 + aob + aoc / 2, 104, `${Math.round(aoc)}°`, C.green);
-    },
-    check(aoc) {
-      const sum = (8 / 11) * aoc + aoc + aoc;
-      const ok = near(aoc, 132);
-      return { tex: `\\dfrac{30}{11} \\times ${aoc} = ${sum.toFixed(1)}`, ok, caption: ok ? "∠AOC = 132°, so ∠AOB = 96° and ∠COD = 42°." : "The three angles at the point must add to 360°." };
-    },
-  });
-}
-
-/* ---------- Q28: does the ray bisect the reflex angle? ---------- */
-function q28(root) {
-  mount(root, {
-    title: "AB and CD intersect at O. $\\angle DOF = 90^\\circ$ is split into two equal angles $y$. Does $OE$ bisect reflex $\\angle BOF$?",
-    lets: ["$y + y = 90^\\circ$", "Reflex $\\angle BOF = 360^\\circ - y$"],
-    slider: "y (°)", min: 20, max: 70, value: 30, book: 45,
-    draw(svg, y) {
-      const cx = 250, cy = 155;
-      ray(svg, cx, cy, 0, 145, C.line);
-      ray(svg, cx, cy, 180, 145, C.line);
-      ray(svg, cx, cy, 270, 120, C.ink);
-      ray(svg, cx, cy, 270 - y, 125, C.blue);
-      ray(svg, cx, cy, 180 + y, 120, C.green);
-      rightAngle(svg, cx, cy, 180);
-      arc(svg, cx, cy, 44, 270 - y, 270, C.blueSoft);
-      arc(svg, cx, cy, 44, 180, 180 + y, C.greenSoft);
-      tag(svg, cx, cy, 270 - y / 2, 70, `${y}°`, C.blue);
-      tag(svg, cx, cy, 180 + y / 2, 98, `${y}°`, C.green);
-      const reflex = 360 - y;
-      const half = (7 * y) / 2;
-      T(svg, 430, 70, `reflex ∠BOF = ${reflex}°`, { fill: C.ink, "font-size": 14 });
-      T(svg, 430, 94, `∠BOE = ${half}°`, { fill: C.green, "font-size": 14 });
-    },
-    check(y) {
-      const reflex = 360 - y;
-      const boe = (7 * y) / 2;
-      const ok = near(y, 45);
-      return { tex: `\\dfrac{7}{2} \\times ${y} = ${boe},\\quad \\dfrac{1}{2}(${reflex}) = ${reflex / 2}`, ok, caption: ok ? "Yes. ∠BOE is half of reflex ∠BOF." : "First make the two y angles fill the right angle." };
-    },
-  });
-}
-
-const REGISTRY = { q2, q5, q7, q10, q12, q14, q18, q23, q27, q28 };
-
-export function hasGraphic(id) {
-  return Boolean(REGISTRY[id]);
-}
-
-export function mountGraphic(id, root) {
-  REGISTRY[id]?.(root);
-}
+const val=(ask,v,h,w)=>step(ask,v,h,w,{unit:'°'});
+const full=()=>pick('Which total covers all four sectors?',['$90^\\circ$','$180^\\circ$','$360^\\circ$'],'$360^\\circ$','Trace the four sectors until you reach the starting ray again.','One complete turn is $360^\\circ$.');
+function lesson(title,given,paint,steps,summary){return {title,given,steps,paint,summary}}
+const straight='Angles on a straight line total $180^\\circ$.';
+const opposite='Vertically opposite angles are equal.';
+const q2=[
+ lesson('Split a straight angle','A, O and D lie on a straight line.',
+ fan({A:180,B:135,C:90,D:0},[['D','C','square'],['C','B','x',45,3],['B','A','x',45,3]],[['tap'],['DC'],['CB','BA']]),[
+  select('Tap the sector you can measure without finding x.','DC','Look for the small square.','The square marks $\\angle COD=90^\\circ$.'),
+  val('How much of the straight angle is left for both equal sectors?',90,straight,'$180^\\circ-90^\\circ=90^\\circ$ remains.'),
+  val('What is the size of one equal sector?',45,'Share the remaining angle equally.','$2x=90^\\circ$, so $x=45^\\circ$.')
+ ],'Both equal sectors together fill the other right angle.'),
+ lesson('Read the whole expression','A, O and D lie on a straight line.',
+ fan({A:160,B:105,C:75,D:-20},[['B','A','55^\\circ'],['C','B','30^\\circ'],['D','C','x+15^\\circ',95,2]],[['tap'],['DC']]),[
+  select('Tap the sector that includes the extra 15°.','DC','Read the expression between OC and OD.','$\\angle COD=x+15^\\circ$.'),
+  val('Find the complete angle COD.',95,straight,'$180^\\circ-55^\\circ-30^\\circ=95^\\circ$.'),
+  val('Now find x.',80,'Remove the extra 15° from the whole sector.','$x=95^\\circ-15^\\circ=80^\\circ$.')
+ ],'The angle and the unknown have different values.')];
+const q5=[
+ [{_a:165,_b:105,_c:7,_d:-83},[['_b','_a','60^\\circ'],['_c','_b','x-14^\\circ',98,3],['_d','_c','square'],['_a','_d','x',112,3]],'x',112,210,'60^\\circ+90^\\circ','2x-14^\\circ','(210^\\circ+14^\\circ)\\div 2','_c_b','_a_d'],
+ [{_a:140,_b:41,_c:8,_d:203},[['_b','_a','3c',99,3],['_c','_b','c',33,3],['_d','_c','5c',165,3],['_a','_d','2c-3^\\circ',63,3]],'c',33,363,'-3^\\circ','11c','363^\\circ\\div11','_a_d','_b_a','_c_b','_d_c'],
+ [{_a:117,_b:17,_c:262,_d:187},[['_b','_a','100^\\circ'],['_a','_d','2x',70,3],['_d','_c','75^\\circ'],['_c','_b','3x+10^\\circ',115,3]],'x',35,175,'100^\\circ+75^\\circ+10^\\circ','5x','175^\\circ\\div5','_a_d','_c_b']
+].map(([r,w,k,x,n,fixed,left,div,...keys],j)=>lesson('Complete a turn','Find $'+k+'$ using the labelled sectors.',
+ fan(r,w,[[],keys,keys]),[full(),val(j===1?'Collect the terms in c. What is 11c?':j===2?'Set aside the known angles and the extra 10°. What is 5x?':'After the 60° sector and the right angle, what is left?',n,
+ j===1?'The four coefficients add to 11. Add 3° to both sides.':'Subtract the fixed amounts from a full turn.',
+ '$'+left+'=360^\\circ-('+fixed+')='+n+'^\\circ$.'),
+ val('Find '+k+'.',x,j===0?'Add 14° before sharing between the two equal x terms.':'Divide by the coefficient of '+k+'.','$'+k+'='+div+'='+x+'^\\circ$.')
+ ],'Check that the four labelled angles make a full turn.'));
+const q7=[
+ [{A:158,B:-22,C:198,D:18},[['A','C','y',40,3],['B','D','3y-80^\\circ',40,3]],'AC','BD','y','3y-80^\\circ','2y=80^\\circ',40,'Subtract y from both sides and add 80°.'],
+ [{A:158,B:-22,C:262,D:82,E:56},[['A','C','4b',104,3],['B','E','78^\\circ'],['E','D','b',26,3]],'AC','BE,ED','4b','78^\\circ+b','3b=78^\\circ',26,'Remove one b from each side.'],
+ [{A:116,B:-64,C:196,D:16,X:-10},[['A','C','2p-28^\\circ',80,3],['X','D','26^\\circ'],['B','X','p',54,3]],'AC','XD,BX','2p-28^\\circ','p+26^\\circ','p=26^\\circ+28^\\circ',54,'Remove p from both sides, then add 28°.']
+].map(([r,w,l,rhs,a,b,simple,v,h],k)=>lesson('Across the intersection','AB and CD cross at O.',
+ fan(r,w,[[l,'tap'],[l,...rhs.split(',')],[l,...rhs.split(',')]]),[
+ select('Tap '+(k?'both pieces of ':'')+'the angle vertically opposite the blue sector.',rhs,'Follow AO and CO through O to the opposite rays.',opposite+' $\\angle AOC=\\angle BOD$.'),
+ pick('How do the expressions compare?',['$=$','$+$ gives 180°','$+$ gives 360°'],'$=$',opposite,'$'+a+'='+b+'$.'),
+ val('Solve for '+['y','b','p'][k]+'.',v,h,'$'+simple+'$, so $'+['y','b','p'][k]+'='+v+'^\\circ$.')
+ ],'The two opposite angles have equal measures.'));
+const q10=lesson('Divide the opposite angle','AB and CD intersect. $\\angle BOC=5\\angle AOE$.',
+ fan({A:155,B:-25,C:210,D:30,E:130},[['B','D','55^\\circ'],['C','B','?',125,2],['E','A','',25,3],['D','E','',100,4]],[['tap'],['CB','BD'],['EA','CB'],['DE','EA'],['DE']]),[
+ select('Tap the sector that completes a straight angle with 55° along CD.','CB','The two angles must share OB.','C, O and D are collinear.'),
+ val('Find angle BOC.',125,straight,'$\\angle BOC=180^\\circ-55^\\circ=125^\\circ$.'),
+ val('Angle AOE is one of five equal shares. Find its size.',25,'Divide angle BOC by five.','$\\angle AOE=125^\\circ\\div5=25^\\circ$.'),
+ val('How much of angle AOD is left for DOE?',100,opposite+' Remove angle AOE.','$\\angle AOD=\\angle BOC$, so $\\angle DOE=125^\\circ-25^\\circ=100^\\circ$.')
+ ],'The small sector and the remaining sector together match BOC.');
+const q12=lesson('Compare two sweeps','$\\angle AOD=161^\\circ$, $\\angle AOC=138^\\circ$, $\\angle AOB=2\\angle COD$.',
+ fan({A:161,B:115,C:23,D:0},[['C','B','',92,4],['B','A','',46,3],['D','C','',23,2]],[['tap'],['DC'],['BA','DC'],['CB']]),[
+ select('Both sweeps start at OA. Tap the extra sector in AOD.','DC','The two end rays are OC and OD.','Only $\\angle COD$ is outside the shorter sweep.'),
+ val('Find angle COD.',23,'Take the difference of the two sweeps.','$\\angle COD=161^\\circ-138^\\circ=23^\\circ$.'),
+ val('Double that sector. How large is angle AOB?',46,'AOB is twice COD.','$\\angle AOB=2(23^\\circ)=46^\\circ$.'),
+ val('Find the middle angle BOC.',92,'AOC contains AOB and BOC.','$\\angle BOC=138^\\circ-46^\\circ=92^\\circ$.')
+ ],'All three sectors together give 161°.');
+const q14=lesson('Find the overlap','AOD is straight. $\\angle AOC=123^\\circ$ and $\\angle BOD=135^\\circ$.',
+ fan({A:180,B:135,C:57,D:0},[['B','A',''],['C','B','',78,3],['D','C','',57,2]],[['tap'],['DC'],['CB','DC'],['CB']]),[
+ select('Tap the sector counted in both given angles.','CB','Look between the two inner rays.','Both sweeps include $\\angle BOC$.'),
+ val('Find the sector outside AOC.',57,straight,'$\\angle COD=180^\\circ-123^\\circ=57^\\circ$.'),
+ val('Remove COD from BOD. What is the overlap?',78,'BOD consists of BOC and COD.','$\\angle BOC=135^\\circ-57^\\circ=78^\\circ$.')
+ ],'The overlap also equals the excess over 180°.');
+const q18=lesson('Carry an angle across','AOB, COD and EOF are straight. $\\angle AOC=\\angle BOE$.',
+ fan({A:180,B:0,C:142,D:-38,E:38,F:218},[['F','D','104^\\circ'],['E','C','',104,1],['C','A','x',38,3],['B','E','x',38,3]],[['tap','FD'],['EC'],['CA','BE']]),[
+ select('Tap the angle vertically opposite 104°.','EC','Extend FO and DO past O.',opposite+' $\\angle COE=104^\\circ$.'),
+ val('What remains over the straight line AB?',76,straight,'$180^\\circ-104^\\circ=76^\\circ$.'),
+ val('How large is angle AOC?',38,'The two outer angles are equal.','$\\angle AOC=76^\\circ\\div2=38^\\circ$.')
+ ],'The two equal angles flank the 104° sector.');
+const q23=lesson('Bisect the reflex angle','OC bisects reflex $\\angle AOB$. The triangle has angles $50^\\circ$ and $60^\\circ$ at A and B.',
+ fan({A:145,B:215,C:0},[['A','B','',70,1,{offset:43}],['C','A','',145,3],['B','C','',145,3]],[['AB'],['CA','BC'],['CA','BC'],['CA']],
+ line(at(145,114),at(215,114*Math.sin(rad(50))/Math.sin(rad(60))))+notation(132,92,"50^\\circ",ink)+notation(143,210,"60^\\circ",ink)),[
+ val('Find the angle at O inside the triangle.',70,'Subtract the two known angles from 180°.','$\\angle AOB=180^\\circ-50^\\circ-60^\\circ=70^\\circ$.'),
+ val('How large is the turn outside the triangle?',290,'Remove the inner angle from a complete turn.','Reflex $\\angle AOB=360^\\circ-70^\\circ=290^\\circ$.'),
+ val('Find one half of this reflex angle.',145,'A bisector makes equal angles.','$\\angle AOC=290^\\circ\\div2=145^\\circ$.')
+ ],'The two halves meet along OC, outside the triangle.');
+const q27=lesson('Measure a turn in shares','$\\angle AOC=\\angle BOC$ and $\\angle AOB=\\frac{8}{11}\\angle AOC$.',
+ fan({A:180,D:90,C:48,B:276},[['D','A','square'],['C','D','',42,4],['B','C','11\\,\\text{parts}',132,2],['A','B','8\\,\\text{parts}',96,3]],[['AB','BC'],['AB','BC'],['AB'],['CD','DA'],['CD']]),[
+ step('Use 11 shares for each equal angle and 8 for AOB. How many shares fill a turn?',30,'Count two lots of 11 and one lot of 8.','$11+11+8=30$ shares.'),
+ val('How large is one share?',12,'Share the full turn equally.','$360^\\circ\\div30=12^\\circ$.'),
+ val('Find the angle with 8 shares.',96,'Multiply one share by 8.','$\\angle AOB=8(12^\\circ)=96^\\circ$.'),
+ val('Remove the right angle from the 11 shares in AOC. Find COD.',42,'AOC includes AOD and COD.','$\\angle COD=11(12^\\circ)-90^\\circ=42^\\circ$.')
+ ],'The right angle lies inside AOC.');
+const q28=lesson('Test the bisector','AB and CD are straight lines. Look for the square at O.',
+ fan({A:180,B:0,C:135,D:-45,E:202.5,F:45},[['F','C','square'],['C','A','y',45,2],['B','F','y',45,2],['D','B','',45,3],['E','D','\\tfrac{5y}{2}',112.5,3],['A','E','',22.5,3]],[['tap'],['CA','BF'],['AE','DB','ED'],['DB','ED'],['DB','ED']]),[
+ select('Tap the marked right angle.','FC','Its arms point towards C and F.','$\\angle COF=90^\\circ$ (given).'),
+ val('Find y on the upper side of AB.',45,straight,'$2y=180^\\circ-90^\\circ$, so $y=45^\\circ$.'),
+ val('Find AOE below AB. BOD is vertically opposite AOC.',22.5,'Remove y and five halves of y from 180°.','$\\angle AOE=180^\\circ-45^\\circ-112.5^\\circ=22.5^\\circ$.'),
+ val('Trace from B through D to E. How large is BOE?',157.5,'Add BOD and DOE.','$\\angle BOE=45^\\circ+112.5^\\circ=157.5^\\circ$.'),
+ pick('Does OE bisect the reflex angle BOF?',['Yes','No'],'Yes','Compare twice BOE with a full turn less BOF.','$2(157.5^\\circ)=315^\\circ=360^\\circ-45^\\circ$.')
+ ],'Yes. OE divides the reflex angle into two equal parts.');
+const lessons={q2,q5,q7,q10,q12,q14,q18,q23,q27,q28};
+export const hasGraphic=id=>!!lessons[id];
+export const mountGraphic=(id,root)=>run(root,lessons[id]);

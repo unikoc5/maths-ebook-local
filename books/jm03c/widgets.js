@@ -1,467 +1,118 @@
-/**
- * Bar pictures for JM03 (C) Percentages I. Each question has a card, a
- * picture of the amounts, a slider and a live check. No function graphs.
- */
-
-import { C, T, scene, clear, bar, slider, readout, question, buttonRow } from "../../engine/widgets/kit.js";
-
-function num(v, dp = 2) {
-  const n = Math.round(v * 10 ** dp) / 10 ** dp;
-  const neg = n < 0;
-  const [i, f = ""] = Math.abs(n).toFixed(dp).split(".");
-  const int = i.length > 4 ? i.replace(/\B(?=(\d{3})+(?!\d))/g, " ") : i;
-  const frac = f.replace(/0+$/, "");
-  return `${neg ? "−" : ""}${int}${frac ? `.${frac}` : ""}`;
+import {run,step,pick,select,svg,label,line,panel,blue,orange,ink,violet,red,hot} from '../../engine/widgets/s1-workbench.js';
+const lessons={};
+const ask=(q,a,h,t)=>step(q,a,h,'$'+t+'$');
+function investigate(number,title,given,steps,draw,summary){
+ lessons['q'+number]={title,given,steps,summary,paint:i=>svg(draw(i),240)};
 }
-
-function tex(v, dp = 2) {
-  return num(v, dp).replace(/ /g, "\\ ").replace("−", "-");
+// All lengths within a diagram share a scale. Hidden numbers are revealed
+// only once the learner has committed to the corresponding operation.
+function bars(rows,max,i){
+ let s='';
+ rows.forEach(([name,v,show,parts=1,c],k)=>{
+  const w=319*v/max,y=10+k*220/rows.length,h=Math.min(42,185/rows.length);
+  s+=label(67,y+h/2,name,ink,15)+panel(134,y,w,h,c||[blue,orange,violet,red,ink][k],4);
+  for(let j=1;j<parts;j++)s+=line([134+j*w/parts,y+2],[134+j*w/parts,y+h-2],'white',2);
+  s+=label(483,y+h/2,i>=show?v:'?',ink,15);
+ });
+ return s;
 }
-
-function live(root, cfg) {
-  const svg = scene(640, cfg.h || 188);
-  const s = slider(cfg.slider);
-  const r = readout();
-  root.append(
-    question(cfg.q, cfg.lets || []),
-    svg,
-    s.el,
-    r.el,
-    cfg.buttons ? buttonRow(cfg.buttons.map(([label, v]) => [label, () => s.set(v)])) : null,
-  );
-  const draw = (v) => {
-    clear(svg);
-    cfg.draw(svg, v, r);
-  };
-  s.on(draw);
-  draw(s.get());
+function tiles(n,cols,color){
+ let s='';
+ for(let j=0;j<n;j++)s+=panel(36+(j%cols)*446/cols,20+Math.floor(j/cols)*161/Math.ceil(n/cols),446/cols-4,161/Math.ceil(n/cols)-4,color(j),4);
+ return s;
 }
-
-function bars(svg, items, title) {
-  if (title) T(svg, 16, 18, title, { "font-weight": 700, "font-size": 14, fill: C.ink });
-  const max = Math.max(...items.map((it) => Math.abs(it.v)), 1);
-  const x0 = 156;
-  const span = 330;
-  const top = title ? 30 : 8;
-  items.forEach((it, i) => {
-    const y = top + i * 34;
-    T(svg, 10, y + 17, it.name, { "font-size": 13, fill: C.ink });
-    const w = Math.max(2, (Math.abs(it.v) / max) * span);
-    bar(svg, x0, y + 2, w, 20, it.color || C.blue);
-    const label = it.label ?? num(it.v, it.dp ?? 0);
-    if (w > label.length * 7.2 + 12) T(svg, x0 + 8, y + 16, label, { fill: "#fff", "font-weight": 700, "font-size": 12 });
-    else T(svg, Math.min(612, x0 + w + 8), y + 16, label, { "font-size": 12, fill: C.ink });
-  });
-}
-
-function q1(root) {
-  live(root, {
-    h: 188,
-    q: "70% of the workers are male. 35% go by train, of whom 93 are male. 420 workers are male. What percentage of the female workers go by train?",
-    lets: ["Let $n$ be the total number of workers.", "Female workers by train $\\div$ female workers."],
-    slider: { label: "Male workers", min: 280, max: 560, step: 20, value: 420, fmt: (v) => num(v, 0) },
-    buttons: [["Question: 420", 420]],
-    draw(svg, male, r) {
-      const n = male / 0.7;
-      const female = n - male;
-      const train = n * 0.35;
-      const ft = train - 93;
-      const pct = female > 0 ? (ft / female) * 100 : 0;
-      bars(svg, [
-        { name: "Male", v: male, color: C.blue },
-        { name: "Female", v: female, color: C.pink },
-        { name: "By train", v: train, color: C.green },
-        { name: "Female, train", v: Math.max(0, ft), color: C.amber },
-      ]);
-      const ok = male === 420;
-      r.set(`\\dfrac{${tex(ft, 0)}}{${tex(female, 0)}} \\times 100\\% = ${tex(pct, 1)}\\%`, ok,
-        ok ? "117 of 180 female workers go by train: 65%." : "Set the male workers to 420, as in the question.");
-    },
-  });
-}
-
-function q2(root) {
-  live(root, {
-    h: 160,
-    q: "Amy has 30% more candies than Baron. Baron has 10% more than Cathy.",
-    lets: ["$B = C \\times (1 + 10\\%)$", "$A = B \\times (1 + 30\\%) = 1.43C$"],
-    slider: { label: "Cathy's candies", min: 100, max: 400, step: 20, value: 200, fmt: (v) => num(v, 0) },
-    buttons: [["Question: 200", 200]],
-    draw(svg, c, r) {
-      const b = 1.1 * c;
-      const a = 1.43 * c;
-      bars(svg, [
-        { name: "Amy", v: a, color: C.pink },
-        { name: "Baron", v: b, color: C.blue },
-        { name: "Cathy", v: c, color: C.green },
-      ]);
-      const ok = c === 200;
-      r.set(`\\dfrac{1.43C - C}{C} \\times 100\\% = 43\\% \\quad\\text{Total} = ${tex(a + b + c, 0)}`, ok,
-        "Amy is always 43% more than Cathy. The total changes with Cathy's number.");
-    },
-  });
-}
-
-function q3(root) {
-  live(root, {
-    h: 188,
-    q: "A toy car sells for \\$300 at a profit of 20%. A doll sells for \\$120 at a loss of 20%. Then the car is 10% off and the doll 5% off.",
-    lets: ["Car cost $= 300 \\div 1.2 = 250$", "Doll cost $= 120 \\div 0.8 = 150$"],
-    slider: { label: "Later discount on the car", min: 0, max: 30, step: 1, value: 10, fmt: (v) => `${v}%` },
-    buttons: [["No extra discount", 0], ["Question: 10%", 10]],
-    draw(svg, d, r) {
-      const car = 300 * (1 - d / 100);
-      const doll = 120 * 0.95;
-      const sp = car + doll;
-      const profit = sp - 400;
-      bars(svg, [
-        { name: "Cost", v: 400, color: C.ink, label: "$400" },
-        { name: "Car, new", v: car, color: C.blue, label: `$${num(car, 0)}` },
-        { name: "Doll, new", v: doll, color: C.pink, label: `$${num(doll, 0)}` },
-        { name: "New total", v: sp, color: profit >= 0 ? C.green : C.red, label: `$${num(sp, 0)}` },
-      ]);
-      const ok = d === 10;
-      r.set(`\\text{New selling price} = ${tex(sp, 0)} \\quad ${profit >= 0 ? "\\text{profit}" : "\\text{loss}"} = ${tex(Math.abs(profit), 0)}`, ok,
-        ok ? "After 10% and 5% off, the loss is $16, which is 4%." : d === 0 ? "Before the extra discounts the profit is $20, which is 5%." : "The doll stays at 5% off. Slide the car discount.");
-    },
-  });
-}
-
-function q4(root) {
-  live(root, {
-    h: 150,
-    q: "10 cars, marked \\$120 000. The first 8 are discounted, the last 2 by 5%. Cost \\$100 000 each.",
-    lets: ["Profit % $= \\dfrac{\\text{total selling price} - 1\\,000\\,000}{1\\,000\\,000} \\times 100\\%$"],
-    slider: { label: "Discount on the first 8", min: 0, max: 10, step: 0.5, value: 2.5, fmt: (v) => `${num(v, 1)}%` },
-    buttons: [["Question: 2.5%", 2.5]],
-    draw(svg, d, r) {
-      const first = 120000 * (1 - d / 100) * 8;
-      const last = 120000 * 0.95 * 2;
-      const sp = first + last;
-      const pct = ((sp - 1000000) / 1000000) * 100;
-      bars(svg, [
-        { name: "First 8", v: first, color: C.blue, label: `$${num(first, 0)}` },
-        { name: "Last 2", v: last, color: C.pink, label: `$${num(last, 0)}` },
-        { name: "Profit", v: Math.max(0, sp - 1000000), color: C.green, label: `$${num(sp - 1000000, 0)}` },
-      ]);
-      r.set(`\\dfrac{${tex(sp - 1000000, 0)}}{1\\,000\\,000} \\times 100\\% = ${tex(pct, 1)}\\%`, d === 2.5,
-        d === 2.5 ? "Overall profit is 16.4%." : "The last 2 cars stay at 5% off.");
-    },
-  });
-}
-
-function q5(root) {
-  live(root, {
-    h: 160,
-    q: "Egg tarts were \\$8. Today they are \\$6, and 120 more are sold. Takings today are 20% more than yesterday.",
-    lets: ["Let $n$ be the number sold today.", "Yesterday: $8(n - 120)$. Today: $6n$."],
-    slider: { label: "Sold today", min: 200, max: 450, step: 10, value: 320, fmt: (v) => num(v, 0) },
-    buttons: [["Question: 320", 320]],
-    draw(svg, n, r) {
-      const yest = 8 * (n - 120);
-      const today = 6 * n;
-      const target = yest * 1.2;
-      bars(svg, [
-        { name: "Yesterday", v: Math.max(0, yest), color: C.blue, label: `$${num(yest, 0)}` },
-        { name: "Target", v: Math.max(0, target), color: C.amber, label: `$${num(target, 0)}` },
-        { name: "Today", v: today, color: C.green, label: `$${num(today, 0)}` },
-      ]);
-      const ok = n === 320;
-      r.set(`8(n - 120) \\times 1.2 = ${tex(target, 0)} \\quad 6n = ${tex(today, 0)}`, ok,
-        ok ? "320 sold today. Profit today is $870, against $850 yesterday: 2.4% more." : "Today's takings should meet the amber target.");
-    },
-  });
-}
-
-function q6(root) {
-  live(root, {
-    h: 188,
-    q: "January was 20% less than February. March was 20% more than February. March is \\$18 000.",
-    lets: ["January $= 0.8I$", "March $= 1.2I$"],
-    slider: { label: "February income $", min: 10000, max: 20000, step: 500, value: 15000, fmt: (v) => num(v, 0) },
-    buttons: [["Question: 15 000", 15000]],
-    draw(svg, I, r) {
-      bars(svg, [
-        { name: "January", v: 0.8 * I, color: C.pink, label: `$${num(0.8 * I, 0)}` },
-        { name: "February", v: I, color: C.blue, label: `$${num(I, 0)}` },
-        { name: "March", v: 1.2 * I, color: C.green, label: `$${num(1.2 * I, 0)}` },
-        { name: "Jan + 2000", v: 0.8 * I + 2000, color: C.amber, label: `$${num(0.8 * I + 2000, 0)}` },
-      ]);
-      const ok = I === 15000;
-      const withBonus = (0.2 * I) / (0.8 * I + 2000) * 100;
-      r.set(`1.2I = ${tex(1.2 * I, 0)} \\quad \\text{Jan to Feb with } \\$2000: ${tex(withBonus, 1)}\\%`, ok,
-        ok ? "February is $15 000 and January is $12 000. With $2000 the change is not +25%." : "March should be $18 000, so February is $15 000.");
-    },
-  });
-}
-
-function q7(root) {
-  live(root, {
-    h: 150,
-    q: "80 bulbs at \\$20. One-fourth break. The rest are sold at \\$p each, aiming at a 20% profit.",
-    lets: ["Unbroken bulbs $= 80 \\times \\dfrac{3}{4} = 60$", "Cost $= \\$1600$"],
-    slider: { label: "Selling price of each bulb", min: 20, max: 40, step: 1, value: 32, fmt: (v) => `$${v}` },
-    buttons: [["Question: $32", 32]],
-    draw(svg, p, r) {
-      const revenue = 60 * p;
-      const pct = ((revenue - 1600) / 1600) * 100;
-      bars(svg, [
-        { name: "Cost", v: 1600, color: C.ink, label: "$1600" },
-        { name: "At $22", v: 1320, color: C.pink, label: "$1320" },
-        { name: "This price", v: revenue, color: pct >= 20 ? C.green : C.amber, label: `$${num(revenue, 0)}` },
-      ]);
-      r.set(`60 \\times ${p} = ${tex(revenue, 0)} \\quad \\text{profit} = ${tex(pct, 1)}\\%`, p === 32,
-        p === 32 ? "Selling at $32 gives a 20% profit. Selling all unbroken bulbs at $22 is a 17.5% loss." : "A 20% profit on $1600 needs $1920 from 60 bulbs.");
-    },
-  });
-}
-
-function q8(root) {
-  live(root, {
-    h: 160,
-    q: "20% off the marked price gives a 20% profit. 60% off gives a loss of \\$50.",
-    lets: ["Let $y$ be the marked price.", "Cost $= 0.4y + 50$"],
-    slider: { label: "Marked price $", min: 100, max: 250, step: 0.5, value: 187.5, fmt: (v) => num(v, 1) },
-    buttons: [["Question: 187.5", 187.5]],
-    draw(svg, y, r) {
-      const cost = 0.4 * y + 50;
-      const sp20 = 0.8 * y;
-      const sp60 = 0.4 * y;
-      bars(svg, [
-        { name: "Marked", v: y, color: C.blue, label: `$${num(y, 1)}` },
-        { name: "20% off", v: sp20, color: C.green, label: `$${num(sp20, 1)}` },
-        { name: "Cost", v: cost, color: C.ink, label: `$${num(cost, 1)}` },
-        { name: "60% off", v: sp60, color: C.pink, label: `$${num(sp60, 1)}` },
-      ]);
-      const ok = Math.abs(y - 187.5) < 0.01;
-      r.set(`0.8y = (0.4y + 50) \\times 1.2 \\quad \\text{cost} = ${tex(cost, 1)}`, ok,
-        ok ? "Marked price $187.5, cost $125." : "The pink bar should sit $50 under the cost.");
-    },
-  });
-}
-
-function q9(root) {
-  live(root, {
-    h: 160,
-    q: "80 shirts at \\$50, sold at a 30% profit. Dresses at \\$200, sold at a 20% loss. Overall loss \\$1000.",
-    lets: ["Let $y$ be the number of dresses.", "Cost $-$ selling price $= 1000$"],
-    slider: { label: "Number of dresses", min: 20, max: 80, step: 1, value: 55, fmt: (v) => num(v, 0) },
-    buttons: [["Question: 55", 55]],
-    draw(svg, y, r) {
-      const cost = 4000 + 200 * y;
-      const sp = 5200 + 160 * y;
-      const loss = cost - sp;
-      bars(svg, [
-        { name: "Cost", v: cost, color: C.ink, label: `$${num(cost, 0)}` },
-        { name: "Selling", v: sp, color: C.blue, label: `$${num(sp, 0)}` },
-        { name: "Loss", v: Math.max(0, loss), color: C.red, label: `$${num(loss, 0)}` },
-      ]);
-      r.set(`(4000 + 200y) - (5200 + 160y) = ${tex(loss, 0)}`, y === 55,
-        y === 55 ? "55 dresses. To break even, sell them at a loss of 10 10/11%." : "The loss should be $1000.");
-    },
-  });
-}
-
-function q10(root) {
-  const opts = [
-    { name: "I", price: 41.6, sold: 0.9, disc: 2720, back: 3620, color: C.blue },
-    { name: "II", price: 44.8, sold: 0.8, disc: 1920, back: 3720, color: C.green },
-    { name: "III", price: 48, sold: 0.7, disc: 800, back: 3500, color: C.amber },
-  ];
-  live(root, {
-    h: 250,
-    q: "500 toys at \\$32. Options: 30% and 90% sold, 40% and 80% sold, 50% and 70% sold.",
-    lets: ["Unsold toys are discarded in (b), or returned for \\$18 in (c)."],
-    slider: { label: "Option", min: 1, max: 3, step: 1, value: 1, fmt: (v) => ["", "I", "II", "III"][v] },
-    buttons: [["I", 1], ["II", 2], ["III", 3]],
-    draw(svg, v, r) {
-      T(svg, 16, 16, "Profit if unsold toys are discarded", { "font-weight": 700, "font-size": 13, fill: C.ink });
-      opts.forEach((o, i) => {
-        const y = 28 + i * 28;
-        const w = o.disc / 16;
-        bar(svg, 28, y, w, 18, o.color, v === i + 1 ? {} : { opacity: 0.45 });
-        T(svg, 34 + w, y + 14, `${o.name} $${num(o.disc, 0)}`, { "font-size": 12, fill: C.ink });
-      });
-      T(svg, 340, 16, "If returned for $18", { "font-weight": 700, "font-size": 13, fill: C.ink });
-      opts.forEach((o, i) => {
-        const y = 28 + i * 28;
-        const w = o.back / 20;
-        bar(svg, 340, y, w, 18, o.color, v === i + 1 ? {} : { opacity: 0.45 });
-        T(svg, 346 + w, y + 14, `${o.name} $${num(o.back, 0)}`, { "font-size": 12, fill: C.ink });
-      });
-      const pick = opts[v - 1];
-      const bestDisc = v === 1;
-      const bestBack = v === 2;
-      r.set(`\\text{Selling price} = \\$${tex(pick.price, 1)} \\quad \\text{discarded } \\$${tex(pick.disc, 0)} \\quad \\text{returned } \\$${tex(pick.back, 0)}`,
-        bestDisc || bestBack,
-        bestDisc ? "If unsold toys are discarded, option I earns the most." : bestBack ? "If they are returned for $18, option II earns the most." : "Option III is lower in both cases.",
-        { yes: "best", no: "lower" });
-    },
-  });
-}
-
-function slabs(amount) {
-  const bands = [[200, 0.1], [100, 0.2], [100, 0.3], [Infinity, 0.4]];
-  let left = amount;
-  let off = 0;
-  const parts = [];
-  for (const [cap, rate] of bands) {
-    const take = Math.min(left, cap);
-    if (take <= 0) break;
-    off += take * rate;
-    parts.push({ take, rate, off: take * rate });
-    left -= take;
-  }
-  return { off, parts };
-}
-
-function q11(root) {
-  live(root, {
-    h: 188,
-    q: "Discounts: 10% on the first \\$200, 20% on the next \\$100, 30% on the next \\$100, 40% on the rest.",
-    lets: ["Overall discount % $= \\dfrac{\\text{discount}}{\\text{amount}} \\times 100\\%$"],
-    slider: { label: "Amount purchased $", min: 200, max: 700, step: 10, value: 320, fmt: (v) => num(v, 0) },
-    buttons: [["$320", 320], ["$480", 480], ["$450", 450]],
-    draw(svg, amount, r) {
-      const { off, parts } = slabs(amount);
-      const colors = [C.blue, C.green, C.pink, C.amber];
-      let x = 16;
-      parts.forEach((p, i) => {
-        const w = Math.max(28, p.take * 0.7);
-        bar(svg, x, 40, w, 36, colors[i]);
-        T(svg, x + 6, 62, `${num(p.rate * 100, 0)}%`, { fill: "#fff", "font-weight": 700, "font-size": 12 });
-        x += w + 6;
-      });
-      T(svg, 16, 110, `Discount $${num(off, 0)} of $${num(amount, 0)}`, { "font-size": 14, "font-weight": 700, fill: C.ink });
-      const pct = (off / amount) * 100;
-      const known = amount === 320 || amount === 480 || amount === 450;
-      r.set(`\\dfrac{${tex(off, 0)}}{${tex(amount, 0)}} \\times 100\\% = ${tex(pct, 2)}\\%`, known,
-        amount === 320 ? "Overall discount 14 3/8%." : amount === 480 ? "Overall discount 21 1/4%." : amount === 450 ? "An overall 20% discount on more than $400 means $450 of goods." : "Try $320, $480 or $450.");
-    },
-  });
-}
-
-function q12(root) {
-  live(root, {
-    h: 160,
-    q: "In shop A the jacket is \\$1 600 and the T-shirt is free. The overall discount is 36%.",
-    lets: ["Discount $= $ marked price of the T-shirt", "$(1600 + x) \\times 36\\% = x$"],
-    slider: { label: "T-shirt marked price in A", min: 400, max: 1400, step: 20, value: 900, fmt: (v) => num(v, 0) },
-    buttons: [["Question: 900", 900]],
-    draw(svg, x, r) {
-      const pct = (x / (1600 + x)) * 100;
-      bars(svg, [
-        { name: "Jacket", v: 1600, color: C.blue, label: "$1600" },
-        { name: "T-shirt", v: x, color: C.pink, label: `$${num(x, 0)}` },
-        { name: "You pay", v: 1600, color: C.green, label: "$1600" },
-      ]);
-      const shopB = x === 900 ? 1700 : null;
-      r.set(`\\dfrac{x}{1600 + x} \\times 100\\% = ${tex(pct, 1)}\\%`, x === 900,
-        x === 900 ? "The T-shirt is $900. Shop B then costs $1700, so shop A is cheaper." : "The free T-shirt should be 36% of the two marked prices.");
-      if (shopB) T(svg, 500, 150, "Shop B $1700", { "font-size": 13, "font-weight": 700, fill: C.amber });
-    },
-  });
-}
-
-function q13(root) {
-  live(root, {
-    h: 150,
-    q: "At a 50% discount a handbag makes a 50% profit. The shopkeeper says the marked price would make a 100% profit.",
-    lets: ["Let the cost be \\$100.", "50% off and 50% profit means the marked price is \\$300."],
-    slider: { label: "Marked price $", min: 150, max: 400, step: 10, value: 300, fmt: (v) => num(v, 0) },
-    buttons: [["Fits the 50%", 300]],
-    draw(svg, p, r) {
-      const half = p * 0.5;
-      const profitHalf = ((half - 100) / 100) * 100;
-      const profitFull = ((p - 100) / 100) * 100;
-      bars(svg, [
-        { name: "Cost", v: 100, color: C.ink, label: "$100" },
-        { name: "50% off", v: half, color: C.pink, label: `$${num(half, 0)}` },
-        { name: "Marked", v: p, color: C.blue, label: `$${num(p, 0)}` },
-      ]);
-      const ok = p === 300;
-      r.set(`\\text{At marked price, profit} = ${tex(profitFull, 0)}\\%`, ok,
-        ok ? "The profit at the marked price is 200%, not 100%. The claim is disagreed." : `At 50% off the profit is ${num(profitHalf, 0)}%. It should be 50%.`,
-        { yes: "disagreed", no: "not the data" });
-    },
-  });
-}
-
-function q14(root) {
-  live(root, {
-    h: 160,
-    q: "100 mL of orange juice at \\$0.04 per mL and 150 mL of cranberry juice at \\$b per mL. Sold at \\$32.5 with a 150% profit.",
-    lets: ["Cost $= 4 + 150b$", "$(4 + 150b) \\times 2.5 = 32.5$"],
-    slider: { label: "Cranberry juice $ per mL", min: 0.02, max: 0.12, step: 0.01, value: 0.06, fmt: (v) => num(v, 2) },
-    buttons: [["Question: 0.06", 0.06]],
-    draw(svg, b, r) {
-      const orange = 4;
-      const cran = 150 * b;
-      const cost = orange + cran;
-      const profit = ((32.5 - cost) / cost) * 100;
-      bars(svg, [
-        { name: "Orange", v: orange, color: C.amber, label: "$4", dp: 2 },
-        { name: "Cranberry", v: cran, color: C.pink, label: `$${num(cran, 2)}`, dp: 2 },
-        { name: "Selling", v: 32.5, color: C.green, label: "$32.50", dp: 2 },
-      ], "");
-      const ok = Math.abs(b - 0.06) < 0.001;
-      r.set(`(4 + 150b) \\times 2.5 = ${tex(cost * 2.5, 2)} \\quad \\text{profit} = ${tex(profit, 1)}\\%`, ok,
-        ok ? "b = 0.06. After +13% and −13% the cost falls from $13 to $12.35, a 5% decrease." : "A 150% profit means the selling price is 2.5 times the cost.");
-    },
-  });
-}
-
-function q15(root) {
-  live(root, {
-    h: 150,
-    q: "Method 1: 10% off stationery and 5% off books. Method 2: \\$12 off every \\$150. Total marked price \\$1000.",
-    lets: ["Let $m$ be the marked price of the stationery.", "The two discounts are equal."],
-    slider: { label: "Stationery marked price $", min: 0, max: 1000, step: 20, value: 440, fmt: (v) => num(v, 0) },
-    buttons: [["Question: 440", 440]],
-    draw(svg, m, r) {
-      const d1 = 0.1 * m + 0.05 * (1000 - m);
-      const d2 = 72;
-      const books = 1000 - m;
-      const pct = books > 0 ? ((books - m) / books) * 100 : 0;
-      bars(svg, [
-        { name: "Method 1", v: d1, color: C.blue, label: `$${num(d1, 0)}` },
-        { name: "Method 2", v: d2, color: C.green, label: "$72" },
-        { name: "Stationery", v: Math.max(m, 1), color: C.pink, label: `$${num(m, 0)}` },
-      ]);
-      const ok = m === 440;
-      r.set(`0.05m + 50 = ${tex(d1, 0)} \\quad \\text{method 2} = 72`, ok,
-        ok ? "Stationery $440, books $560. Stationery is 21 3/7% less than the books." : `Stationery is ${num(pct, 1)}% ${pct >= 0 ? "less" : "more"} than the books. The discounts should match.`);
-    },
-  });
-}
-
-function q16(root) {
-  live(root, {
-    h: 140,
-    q: "The cost of a bracelet is x% lower than its selling price, and the profit is 150%.",
-    lets: ["Selling price $= 2.5 \\times$ cost", "Cost $= $ selling price $\\times (1 - x\\%)$"],
-    slider: { label: "x %", min: 0, max: 100, step: 1, value: 60, fmt: (v) => `${v}` },
-    buttons: [["Question: 60", 60]],
-    draw(svg, x, r) {
-      const sp = 100;
-      const cost = sp * (1 - x / 100);
-      const profit = cost > 0 ? ((sp - cost) / cost) * 100 : 0;
-      bars(svg, [
-        { name: "Selling", v: sp, color: C.green, label: "$100" },
-        { name: "Cost", v: Math.max(0, cost), color: C.blue, label: `$${num(cost, 0)}` },
-      ]);
-      r.set(`\\dfrac{${tex(sp, 0)} - ${tex(cost, 0)}}{${tex(cost, 1)}} \\times 100\\% = ${tex(profit, 0)}\\%`, x === 60,
-        x === 60 ? "x = 60. The cost is 60% lower than the selling price, and the profit is 150%." : "A 150% profit means the selling price is 2.5 times the cost.");
-    },
-  });
-}
-
-const REGISTRY = { q1, q2, q3, q4, q5, q6, q7, q8, q9, q10, q11, q12, q13, q14, q15, q16 };
-
-export function hasGraphic(id) {
-  return Boolean(REGISTRY[id]);
-}
-
-export function mountGraphic(id, root) {
-  REGISTRY[id]?.(root);
-}
+investigate(1,'Who takes the train?','420 men make up 70% of the staff. 35% of all staff travel by train, including 93 men.',[
+ ask('Find the whole staff.',600,'Seven of ten blocks contain 420 people.','420\\div0.7=600'),
+ ask('How many women are on the staff?',180,'Remove the men from the total.','600-420=180'),
+ ask('How many women take the train?',117,'Take 35% of the whole staff, then remove 93.','600(0.35)-93=117'),
+ ask('What percentage of women take the train?',65,'Use all women as the denominator.','\\tfrac{117}{180}\\times100\\%=65\\%')
+],i=>bars([['All staff',600,1,10],['Men',420,0,7],['Women',180,2,3],['Train',210,3],['Women by rail',117,3]],600,i),'Of the 180 women, 117 travel by train.');
+investigate(2,'Two different starting amounts','Cathy has 200 candies. Baron has 10% more than Cathy. Amy has 30% more than Baron.',[
+ ask('Build Baron’s pile.',220,'Give Baron ten equal parts and one extra.','200(1.1)=220'),
+ ask('Now build Amy’s pile.',286,'Each of Amy’s parts is one tenth of Baron’s amount.','220(1.3)=286'),
+ ask('By what percentage does Amy exceed Cathy?',43,'Use Cathy’s amount as the base.','\\tfrac{86}{200}\\times100\\%=43\\%'),
+ ask('How many candies do they have together?',706,'Include all three piles.','200+220+286=706')
+],i=>bars([['Cathy',200,0,10],['Baron',220,1,11],['Amy',286,2,13]],286,i),'Baron’s larger pile is the base for the second increase.');
+investigate(3,'Two toys, one receipt','A car sells for 300 at 20% profit. A doll sells for 120 at 20% loss. Later the car is 10% off and the doll 5% off.',[
+ ask('Recover the cost of the car.',250,'The first price is 120% of cost.','300\\div1.2=250'),
+ ask('Recover the cost of the doll.',150,'The first price is 80% of cost.','120\\div0.8=150'),
+ ask('How much do both toys sell for after the extra discounts?',384,'Apply each discount to its own selling price.','300(0.9)+120(0.95)=384'),
+ ask('What is the final loss percentage?',4,'Compare the shortfall with the combined cost of 400.','\\tfrac{16}{400}\\times100\\%=4\\%')
+],i=>i<2?bars([['Car price',300,0],['Car cost',250,1],['Doll price',120,0],['Doll cost',150,2]],300,i):bars([['Cost',400,2],['Before',420,2],['After',384,3]],420,i),'The original 5% profit becomes a 4% loss.');
+investigate(4,'Ten car price tags','Each car costs 100,000 and lists for 120,000. Eight get 2.5% off. The last two get 5% off.',[
+ ask('Find the sale price of one blue car.',117000,'Keep 97.5% of the list price.','120000(0.975)=117000'),
+ ask('Find the sale price of one orange car.',114000,'Keep 95% of the list price.','120000(0.95)=114000'),
+ ask('How much profit do the ten cars earn in total?',164000,'Count eight profits of 17,000 and two of 14,000.','8(17000)+2(14000)=164000'),
+ ask('Find the overall profit percentage.',16.4,'Compare the profit with the cost of all ten cars.','\\tfrac{164000}{1000000}\\times100\\%=16.4\\%')
+],i=>Array.from({length:10},(_,j)=>{const x=19+j%5*98,y=25+Math.floor(j/5)*100,c=j<8?blue:orange;return panel(x+13,y,50,26,c,10)+panel(x,y+15,80,25,c,7)+panel(x+9,y+33,15,15,ink,7)+panel(x+56,y+33,15,15,ink,7)+label(x+40,y+64,i>(j<8?0:1)?(j<8?'117,000':'114,000'):(j<8?'2.5%':'5%'),c,15)}).join(''),'The larger group contributes eight times its profit per car.');
+investigate(5,'Follow the extra tarts','Tarts drop from 8 to 6 each. Sales rise by 120 tarts and takings rise by 20%. Each tart baked costs 3.',[
+ pick('If n is the number sold today, which expression is yesterday’s takings?',['$8n$','$8(n-120)$','$6(n+120)$'],'$8(n-120)$','Yesterday there were 120 fewer sales at the higher price.','$6n=1.2\\times8(n-120)$'),
+ ask('How many tarts are sold today?',320,'Expand to get 6n = 9.6n − 1152.','n=1152\\div3.6=320'),
+ ask('Yesterday 250 were baked. Today 350 were baked. Find today’s profit.',870,'Pay for every tart baked, even the unsold ones.','320(6)-350(3)=870'),
+ ask('By what percentage did profit rise? Give 1 decimal place.',2.4,'Yesterday’s profit was 200 × 8 − 250 × 3.','\\tfrac{870-850}{850}\\times100\\%\\approx2.4\\%')
+],i=>bars([['Sold before',200,2],['Sold today',320,2],['Baked before',250,0],['Baked today',350,0]],350,i),'Takings count sales. Costs count every tart baked.');
+investigate(6,'Restore the middle month','January is 20% below February. March is 20% above February and equals 18,000.',[
+ ask('Six equal blocks represent March. What is February?',15000,'Find one block and take five.','18000\\div1.2=15000'),
+ ask('What is January?',12000,'Keep four of those five blocks.','15000(0.8)=12000'),
+ ask('Find the percentage rise from January to March.',50,'Use January as the base.','\\tfrac{6000}{12000}\\times100\\%=50\\%'),
+ pick('Add 2,000 to each month. How does the percentage rise change?',['Smaller','Equal','Larger'],'Smaller','The rise stays 6,000. Its starting amount grows.','$\\tfrac{6000}{14000}<\\tfrac{6000}{12000}$')
+],i=>bars([['January',12000,2,4],['February',15000,1,5],['March',18000,0,6]],21000,i)+(i>=3?[12000,15000,18000].map((v,j)=>panel(134+v*319/21000,10+220*j/3,30,42,ink,3)).join(''):''),'The same increase is a smaller fraction of a larger starting amount.');
+investigate(7,'The broken bulbs','80 bulbs cost 20 each. One quarter break before the sale.',[
+ ask('How many bulbs can still be sold?',60,'One column of every four is lost.','80\\times\\tfrac34=60'),
+ ask('How much money must come in for a 20% profit?',1920,'The cost includes all 80 bulbs.','80(20)(1.2)=1920'),
+ ask('How much should each remaining bulb sell for?',32,'Share the required income among the usable bulbs.','1920\\div60=32'),
+ ask('At 22 each instead, what is the loss percentage?',17.5,'Compare 60 times 22 to the original cost.','\\tfrac{1600-1320}{1600}\\times100\\%=17.5\\%')
+],i=>tiles(80,16,j=>j%4===3?'#bdc9dd':blue)+label(260,207,i?'60 to sell  ·  20 broken':'Blue = usable     Grey = broken',ink,17),'Every unsold bulb still contributes to the cost.');
+investigate(8,'One item, two discounts','20% off gives 20% profit. At 60% off, the loss is 50.',[
+ ask('Take the marked price as 100%. What percentage is paid in the first sale?',80,'Remove 20% from 100%.','100\\%-20\\%=80\\%'),
+ ask('The second sale price is half the first. As a percentage of cost, what is the second price?',60,'The first sale brings in 120% of cost.','120\\%\\div2=60\\%'),
+ ask('The gap from 60% to cost is 50 dollars. Find cost.',125,'That gap is 40% of the cost.','50\\div0.4=125'),
+ ask('Restore the marked price.',187.5,'Apply the profit first, then reverse the discount.','125(1.2)\\div0.8=187.5')
+],i=>bars([['Marked',187.5,4,5],['First sale',150,3,4],['Second sale',75,3,2],['Cost',125,3]],187.5,i),'The second selling price is half of the first selling price.');
+investigate(9,'Offset the shirt profit','80 shirts cost 50 each and earn 30% profit. Dresses cost 200 each and lose 20%. The overall loss is 1,000.',[
+ ask('What profit do all the shirts earn?',1200,'Take 30% of their total cost.','80(50)(0.3)=1200'),
+ ask('How much must the dresses lose altogether?',2200,'First wipe out the shirt profit. Then lose another 1,000.','1200+1000=2200'),
+ ask('How many dresses were sold?',55,'Each dress loses 40.','2200\\div40=55')
+],i=>bars([['Shirts +',1200,1],['Dresses −',2200,2],['Net loss',1000,0]],2200,i),'The total loss on dresses must cover the profit as well.');
+investigate(10,'Return or discard?','500 toys cost 32 each. Plans I, II and III mark up by 30%, 40% and 50%, selling 90%, 80% and 70% respectively.',[
+ ask('In plan I, how many toys are sold?',450,'Count nine tenths of 500.','500(0.9)=450'),
+ ask('Find plan I’s profit if leftovers are discarded.',2720,'Subtract the cost of all 500 toys from the income on 450.','450(41.6)-16000=2720'),
+ pick('Compare the first three bars. Which plan wins with no returns?',['I','II','III'],'I','Read the largest profit.','Plan I has the highest sales income.'),
+ pick('Add 18 per leftover toy. Which plan now wins?',['I','II','III'],'II','The orange extensions show the money recovered.','Plan II recovers $100(18)=1800$ and earns $1920+1800=3720$.')
+],i=>i<2?tiles(50,10,j=>j<45?blue:orange)+label(260,202,'Plan I  ·  10 toys per tile  ·  orange = unsold',ink,16):[2720,1920,800].map((n,j)=>{const y=26+j*65;return label(44,y+16,['I','II','III'][j])+panel(84,y,n*.09,32,blue)+(i>=3?panel(84+n*.09,y,81*(j+1),32,orange):'')+label(470,y+16,n+(i>=3?900*(j+1):0),ink,16)}).join(''),'The return policy changes which plan earns the most.');
+investigate(11,'Fill the discount bands','Save 10% on the first 200, 20% on the next 100, 30% on the next 100 and 40% on the rest.',[
+ ask('For a purchase of 320, how much reaches the 30% band?',20,'Fill 200 and 100 first.','320-200-100=20'),
+ ask('Find the total saving on 320.',46,'Add the three savings separately.','20+20+6=46'),
+ ask('For a purchase of 480, find the total saving.',102,'The first 400 save 70. The extra 80 save 40%.','70+80(0.4)=102'),
+ ask('Above 400, which purchase gives an overall 20% discount?',450,'For an extra amount x, solve 70 + 0.4x = 0.2(400 + x).','x=50,\\quad 400+50=450')
+],i=>{const v=[320,320,480,450,450][i];let x=28;return [200,100,100,100].map((w,j)=>{const a=x;x+=w*.92;return panel(a,84,w*.92-3,67,'#dae3f7')+panel(a,84,Math.max(0,Math.min(w,v-[0,200,300,400][j])*.92-3),67,[blue,violet,orange,red][j])+label(a+w*.46,58,(j+1)*10+'%')+label(a+w*.46,178,'up to '+w,ink,14)}).join('')+label(260,212,i===3?'Find the missing total':'Purchase = '+v,ink,16)},'Only the amount in each band receives that band’s discount.');
+investigate(12,'The free T-shirt','Shop A charges 1,600 for a jacket and includes the T-shirt for free. The overall discount is 36%.',[
+ ask('What percentage of the two marked prices is paid?',64,'The free shirt accounts for the entire discount.','100\\%-36\\%=64\\%'),
+ ask('Find the full marked total.',2500,'Divide the jacket price by the fraction paid.','1600\\div0.64=2500'),
+ ask('What is the marked price of the free shirt?',900,'Take away the jacket price.','2500-1600=900'),
+ pick('Shop B charges 1,800 + 700 less 800. Where is the pair cheaper?',['A','B'],'A','Find the net amount at each shop.','$1600<1800+700-800=1700$.')
+],i=>bars([['Both',2500,2],['Jacket',1600,0],['T-shirt',900,3]],2500,i),'The free item represents 36% of the original total.');
+investigate(13,'Test the handbag claim','A handbag makes 50% profit at half the marked price. Use a cost of 100.',[
+ ask('Find the half-price selling amount.',150,'Add half the cost to the cost.','100(1.5)=150'),
+ ask('Undo the half-price sale.',300,'Double the discounted selling amount.','150(2)=300'),
+ ask('What is the profit percentage at full price?',200,'Use the excess over cost, divided by cost.','\\tfrac{300-100}{100}\\times100\\%=200\\%')
+],i=>bars([['Cost',100,0,2],['Half price',150,1,3],['Marked',300,2,6]],300,i),'Selling for three times the cost gives a 200% profit.');
+investigate(14,'Price the juice blend','Mix 100 mL of orange juice at 0.04 per mL with 150 mL of cranberry juice. Sell for 32.50 at 150% profit.',[
+ ask('Recover the cost of the whole drink.',13,'Cost plus 150% of cost gives 250% of cost.','32.5\\div2.5=13'),
+ ask('How much did the cranberry juice cost in total?',9,'Remove the cost of 100 mL of orange juice.','13-100(0.04)=9'),
+ ask('Find the cost per mL of cranberry juice.',0.06,'Share its cost over 150 mL.','9\\div150=0.06'),
+ ask('Orange rises 13% and cranberry falls 13%. Find the new total cost.',12.35,'Apply the changes to 4 and 9 separately.','4(1.13)+9(0.87)=12.35')
+],i=>Array.from({length:5},(_,j)=>{let x=39+j*90;return panel(x+12,27,46,18,ink)+panel(x,43,70,112,j<2?orange:red)+panel(x+6,71,58,46,'white')+label(x+35,94,'50 mL',ink,14)}).join('')+label(116,187,i?'Orange · 4':'Orange',orange)+label(346,187,i>1?'Cranberry · 9':'Cranberry',red)+label(260,218,i===4?'Cost falls by 5%':'Each carton holds the same volume.',ink,15),'The larger ingredient cost receives the decrease.');
+investigate(15,'Compare the two offers','Spend 1,000. Method 1 saves 10% on stationery and 5% on books. Method 2 saves 12 per complete 150. The savings match.',[
+ ask('How many full groups of 150 are there?',6,'The final 100 cannot earn another voucher.','1000=6(150)+100'),
+ ask('Find the value of the vouchers.',72,'Each group earns 12.','6(12)=72'),
+ ask('At 5% on everything the saving is 50. How much extra comes from stationery?',22,'Subtract the basic saving from the voucher saving.','72-50=22'),
+ ask('Recover the amount spent on stationery.',440,'Only the extra 5% comes from stationery.','22\\div0.05=440')
+],i=>tiles(20,10,j=>j<18?[blue,violet][Math.floor(j/3)%2]:'#c4cce0')+label(260,204,i>=4?'Stationery 440  ·  Books 560':'Read across the rows. Each tile represents 50.',ink,16),'The last two tiles leave a remainder of 100.');
+investigate(16,'Change the base','A bracelet earns 150% profit. Express the gap as a percentage of its selling price. Use a cost of 100.',[
+ ask('Find the selling price.',250,'Add the profit to the cost.','100+150=250'),
+ pick('Cost is x% below selling price. Which amount is the denominator?',['100','150','250'],'250','The starting amount is the selling price.','Measure 150 against the full selling price.'),
+ ask('Find x.',60,'Three blocks make up the gap out of five blocks altogether.','\\tfrac{150}{250}\\times100\\%=60\\%')
+],i=>bars([['Cost',100,0,2],['Profit',150,0,3],['Sale',250,1,5]],250,i),'The profit and the discount use different denominators.');
+export const hasGraphic=id=>!!lessons[id];
+export const mountGraphic=(id,root)=>run(root,lessons[id]);

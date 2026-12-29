@@ -516,7 +516,7 @@ function q9(root) {
   const note = H("div", { class: "jm10b-bar-math" });
   const sld = slider({ label: "Substitute x", min: -6, max: 2, step: 1, value: -2, fmt: (v) => `x = ${v}`, play: false }).on((v) => { x = v; draw(); });
   const bar = tools([
-    ["Target: x = −2 (13)", () => { x = -2; sld.set(-2); }],
+    ["Use x = −2", () => { x = -2; sld.set(-2); }],
     ["Toggle (−2)² sign trap", () => { showTrap = !showTrap; draw(); }],
   ]);
 
@@ -580,7 +580,7 @@ function q12(root) {
   const sX = slider({ label: "x", min: -3, max: 3, step: 1, value: -3, fmt: (v) => `x = ${v}`, play: false }).on((v) => { x = v; draw(); });
   const sY = slider({ label: "y", min: 0, max: 5, step: 1, value: 5, fmt: (v) => `y = ${v}`, play: false }).on((v) => { y = v; draw(); });
   const bar = tools([
-    ["Target: x = −3, y = 5 (−3094)", () => { x = -3; y = 5; sX.set(-3); sY.set(5); }],
+    ["Use x = −3, y = 5", () => { x = -3; y = 5; sX.set(-3); sY.set(5); }],
   ]);
 
   function draw() {
@@ -723,7 +723,7 @@ function q13Part(root, cfg) {
 }
 
 function q13(root) {
-  return tabbed(root, ["(a) −4m+3", "(b) 5x−5y", "(c) 5uv−4", "(d) 4xy+2x+5y"], [
+  return tabbed(root, ["(a)", "(b)", "(c)", "(d)"], [
     (r) => q13Part(r, {
       part: "a", title: "Group 'm' terms (blue) and constants (pink)",
       q: "In Q13(a), simplify $4m - 3 - 8m + 6$.",

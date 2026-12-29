@@ -1,3 +1,4 @@
+import {weekly, sixths} from "../../engine/widgets/s1-groups.js";
 /**
  * Interactive tools for S1 JM10 (C) Simple Polynomials.
  *
@@ -224,7 +225,7 @@ function q5Part(root, cfg) {
 }
 
 function q5(root) {
-  return tabbed(root, ["(a) 2a", "(b) 2x+10y", "(c) −5p²+p", "(d) 5k−11"], [
+  return tabbed(root, ["(a)", "(b)", "(c)", "(d)"], [
     (r) => q5Part(r, {
       part: "a", title: "All three terms share the same variable 'a'",
       q: "In Q5(a), simplify $3a + 5a - 6a$.",
@@ -957,6 +958,7 @@ function q32(root) {
 
 /* ================================================================ registry */
 const WIDGETS = {
+  q14: weekly, q22: sixths,
   q5, q8, q10, q13, q16, q18, q25, q28, q29, q30, q31, q32,
 };
 

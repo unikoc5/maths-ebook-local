@@ -62,7 +62,7 @@ function q2a(root) {
       auxLine(svg, D, polar(R, dirRC + 180, 175), C.red, 1.5);
     }
     if (isPar) {
-      highlightPattern(svg, [[A, P], [P, F], [Cpt, R]], C.green, { width: 10, opacity: 0.28 });
+      highlightPattern(svg, [[A, P], [P, F], [Cpt, R]], "#7035bb", { width: 10, opacity: 0.28 });
     }
 
     angleBetween(svg, P, A, R, {
@@ -80,11 +80,11 @@ function q2a(root) {
 
     seg(svg, E, F, { "stroke-width": 2.2 });
     seg(svg, A, B, { "stroke-width": 2.2 });
-    seg(svg, Cpt, D, { stroke: isPar ? C.green : C.red, "stroke-width": 2.3 });
+    seg(svg, Cpt, D, { stroke: isPar ? "#7035bb" : C.red, "stroke-width": 2.3 });
     seg(svg, R, Hpt, { "stroke-width": 1.9 });
     if (isPar) {
-      parArrow(svg, A, P, { t: 0.45, color: C.green });
-      parArrow(svg, Cpt, R, { t: 0.45, color: C.green });
+      parArrow(svg, A, P, { t: 0.45, color: "#7035bb" });
+      parArrow(svg, Cpt, R, { t: 0.45, color: "#7035bb" });
     }
 
     vLetter(svg, E, "E", -10, -10);
@@ -97,17 +97,17 @@ function q2a(root) {
     vLetter(svg, R, "R", 14, -12);
     vLetter(svg, Hpt, "H", -12, 12);
 
-    dragHint(svg, isPar ? "✓ Corr. ∠s equal ⇒ AB ∥ CD!" : "Slide ∠CRH to 44° to make AB ∥ CD", 14, 302);
+    dragHint(svg, isPar ? "✓ Corr. ∠s equal ⇒ AB ∥ CD!" : "Match the corresponding angles at the two crossings.", 14, 302);
 
     calcCard(svg, {
       title: "Q2 (a) — Test Corr. ∠s",
-      accent: isPar ? C.green : C.red,
+      accent: isPar ? "#7035bb" : C.red,
       lines: [
         { text: "Find total ∠CRF:", bold: true },
         { text: `∠CRF = ${crh}° + 75° = ${crf}°`, color: C.ink, bold: true },
         { text: "Compare with ∠APR:", bold: true, rule: true },
         { text: `∠APR = 119°`, color: "#9a5d00" },
-        { text: isPar ? "∠APR = ∠CRF = 119°" : `119° ≠ ${crf}°  (off by ${Math.abs(diff)}°)`, color: isPar ? C.green : C.red, bold: true },
+        { text: isPar ? "∠APR = ∠CRF = 119°" : `119° ≠ ${crf}°  (off by ${Math.abs(diff)}°)`, color: isPar ? "#7035bb" : C.red, bold: true },
         { text: isPar ? "(corr. ∠s equal)" : "Lines tilt & will intersect!", sub: true },
       ],
       badge: isPar
@@ -159,7 +159,7 @@ function q2b(root) {
     if (mode === "st") {
       highlightPattern(svg, [[E, F]], C.blue, { width: 10, opacity: 0.3 });
     } else if (mode === "f" || isPar) {
-      highlightPattern(svg, [[E, R], [P, B], [R, D]], isPar ? C.green : C.red, { width: 10, opacity: 0.25 });
+      highlightPattern(svg, [[E, R], [P, B], [R, D]], isPar ? "#7035bb" : C.red, { width: 10, opacity: 0.25 });
     }
 
     angleBetween(svg, P, B, E, {
@@ -171,16 +171,16 @@ function q2b(root) {
       text: `${drf}°`, textR: 42, textColor: C.ink,
     });
     angleBetween(svg, R, D, E, {
-      r: 24, fill: isPar ? C.greenSoft : C.redSoft, stroke: isPar ? C.green : C.red,
-      text: `${dre}°`, textR: 47, textColor: isPar ? C.green : C.red,
+      r: 24, fill: isPar ? "#eee7ff" : C.redSoft, stroke: isPar ? "#7035bb" : C.red,
+      text: `${dre}°`, textR: 47, textColor: isPar ? "#7035bb" : C.red,
     });
 
     seg(svg, E, F, { "stroke-width": 2.2 });
     seg(svg, A, B, { "stroke-width": 2.2 });
-    seg(svg, Cpt, D, { stroke: isPar ? C.green : C.red, "stroke-width": 2.3 });
+    seg(svg, Cpt, D, { stroke: isPar ? "#7035bb" : C.red, "stroke-width": 2.3 });
     if (isPar) {
-      parArrow(svg, A, P, { t: 0.45, color: C.green });
-      parArrow(svg, Cpt, R, { t: 0.45, color: C.green });
+      parArrow(svg, A, P, { t: 0.45, color: "#7035bb" });
+      parArrow(svg, Cpt, R, { t: 0.45, color: "#7035bb" });
     }
 
     vLetter(svg, E, "E", -10, -10);
@@ -194,13 +194,13 @@ function q2b(root) {
 
     calcCard(svg, {
       title: "Q2 (b) — Straight Line + F",
-      accent: isPar ? C.green : C.red,
+      accent: isPar ? "#7035bb" : C.red,
       lines: [
         { text: "1. Adj. ∠s on st. line EF:", bold: true },
-        { text: `∠DRE = 180° − ${drf}° = ${dre}°`, color: isPar ? C.green : C.red, bold: true },
+        { text: `∠DRE = 180° − ${drf}° = ${dre}°`, color: isPar ? "#7035bb" : C.red, bold: true },
         { text: "2. Compare corr. ∠s:", bold: true, rule: true },
         { text: "∠BPE = 120°", color: "#9a5d00" },
-        { text: isPar ? "∠DRE = ∠BPE = 120°" : `${dre}° ≠ 120°`, color: isPar ? C.green : C.red, bold: true },
+        { text: isPar ? "∠DRE = ∠BPE = 120°" : `${dre}° ≠ 120°`, color: isPar ? "#7035bb" : C.red, bold: true },
         { text: isPar ? "(corr. ∠s equal)" : "Adjust ∠DRF to 60°!", sub: true },
       ],
       badge: isPar
@@ -217,7 +217,7 @@ function q2b(root) {
 }
 
 function q2(root) {
-  return tabbed(root, ["(a) 119° vs 122°", "(b) 120° vs 120°"], [q2a, q2b]);
+  return tabbed(root, ["(a)", "(b)"], [q2a, q2b]);
 }
 
 /* ======================================================================== Q4 */
@@ -261,7 +261,7 @@ function q4a(root) {
     const D = polar(R, dirRC + 180, 112);
 
     if (showZ) {
-      highlightPattern(svg, [[B, P], [P, R], [R, Cpt]], isPar ? C.green : C.red, { width: 10, opacity: 0.28 });
+      highlightPattern(svg, [[B, P], [P, R], [R, Cpt]], isPar ? "#7035bb" : C.red, { width: 10, opacity: 0.28 });
     }
 
     rightMark(svg, R, E, G, 11);
@@ -276,11 +276,11 @@ function q4a(root) {
 
     seg(svg, E, F, { "stroke-width": 2.2 });
     seg(svg, A, B, { "stroke-width": 2.2 });
-    seg(svg, Cpt, D, { stroke: isPar ? C.green : C.red, "stroke-width": 2.3 });
+    seg(svg, Cpt, D, { stroke: isPar ? "#7035bb" : C.red, "stroke-width": 2.3 });
     seg(svg, R, G, { "stroke-width": 2.0 });
     if (isPar) {
-      parArrow(svg, P, A, { t: 0.55, color: C.green });
-      parArrow(svg, R, Cpt, { t: 0.55, color: C.green });
+      parArrow(svg, P, A, { t: 0.55, color: "#7035bb" });
+      parArrow(svg, R, Cpt, { t: 0.55, color: "#7035bb" });
     }
 
     vLetter(svg, E, "E", -14, 0);
@@ -295,13 +295,13 @@ function q4a(root) {
 
     calcCard(svg, {
       title: "Q4 (a) — Right ∠ + Alt. ∠s",
-      accent: isPar ? C.green : C.red,
+      accent: isPar ? "#7035bb" : C.red,
       lines: [
         { text: "Combine ∠ERG = 90° & ∠GRC:", bold: true, size: 12.2 },
         { text: `∠CRE = 90° + ${grc}° = ${cre}°`, color: C.ink, bold: true },
         { text: "Check Z-pattern (alt. ∠s):", bold: true, rule: true },
         { text: "∠BPR = 135°", color: "#9a5d00" },
-        { text: isPar ? "∠CRE = ∠BPR = 135°" : `${cre}° ≠ 135°`, color: isPar ? C.green : C.red, bold: true },
+        { text: isPar ? "∠CRE = ∠BPR = 135°" : `${cre}° ≠ 135°`, color: isPar ? "#7035bb" : C.red, bold: true },
         { text: isPar ? "(alt. ∠s equal)" : "Lines are NOT parallel!", sub: true },
       ],
       badge: isPar
@@ -353,7 +353,7 @@ function q4b(root) {
     if (mode === "st") {
       highlightPattern(svg, [[E, F]], C.amber, { width: 10, opacity: 0.32 });
     } else if (mode === "z" || isPar) {
-      highlightPattern(svg, [[A, B], [B, Cpt], [Cpt, D]], isPar ? C.green : C.red, { width: 10, opacity: 0.25 });
+      highlightPattern(svg, [[A, B], [B, Cpt], [Cpt, D]], isPar ? "#7035bb" : C.red, { width: 10, opacity: 0.25 });
     }
 
     angleBetween(svg, B, A, E, {
@@ -365,21 +365,21 @@ function q4b(root) {
       text: "80°", textR: 42, textColor: C.ink,
     });
     angleBetween(svg, B, Cpt, A, {
-      r: 44, fill: C.greenSoft, stroke: C.green,
-      text: "24°", textR: 68, textColor: C.green,
+      r: 44, fill: "#eee7ff", stroke: "#7035bb",
+      text: "24°", textR: 68, textColor: "#7035bb",
     });
     angleBetween(svg, Cpt, B, D, {
-      r: 36, fill: isPar ? C.greenSoft : C.redSoft, stroke: isPar ? C.green : C.red,
-      text: `${bcd}°`, textR: 58, textColor: isPar ? C.green : C.red,
+      r: 36, fill: isPar ? "#eee7ff" : C.redSoft, stroke: isPar ? "#7035bb" : C.red,
+      text: `${bcd}°`, textR: 58, textColor: isPar ? "#7035bb" : C.red,
     });
 
     seg(svg, E, F, { "stroke-width": 2.2 });
     seg(svg, B, A, { "stroke-width": 2.2 });
     seg(svg, B, Cpt, { "stroke-width": 2.2 });
-    seg(svg, Cpt, D, { stroke: isPar ? C.green : C.red, "stroke-width": 2.3 });
+    seg(svg, Cpt, D, { stroke: isPar ? "#7035bb" : C.red, "stroke-width": 2.3 });
     if (isPar) {
-      parArrow(svg, B, A, { t: 0.58, color: C.green });
-      parArrow(svg, D, Cpt, { t: 0.45, color: C.green });
+      parArrow(svg, B, A, { t: 0.58, color: "#7035bb" });
+      parArrow(svg, D, Cpt, { t: 0.45, color: "#7035bb" });
     }
 
     vLetter(svg, E, "E", -14, -4);
@@ -391,14 +391,14 @@ function q4b(root) {
 
     calcCard(svg, {
       title: "Q4 (b) — Adj. ∠s + Z-Test",
-      accent: isPar ? C.green : C.red,
+      accent: isPar ? "#7035bb" : C.red,
       lines: [
         { text: "1. Straight line EBF:", bold: true },
         { text: "∠ABC + 76° + 80° = 180°", color: C.ink, size: 12.2 },
-        { text: "∠ABC = 24°", color: C.green, bold: true },
+        { text: "∠ABC = 24°", color: "#7035bb", bold: true },
         { text: "2. Compare alt. ∠s (Z):", bold: true, rule: true },
-        { text: `∠BCD = ${bcd}°`, color: isPar ? C.green : C.red },
-        { text: isPar ? "∠ABC = ∠BCD = 24°" : `24° ≠ ${bcd}°`, color: isPar ? C.green : C.red, bold: true },
+        { text: `∠BCD = ${bcd}°`, color: isPar ? "#7035bb" : C.red },
+        { text: isPar ? "∠ABC = ∠BCD = 24°" : `24° ≠ ${bcd}°`, color: isPar ? "#7035bb" : C.red, bold: true },
         { text: isPar ? "(alt. ∠s equal)" : "Lines tilt apart!", sub: true },
       ],
       badge: isPar
@@ -415,7 +415,7 @@ function q4b(root) {
 }
 
 function q4(root) {
-  return tabbed(root, ["(a) 90° + 45°", "(b) 180° − 76° − 80°"], [q4a, q4b]);
+  return tabbed(root, ["(a)", "(b)"], [q4a, q4b]);
 }
 
 /* ======================================================================== Q5 */
@@ -449,7 +449,7 @@ function q5a(root) {
     const Cpt = meet(D, polar(D, dirDC, 240), B, polar(B, 226, 300)) || [78, 250];
 
     if (isPar) {
-      highlightPattern(svg, [[A, B], [B, D], [D, Cpt]], C.green, { width: 10, opacity: 0.28 });
+      highlightPattern(svg, [[A, B], [B, D], [D, Cpt]], "#7035bb", { width: 10, opacity: 0.28 });
     }
 
     angleBetween(svg, B, A, Cpt, {
@@ -461,17 +461,17 @@ function q5a(root) {
       text: "22°", textR: 74, textColor: C.ink,
     });
     angleBetween(svg, D, B, Cpt, {
-      r: 24, fill: isPar ? C.greenSoft : C.redSoft, stroke: isPar ? C.green : C.red,
-      text: `${cdb}°`, textR: 47, textColor: isPar ? C.green : C.red,
+      r: 24, fill: isPar ? "#eee7ff" : C.redSoft, stroke: isPar ? "#7035bb" : C.red,
+      text: `${cdb}°`, textR: 47, textColor: isPar ? "#7035bb" : C.red,
     });
 
     seg(svg, A, B, { "stroke-width": 2.2 });
     seg(svg, B, Cpt, { "stroke-width": 2.0 });
     seg(svg, B, D, { "stroke-width": 2.2 });
-    seg(svg, Cpt, D, { stroke: isPar ? C.green : C.red, "stroke-width": 2.3 });
+    seg(svg, Cpt, D, { stroke: isPar ? "#7035bb" : C.red, "stroke-width": 2.3 });
     if (isPar) {
-      parArrow(svg, A, B, { t: 0.48, color: C.green });
-      parArrow(svg, Cpt, D, { t: 0.48, color: C.green });
+      parArrow(svg, A, B, { t: 0.48, color: "#7035bb" });
+      parArrow(svg, Cpt, D, { t: 0.48, color: "#7035bb" });
     }
 
     vLetter(svg, A, "A", -14, 0);
@@ -479,17 +479,17 @@ function q5a(root) {
     vLetter(svg, Cpt, "C", -14, 4);
     vLetter(svg, D, "D", 14, 6);
 
-    dragHint(svg, isPar ? "✓ 68° + 112° = 180° ⇒ AB ∥ CD!" : "Slide ∠CDB to 112° to make int. ∠s = 180°");
+    dragHint(svg, isPar ? "✓ 68° + 112° = 180° ⇒ AB ∥ CD!" : "Adjust ∠CDB so that the two interior angles total 180°.");
 
     calcCard(svg, {
       title: "Q5 (a) — Test Int. ∠s",
-      accent: isPar ? C.green : C.red,
+      accent: isPar ? "#7035bb" : C.red,
       lines: [
         { text: "Combine ∠ABD:", bold: true },
         { text: "∠ABD = 46° + 22° = 68°", color: C.ink },
         { text: "Add interior angles (C):", bold: true, rule: true },
-        { text: `68° + ${cdb}° = ${sum}°`, color: isPar ? C.green : C.red, bold: true, size: 14.5 },
-        { text: isPar ? "= 180°  (int. ∠s supp.)" : `≠ 180°  (off by ${diff > 0 ? "+" : ""}${diff}°)`, color: isPar ? C.green : C.red },
+        { text: `68° + ${cdb}° = ${sum}°`, color: isPar ? "#7035bb" : C.red, bold: true, size: 14.5 },
+        { text: isPar ? "= 180°  (int. ∠s supp.)" : `≠ 180°  (off by ${diff > 0 ? "+" : ""}${diff}°)`, color: isPar ? "#7035bb" : C.red },
       ],
       badge: isPar
         ? { text: "✓ AB ∥ CD (int. ∠s supp.)", tone: "ok" }
@@ -527,7 +527,7 @@ function q5b(root) {
     const Cpt = polar(D, dirDC, 166);
 
     if (isPar) {
-      highlightPattern(svg, [[A, B], [B, D], [D, Cpt]], C.green, { width: 10, opacity: 0.28 });
+      highlightPattern(svg, [[A, B], [B, D], [D, Cpt]], "#7035bb", { width: 10, opacity: 0.28 });
     }
 
     angleBetween(svg, B, D, A, {
@@ -535,8 +535,8 @@ function q5b(root) {
       text: "95°", textR: 46, textColor: "#9a5d00",
     });
     angleBetween(svg, D, Cpt, B, {
-      r: 23, fill: isPar ? C.greenSoft : C.redSoft, stroke: isPar ? C.green : C.red,
-      text: `${bdc}°`, textR: 44, textColor: isPar ? C.green : C.red,
+      r: 23, fill: isPar ? "#eee7ff" : C.redSoft, stroke: isPar ? "#7035bb" : C.red,
+      text: `${bdc}°`, textR: 44, textColor: isPar ? "#7035bb" : C.red,
     });
     angleBetween(svg, D, Cpt, B, {
       reflex: true, r: 28, fill: C.blueSoft, stroke: C.blue, opacity: 0.45,
@@ -545,10 +545,10 @@ function q5b(root) {
 
     seg(svg, A, B, { "stroke-width": 2.2 });
     seg(svg, B, D, { "stroke-width": 2.2 });
-    seg(svg, Cpt, D, { stroke: isPar ? C.green : C.red, "stroke-width": 2.3 });
+    seg(svg, Cpt, D, { stroke: isPar ? "#7035bb" : C.red, "stroke-width": 2.3 });
     if (isPar) {
-      parArrow(svg, B, A, { t: 0.52, color: C.green });
-      parArrow(svg, D, Cpt, { t: 0.52, color: C.green });
+      parArrow(svg, B, A, { t: 0.52, color: "#7035bb" });
+      parArrow(svg, D, Cpt, { t: 0.52, color: "#7035bb" });
     }
 
     vLetter(svg, A, "A", -14, -6);
@@ -558,13 +558,13 @@ function q5b(root) {
 
     calcCard(svg, {
       title: "Q5 (b) — Reflex + Int. ∠s",
-      accent: isPar ? C.green : C.red,
+      accent: isPar ? "#7035bb" : C.red,
       lines: [
         { text: "1. Angles at a point D:", bold: true },
         { text: `∠BDC = 360° − ${reflex}° = ${bdc}°`, color: C.ink, bold: true },
         { text: "2. Sum interior ∠s (C):", bold: true, rule: true },
-        { text: `95° + ${bdc}° = ${sum}°`, color: isPar ? C.green : C.red, bold: true, size: 14.5 },
-        { text: isPar ? "= 180° (int. ∠s supp.)" : "≠ 180° (not parallel)", color: isPar ? C.green : C.red },
+        { text: `95° + ${bdc}° = ${sum}°`, color: isPar ? "#7035bb" : C.red, bold: true, size: 14.5 },
+        { text: isPar ? "= 180° (int. ∠s supp.)" : "≠ 180° (not parallel)", color: isPar ? "#7035bb" : C.red },
       ],
       badge: isPar
         ? { text: "✓ Textbook: AB ∥ CD", tone: "ok" }
@@ -580,7 +580,7 @@ function q5b(root) {
 }
 
 function q5(root) {
-  return tabbed(root, ["(a) 68° + 116° ≠ 180°", "(b) 95° + 85° = 180°"], [q5a, q5b]);
+  return tabbed(root, ["(a)", "(b)"], [q5a, q5b]);
 }
 
 /* ======================================================================== Q7 */
@@ -621,7 +621,7 @@ function q7(root) {
     if (mode === "x") {
       highlightPattern(svg, [[B, D], [A, F]], C.amber, { width: 9, opacity: 0.32 });
     } else if (mode === "f" || isPar) {
-      highlightPattern(svg, [[Cpt, G], [Cpt, D], [E, F]], isPar ? C.green : C.red, { width: 10, opacity: 0.24 });
+      highlightPattern(svg, [[Cpt, G], [Cpt, D], [E, F]], isPar ? "#7035bb" : C.red, { width: 10, opacity: 0.24 });
     }
 
     angleBetween(svg, Cpt, A, B, {
@@ -637,17 +637,17 @@ function q7(root) {
       text: "82°", textR: 50, textColor: C.ink,
     });
     angleBetween(svg, E, G, F, {
-      r: 24, fill: isPar ? C.greenSoft : C.redSoft, stroke: isPar ? C.green : C.red,
-      text: `${feg}°`, textR: 49, textColor: isPar ? C.green : C.red,
+      r: 24, fill: isPar ? "#eee7ff" : C.redSoft, stroke: isPar ? "#7035bb" : C.red,
+      text: `${feg}°`, textR: 49, textColor: isPar ? "#7035bb" : C.red,
     });
 
     seg(svg, B, D, { "stroke-width": 2.2 });
     seg(svg, A, F, { "stroke-width": 2.2 });
     seg(svg, Cpt, G, { "stroke-width": 2.2 });
-    seg(svg, E, F, { stroke: isPar ? C.green : C.red, "stroke-width": 2.3 });
+    seg(svg, E, F, { stroke: isPar ? "#7035bb" : C.red, "stroke-width": 2.3 });
     if (isPar) {
-      parArrow(svg, Cpt, D, { t: 0.62, color: C.green });
-      parArrow(svg, E, F, { t: 0.52, color: C.green });
+      parArrow(svg, Cpt, D, { t: 0.62, color: "#7035bb" });
+      parArrow(svg, E, F, { t: 0.52, color: "#7035bb" });
     }
 
     vLetter(svg, A, "A", -12, -8);
@@ -660,15 +660,15 @@ function q7(root) {
 
     calcCard(svg, {
       title: "Q7 — Vert. Opp. + Corr. ∠s",
-      accent: isPar ? C.green : C.red,
+      accent: isPar ? "#7035bb" : C.red,
       lines: [
         { text: "1. Vertically opposite ∠s:", bold: true },
         { text: "∠DCF = ∠ACB = 66°", color: "#9a5d00" },
         { text: "2. Combine ∠DCG:", bold: true, rule: true },
         { text: "∠DCG = 66° + 82° = 148°", color: C.ink, bold: true },
         { text: "3. Compare with ∠FEG:", bold: true, rule: true },
-        { text: `∠FEG = ${feg}°`, color: isPar ? C.green : C.red },
-        { text: isPar ? "∠DCG = ∠FEG (corr. ∠s =)" : `148° ≠ ${feg}°`, color: isPar ? C.green : C.red, bold: true },
+        { text: `∠FEG = ${feg}°`, color: isPar ? "#7035bb" : C.red },
+        { text: isPar ? "∠DCG = ∠FEG (corr. ∠s =)" : `148° ≠ ${feg}°`, color: isPar ? "#7035bb" : C.red, bold: true },
       ],
       badge: isPar
         ? { text: "✓ Textbook: BD ∥ EF", tone: "ok" }
@@ -717,7 +717,7 @@ function q12(root) {
       highlightPattern(svg, [[A, B], [B, Cpt], [Cpt, D]], C.amber, { width: 9, opacity: 0.3 });
     }
     if (mode === "z2" || mode === "all") {
-      highlightPattern(svg, [[B, Cpt], [Cpt, D], [D, E]], C.green, { width: 9, opacity: 0.3 });
+      highlightPattern(svg, [[B, Cpt], [Cpt, D], [D, E]], "#7035bb", { width: 9, opacity: 0.3 });
     }
 
     angleBetween(svg, B, A, Cpt, {
@@ -729,21 +729,21 @@ function q12(root) {
       text: `${x}°`, textR: 50, textColor: C.ink,
     });
     angleBetween(svg, D, Cpt, E, {
-      r: 28, fill: C.greenSoft, stroke: C.green,
-      text: `x=${x}°`, textR: 52, textColor: C.green,
+      r: 28, fill: "#eee7ff", stroke: "#7035bb",
+      text: `x=${x}°`, textR: 52, textColor: "#7035bb",
     });
 
     seg(svg, A, E, { "stroke-width": 2.2 });
     seg(svg, A, B, { "stroke-width": 2.2 });
-    seg(svg, B, Cpt, { stroke: C.green, "stroke-width": 2.3 });
+    seg(svg, B, Cpt, { stroke: "#7035bb", "stroke-width": 2.3 });
     seg(svg, Cpt, D, { "stroke-width": 2.2 });
-    seg(svg, D, E, { stroke: C.green, "stroke-width": 2.3 });
+    seg(svg, D, E, { stroke: "#7035bb", "stroke-width": 2.3 });
     seg(svg, B, D, { "stroke-width": 1.6, stroke: C.grey, "stroke-dasharray": "4 4" });
 
     parArrow(svg, A, B, { t: 0.5, count: 1 });
     parArrow(svg, Cpt, D, { t: 0.5, count: 1 });
-    parArrow(svg, B, Cpt, { t: 0.58, count: 2, color: C.green });
-    parArrow(svg, D, E, { t: 0.58, count: 2, color: C.green });
+    parArrow(svg, B, Cpt, { t: 0.58, count: 2, color: "#7035bb" });
+    parArrow(svg, D, E, { t: 0.58, count: 2, color: "#7035bb" });
 
     vLetter(svg, A, "A", -14, 4);
     vLetter(svg, B, "B", -4, -16);
@@ -755,14 +755,14 @@ function q12(root) {
 
     calcCard(svg, {
       title: "Q12 — General Proof (Any x)",
-      accent: C.green,
+      accent: "#7035bb",
       lines: [
         { text: `Current x = ${x}° (any angle!)`, color: "#9a5d00", bold: true },
         { text: "1. Use given AB ∥ CD (Z₁):", bold: true, gap: 4 },
         { text: `∠BCD = ∠ABC = x (${x}°)`, color: C.ink },
         { text: "(alt. ∠s, AB ∥ CD)", sub: true },
         { text: "2. Compare with ∠CDE (Z₂):", bold: true, rule: true },
-        { text: `∠BCD = ∠CDE = x (${x}°)`, color: C.green, bold: true },
+        { text: `∠BCD = ∠CDE = x (${x}°)`, color: "#7035bb", bold: true },
         { text: "(alt. ∠s equal)", sub: true },
       ],
       badge: { text: "✓ Always BC ∥ DE for any x!", tone: "ok" },
@@ -813,7 +813,7 @@ function q16(root) {
 
     if (ok) {
       highlightPattern(svg, [[B, A], [A, D], [D, Cpt]], C.amber, { width: 9, opacity: 0.25 });
-      highlightPattern(svg, [[Cpt, D], [D, E], [E, F]], C.green, { width: 9, opacity: 0.25 });
+      highlightPattern(svg, [[Cpt, D], [D, E], [E, F]], "#7035bb", { width: 9, opacity: 0.25 });
     }
 
     angleBetween(svg, A, D, B, {
@@ -829,19 +829,19 @@ function q16(root) {
       text: `${cde}°`, textR: 43, textColor: C.ink,
     });
     angleBetween(svg, E, F, D, {
-      r: 22, fill: ok ? C.greenSoft : C.redSoft, stroke: ok ? C.green : C.red,
-      text: `${def}°`, textR: 44, textColor: ok ? C.green : C.red,
+      r: 22, fill: ok ? "#eee7ff" : C.redSoft, stroke: ok ? "#7035bb" : C.red,
+      text: `${def}°`, textR: 44, textColor: ok ? "#7035bb" : C.red,
     });
 
     seg(svg, A, B, { "stroke-width": 2.2 });
     seg(svg, A, D, { "stroke-width": 2.2 });
     seg(svg, Cpt, D, { "stroke-width": 2.2 });
     seg(svg, D, E, { "stroke-width": 2.2 });
-    seg(svg, E, F, { stroke: ok ? C.green : C.red, "stroke-width": 2.3 });
+    seg(svg, E, F, { stroke: ok ? "#7035bb" : C.red, "stroke-width": 2.3 });
 
     parArrow(svg, A, B, { t: 0.62, count: 1 });
     parArrow(svg, Cpt, D, { t: 0.38, count: 1 });
-    if (ok) parArrow(svg, E, F, { t: 0.6, count: 1, color: C.green });
+    if (ok) parArrow(svg, E, F, { t: 0.6, count: 1, color: "#7035bb" });
 
     vLetter(svg, A, "A", -14, -6);
     vLetter(svg, B, "B", 14, 4);
@@ -854,15 +854,15 @@ function q16(root) {
 
     calcCard(svg, {
       title: "Q16 — Solve x & Prove EF ∥ CD",
-      accent: ok ? C.green : C.red,
+      accent: ok ? "#7035bb" : C.red,
       lines: [
         { text: `Trial: x = ${x}°`, bold: true, color: C.ink },
         { text: "(a) Given AB ∥ CD (alt. ∠s):", bold: true, gap: 3, size: 12.2 },
-        { text: `4x−10° = ${bad}°,  2x+14° = ${adc}°`, color: ok ? C.green : C.red, size: 12.2 },
-        { text: ok ? "Equal!  ⇒  x = 12°" : "Not equal yet!", bold: ok, sub: !ok, color: ok ? C.green : C.red },
+        { text: `4x−10° = ${bad}°,  2x+14° = ${adc}°`, color: ok ? "#7035bb" : C.red, size: 12.2 },
+        { text: ok ? "Equal!  ⇒  x = 12°" : "Not equal yet!", bold: ok, sub: !ok, color: ok ? "#7035bb" : C.red },
         { text: "(b) Test EF ∥ CD (alt. ∠s):", bold: true, rule: true, size: 12.2 },
         { text: `∠CDE = 6x = ${cde}°`, color: C.ink },
-        { text: `∠DEF = 7x−12° = ${def}°`, color: ok ? C.green : C.red, bold: true },
+        { text: `∠DEF = 7x−12° = ${def}°`, color: ok ? "#7035bb" : C.red, bold: true },
       ],
       badge: ok
         ? { text: "✓ x = 12° and EF ∥ CD!", tone: "ok" }
@@ -906,7 +906,7 @@ function q17a(root) {
     const F = meet(D, Cpt, E, B) || [246, 152];
 
     if (showF) {
-      highlightPattern(svg, [[D, Cpt], [D, A], [F, B]], isPar ? C.green : C.red, { width: 10, opacity: 0.25 });
+      highlightPattern(svg, [[D, Cpt], [D, A], [F, B]], isPar ? "#7035bb" : C.red, { width: 10, opacity: 0.25 });
     }
 
     // Bisected 74° = 37° + 37°
@@ -919,8 +919,8 @@ function q17a(root) {
       text: "37°", textR: 48, textColor: "#9a5d00",
     });
     angleBetween(svg, F, B, Cpt, {
-      r: 24, fill: isPar ? C.greenSoft : C.redSoft, stroke: isPar ? C.green : C.red,
-      text: `${bfc}°`, textR: 42, textColor: isPar ? C.green : C.red, textDx: 8, textDy: -4,
+      r: 24, fill: isPar ? "#eee7ff" : C.redSoft, stroke: isPar ? "#7035bb" : C.red,
+      text: `${bfc}°`, textR: 42, textColor: isPar ? "#7035bb" : C.red, textDx: 8, textDy: -4,
     });
     angleBetween(svg, F, E, Cpt, {
       r: 22, fill: C.blueSoft, stroke: C.blue,
@@ -930,11 +930,11 @@ function q17a(root) {
     seg(svg, A, Cpt, { "stroke-width": 2.2 });
     seg(svg, D, E, { "stroke-width": 2.2 });
     seg(svg, D, A, { "stroke-width": 2.2 });
-    seg(svg, E, B, { stroke: isPar ? C.green : C.red, "stroke-width": 2.3 });
+    seg(svg, E, B, { stroke: isPar ? "#7035bb" : C.red, "stroke-width": 2.3 });
     seg(svg, D, Cpt, { "stroke-width": 2.0 });
     if (isPar) {
-      parArrow(svg, D, A, { t: 0.55, color: C.green });
-      parArrow(svg, E, B, { t: 0.35, color: C.green });
+      parArrow(svg, D, A, { t: 0.55, color: "#7035bb" });
+      parArrow(svg, E, B, { t: 0.35, color: "#7035bb" });
     }
 
     vLetter(svg, A, "A", -12, -10);
@@ -946,14 +946,14 @@ function q17a(root) {
 
     calcCard(svg, {
       title: "Q17 (a) — Bisector + Corr. ∠s",
-      accent: isPar ? C.green : C.red,
+      accent: isPar ? "#7035bb" : C.red,
       lines: [
         { text: "1. DC bisects ∠ADE = 74°:", bold: true, size: 12.2 },
         { text: "∠ADC = 74° ÷ 2 = 37°", color: "#9a5d00", bold: true },
         { text: "2. Straight line BFE:", bold: true, rule: true },
-        { text: `∠BFC = 180° − ${efc}° = ${bfc}°`, color: isPar ? C.green : C.red, bold: true },
+        { text: `∠BFC = 180° − ${efc}° = ${bfc}°`, color: isPar ? "#7035bb" : C.red, bold: true },
         { text: "3. Compare corr. ∠s (F):", bold: true, rule: true },
-        { text: isPar ? "∠ADC = ∠BFC = 37°" : `37° ≠ ${bfc}°`, color: isPar ? C.green : C.red, bold: true },
+        { text: isPar ? "∠ADC = ∠BFC = 37°" : `37° ≠ ${bfc}°`, color: isPar ? "#7035bb" : C.red, bold: true },
       ],
       badge: isPar
         ? { text: "✓ Textbook: AD ∥ BE", tone: "ok" }
@@ -997,7 +997,7 @@ function q17b(root) {
     const Cpt = polar(B, dirBA + 180, 96);
 
     if (isPar) {
-      highlightPattern(svg, [[A, B], [B, E], [E, D]], C.green, { width: 10, opacity: 0.28 });
+      highlightPattern(svg, [[A, B], [B, E], [E, D]], "#7035bb", { width: 10, opacity: 0.28 });
     }
 
     angleBetween(svg, D, E, A, {
@@ -1009,19 +1009,19 @@ function q17b(root) {
       text: "106°", textR: 48, textColor: C.ink,
     });
     angleBetween(svg, B, A, E, {
-      r: 25, fill: isPar ? C.greenSoft : C.redSoft, stroke: isPar ? C.green : C.red,
-      text: `${abe}°`, textR: 47, textColor: isPar ? C.green : C.red,
+      r: 25, fill: isPar ? "#eee7ff" : C.redSoft, stroke: isPar ? "#7035bb" : C.red,
+      text: `${abe}°`, textR: 47, textColor: isPar ? "#7035bb" : C.red,
     });
 
     seg(svg, D, A, { "stroke-width": 2.2 });
     seg(svg, E, B, { "stroke-width": 2.2 });
     seg(svg, D, E, { "stroke-width": 2.2 });
-    seg(svg, A, Cpt, { stroke: isPar ? C.green : C.red, "stroke-width": 2.3 });
+    seg(svg, A, Cpt, { stroke: isPar ? "#7035bb" : C.red, "stroke-width": 2.3 });
     parArrow(svg, D, A, { t: 0.52, count: 1 });
     parArrow(svg, E, B, { t: 0.52, count: 1 });
     if (isPar) {
-      parArrow(svg, A, B, { t: 0.5, count: 2, color: C.green });
-      parArrow(svg, D, E, { t: 0.5, count: 2, color: C.green });
+      parArrow(svg, A, B, { t: 0.5, count: 2, color: "#7035bb" });
+      parArrow(svg, D, E, { t: 0.5, count: 2, color: "#7035bb" });
     }
 
     vLetter(svg, A, "A", -14, -6);
@@ -1034,14 +1034,14 @@ function q17b(root) {
 
     calcCard(svg, {
       title: "Q17 (b) — Test AC ∥ DE",
-      accent: isPar ? C.green : C.red,
+      accent: isPar ? "#7035bb" : C.red,
       lines: [
         { text: "1. From (a), AD ∥ BE:", bold: true },
         { text: "∠DEB = 180° − 74° = 106°", color: C.ink },
         { text: "(int. ∠s, AD ∥ BE)", sub: true },
         { text: "2. Test C-pattern for AC ∥ DE:", bold: true, rule: true, size: 12.2 },
         { text: `∠ABE + ∠DEB = ${abe}° + 106°`, color: C.ink, size: 12.2 },
-        { text: `= ${sum}° ${isPar ? "= 180°" : "≠ 180°"}`, color: isPar ? C.green : C.red, bold: true, size: 14.5 },
+        { text: `= ${sum}° ${isPar ? "= 180°" : "≠ 180°"}`, color: isPar ? "#7035bb" : C.red, bold: true, size: 14.5 },
       ],
       badge: isPar
         ? { text: "✓ AC ∥ DE (int. ∠s supp.)", tone: "ok" }
@@ -1094,7 +1094,7 @@ function q20m1(root) {
         points: `${R[0]},${R[1]} ${A[0]},${A[1]} ${Spt[0]},${Spt[1]}`,
         fill: C.blueSoft, opacity: 0.45,
       }, svg);
-      highlightPattern(svg, [[P, Q], [Q, A], [A, Spt]], C.green, { width: 9, opacity: 0.28 });
+      highlightPattern(svg, [[P, Q], [Q, A], [A, Spt]], "#7035bb", { width: 9, opacity: 0.28 });
     }
 
     // Reflex 248° at Q
@@ -1115,24 +1115,24 @@ function q20m1(root) {
 
     if (hit) {
       angleBetween(svg, Q, A, P, {
-        r: 24, fill: C.greenSoft, stroke: C.green,
-        text: "68°", textR: 46, textColor: C.green,
+        r: 24, fill: "#eee7ff", stroke: "#7035bb",
+        text: "68°", textR: 46, textColor: "#7035bb",
       });
       angleBetween(svg, A, R, Spt, {
-        r: 24, fill: C.greenSoft, stroke: C.green,
-        text: "68°", textR: 45, textColor: C.green,
+        r: 24, fill: "#eee7ff", stroke: "#7035bb",
+        text: "68°", textR: 45, textColor: "#7035bb",
       });
     }
 
-    if (ext > 0.02) auxLine(svg, Q, curA, C.green, 2.3);
+    if (ext > 0.02) auxLine(svg, Q, curA, "#7035bb", 2.3);
 
-    seg(svg, P, Q, { stroke: hit ? C.green : C.line, "stroke-width": 2.3 });
-    seg(svg, Tpt, Spt, { stroke: hit ? C.green : C.line, "stroke-width": 2.3 });
+    seg(svg, P, Q, { stroke: hit ? "#7035bb" : C.line, "stroke-width": 2.3 });
+    seg(svg, Tpt, Spt, { stroke: hit ? "#7035bb" : C.line, "stroke-width": 2.3 });
     seg(svg, R, Q, { "stroke-width": 2.2 });
     seg(svg, R, Spt, { "stroke-width": 2.2 });
     if (hit) {
-      parArrow(svg, P, Q, { t: 0.45, color: C.green });
-      parArrow(svg, Tpt, A, { t: 0.5, color: C.green });
+      parArrow(svg, P, Q, { t: 0.45, color: "#7035bb" });
+      parArrow(svg, Tpt, A, { t: 0.5, color: "#7035bb" });
     }
 
     vLetter(svg, P, "P", 0, -14);
@@ -1140,28 +1140,28 @@ function q20m1(root) {
     vLetter(svg, Q, "Q", -14, -10);
     vLetter(svg, R, "R", -14, 10);
     vLetter(svg, Spt, "S", 14, 8);
-    if (hit) vLetter(svg, A, "A", 14, -6, C.green);
+    if (hit) vLetter(svg, A, "A", 14, -6, "#7035bb");
 
     knob(svg, knobPos, C.amber);
     dragHint(svg, hit ? "✓ Produced RQ meets TS at A ⇒ 68° = 68°!" : "Drag orange dot rightwards to produce RQ to TS");
 
     calcCard(svg, {
       title: "Q20 — Method 1: Produce RQ",
-      accent: hit ? C.green : C.ink,
+      accent: hit ? "#7035bb" : C.ink,
       lines: hit ? [
         { text: "1. In △ARS (∠ sum of △):", bold: true },
-        { text: "∠RAS = 180°−14°−98° = 68°", color: C.green, bold: true, size: 12.2 },
+        { text: "∠RAS = 180°−14°−98° = 68°", color: "#7035bb", bold: true, size: 12.2 },
         { text: "2. On straight line RQA:", bold: true, rule: true },
-        { text: "∠PQA = 248° − 180° = 68°", color: C.green, bold: true, size: 12.2 },
+        { text: "∠PQA = 248° − 180° = 68°", color: "#7035bb", bold: true, size: 12.2 },
         { text: "3. Compare alt. ∠s (Z):", bold: true, rule: true },
-        { text: "∠RAS = ∠PQA = 68°", color: C.green, bold: true },
+        { text: "∠RAS = ∠PQA = 68°", color: "#7035bb", bold: true },
         { text: "(alt. ∠s equal)", sub: true },
       ] : [
         { text: "Given: reflex ∠PQR = 248°,", color: "#9a5d00", size: 12.2 },
         { text: "∠QRS = 14°, ∠RST = 98°.", color: C.ink, size: 12.2 },
         { text: "Drag the orange dot along", bold: true, gap: 8 },
         { text: "RQ until it meets TS at A", bold: true },
-        { text: "to form △ARS!", bold: true, color: C.green },
+        { text: "to form △ARS!", bold: true, color: "#7035bb" },
       ],
       badge: hit
         ? { text: "✓ Proved: PQ ∥ TS", tone: "ok" }
@@ -1203,16 +1203,16 @@ function q20m2(root) {
     const K = [68, 56];
 
     if (showKR) {
-      auxLine(svg, K, R, C.green, 2.3);
-      parArrow(svg, K, R, { t: 0.45, color: C.green });
-      vLetter(svg, K, "K", 0, -14, C.green);
+      auxLine(svg, K, R, "#7035bb", 2.3);
+      parArrow(svg, K, R, { t: 0.45, color: "#7035bb" });
+      vLetter(svg, K, "K", 0, -14, "#7035bb");
       angleBetween(svg, Q, P, R, {
         r: 22, fill: C.blueSoft, stroke: C.blue,
         text: "112°", textR: 43, textColor: C.ink,
       });
       angleBetween(svg, R, Q, K, {
-        r: 26, fill: C.greenSoft, stroke: C.green,
-        text: "68°", textR: 48, textColor: C.green,
+        r: 26, fill: "#eee7ff", stroke: "#7035bb",
+        text: "68°", textR: 48, textColor: "#7035bb",
       });
     } else {
       angleBetween(svg, Q, P, R, {
@@ -1230,13 +1230,13 @@ function q20m2(root) {
       text: "98°", textR: 43, textColor: C.ink,
     });
 
-    seg(svg, P, Q, { stroke: showKR ? C.green : C.line, "stroke-width": 2.3 });
-    seg(svg, Tpt, Spt, { stroke: showKR ? C.green : C.line, "stroke-width": 2.3 });
+    seg(svg, P, Q, { stroke: showKR ? "#7035bb" : C.line, "stroke-width": 2.3 });
+    seg(svg, Tpt, Spt, { stroke: showKR ? "#7035bb" : C.line, "stroke-width": 2.3 });
     seg(svg, R, Q, { "stroke-width": 2.2 });
     seg(svg, R, Spt, { "stroke-width": 2.2 });
     if (showKR) {
-      parArrow(svg, P, Q, { t: 0.45, color: C.green });
-      parArrow(svg, Tpt, Spt, { t: 0.45, color: C.green });
+      parArrow(svg, P, Q, { t: 0.45, color: "#7035bb" });
+      parArrow(svg, Tpt, Spt, { t: 0.45, color: "#7035bb" });
     }
 
     vLetter(svg, P, "P", 0, -14);
@@ -1247,19 +1247,19 @@ function q20m2(root) {
 
     calcCard(svg, {
       title: "Q20 — Method 2: Draw KR ∥ PQ",
-      accent: showKR ? C.green : C.ink,
+      accent: showKR ? "#7035bb" : C.ink,
       lines: showKR ? [
         { text: "1. ∠PQR = 360° − 248° = 112°", color: C.ink, size: 12.2 },
         { text: "2. Int. ∠s (KR ∥ PQ):", bold: true, gap: 3 },
-        { text: "∠KRQ = 180° − 112° = 68°", color: C.green, bold: true, size: 12.2 },
+        { text: "∠KRQ = 180° − 112° = 68°", color: "#7035bb", bold: true, size: 12.2 },
         { text: "3. Test C-pattern (KR ∥ TS):", bold: true, rule: true, size: 12.2 },
         { text: "∠KRS = 68° + 14° = 82°", color: C.ink },
-        { text: "82° + 98° = 180° ⇒ KR ∥ TS", color: C.green, bold: true, size: 12.2 },
-        { text: "∴ PQ ∥ TS", color: C.green, bold: true },
+        { text: "82° + 98° = 180° ⇒ KR ∥ TS", color: "#7035bb", bold: true, size: 12.2 },
+        { text: "∴ PQ ∥ TS", color: "#7035bb", bold: true },
       ] : [
         { text: "Click 'Toggle KR ∥ PQ' to", bold: true, gap: 6 },
         { text: "construct a vertical line", },
-        { text: "through R parallel to PQ!", color: C.green, bold: true },
+        { text: "through R parallel to PQ!", color: "#7035bb", bold: true },
       ],
       badge: showKR ? { text: "✓ KR ∥ PQ & KR ∥ TS ⇒ PQ ∥ TS", tone: "ok" } : { text: "Toggle KR ∥ PQ above", tone: "amber" },
     });
@@ -1307,15 +1307,15 @@ function q22(root) {
     const G = [74, Cpt[1]];
     const Hpt = [348, D[1]];
 
-    highlightPattern(svg, [[B, Cpt], [Cpt, D], [D, E]], C.green, { width: 9, opacity: 0.24 });
+    highlightPattern(svg, [[B, Cpt], [Cpt, D], [D, E]], "#7035bb", { width: 9, opacity: 0.24 });
 
     if (showAux) {
-      auxLine(svg, G, Cpt, C.green, 2.2);
-      auxLine(svg, D, Hpt, C.green, 2.2);
-      parArrow(svg, G, Cpt, { t: 0.4, color: C.green });
-      parArrow(svg, D, Hpt, { t: 0.6, color: C.green });
-      vLetter(svg, G, "G", -14, 0, C.green);
-      vLetter(svg, Hpt, "H", 14, 0, C.green);
+      auxLine(svg, G, Cpt, "#7035bb", 2.2);
+      auxLine(svg, D, Hpt, "#7035bb", 2.2);
+      parArrow(svg, G, Cpt, { t: 0.4, color: "#7035bb" });
+      parArrow(svg, D, Hpt, { t: 0.6, color: "#7035bb" });
+      vLetter(svg, G, "G", -14, 0, "#7035bb");
+      vLetter(svg, Hpt, "H", 14, 0, "#7035bb");
 
       angleBetween(svg, Cpt, B, G, {
         r: 18, fill: C.amberSoft, stroke: C.amber,
@@ -1335,12 +1335,12 @@ function q22(root) {
       });
     } else {
       angleBetween(svg, Cpt, B, D, {
-        r: 22, fill: C.greenSoft, stroke: C.green,
-        text: `${total}°`, textR: 40, textColor: C.green,
+        r: 22, fill: "#eee7ff", stroke: "#7035bb",
+        text: `${total}°`, textR: 40, textColor: "#7035bb",
       });
       angleBetween(svg, D, Cpt, E, {
-        r: 22, fill: C.greenSoft, stroke: C.green,
-        text: `${total}°`, textR: 40, textColor: C.green,
+        r: 22, fill: "#eee7ff", stroke: "#7035bb",
+        text: `${total}°`, textR: 40, textColor: "#7035bb",
       });
     }
 
@@ -1354,15 +1354,15 @@ function q22(root) {
     });
 
     seg(svg, A, B, { "stroke-width": 2.2 });
-    seg(svg, B, Cpt, { stroke: C.green, "stroke-width": 2.3 });
+    seg(svg, B, Cpt, { stroke: "#7035bb", "stroke-width": 2.3 });
     seg(svg, Cpt, D, { "stroke-width": 2.2 });
-    seg(svg, D, E, { stroke: C.green, "stroke-width": 2.3 });
+    seg(svg, D, E, { stroke: "#7035bb", "stroke-width": 2.3 });
     seg(svg, E, F, { "stroke-width": 2.2 });
 
     parArrow(svg, A, B, { t: 0.45, count: 1 });
     parArrow(svg, E, F, { t: 0.55, count: 1 });
-    parArrow(svg, B, Cpt, { t: 0.5, count: 2, color: C.green });
-    parArrow(svg, D, E, { t: 0.5, count: 2, color: C.green });
+    parArrow(svg, B, Cpt, { t: 0.5, count: 2, color: "#7035bb" });
+    parArrow(svg, D, E, { t: 0.5, count: 2, color: "#7035bb" });
 
     vLetter(svg, A, "A", -14, 0);
     vLetter(svg, B, "B", 10, -12);
@@ -1375,15 +1375,15 @@ function q22(root) {
 
     calcCard(svg, {
       title: "Q22 — Twin Auxiliary Lines",
-      accent: C.green,
+      accent: "#7035bb",
       lines: [
-        { text: "Draw GC ∥ DH ∥ AB ∥ EF:", bold: true, color: C.green, size: 12.2 },
+        { text: "Draw GC ∥ DH ∥ AB ∥ EF:", bold: true, color: "#7035bb", size: 12.2 },
         { text: "∠GCB = 180° − 120° = 60°", color: "#9a5d00", gap: 3, size: 12.2 },
         { text: "∠EDH = 180° − 120° = 60°", color: "#9a5d00", size: 12.2 },
         { text: `∠GCD = ∠CDH = ${th}° (alt.)`, color: C.ink, rule: true, size: 12.2 },
-        { text: `∠BCD = 60° + ${th}° = ${total}°`, color: C.green, bold: true, gap: 2, size: 12.3 },
-        { text: `∠CDE = 60° + ${th}° = ${total}°`, color: C.green, bold: true, size: 12.3 },
-        { text: "∴ BC ∥ DE  (alt. ∠s equal)", color: C.green, bold: true, rule: true },
+        { text: `∠BCD = 60° + ${th}° = ${total}°`, color: "#7035bb", bold: true, gap: 2, size: 12.3 },
+        { text: `∠CDE = 60° + ${th}° = ${total}°`, color: "#7035bb", bold: true, size: 12.3 },
+        { text: "∴ BC ∥ DE  (alt. ∠s equal)", color: "#7035bb", bold: true, rule: true },
       ],
       badge: { text: "✓ Proved: BC ∥ DE always!", tone: "ok" },
     });
@@ -1454,23 +1454,23 @@ function q24(root) {
     }
 
     // Highlight parallel paths AM // DN!
-    highlightPattern(svg, [[A, M], [M, N], [N, D]], C.green, { width: 8, opacity: 0.25 });
+    highlightPattern(svg, [[A, M], [M, N], [N, D]], "#7035bb", { width: 8, opacity: 0.25 });
 
     // Angles at M and N
     angleBetween(svg, M, A, Q, { r: 22, fill: C.amberSoft, stroke: C.amber, text: `${x}°`, textR: 40, textColor: "#9a5d00", size: 12 });
     angleBetween(svg, M, R, N, { r: 22, fill: C.amberSoft, stroke: C.amber, text: `${x}°`, textR: 40, textColor: "#9a5d00", size: 12 });
-    angleBetween(svg, M, N, A, { r: 28, fill: C.greenSoft, stroke: C.green, text: `${amn}°`, textR: 48, textColor: C.green, size: 12.5 });
+    angleBetween(svg, M, N, A, { r: 28, fill: "#eee7ff", stroke: "#7035bb", text: `${amn}°`, textR: 48, textColor: "#7035bb", size: 12.5 });
 
     angleBetween(svg, N, M, R, { r: 21, fill: C.blueSoft, stroke: C.blue, text: `${y}°`, textR: 38, textColor: C.ink, size: 12 });
     angleBetween(svg, N, Spt, D, { r: 21, fill: C.blueSoft, stroke: C.blue, text: `${y}°`, textR: 38, textColor: C.ink, size: 12 });
-    angleBetween(svg, N, D, M, { r: 27, fill: C.greenSoft, stroke: C.green, text: `${dnm}°`, textR: 48, textColor: C.green, size: 12.5 });
+    angleBetween(svg, N, D, M, { r: 27, fill: "#eee7ff", stroke: "#7035bb", text: `${dnm}°`, textR: 48, textColor: "#7035bb", size: 12.5 });
 
     // Snooker path dashed with arrows
-    seg(svg, A, M, { stroke: C.green, "stroke-width": 2.3, "stroke-dasharray": "6 4" });
+    seg(svg, A, M, { stroke: "#7035bb", "stroke-width": 2.3, "stroke-dasharray": "6 4" });
     seg(svg, M, N, { stroke: C.ink, "stroke-width": 2.1, "stroke-dasharray": "6 4" });
-    seg(svg, N, D, { stroke: C.green, "stroke-width": 2.3, "stroke-dasharray": "6 4" });
-    parArrow(svg, A, M, { t: 0.52, color: C.green });
-    parArrow(svg, D, N, { t: 0.48, color: C.green });
+    seg(svg, N, D, { stroke: "#7035bb", "stroke-width": 2.3, "stroke-dasharray": "6 4" });
+    parArrow(svg, A, M, { t: 0.52, color: "#7035bb" });
+    parArrow(svg, D, N, { t: 0.48, color: "#7035bb" });
 
     // Ball start A & stop D dots
     S("circle", { cx: A[0], cy: A[1], r: 5.5, fill: C.red, stroke: "#fff", "stroke-width": 1.8 }, svg);
@@ -1490,15 +1490,15 @@ function q24(root) {
 
     calcCard(svg, {
       title: "Q24 — Snooker Reflection",
-      accent: C.green,
+      accent: "#7035bb",
       lines: [
         { text: `Shot: x = ${x}°,  y = 90°−x = ${y}°`, color: "#9a5d00", bold: true, size: 12.2 },
         { text: "1. In right △MNR (∠R=90°):", bold: true, gap: 3, size: 12.2 },
         { text: `x + y = ${x}° + ${y}° = 90°`, color: C.ink },
         { text: "2. Straight cushions QR & RS:", bold: true, rule: true, size: 12.2 },
-        { text: `∠AMN = 180° − 2x = ${amn}°`, color: C.green },
-        { text: `∠DNM = 180° − 2y = ${dnm}°`, color: C.green },
-        { text: `Sum = ${amn}° + ${dnm}° = 180°`, color: C.green, bold: true, rule: true },
+        { text: `∠AMN = 180° − 2x = ${amn}°`, color: "#7035bb" },
+        { text: `∠DNM = 180° − 2y = ${dnm}°`, color: "#7035bb" },
+        { text: `Sum = ${amn}° + ${dnm}° = 180°`, color: "#7035bb", bold: true, rule: true },
       ],
       badge: { text: "✓ Always AM ∥ DN (int. ∠s supp.)", tone: "ok" },
     });
@@ -1558,7 +1558,7 @@ function q25a(root) {
     if (mode === "c") {
       highlightPattern(svg, [[I, Hpt], [Hpt, Cpt], [Cpt, G]], C.amber, { width: 10, opacity: 0.34 });
     } else if (mode === "v") {
-      highlightPattern(svg, [[B, D], [Hpt, F]], C.green, { width: 9, opacity: 0.28 });
+      highlightPattern(svg, [[B, D], [Hpt, F]], "#7035bb", { width: 9, opacity: 0.28 });
     }
 
     angleBetween(svg, Hpt, Cpt, I, {
@@ -1575,8 +1575,8 @@ function q25a(root) {
     });
     if (mode !== "c") {
       angleBetween(svg, Cpt, B, F, {
-        r: 26, fill: C.greenSoft, stroke: C.green,
-        text: "84°", textR: 47, textColor: C.green,
+        r: 26, fill: "#eee7ff", stroke: "#7035bb",
+        text: "84°", textR: 47, textColor: "#7035bb",
       });
     }
 
@@ -1602,14 +1602,14 @@ function q25a(root) {
 
     calcCard(svg, {
       title: "Q25 (a) — Find ∠BCF",
-      accent: C.green,
+      accent: "#7035bb",
       lines: [
         { text: "1. Int. ∠s (HI ∥ CG):", bold: true },
         { text: "∠HCG + 152° = 180°", color: C.ink },
         { text: "∠HCG = 28°", color: C.ink, bold: true },
         { text: "2. Vertically opposite ∠s:", bold: true, rule: true },
-        { text: "∠BCF = ∠HCD", color: C.green },
-        { text: "= 28° + 56° = 84°", color: C.green, bold: true, size: 14.5 },
+        { text: "∠BCF = ∠HCD", color: "#7035bb" },
+        { text: "= 28° + 56° = 84°", color: "#7035bb", bold: true, size: 14.5 },
       ],
       badge: { text: "✓ Answer (a): ∠BCF = 84°", tone: "ok" },
     });
@@ -1654,16 +1654,16 @@ function q25b(root) {
     const E = polar(F, 194 + diff * 0.8, 108);
 
     if (showJC) {
-      auxLine(svg, J, Cpt, C.green, 2.3);
-      parArrow(svg, J, Cpt, { t: 0.45, color: C.green });
-      vLetter(svg, J, "J", -14, 4, C.green);
+      auxLine(svg, J, Cpt, "#7035bb", 2.3);
+      parArrow(svg, J, Cpt, { t: 0.45, color: "#7035bb" });
+      vLetter(svg, J, "J", -14, 4, "#7035bb");
       angleBetween(svg, Cpt, B, J, {
         r: 26, fill: C.amberSoft, stroke: C.amber,
         text: "x=48°", textR: 52, textColor: "#9a5d00", size: 12,
       });
       angleBetween(svg, Cpt, J, F, {
-        r: 24, fill: C.greenSoft, stroke: C.green,
-        text: "y=36°", textR: 46, textColor: C.green, size: 12, textDy: -6,
+        r: 24, fill: "#eee7ff", stroke: "#7035bb",
+        text: "y=36°", textR: 46, textColor: "#7035bb", size: 12, textDy: -6,
       });
     } else {
       angleBetween(svg, Cpt, B, F, {
@@ -1677,16 +1677,16 @@ function q25b(root) {
       text: "132°", textR: 44, textColor: "#9a5d00",
     });
     angleBetween(svg, F, Cpt, E, {
-      r: 20, fill: isPar ? C.greenSoft : C.redSoft, stroke: isPar ? C.green : C.red,
-      text: `${efc}°`, textR: 38, textColor: isPar ? C.green : C.red, textDy: 6,
+      r: 20, fill: isPar ? "#eee7ff" : C.redSoft, stroke: isPar ? "#7035bb" : C.red,
+      text: `${efc}°`, textR: 38, textColor: isPar ? "#7035bb" : C.red, textDy: 6,
     });
 
-    seg(svg, A, B, { stroke: isPar ? C.green : C.line, "stroke-width": 2.3 });
+    seg(svg, A, B, { stroke: isPar ? "#7035bb" : C.line, "stroke-width": 2.3 });
     seg(svg, B, D, { "stroke-width": 2.2 });
     seg(svg, Hpt, F, { "stroke-width": 2.2 });
-    seg(svg, E, F, { stroke: isPar ? C.green : C.red, "stroke-width": 2.3 });
-    if (showJC) parArrow(svg, A, B, { t: 0.48, color: C.green });
-    if (showJC && isPar) parArrow(svg, E, F, { t: 0.48, color: C.green });
+    seg(svg, E, F, { stroke: isPar ? "#7035bb" : C.red, "stroke-width": 2.3 });
+    if (showJC) parArrow(svg, A, B, { t: 0.48, color: "#7035bb" });
+    if (showJC && isPar) parArrow(svg, E, F, { t: 0.48, color: "#7035bb" });
 
     vLetter(svg, A, "A", -14, 2);
     vLetter(svg, B, "B", 6, -15);
@@ -1698,14 +1698,14 @@ function q25b(root) {
 
     calcCard(svg, {
       title: "Q25 (b) — Carmen's Claim",
-      accent: isPar ? C.green : C.red,
+      accent: isPar ? "#7035bb" : C.red,
       lines: [
-        { text: "Draw JC ∥ AB through C:", bold: true, color: C.green, size: 12.2 },
+        { text: "Draw JC ∥ AB through C:", bold: true, color: "#7035bb", size: 12.2 },
         { text: "x = 180° − 132° = 48°", color: "#9a5d00", gap: 2 },
-        { text: "y = 84° − 48° = 36°", color: C.green, bold: true },
+        { text: "y = 84° − 48° = 36°", color: "#7035bb", bold: true },
         { text: "Test JC ∥ EF (int. ∠s):", bold: true, rule: true, size: 12.2 },
-        { text: `y + ∠EFC = 36° + ${efc}° = ${sum}°`, color: isPar ? C.green : C.red, bold: true, size: 12.2 },
-        { text: isPar ? "= 180° ⇒ JC ∥ EF ⇒ AB ∥ EF" : "≠ 180° ⇒ AB not ∥ EF", color: isPar ? C.green : C.red, size: 12 },
+        { text: `y + ∠EFC = 36° + ${efc}° = ${sum}°`, color: isPar ? "#7035bb" : C.red, bold: true, size: 12.2 },
+        { text: isPar ? "= 180° ⇒ JC ∥ EF ⇒ AB ∥ EF" : "≠ 180° ⇒ AB not ∥ EF", color: isPar ? "#7035bb" : C.red, size: 12 },
       ],
       badge: isPar
         ? { text: "✓ Disagree! AB IS parallel to EF", tone: "ok" }
@@ -1739,9 +1739,9 @@ export function mountGraphic(id, root, part) {
   if (part) {
     const idx = { a: 0, b: 1 }[part];
     if (idx != null) {
-      if (id === "q2") return tabbed(root, ["(a) 119° vs 122°", "(b) 120° vs 120°"], [q2a, q2b], idx);
-      if (id === "q4") return tabbed(root, ["(a) 90° + 45°", "(b) 180° − 76° − 80°"], [q4a, q4b], idx);
-      if (id === "q5") return tabbed(root, ["(a) 68° + 116° ≠ 180°", "(b) 95° + 85° = 180°"], [q5a, q5b], idx);
+      if (id === "q2") return tabbed(root, ["(a)", "(b)"], [q2a, q2b], idx);
+      if (id === "q4") return tabbed(root, ["(a)", "(b)"], [q4a, q4b], idx);
+      if (id === "q5") return tabbed(root, ["(a)", "(b)"], [q5a, q5b], idx);
       if (id === "q17") return tabbed(root, ["(a) Prove AD ∥ BE", "(b) Test AC ∥ DE"], [q17a, q17b], idx);
       if (id === "q25") return tabbed(root, ["(a) Find ∠BCF", "(b) Test Carmen's claim"], [q25a, q25b], idx);
     }

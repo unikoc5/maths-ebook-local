@@ -94,7 +94,7 @@ function triangle(svg, box, parts, { flip = false, names = [], ticks = false } =
   }
   const ay = A[1] - out * (flip ? 24 : 14);
   const ax = Math.max(x + 56, Math.min(x + w - 56, A[0]));
-  tag(svg, ax, ay, pc.label, good ? C.green : C.red);
+  tag(svg, ax, ay, pc.label, good ? "#7035bb" : C.red);
   if (!good) tag(svg, ax, ay - out * 16, `room left: ${deg(left)}`, C.red, "middle", 12);
   const nm = (s, px, py, anchor) => T(svg, px, py, s, { "text-anchor": anchor, "font-size": 15, "font-style": "italic", fill: C.ink });
   if (names[0]) nm(names[0], L[0] - 10, L[1] + 5, "end");
@@ -119,8 +119,8 @@ function onLine(svg, cx, cy, R, parts) {
   const ok = Math.abs(cum - 180) < 1e-6;
   const msg = ok ? "fills the straight angle exactly" : cum < 180 ? `${deg(180 - cum)} short of 180°` : `${deg(cum - 180)} past 180°`;
   // Left of centre: an angle sum past 180° spills below the line on the right.
-  T(svg, cx - 46, cy + 24, `sum ${deg(cum)}`, { "text-anchor": "middle", "font-size": 13, "font-weight": 700, fill: ok ? C.green : C.red });
-  T(svg, cx - 46, cy + 41, msg, { "text-anchor": "middle", "font-size": 12, fill: ok ? C.green : C.red });
+  T(svg, cx - 46, cy + 24, `sum ${deg(cum)}`, { "text-anchor": "middle", "font-size": 13, "font-weight": 700, fill: ok ? "#7035bb" : C.red });
+  T(svg, cx - 46, cy + 41, msg, { "text-anchor": "middle", "font-size": 12, fill: ok ? "#7035bb" : C.red });
 }
 
 /** A question whose three angles depend on one unknown. */
@@ -128,7 +128,13 @@ function angleSum(root, cfg) {
   const svg = scene(640, 270);
   const s = slider(cfg.slider);
   const r = readout();
-  root.append(question(cfg.q, cfg.lets), svg, s.el, r.el, buttonRow(cfg.buttons.map(([label, v]) => [label, () => s.set(v)])));
+  const test = document.createElement("form");
+  test.style.cssText = "display:flex;gap:10px;align-items:center;flex-wrap:wrap";
+  test.innerHTML = '<label>Predict x in degrees <input type="number" aria-label="Angle in degrees" style="font:inherit;width:5em;padding:6px" required></label><button type="submit" style="font:inherit;background:#3544ad;color:white;border:0;border-radius:8px;padding:9px 16px">Test angle</button>';
+  const field = test.querySelector("input");
+  for (const k of ["min","max","step"]) field[k] = cfg.slider[k];
+  test.onsubmit = event => {event.preventDefault();s.set(Number(field.value))};
+  root.append(question(cfg.q, [...cfg.lets, "The gap or overlap shows how much of a straight angle is left."]), svg, test, s.el, r.el);
   const draw = (u) => {
     clear(svg);
     const parts = cfg.parts(u);
@@ -146,7 +152,6 @@ function q7(root) {
     q: "The angles of a triangle are $x$, $2x$ and $3x$. Find $x$.",
     lets: ["$x + 2x + 3x = 180^\\circ$ (∠ sum of △)"],
     slider: { label: "x", min: 10, max: 45, step: 1, value: 20, fmt: deg },
-    buttons: [["Too small: 20°", 20], ["Answer: 30°", 30], ["Too big: 40°", 40]],
     tri: { names: [] },
     parts: (x) => [
       { v: x, label: `x = ${deg(x)}` },
@@ -166,7 +171,6 @@ function isosceles(root, q) {
     q,
     lets: ["$\\angle Q = \\angle R = x$", "$58^\\circ + x + x = 180^\\circ$ (∠ sum of △)"],
     slider: { label: "x = ∠Q = ∠R", min: 40, max: 80, step: 1, value: 50, fmt: deg },
-    buttons: [["Too small: 50°", 50], ["Answer: 61°", 61], ["Too big: 70°", 70]],
     tri: { names: ["Q", "R", "P"], ticks: true },
     parts: (x) => [
       { v: x, label: `x = ${deg(x)}` },
@@ -194,7 +198,6 @@ function q13(root) {
     q: "In $\\triangle ABC$, $\\angle B = 10x$, $\\angle A = 60^\\circ - x$ and $\\angle C = x + 70^\\circ$. Find $x$.",
     lets: ["$10x + (60^\\circ - x) + (x + 70^\\circ) = 180^\\circ$ (∠ sum of △)"],
     slider: { label: "x", min: 1, max: 10, step: 0.5, value: 3, fmt: deg },
-    buttons: [["Too small: 3°", 3], ["Answer: 5°", 5], ["Too big: 8°", 8]],
     tri: { names: ["B", "A", "C"], flip: true },
     parts: (x) => [
       { v: 10 * x, label: `10x = ${deg(10 * x)}` },
@@ -314,14 +317,14 @@ function drawSolid(svg, solid, lean) {
   S("circle", { cx: top[0], cy: top[1], r: 3.5, fill: C.blue }, svg);
   const between = 90 - Math.abs(lean);
   if (lean === 0) {
-    S("path", { d: `M${cx + 14},${cy} L${cx + 14},${cy - 14} L${cx},${cy - 14}`, fill: "none", stroke: C.green, "stroke-width": 2 }, svg);
+    S("path", { d: `M${cx + 14},${cy} L${cx + 14},${cy - 14} L${cx},${cy - 14}`, fill: "none", stroke: "#7035bb", "stroke-width": 2 }, svg);
   } else {
     S("line", { x1: top[0], y1: top[1], x2: top[0], y2: cy, stroke: C.grey, "stroke-width": 1.4, "stroke-dasharray": "3 4" }, svg);
     const side = lean > 0 ? 0 : Math.PI;
     sector(svg, cx, cy, 30, side, Math.atan2(top[1] - cy, top[0] - cx), C.redSoft, C.red);
   }
   const fr = solid.kind === "frustum";
-  const col = fr ? C.grey : lean === 0 ? C.green : C.red;
+  const col = fr ? C.grey : lean === 0 ? "#7035bb" : C.red;
   T(svg, 464, 70, "axis (blue) and base:", { "font-size": 13, fill: C.ink });
   T(svg, 464, 92, `${deg(between)}`, { "font-size": 22, "font-weight": 700, fill: col });
   T(svg, 464, 116, lean === 0 ? "perpendicular" : "slanted", { "font-size": 13, fill: col });
