@@ -1,3 +1,4 @@
+import { predict } from "../../engine/widgets/s1-predict.js";
 /**
  * Interactive graphics for S1 JM01 (C) — Directed Numbers (Real-World Applications).
  * Covers ALL 7 diamond-marked questions: Q3, Q6, Q10, Q11, Q13, Q16, Q17.
@@ -5,7 +6,7 @@
 
 import { S, T, C, fmt, scene, clear, slider, question } from "../../engine/widgets/kit.js";
 import { seg, tools } from "../../engine/widgets/story.js";
-import { canvasBg, calcCard, modeBar } from "../../engine/widgets/angles.js";
+import { canvasBg, modeBar } from "../../engine/widgets/angles.js";
 
 const W = 680;
 const HH = 316;
@@ -20,7 +21,7 @@ function txt(svg, x, y, s, attrs = {}) {
 
 /* ======================================================================== Q3 */
 function q3(root) {
-  let day = "tue"; // "mon" | "tue"
+  let day = "mon"; // "mon" | "tue"
   let monTokyo = -7;
   const svg = scene(W, HH);
 
@@ -80,7 +81,7 @@ function q3(root) {
     });
 
     const exact = monTokyo === -7;
-    calcCard(svg, {
+    predict(svg, "Did Tokyo and Hong Kong warm by the same amount?", {
       title: "Q3 — Tokyo vs HK",
       accent: exact ? C.green : C.ink,
       lines: [
@@ -100,20 +101,20 @@ function q3(root) {
 
   draw();
   root.append(
-    question("In Q3, Tokyo is $13^\\circ\\text{C}$ lower than Hong Kong on Monday ($-7^\\circ\\text{C}$). Switch between Monday and Tuesday to see the gap shrink from $13^\\circ\\text{C}$ to $6^\\circ\\text{C}$!"),
+    question("On Monday Tokyo is $13^\\circ$ colder than Hong Kong. Compare the two readings on each day. How does the gap change?"),
     svg, modes.el, sld.el,
   );
 }
 
 /* ======================================================================== Q6 */
 function q6(root) {
-  let t = 15; // seconds (at Jason = 2 m/s, Jenny = 1 m/s -> Jason reaches 0 at t=15!)
+  let t = 0; // seconds (at Jason = 2 m/s, Jenny = 1 m/s -> Jason reaches 0 at t=15!)
   const svg = scene(W, HH);
-  const sld = slider({ label: "Walk time t", min: 0, max: 30, step: 1, value: 15, fmt: (v) => `${v} s`, play: true })
+  const sld = slider({ label: "Walk time t", min: 0, max: 30, step: 1, value: 0, fmt: (v) => `${v} s`, play: true })
     .on((v) => { t = v; draw(); });
   const bar = tools([
     ["Start (t = 0)", () => { t = 0; sld.set(0); }],
-    ["Jason arrives! (t = 15)", () => { t = 15; sld.set(15); }],
+    ["First arrival", () => { t = 15; sld.set(15); }],
   ]);
 
   function draw() {
@@ -167,7 +168,7 @@ function q6(root) {
     txt(svg, 333, 59, "Speed Ratio 2 : 1", { fill: C.ink, "font-weight": 700, "font-size": 12 });
     txt(svg, 333, 77, `Walked: J=${Math.min(30, 2 * t)}m, Je=${Math.min(50, t)}m`, { fill: "#5b6474", "font-size": 11.2 });
 
-    calcCard(svg, {
+    predict(svg, "Who arrives first? Where is the other walker at that instant?", {
       title: "Q6 — North–South Walk",
       accent: t === 15 ? C.green : C.ink,
       lines: [
@@ -186,7 +187,7 @@ function q6(root) {
 
   draw();
   root.append(
-    question("In Q6, Jenny starts at $+50\\text{ m}$ (North) and Jason at $-30\\text{ m}$ (South), with Jason walking twice as fast. Press ▶ to watch Jason arrive first while Jenny reaches $+35\\text{ m}$!"),
+    question("Jenny starts at $+50$ m and Jason at $-30$ m. Jason walks twice as fast. Start both walkers and pause at the first arrival."),
     svg, bar, sld.el,
   );
   return () => sld.stop();
@@ -252,7 +253,7 @@ function q10(root) {
       fill: score >= 0 ? C.green : C.red, "font-weight": 700, "font-size": 14,
     });
 
-    calcCard(svg, {
+    predict(svg, "Which costs more marks, a wrong answer or a blank?", {
       title: "Q10 — 3-Category Marks",
       accent: exact ? C.green : C.ink,
       lines: [
@@ -283,14 +284,14 @@ function q11(root) {
   for (const d of DELTAS) { c = Math.round((c + d) * 10) / 10; TEMPS.push(c); }
   // [39.7, 39.4, 38.9, 38.2, 37.9, 37.7, 38.2, 38.9, 39.8]
 
-  let idx = 3; // 11:30 a.m. enters low-grade fever zone
+  let idx = 0;
   const svg = scene(W, HH);
-  const sld = slider({ label: "Check time", min: 0, max: 8, step: 1, value: 3, fmt: (v) => TIMES[v], play: true })
+  const sld = slider({ label: "Check time", min: 0, max: 8, step: 1, value: 0, fmt: (v) => TIMES[v], play: true })
     .on((v) => { idx = v; draw(); });
   const bar = tools([
-    ["(a) 11:30 Low-grade", () => { idx = 3; sld.set(3); }],
-    ["(b)(i) Lowest 37.7°C", () => { idx = 5; sld.set(5); }],
-    ["(b)(ii) Highest 39.8°C", () => { idx = 8; sld.set(8); }],
+    ["11:30 a.m.", () => { idx = 3; sld.set(3); }],
+    ["12:30 p.m.", () => { idx = 5; sld.set(5); }],
+    ["2 p.m.", () => { idx = 8; sld.set(8); }],
   ]);
 
   function draw() {
@@ -351,11 +352,11 @@ function q11(root) {
     txt(svg, callX, callY, callText, {
       fill: C.ink, "font-weight": 700, "font-size": 11.2,
     });
-    txt(svg, 224, 286, "Curve NEVER enters green Normal zone & ends at 39.8°C!", {
+    txt(svg, 224, 286, "Compare this reading with the normal band.", {
       fill: C.red, "font-weight": 700, "font-size": 11.8,
     });
 
-    calcCard(svg, {
+    predict(svg, "Does the temperature ever reach the normal range?", {
       title: "Q11 — Fever Zone Monitor",
       accent: C.red,
       lines: [
@@ -373,7 +374,7 @@ function q11(root) {
 
   draw();
   root.append(
-    question("In Q11, a patient starts at $39.7^\\circ\\text{C}$ at 10:00 a.m. Scrub the timeline across the colored fever bands to see why the medicine was NOT effective!"),
+    question("Move along the temperature chart from 10 a.m. Compare each reading with the normal band before deciding whether the medicine worked."),
     svg, bar, sld.el,
   );
   return () => sld.stop();
@@ -438,7 +439,7 @@ function q13(root) {
     rect(svg, 48, 268, 328, 34, { rx: 9, fill: C.greenSoft, stroke: C.green, "stroke-width": 1.8 });
     txt(svg, 212, 285, `Overall Total = ${m1} + (${m2}) = ${tot} marks`, { fill: C.green, "font-weight": 700, "font-size": 14 });
 
-    calcCard(svg, {
+    predict(svg, "How many questions can Maggie try again?", {
       title: "Q13 — 2-Attempt Quiz",
       accent: exact ? C.green : C.ink,
       lines: [
@@ -455,19 +456,19 @@ function q13(root) {
 
   draw();
   root.append(
-    question("In Q13, Maggie retakes ONLY the questions she got wrong in Attempt 1 ($20 - 11 = 9$ questions). Adjust both attempts to trace the two-stage funnel!"),
+    question("Maggie can retry only the questions she missed. Adjust her first score, then check the size of the second set."),
     svg, bar, sld1.el, sld2.el,
   );
 }
 
 /* ======================================================================== Q16 */
 function q16(root) {
-  let k = 24; // number of [+2] pairs shown (1..24)
+  let k = 1; // number of [+2] pairs shown (1..24)
   const svg = scene(W, HH);
-  const sld = slider({ label: "Bracket pairs counted", min: 1, max: 24, step: 1, value: 24, fmt: (v) => `${v} / 24`, play: true })
+  const sld = slider({ label: "Bracket pairs counted", min: 1, max: 24, step: 1, value: 1, fmt: (v) => `${v} / 24`, play: true })
     .on((v) => { k = v; draw(); });
   const bar = tools([
-    ["All 24 pairs (= −54)", () => { k = 24; sld.set(24); }],
+    ["All 24 pairs", () => { k = 24; sld.set(24); }],
   ]);
 
   function draw() {
@@ -509,7 +510,7 @@ function q16(root) {
       fill: k === 24 ? C.green : "#9a5d00", "font-weight": 700, "font-size": 14,
     });
 
-    calcCard(svg, {
+    predict(svg, "What does one pair add? Which numbers have no partner?", {
       title: "Q16 — Pair Telescoping",
       accent: k === 24 ? C.green : C.ink,
       lines: [
@@ -527,7 +528,7 @@ function q16(root) {
 
   draw();
   root.append(
-    question("In Q16, every square bracket $[(-4)-(-6)], [(-8)-(-10)], \\dots$ equals $+2$. Scrub through all $96 \\div 4 = 24$ pairs to combine $(-2) + 48 + (-100) = -54$!"),
+    question("Group the terms from $(-4)-(-6)$ onwards into pairs. Compare the first and last pairs before adding the unpaired terms."),
     svg, bar, sld.el,
   );
   return () => sld.stop();
@@ -535,15 +536,15 @@ function q16(root) {
 
 /* ======================================================================== Q17 */
 function q17(root) {
-  let t = 1000; // seconds (Jack arrives at 1000s, Tommy arrives at 1500s!)
+  let t = 0; // seconds (Jack arrives at 1000s, Tommy arrives at 1500s!)
   const svg = scene(W, HH);
-  const sld = slider({ label: "Walk time t", min: 0, max: 1500, step: 25, value: 1000, fmt: (v) => `${v} s`, play: true })
+  const sld = slider({ label: "Walk time t", min: 0, max: 1500, step: 25, value: 0, fmt: (v) => `${v} s`, play: true })
     .on((v) => { t = v; draw(); });
   const bar = tools([
     ["Start (0 s)", () => { t = 0; sld.set(0); }],
-    ["Jack hits Library (~357 s)", () => { t = 350; sld.set(350); }],
-    ["Jack arrives! (1000 s)", () => { t = 1000; sld.set(1000); }],
-    ["Tommy arrives (1500 s)", () => { t = 1500; sld.set(1500); }],
+    ["Near the library", () => { t = 350; sld.set(350); }],
+    ["First arrival", () => { t = 1000; sld.set(1000); }],
+    ["Both have arrived", () => { t = 1500; sld.set(1500); }],
   ]);
 
   function draw() {
@@ -606,7 +607,7 @@ function q17(root) {
       fill: t === 1000 ? C.green : C.ink, "font-weight": 700, "font-size": 12,
     });
 
-    calcCard(svg, {
+    predict(svg, "Who reaches the cinema first? How far behind is the other?", {
       title: "Q17 — Cinema Walk Race",
       accent: t === 1000 ? C.green : C.ink,
       lines: [

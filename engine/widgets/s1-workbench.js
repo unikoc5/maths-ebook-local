@@ -15,7 +15,7 @@ const css = '<style>'+
 '.s1w{color:#182f52;font:16px/1.42 system-ui,sans-serif;text-align:left;margin:auto;max-width:750px;--accent:#394abe}.s1w *{box-sizing:border-box}.s1w .katex{font-size:1.12em}'+
 '.s1w .s1-top,.s1w .s1-row,.s1w .s1-inputs{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.s1w .s1-top{justify-content:space-between;margin-bottom:8px}.s1w h3{font-size:clamp(17px,2vw,21px);margin:0;line-height:1.15}.s1w .s1-given{margin:4px 0 10px}'+
 '.s1w button,.s1w input{cursor:pointer;background:white;border:1.5px solid #b0c1d5;color:#182f52;border-radius:9px;padding:7px 13px;font:600 16px/1.2 system-ui;min-height:40px;box-shadow:none}.s1w input{cursor:text;width:6.5em;text-align:center;font-size:18px}.s1w button:hover,.s1w button:focus-visible{background:#eef2ff;border-color:var(--accent)}.s1w button[aria-pressed=true],.s1w button.primary{background:var(--accent);color:white;border-color:var(--accent)}.s1w button:disabled{opacity:.4;cursor:default}.s1w .s1-nav button{font-size:14px;min-height:34px;padding:6px 11px}'+
-'.s1w .s1-picture{border:1px solid #cad6eb;border-radius:14px;background:linear-gradient(135deg,#fbfcff,#f1f5fe);padding:4px;position:relative}.s1w .s1-fig{display:block;width:100%;max-height:clamp(225px,37vh,410px);user-select:none}.s1w [data-hit]{cursor:pointer;touch-action:manipulation}.s1w [data-hit]:hover,.s1w [data-hit]:focus-visible{filter:drop-shadow(0 1px 3px #5865b482)}'+
+'.s1w .s1-picture{border:1px solid #cad6eb;border-radius:14px;background:linear-gradient(135deg,#fbfcff,#f1f5fe);padding:4px;position:relative}.s1w .s1-fig{display:block;width:100%;max-height:clamp(225px,37vh,410px);user-select:none}.s1w .s1-grid{max-height:clamp(270px,44vh,510px)}.s1w [data-hit]{cursor:pointer;touch-action:manipulation}.s1w [data-hit]:hover,.s1w [data-hit]:focus-visible{filter:drop-shadow(0 1px 3px #5865b482)}'+
 '.s1w .s1-instruction{font-weight:650;font-size:17px;margin:10px 0 8px}.s1w .s1-count{color:var(--accent);font-size:14px;margin-right:9px;white-space:nowrap}.s1w .s1-feedback{color:#90400c;margin-top:6px;font-size:15px}.s1w .s1-log{display:grid;gap:4px;margin-top:9px}.s1w .s1-note{padding:7px 10px;background:#f3f5fb;border-left:3px solid #cfd5eb;border-radius:0 7px 7px 0;overflow-wrap:anywhere}.s1w .s1-note:last-child{border-color:#394abe;background:#ecf0ff}.s1w .s1-note .katex{white-space:normal}'+
 '.s1w .s1-in{animation:s1-enter .36s ease both}.s1w .s1-trace{stroke-dasharray:1;animation:s1-line .63s ease both}@keyframes s1-enter{from{opacity:.1;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}@keyframes s1-line{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}'+
 '@media(max-width:540px){.s1w{font-size:15px}.s1w .s1-inputs{gap:4px}.s1w input{width:4.8em}.s1w button{padding:6px 10px}.s1w .s1-note .katex{font-size:1em}}@media(prefers-reduced-motion:reduce){.s1w .s1-in,.s1w .s1-trace{animation:none}}</style>';
@@ -28,7 +28,7 @@ export function run(root,parts){
  let index=0;
  root.innerHTML=css+'<div class="s1w"></div>';
  const el=root.lastElementChild, $=s=>el.querySelector(s);
- function render(){
+ function render(focusNext=false){
   const {title,given,steps,paint,summary}=parts[index],s=state[index],i=s.i,t=steps[i];
   const tabs=parts.length>1?parts.map((p,k)=>'<button type="button" data-do="tab'+k+'" aria-pressed="'+(index===k)+'">'+(p.tab||'('+String.fromCharCode(97+k)+')')+'</button>').join(''):'';
   el.innerHTML='<div class="s1-top"><h3>'+title+'</h3><div class="s1-row s1-nav">'+tabs+button('undo','Back')+button('reset','Reset')+'</div></div>'+
@@ -51,12 +51,15 @@ export function run(root,parts){
   else form.innerHTML=button('reset','Try again');
   const draw=()=>{$('.s1-picture').innerHTML=paint(i,s.chosen,s.history)};
   draw();
+  if(focusNext&&document.activeElement===document.body&&matchMedia('(pointer:fine)').matches){
+   $('input')?.focus({preventScroll:true});
+  }
   const feedback=text=>$('.s1-feedback').innerHTML=typeset(text);
   function submit(v){
    const valid=t.accept?t.accept(v):same(v,t.answer);
    if(!valid){feedback((t.why?.[v]||t.hint));$('input')?.select();return}
    s.history.push(typeof t.work==='function'?t.work(v):t.work);
-   s.i++;s.chosen=[];render();
+   s.i++;s.chosen=[];render(true);
   }
   form.onsubmit=e=>{
    e.preventDefault();const inputs=[...form.querySelectorAll('input')];
@@ -81,7 +84,8 @@ export function run(root,parts){
     if(!hit)return;
     const goals=t.answer.split(',');
     if(!goals.includes(hit)){feedback(t.hint);return}
-    if(!s.chosen.includes(hit))s.chosen.push(hit);
+    if(s.chosen.includes(hit)){s.chosen=s.chosen.filter(k=>k!==hit);feedback(t.ask);draw();return}
+    s.chosen.push(hit);
     if(s.chosen.length===goals.length)submit(t.answer);
     else{feedback('That fits. Find '+(goals.length-s.chosen.length)+' more.');draw()}
    }

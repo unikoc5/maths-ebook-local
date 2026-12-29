@@ -5,6 +5,10 @@ const clamp=x=>Math.max(0,Math.min(1,x)), ease=x=>{const a=clamp(x);return a*a*(
 const art=s=>svg(s,348).replace('s1-fig','j20-art s1-native');
 const theme=document.createElement('style');
 theme.textContent='.s2s-dialog:has(.s1-native){--s2-accent:#334cba!important}.s2s-dialog:has(.s1-native) [data-do="try-lab"]{display:none}';
+theme.textContent += `
+.s2s-dialog:has(.s1-native) .s2s-equation.s2s-current{color:#243777;border-color:#384db6!important;background:#f1f4ff!important}
+.s2s-dialog:has(.s1-native) .s2s-current>span,.s2s-dialog:has(.s1-native) .s2s-current::after{background:#384db6}
+`;
 document.head.appendChild(theme);
 const group=(t,s)=>'<g opacity="'+clamp(t)+'">'+s+'</g>';
 const tex=(x,y,s,c=ink,w=130,size=21)=>'<foreignObject x="'+(x-w/2)+'" y="'+(y-34)+'" width="'+w+'" height="68"><div xmlns="http://www.w3.org/1999/xhtml" style="height:100%;display:flex;align-items:center;justify-content:center;color:'+c+';font-size:'+size+'px">'+math(s)+'</div></foreignObject>';
@@ -88,7 +92,91 @@ function turn(x,y,base,count,total,progress,r,c){
  if(Math.abs(angle-90)<.01)s+=line([x+12,y],[x+12,y-12],c,2)+line([x+12,y-12],[x,y-12],c,2);
  return s+pin(x,y,c);
 }
+// Each sub-question has its own construction. Keep the two endpoints of
+// the range distinct, including the round angle and the open 180° boundary.
+function kinds(part=0){
+ const parts=['(a)','(b)','(c)','(d)','(e)','(f)','(g)'];
+ const lesson=(title,note,rows,cues,draw)=>film('05A5',title,note,rows,cues,draw,parts);
+ const point=([x,y],r,d)=>[x+r*Math.cos(d*Math.PI/180),y-r*Math.sin(d*Math.PI/180)];
+ const ray=(o,r,d,c=ink,w=3,attr='')=>line(o,point(o,r,d),c,w,attr);
+ const sweep=(o,r,start,span,c)=>{
+  if(span<=0)return '';
+  // Splitting the arc avoids the degenerate endpoint of a full turn.
+  const arc=' A'+r+' '+r+' 0 0 0 ';
+  return '<path d="M'+o+' L'+point(o,r,start)+arc+point(o,r,start+span/2)+arc+point(o,r,start+span)+' Z" fill="'+c+'" fill-opacity=".16" stroke="'+c+'" stroke-width="3" stroke-linejoin="round"/>';
+ };
+ const square=([x,y],c)=>'<path d="M'+x+' '+(y-19)+' h19 v19" stroke="'+c+'" stroke-width="3.5" fill="none"/>';
+ const dashed='stroke-dasharray="5 6"', dim='#8b99b2';
+ const stamp=(s,c,t)=>group(5*t-4,label(260,313,s,c,21));
+ if(part===0)return lesson('Below the limit','A whole quarter turn measures 90°. Where does the limit of 20° fall?',[
+  '0^\\circ<\\theta<20^\\circ','20^\\circ<90^\\circ','\\text{Acute angle}'
+ ],['Trace the boundary at 20°. The chosen ray must stay below it.','Compare this narrow slice with a right angle.','Every possible positive angle in this slice is acute.'],(i,t)=>{
+  const o=[137,254],a=i===0?20*t:20;
+  let s=ray(o,265,0)+ray(o,265,a,orange,2.4,dashed)+sweep(o,186,0,a,orange)+group(i?1:t,tex(423,152,'20^\\circ',orange));
+  if(i)s+=group(i===1?t:1,ray(o,200,90,blue)+square(o,blue)+tex(137,31,'90^\\circ',blue));
+  if(i===2)s+=ray(o,253,15*t,blue,4)+stamp('Acute angle',blue,t);
+  return s+pin(...o,ink);
+ });
+ if(part===1)return lesson('Beyond a straight angle','Consider all turns up to one complete revolution. Can the two rays coincide?',[
+  '\\theta>180^\\circ','180^\\circ<\\theta<360^\\circ\\quad\\text{Reflex}','\\theta=360^\\circ\\quad\\text{Round}'
+ ],['Start at a half turn. Exactly 180° is excluded.','Keep turning beyond the straight line. The angle is reflex.','The rays meet again after a full turn. This endpoint counts too.'],(i,t)=>{
+  const o=[260,152],a=[180*t,180+90*t,270+90*t][i];
+  return ray(o,134,180,dim,2,dashed)+sweep(o,102,0,a,blue)+ray(o,132,0)+ray(o,132,a,orange,4)+pin(...o,ink)+tex(260,106,Math.round(a)+'^\\circ',ink,110,20)+stamp(['Boundary only','Reflex angle','Round angle'][i],i?violet:ink,t);
+ });
+ if(part===2)return lesson('Join two acute angles','Keep the first angle at 40°. Change the second angle while keeping it below 90°.',[
+  '40^\\circ+30^\\circ=70^\\circ','40^\\circ+50^\\circ=90^\\circ','40^\\circ+70^\\circ=110^\\circ','0^\\circ<\\text{sum}<180^\\circ'
+ ],['Place the second angle next to the first. The turn stops short of 90°.','Use a larger second angle to reach a right angle exactly.','The second angle is still acute, but the sum passes 90°.','Both angles are less than 90°, so their sum cannot reach 180°.'],(i,t)=>{
+  let s='';
+  for(let j=0;j<=Math.min(i,2);j++){
+   const o=[54+166*j,192],b=[30,50,70][j],u=i>j?1:t;
+   s+=group(4*u,ray(o,102,90,dim,1.8,dashed)+ray(o,102,0)+sweep(o,88,0,40*clamp(u*3),blue)+sweep(o,88,40,b*clamp((u-.33)*1.8),orange)+pin(...o,ink));
+   s+=group(7*u-6,(j===1?square(o,violet):'')+tex(o[0]+38,53,(40+b)+'^\\circ',ink)+label(o[0]+38,241,['Acute','Right','Obtuse'][j],ink,19));
+  }
+  return s+group(i===3?t:0,label(260,304,'All three sums are possible',violet,20));
+ });
+ if(part===3)return lesson('Halve a round angle','A round angle is one complete turn. Split it into two equal turns.',[
+  '1\\ \\text{turn}=360^\\circ','360^\\circ\\div 2=180^\\circ','\\text{Straight angle}'
+ ],['Sweep once around the centre.','Draw the diameter. The two halves have the same size.','Follow one half from right to left. Its rays point in opposite directions.'],(i,t)=>{
+  const o=[260,151];
+  return (i?group(i===1?1:.95-.82*t,sweep(o,109,180,180,orange))+sweep(o,109,0,180,blue):sweep(o,109,0,360*t,blue))+
+    ray(o,136,0)+(i?ray(o,136*(i===1?t:1),180):'')+pin(...o,ink)+group(i?i===1?t:1:0,tex(260,99,'180^\\circ',blue))+(i===2?stamp('Straight angle',violet,t):'');
+ });
+ if(part===4)return lesson('Two turns at a corner','Keep the same two sides of the square. Trace the inside turn and the outside turn at the same vertex.',[
+  '\\text{Inside}=90^\\circ','\\text{Outside}=360^\\circ-90^\\circ','270^\\circ\\quad\\text{Reflex angle}'
+ ],['The square mark shows a right angle inside.','Start at the upright side. Turn around the outside to reach the other side.','The smaller and larger turns together make one revolution.'],(i,t)=>{
+  const o=[218,183];
+  return panel(218,49,134,134,'white',0,'stroke="'+ink+'" stroke-width="3"')+sweep(o,68,0,90*(i?1:t),blue)+group(i?1:5*t-4,square(o,blue)+tex(305,90,'90^\\circ',blue))+
+   (i?sweep(o,90,90,270*(i===1?t:1),orange)+group(i===1?4*t-3:1,tex(92,196,'270^\\circ',orange)):'')+pin(...o,ink)+stamp(i?'Outside the square':'Inside the square',i?orange:blue,t);
+ });
+ if(part===5)return lesson('The hands at five','At 5 p.m. the minute hand points to 12. The hour hand points to 5.',[
+  '360^\\circ\\div12=30^\\circ','5\\times30^\\circ=150^\\circ','90^\\circ<150^\\circ<180^\\circ'
+ ],['One gap between adjacent numbers is one twelfth of a turn.','Count the five gaps clockwise from 12 to 5. Use the shorter turn.','The smaller angle is obtuse.'],(i,t)=>{
+  const o=[260,149],n=i===0?t:i===1?1+4*t:5;
+  let s='<circle cx="260" cy="149" r="129" stroke="'+ink+'" fill="white" stroke-width="2.6"/>';
+  for(let j=1;j<=12;j++){
+   s+=label(...point(o,110,90-j*30),j,ink,17);
+   const a=30*clamp(n-j+1);
+   if(a)s+=sweep(o,83,120-j*30-a,a,j%2?blue:violet);
+  }
+  return s+ray(o,95,90,ink,4)+ray(o,74,-60,ink,6)+pin(...o,orange)+stamp(['One gap','Five gaps','Obtuse angle'][i],blue,t);
+ });
+ return lesson('Just past a straight line','A difference of one hundredth of a degree is too small to see on the full diagram. Compare the values precisely.',[
+  '180.01^\\circ-180^\\circ=0.01^\\circ','180^\\circ<180.01^\\circ<360^\\circ','\\text{Reflex angle}'
+ ],['Find the extra turn beyond 180°.','Zoom in on the scale. Each small interval measures 0.01°.','Even this tiny positive excess makes the angle reflex.'],(i,t)=>{
+  const o=[260,135],a=180+(i ? .01 : .01*t);
+  let s=sweep(o,105,0,a,blue)+ray(o,136,0)+ray(o,136,a,orange)+pin(...o,ink)+tex(260,84,'180.01^\\circ',ink);
+  if(i){
+   const u=i===1?t:1;
+   s+=group(3*u,label(260,181,'Magnified scale',ink,16)+line([54,224],[466,224],ink));
+   for(let j=0;j<4;j++)s+=group(3*u,line([77+j*122,215],[77+j*122,233],ink)+tex(77+j*122,255,['179.99','180','180.01','180.02'][j]+'^\\circ',j===2?orange:ink,112,18));
+   s+=outline(199,321,224,orange,u)+group(u,pin(199+122*u,224,orange));
+  }
+  return s+(i===2?stamp('Reflex angle',orange,t):'');
+ });
+}
+
 function angleLesson(id,part){
+ if(id==='q5')return kinds(part);
  if(id==='q6'){
   const rows=[[90,6,5,108,blue,'Right'],[360,4,15,96,orange,'Round'],[180,2,3,120,violet,'Straight']];
   return film('05A6','Compare the three turns','The fractions use different units. Measure each turn in degrees before comparing.',[
@@ -106,4 +194,4 @@ function angleLesson(id,part){
   return turn(260,166,b,n,d,f,116,blue)+group(i===2?t:0,label(260,318,kind+' angle   ·   '+a+'°',violet,21));
  },['(a)','(b)','(c)','(d)']);
 }
-export const getAngle=id=>['q6','q11'].includes(id)?{makeScene:part=>angleLesson(id,part)}:null;
+export const getAngle=id=>['q5','q6','q11'].includes(id)?{makeScene:part=>angleLesson(id,part)}:null;

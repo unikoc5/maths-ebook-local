@@ -194,6 +194,20 @@ function build() {
   document.body.append(modal);
   const v = $("video");
   v.setAttribute("playsinline", "");
+  // Some early films have baked-in green annotations. A hue rotation
+  // would also change the other side colours. Mask only pixels where green
+  // dominates the red and blue channels, leaving paper and black ink untouched.
+  if (/^books\/jm(?:0[1235789]|10)[a-e]\/$/.test(BOOK_DIR)) {
+    modal.insertAdjacentHTML("beforeend", `<svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none">
+      <defs><filter id="s1-contrast" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
+        <feColorMatrix in="SourceGraphic" result="aboveRed" values="0 0 0 0 .32  0 0 0 0 .16  0 0 0 0 .72  -2.3 2.3 0 0 0"/>
+        <feColorMatrix in="SourceGraphic" result="aboveBlue" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -.55 4.55 -4 0 0"/>
+        <feComposite in="aboveRed" in2="aboveBlue" operator="in" result="violet"/>
+        <feComposite in="violet" in2="SourceGraphic" operator="over"/>
+      </filter></defs>
+    </svg>`);
+    v.style.filter = "url(#s1-contrast)";
+  }
   v.addEventListener("loadedmetadata", () => {
     if (v.videoWidth && v.videoHeight) modal.firstElementChild.style.setProperty("--ar", String(v.videoWidth / v.videoHeight));
     showTime();

@@ -16,6 +16,54 @@ function bars(rows,max,i){
  });
  return s;
 }
+// A two-way table makes the two reference groups explicit.
+function staff(i){
+ let s='';
+ for(const [j,name] of ['Train','Other travel','All staff'].entries()){
+  const x=179+j*133;
+  s+=label(x,24,name,ink,15);
+  for(const [k,amount] of [[93,i>=3?327:'?',420],[i>=3?117:'?',i>=3?63:'?',i>=2?180:'?'],[i>=3?210:'?',i>=3?390:'?',i>=1?600:'?']].entries()){
+   const y=63+k*56,active=(i===0&&j===2)||(i===1&&j===2&&k===1)||(i===2&&j===0)||(i>=3&&k===1&&j!==1);
+   s+=panel(x-63,y-23,126,47,active?j===0?orange:blue:'#e0e8f6',6)+label(x,y,amount[j],active?'white':ink,18);
+   if(j===0)s+=label(53,y,['Men','Women','Total'][k],ink,15);
+  }
+ }
+ return s+label(260,219,['Men make up 70% of the last column.','Subtract the men in the last column.','Train passengers make up 35% of all staff.','Compare women on the train with all women.'][Math.min(i,3)],ink,16);
+}
+function tarts(i){
+ if(i<2)return bars([['Yesterday',200,5],['Today',320,5]],350,i)+panel(134+200*319/350,120,120*319/350,42,violet)+label(371,141,'+120','white',16)+label(260,208,'The extra tarts sell at the new price.',ink,17);
+ let s=label(260,21,'One tart represents ten baked',ink,16);
+ for(let j=0;j<2;j++){
+  const y=j?141:56;
+  s+=label(57,y+11,j?'Today':'Yesterday',ink,15);
+  for(let k=0;k<(j?35:25);k++){
+   const x=121+k%18*21,v=y+24*Math.floor(k/18),sold=k<(j?32:20);
+   s+='<circle cx="'+x+'" cy="'+v+'" r="9" fill="'+(sold?'#a74718':'#8896aa')+'"/><circle cx="'+x+'" cy="'+v+'" r="6" fill="'+(sold?'#ffce66':'#e6eaf2')+'"/>';
+  }
+ }
+ return s+label(260,215,'Gold = sold     Grey = baked but unsold',ink,16);
+}
+function bulbs(i){
+ let s='';
+ for(let j=0;j<80;j++){
+  const x=38+(j%16)*29,y=22+Math.floor(j/16)*36,broken=j%4===3;
+  s+=panel(x-5,y+7,10,8,ink,2)+'<circle cx="'+x+'" cy="'+y+'" r="10" stroke="'+(broken?red:'#9d590a')+'" stroke-width="1.6" fill="'+(broken?'#ffe7ed':'#ffce54')+'"/>';
+  if(broken)s+='<path d="M'+x+' '+(y-9)+'l-4 8h7l-4 10" stroke="'+red+'" stroke-width="2.5" fill="none"/>';
+ }
+ return s+label(260,208,i===0?'One in every four is broken.':i===1?'Pay for 80 bulbs. Sell only 60.':i===2?'Spread the target income across 60 bulbs.':'Compare the income from 60 with the cost of 80.',ink,16);
+}
+function income(i){
+ const plus=i>=3?2000:0,base=[12000,15000,18000],titles=['January','February','March'];
+ let s='';
+ base.forEach((v,k)=>{
+  let y=15+65*k;
+  s+=label(61,y+20,titles[k],ink,15);
+  for(let j=0;j<v/3000;j++)s+=panel(118+j*47,y,45,40,[blue,violet,orange][k],4);
+  if(plus)s+=panel(118+47*v/3000,y,30,40,ink,4,'class="s1-in"');
+  s+=label(470,y+20,i>=2-k?v+plus:'?',ink,16);
+ });
+ return s+label(260,220,plus?'Same increase of 6,000. New base of 14,000.':'February = five equal blocks',ink,16);
+}
 function tiles(n,cols,color){
  let s='';
  for(let j=0;j<n;j++)s+=panel(36+(j%cols)*446/cols,20+Math.floor(j/cols)*161/Math.ceil(n/cols),446/cols-4,161/Math.ceil(n/cols)-4,color(j),4);
@@ -26,7 +74,7 @@ investigate(1,'Who takes the train?','420 men make up 70% of the staff. 35% of a
  ask('How many women are on the staff?',180,'Remove the men from the total.','600-420=180'),
  ask('How many women take the train?',117,'Take 35% of the whole staff, then remove 93.','600(0.35)-93=117'),
  ask('What percentage of women take the train?',65,'Use all women as the denominator.','\\tfrac{117}{180}\\times100\\%=65\\%')
-],i=>bars([['All staff',600,1,10],['Men',420,0,7],['Women',180,2,3],['Train',210,3],['Women by rail',117,3]],600,i),'Of the 180 women, 117 travel by train.');
+],staff,'Of the 180 women, 117 travel by train.');
 investigate(2,'Two different starting amounts','Cathy has 200 candies. Baron has 10% more than Cathy. Amy has 30% more than Baron.',[
  ask('Build Baron’s pile.',220,'Give Baron ten equal parts and one extra.','200(1.1)=220'),
  ask('Now build Amy’s pile.',286,'Each of Amy’s parts is one tenth of Baron’s amount.','220(1.3)=286'),
@@ -50,19 +98,19 @@ investigate(5,'Follow the extra tarts','Tarts drop from 8 to 6 each. Sales rise 
  ask('How many tarts are sold today?',320,'Expand to get 6n = 9.6n − 1152.','n=1152\\div3.6=320'),
  ask('Yesterday 250 were baked. Today 350 were baked. Find today’s profit.',870,'Pay for every tart baked, even the unsold ones.','320(6)-350(3)=870'),
  ask('By what percentage did profit rise? Give 1 decimal place.',2.4,'Yesterday’s profit was 200 × 8 − 250 × 3.','\\tfrac{870-850}{850}\\times100\\%\\approx2.4\\%')
-],i=>bars([['Sold before',200,2],['Sold today',320,2],['Baked before',250,0],['Baked today',350,0]],350,i),'Takings count sales. Costs count every tart baked.');
+],tarts,'Takings count sales. Costs count every tart baked.');
 investigate(6,'Restore the middle month','January is 20% below February. March is 20% above February and equals 18,000.',[
  ask('Six equal blocks represent March. What is February?',15000,'Find one block and take five.','18000\\div1.2=15000'),
  ask('What is January?',12000,'Keep four of those five blocks.','15000(0.8)=12000'),
  ask('Find the percentage rise from January to March.',50,'Use January as the base.','\\tfrac{6000}{12000}\\times100\\%=50\\%'),
  pick('Add 2,000 to each month. How does the percentage rise change?',['Smaller','Equal','Larger'],'Smaller','The rise stays 6,000. Its starting amount grows.','$\\tfrac{6000}{14000}<\\tfrac{6000}{12000}$')
-],i=>bars([['January',12000,2,4],['February',15000,1,5],['March',18000,0,6]],21000,i)+(i>=3?[12000,15000,18000].map((v,j)=>panel(134+v*319/21000,10+220*j/3,30,42,ink,3)).join(''):''),'The same increase is a smaller fraction of a larger starting amount.');
+],income,'The same increase is a smaller fraction of a larger starting amount.');
 investigate(7,'The broken bulbs','80 bulbs cost 20 each. One quarter break before the sale.',[
  ask('How many bulbs can still be sold?',60,'One column of every four is lost.','80\\times\\tfrac34=60'),
  ask('How much money must come in for a 20% profit?',1920,'The cost includes all 80 bulbs.','80(20)(1.2)=1920'),
  ask('How much should each remaining bulb sell for?',32,'Share the required income among the usable bulbs.','1920\\div60=32'),
  ask('At 22 each instead, what is the loss percentage?',17.5,'Compare 60 times 22 to the original cost.','\\tfrac{1600-1320}{1600}\\times100\\%=17.5\\%')
-],i=>tiles(80,16,j=>j%4===3?'#bdc9dd':blue)+label(260,207,i?'60 to sell  ·  20 broken':'Blue = usable     Grey = broken',ink,17),'Every unsold bulb still contributes to the cost.');
+],bulbs,'Every unsold bulb still contributes to the cost.');
 investigate(8,'One item, two discounts','20% off gives 20% profit. At 60% off, the loss is 50.',[
  ask('Take the marked price as 100%. What percentage is paid in the first sale?',80,'Remove 20% from 100%.','100\\%-20\\%=80\\%'),
  ask('The second sale price is half the first. As a percentage of cost, what is the second price?',60,'The first sale brings in 120% of cost.','120\\%\\div2=60\\%'),
@@ -85,7 +133,7 @@ investigate(11,'Fill the discount bands','Save 10% on the first 200, 20% on the 
  ask('Find the total saving on 320.',46,'Add the three savings separately.','20+20+6=46'),
  ask('For a purchase of 480, find the total saving.',102,'The first 400 save 70. The extra 80 save 40%.','70+80(0.4)=102'),
  ask('Above 400, which purchase gives an overall 20% discount?',450,'For an extra amount x, solve 70 + 0.4x = 0.2(400 + x).','x=50,\\quad 400+50=450')
-],i=>{const v=[320,320,480,450,450][i];let x=28;return [200,100,100,100].map((w,j)=>{const a=x;x+=w*.92;return panel(a,84,w*.92-3,67,'#dae3f7')+panel(a,84,Math.max(0,Math.min(w,v-[0,200,300,400][j])*.92-3),67,[blue,violet,orange,red][j])+label(a+w*.46,58,(j+1)*10+'%')+label(a+w*.46,178,'up to '+w,ink,14)}).join('')+label(260,212,i===3?'Find the missing total':'Purchase = '+v,ink,16)},'Only the amount in each band receives that band’s discount.');
+],i=>{const v=[320,320,480,400,450][i];let x=28;return [200,100,100,100].map((w,j)=>{const a=x;x+=w*.92;return panel(a,84,w*.92-3,67,'#dae3f7')+panel(a,84,Math.max(0,Math.min(w,v-[0,200,300,400][j])*.92-3),67,[blue,violet,orange,red][j])+label(a+w*.46,58,(j+1)*10+'%')+label(a+w*.46,178,j===3?'Rest':j===0?'First 200':'Next 100',ink,14)}).join('')+label(260,212,i===3?'The first 400 save 70. How much more is needed?':'Purchase = '+v,ink,16)},'Only the amount in each band receives that band’s discount.');
 investigate(12,'The free T-shirt','Shop A charges 1,600 for a jacket and includes the T-shirt for free. The overall discount is 36%.',[
  ask('What percentage of the two marked prices is paid?',64,'The free shirt accounts for the entire discount.','100\\%-36\\%=64\\%'),
  ask('Find the full marked total.',2500,'Divide the jacket price by the fraction paid.','1600\\div0.64=2500'),

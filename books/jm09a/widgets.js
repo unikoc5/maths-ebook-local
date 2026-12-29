@@ -101,9 +101,22 @@ const q18=lesson('Carry an angle across','AOB, COD and EOF are straight. $\\angl
  val('What remains over the straight line AB?',76,straight,'$180^\\circ-104^\\circ=76^\\circ$.'),
  val('How large is angle AOC?',38,'The two outer angles are equal.','$\\angle AOC=76^\\circ\\div2=38^\\circ$.')
  ],'The two equal angles flank the 104° sector.');
+// Q23. Draw the two interior angles from the actual rays of triangle AOB.
+function givenCorners(){
+ const O=at(0,0),A=at(145,114),B=at(215,114*Math.sin(rad(50))/Math.sin(rad(60)));
+ function corner(v,p,q,degrees){
+  const unit=([x,y])=>{const dx=x-v[0],dy=y-v[1],d=Math.hypot(dx,dy);return [dx/d,dy/d]};
+  const a=unit(p),b=unit(q);
+  const end=u=>v.map((n,j)=>n+23*u[j]);
+  const k=41/Math.hypot(a[0]+b[0],a[1]+b[1]);
+  return '<path d="M'+end(a)+' A23 23 0 0 1 '+end(b)+'" fill="none" stroke="'+violet+'" stroke-width="2.5"/>'+
+   notation(v[0]+k*(a[0]+b[0]),v[1]+k*(a[1]+b[1]),degrees+'^\\circ',violet);
+ }
+ return line(A,B)+corner(A,O,B,50)+corner(B,A,O,60);
+}
 const q23=lesson('Bisect the reflex angle','OC bisects reflex $\\angle AOB$. The triangle has angles $50^\\circ$ and $60^\\circ$ at A and B.',
- fan({A:145,B:215,C:0},[['A','B','',70,1,{offset:43}],['C','A','',145,3],['B','C','',145,3]],[['AB'],['CA','BC'],['CA','BC'],['CA']],
- line(at(145,114),at(215,114*Math.sin(rad(50))/Math.sin(rad(60))))+notation(132,92,"50^\\circ",ink)+notation(143,210,"60^\\circ",ink)),[
+ fan({A:145,B:215,C:0},[['A','B','',70,1,{offset:31,r:47}],['C','A','',145,3],['B','C','',145,3]],[['AB'],['CA','BC'],['CA','BC'],['CA']],
+ givenCorners()),[
  val('Find the angle at O inside the triangle.',70,'Subtract the two known angles from 180°.','$\\angle AOB=180^\\circ-50^\\circ-60^\\circ=70^\\circ$.'),
  val('How large is the turn outside the triangle?',290,'Remove the inner angle from a complete turn.','Reflex $\\angle AOB=360^\\circ-70^\\circ=290^\\circ$.'),
  val('Find one half of this reflex angle.',145,'A bisector makes equal angles.','$\\angle AOC=290^\\circ\\div2=145^\\circ$.')

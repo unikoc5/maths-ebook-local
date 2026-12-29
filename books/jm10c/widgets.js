@@ -1,3 +1,5 @@
+import {workingPanel} from "../../engine/widgets/s1-predict.js";
+import * as stall from "../../engine/widgets/s1-workbench.js";
 import {weekly, sixths} from "../../engine/widgets/s1-groups.js";
 /**
  * Interactive tools for S1 JM10 (C) Simple Polynomials.
@@ -12,7 +14,7 @@ import {weekly, sixths} from "../../engine/widgets/s1-groups.js";
  *   q18 — Picture Frame 15×10 Border Slider (live x: inner area vs frame area)
  *   q25 — Polynomial Degree & Substitution Machine (reorder + live x slider)
  *   q28 — Algebraic Frame (8x−3)×(5x+8) Explorer (live x slider)
- *   q29 — Hawker Mango Profit/Loss Graph (Money earned vs Total cost, crossing at x = 5)
+ *   q29 — Sort the mangoes, expand the sale and compare with cost
  *   q30 — Square-in-Triangle Area Balance (live x slider proving △APN = △PBQ + △NMC)
  *   q31 — Challenge: Folded Paper ABCD Animation (live fold progress + x slider)
  *   q32 — Challenge: 3-Section Exam Scoreboard (live a, b sliders + Miss Lee adjustment toggle)
@@ -87,10 +89,10 @@ function rich(s) {
   return frag;
 }
 
-function makeStage(svg) {
+function makeStage(svg, cue) {
   ensureCss();
   const card = H("div", { class: "jm10c-card" });
-  const stage = H("div", { class: "jm10c-stage" }, [svg, card]);
+  const stage = H("div", { class: "jm10c-stage" }, [svg, cue ? workingPanel(card, cue) : card]);
   return { stage, card };
 }
 
@@ -369,7 +371,7 @@ function q8(root) {
 function q10(root) {
   let a = 12, b = 10, x = 1.5, slide = 0;
   const svg = scene(W, HH);
-  const { stage, card } = makeStage(svg);
+  const { stage, card } = makeStage(svg, "When the strips reach the edges, which lengths are left?");
   const note = H("div", { class: "jm10c-bar-math" });
   const sA = slider({ label: "Width a", min: 8, max: 16, step: 1, value: 12, fmt: (v) => String(v), play: false }).on((v) => { a = v; draw(); });
   const sB = slider({ label: "Height b", min: 7, max: 14, step: 1, value: 10, fmt: (v) => String(v), play: false }).on((v) => { b = v; draw(); });
@@ -423,7 +425,7 @@ function q10(root) {
   }
 
   draw();
-  root.append(question("In Q10, press ▶ on the strip slider to slide the white strips to the edges and verify $(a-x)(b-2x) = ab - (2a+b)x + 2x^2$!"), stage, note, sS.el, sA.el, sB.el, sX.el);
+  root.append(question("Slide the white strips to the edges. Read the two remaining lengths before expanding the shaded area."), stage, note, sS.el, sA.el, sB.el, sX.el);
   return () => sS.stop();
 }
 
@@ -431,7 +433,7 @@ function q10(root) {
 function q13(root) {
   let x = 9, y = 6;
   const svg = scene(W, HH);
-  const { stage, card } = makeStage(svg);
+  const { stage, card } = makeStage(svg, "Where do your two rectangles overlap? How many times have you counted the corner?");
   const note = H("div", { class: "jm10c-bar-math" });
   const sX = slider({ label: "Room length x (m)", min: 6, max: 14, step: 1, value: 9, fmt: (v) => `${v} m`, play: false }).on((v) => { x = v; draw(); });
   const sY = slider({ label: "Room width y (m)", min: 4, max: 10, step: 1, value: 6, fmt: (v) => `${v} m`, play: false }).on((v) => { y = v; draw(); });
@@ -482,14 +484,14 @@ function q13(root) {
   }
 
   draw();
-  root.append(question("In Q13, resize the room $(x, y)$ to see how the uncovered L-shape always simplifies to $2x + 5y - 10\\text{ m}^2$!"), stage, note, sX.el, sY.el);
+  root.append(question("Resize the room. Split the uncovered floor into two rectangles and account for their shared corner."), stage, note, sX.el, sY.el);
 }
 
 /* ======================================================================= Q16 */
 function q16(root) {
   let p = 20;
   const svg = scene(W, HH);
-  const { stage, card } = makeStage(svg);
+  const { stage, card } = makeStage(svg, "How much does the wallet lose when one large coin is exchanged?");
   const headerBar = H("div", { class: "jm10c-bar-math" });
   headerBar.append(rich("50 coins total:  $p$ ($50\\text{¢}$)  |  $\\dfrac{p}{2}$ ($\\$1$)  |  $50 - \\dfrac{3p}{2}$ ($\\$5$)"));
   const sld = slider({ label: "50-cent coins (p, even)", min: 0, max: 32, step: 2, value: 20, fmt: (v) => String(v), play: false }).on((v) => { p = v; draw(); });
@@ -544,14 +546,14 @@ function q16(root) {
   }
 
   draw();
-  root.append(question("In Q16, adjust the number of 50-cent coins $p$ (total stays 50 coins) to see why total value drops linearly as $\\$(250 - \\frac{13}{2}p)$!"), headerBar, stage, bar, sld.el);
+  root.append(question("Keep 50 coins in the wallet. Replace one larger coin with a 50-cent coin. What happens to the total value?"), headerBar, stage, bar, sld.el);
 }
 
 /* ======================================================================= Q18 */
 function q18(root) {
   let x = 1.5;
   const svg = scene(W, HH);
-  const { stage, card } = makeStage(svg);
+  const { stage, card } = makeStage(svg, "How many border widths do you remove from each dimension?");
   const note = H("div", { class: "jm10c-bar-math" });
   const sld = slider({ label: "Frame thickness x", min: 0, max: 4.5, step: 0.5, value: 1.5, fmt: (v) => String(v), play: false }).on((v) => { x = v; draw(); });
 
@@ -603,7 +605,7 @@ function q18(root) {
 function q25(root) {
   let x = -1, ordered = true;
   const svg = scene(W, HH);
-  const { stage, card } = makeStage(svg);
+  const { stage, card } = makeStage(svg, "What happens to the signs of the powers when you use a negative value?");
   const sld = slider({ label: "Substitute x", min: -2, max: 2, step: 1, value: -1, fmt: (v) => String(v), play: false }).on((v) => { x = v; draw(); });
   const bar = tools([
     ["x = −1 (10)", () => { x = -1; sld.set(-1); }],
@@ -661,7 +663,7 @@ function q25(root) {
 function q28(root) {
   let x = 2;
   const svg = scene(W, HH);
-  const { stage, card } = makeStage(svg);
+  const { stage, card } = makeStage(svg, "Which rectangle must be subtracted to leave only the frame?");
   const note = H("div", { class: "jm10c-bar-math" });
   const sld = slider({ label: "Variable x", min: 1, max: 5, step: 1, value: 2, fmt: (v) => String(v), play: false }).on((v) => { x = v; draw(); });
 
@@ -705,154 +707,186 @@ function q28(root) {
   }
 
   draw();
-  root.append(question("In Q28, change $x$ to scale the $(8x-3)\\times(5x+8)$ rectangular frame and verify the shaded area is always $22x^2 + 10x\\text{ cm}^2$!"), stage, note, sld.el);
+  root.append(question("Change $x$ to resize the frame. Subtract the inner rectangle from the outer one and collect like terms."), stage, note, sld.el);
 }
 
 /* ======================================================================= Q29 */
 function q29(root) {
-  let x = 6;
-  const svg = scene(W, HH);
-  const { stage, card } = makeStage(svg);
-  const note = H("div", { class: "jm10c-bar-math" });
-  const sld = slider({ label: "Parameter x", min: 3, max: 9, step: 1, value: 6, fmt: (v) => `x = ${v}`, play: false }).on((v) => { x = v; draw(); });
-  const bar = tools([
-    ["No gain or loss (x = 5)", () => { x = 5; sld.set(5); }],
-    ["29 mangoes (x = 6)", () => { x = 6; sld.set(6); }],
-  ]);
-
-  function draw() {
-    clear(svg);
-    canvasBg(svg, W, HH);
-    const earned = (v) => 15 * v * v - 14 * v - 65;
-    const cost = (v) => 15 * v * v - 28 * v + 5;
-    const gx = 54, gy = 38, gw = 338, gh = 216;
-    const X = (v) => gx + ((v - 3) / 6) * gw;
-    const Y = (m) => gy + ((1050 - m) / 1050) * gh;
-
-    for (const mv of [0, 250, 500, 750, 1000]) {
-      seg(svg, [gx, Y(mv)], [gx + gw, Y(mv)], { stroke: "#e3dbcb", "stroke-width": 1 });
-      txt(svg, gx - 24, Y(mv), `$${mv}`, { "font-size": 10, fill: "#5b6474" });
-    }
-    seg(svg, [gx, gy], [gx, gy + gh], { stroke: C.ink, "stroke-width": 1.5 });
-    seg(svg, [gx, gy + gh], [gx + gw, gy + gh], { stroke: C.ink, "stroke-width": 1.5 });
-
-    let pR = "", pC = "";
-    for (let v = 3; v <= 9; v += 0.25) {
-      const cmd = v === 3 ? "M" : "L";
-      pR += `${cmd}${X(v).toFixed(1)},${Y(earned(v)).toFixed(1)} `;
-      pC += `${cmd}${X(v).toFixed(1)},${Y(cost(v)).toFixed(1)} `;
-    }
-    S("path", { d: pC, fill: "none", stroke: C.red, "stroke-width": 2.4 }, svg);
-    S("path", { d: pR, fill: "none", stroke: C.green, "stroke-width": 2.4 }, svg);
-    for (let v = 3; v <= 9; v++) txt(svg, X(v), gy + gh + 15, String(v), { "font-size": 10.5, fill: v === x ? C.ink : "#5b6474", "font-weight": v === x ? 700 : 500 });
-
-    S("circle", { cx: X(x), cy: Y(cost(x)), r: 5.5, fill: C.red, stroke: "#fff", "stroke-width": 1.5 }, svg);
-    S("circle", { cx: X(x), cy: Y(earned(x)), r: 5.5, fill: C.green, stroke: "#fff", "stroke-width": 1.5 }, svg);
-    txt(svg, X(5) - 24, Y(cost(5)) - 26, "Same amount (x=5)", { fill: "#9a5d00", "font-weight": 700, "font-size": 10.2 });
-
-    txt(svg, 218, 22, "Green: Money earned   |   Red: Total cost", { fill: C.ink, "font-weight": 700, "font-size": 11.8 });
-
-    const prof = earned(x) - cost(x);
-    const status = prof > 0 ? `Profit +$${prof}` : prof === 0 ? "No gain or loss" : `Loss −$${Math.abs(prof)}`;
-    const stCol = prof > 0 ? C.green : prof === 0 ? "#9a5d00" : C.red;
-    note.innerHTML = "";
-    const sp = H("span", { style: `font-weight:700;color:${stCol}` });
-    sp.append(rich(`$x = ${x}$: Money earned $\\$${earned(x)}$ vs Total cost $\\$${cost(x)}$  →  ${status}`));
-    note.append(sp);
-
-    renderCard(card, {
-      title: "Q29 — Mango Profit",
-      accent: prof > 0 ? C.green : C.ink,
-      lines: [
-        { text: "(a) Money earned:", color: C.green, bold: true },
-        { tex: "= 15x^2 - 14x - 65", color: C.green },
-        { text: "Total cost:", color: C.red, bold: true },
-        { tex: "= 15x^2 - 28x + 5", color: C.red },
-        { text: "(b) Earned $=$ Cost:", bold: true, rule: true },
-        { tex: "14x = 70 \\Rightarrow x = 5", color: "#9a5d00", bold: true },
-        { text: "(c) 29 mangoes ($x=6$):", rule: true, bold: true },
-        { text: "Earned $\\$391 >$ Cost $\\$377$", color: C.green, bold: true },
-      ],
-      badge: { tex: "\\text{(b) } x=5 \\quad \\text{(c) Yes } (+\\$14)", tone: "ok" },
-    });
+  const {run, pick, step, select, svg, label, panel, hot, math, ink, blue, violet, orange, red} = stall;
+  const formula=(x,y,t,c=ink,w=180)=>'<foreignObject x="'+(x-w/2)+'" y="'+(y-24)+'" width="'+w+'" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display:grid;place-items:center;height:100%;color:'+c+';font-size:18px">'+math(t)+'</div></foreignObject>';
+  function fruit(x,y,bad=false){
+    return '<g transform="translate('+x+' '+y+') rotate(18)"><path d="M-1 -12 Q-10 -16 -13 -10 Q-5 -8 -1 -12" fill="#84522c"/><path d="M0 -11 C12 -13 16 8 4 12 C-15 17 -12 -8 0 -11Z" stroke="'+(bad?'#74615a':'#b46411')+'" stroke-width="1.5" fill="'+(bad?'#cabbb1':'#ffbf49')+'"/><path d="M-5 -4 Q-4 -7 0 -7" stroke="white" fill="none" stroke-width="2.2"/>'+
+     (bad?'<path d="M-7 -5 L8 7 M-5 8 L7 -6" stroke="#9d2346" stroke-linecap="round" stroke-width="3.5"/>':'')+'</g>';
   }
-
-  draw();
-  root.append(question("In Q29, slide $x$ across the crossing point $x = 5$ to see when money earned equals total cost, and the profit at $x = 6$ ($29$ mangoes)!"), stage, note, bar, sld.el);
+  function crate(x,y,key,title,value,c,active) {
+    const body=panel(x,y,222,91,active?'#e1e7ff':'#fff',10,'stroke="'+c+'" stroke-width="'+(active?3:1.6)+'"')+label(x+111,y+24,title,c,16)+formula(x+111,y+59,value,c);
+    return key?hot(key,body,title):body;
+  }
+  run(root,[
+   {title:'What can the hawker sell?',given:'Separate the rotten mangoes from the stock. Each good mango sells for $5x-13$ dollars.',
+    steps:[
+     pick('Which expression counts the mangoes left for sale?',['$(5x-1)+(2x-6)$','$(5x-1)-(2x-6)$','$(5x-1)-2x-6$'],'$(5x-1)-(2x-6)$','Remove the whole rotten batch. Keep both terms inside the bracket.','$5x-1-(2x-6)=5x-1-2x+6=3x+5$ mangoes.'),
+     select('Tap the two cards to multiply for the money earned.','sold,price','Use the quantity actually sold and the selling price. Do not use the buying price.','$\\text{Money earned}=(3x+5)(5x-13)$.'),
+     step('The two middle products both contain $x$. What is their combined coefficient?',-14,'Add the signed coefficients of the two orange terms.','$-39x+25x=-14x$.'),
+     step('Find the constant term in the expansion.',-65,'Multiply the two numbers without an x. Keep the negative sign.','$5(-13)=-65$. Money earned is $15x^2-14x-65$ dollars.')
+    ],paint(i,sel){
+      if(i<2)return svg([['bought','Bought','5x-1',blue],['bad','Rotten','2x-6',red],['sold','Sold',i?'3x+5':'?',violet],['price','Selling price','5x-13',orange]].map(([k,title,v,c],j)=>crate(27+j%2*244,21+Math.floor(j/2)*111,i?k:null,title,v,c,sel.includes(k))).join('')+
+         label(260,249,i?'Quantity sold × selling price':'Bought − rotten = sold',ink,18),278);
+      let out=formula(216,30,'5x',blue)+formula(388,30,'-13',blue)+formula(80,93,'3x',violet,116)+formula(80,177,'5',violet,116);
+      ['15x^2','-39x','25x',i<4?'5(-13)':'-65'].forEach((v,j)=>{
+        const x=216+j%2*172,y=j<2?93:177,c=j===0?blue:j===3?violet:orange;
+        out+=panel(x-82,y-39,164,78,j===3&&i>=3?'#f1eaff':j===1||j===2?'#fff0df':'#edf2ff',6)+formula(x,y,v,c);
+      });
+      return svg(out+formula(260,255,['','',String.raw`-39x+25x`,'15x^2-14x+5(-13)','15x^2-14x-65'][i],i===2?orange:ink,460),289);
+    },summary:'Only the good mangoes earn money. Read each cell as a product.'},
+   {title:'Break even',given:'The hawker paid $3x-5$ dollars per mango. At break-even, the money earned equals the full cost.',
+    steps:[
+     pick('Which batch must the hawker pay for?',['Sold only','All bought','Rotten only'],'All bought','He discovered the rotten fruit after paying for it.','$\\text{Cost}=(5x-1)(3x-5)=15x^2-28x+5$.'),
+     select('Tap the equal terms that cancel when you subtract cost from earnings.','r0,c0','Look for identical terms, including their signs, one in each row.','$15x^2-15x^2=0$.'),
+     step('Subtract the cost row. What is the coefficient of $x$ in the difference?',14,'Subtract a negative number. The coefficient is $-14-(-28)$.','$-14x-(-28x)=14x$.'),
+     step('Subtract the constants. What is left?',-70,'Start at minus 65 and take away 5.','$-65-5=-70$. The profit is $14x-70$ dollars.'),
+     step('When there is no profit or loss, what is $x$?',5,'Set the difference to zero. Add 70 to both sides, then divide by 14.','$14x-70=0\\Rightarrow 14x=70\\Rightarrow x=5$.')
+    ],paint(i,sel){
+     if(!i)return svg(crate(27,38,null,'Bought','5x-1',blue)+crate(271,38,null,'Sold','3x+5',violet)+formula(260,183,'\\text{Cost} = {?}\\times(3x-5)',ink,455),237);
+     let s='';
+     [['15x^2','-14x','-65'],['15x^2','-28x','+5']].forEach((row,j)=>{
+       s+=label(63,56+77*j,j?'Cost':'Earned',j?red:blue,17);
+       row.forEach((v,k)=>{
+        const key=(j?'c':'r')+k,x=172+130*k,y=56+77*j,hit=sel.includes(key);
+        const cell=panel(x-57,y-31,114,62,hit?'#ffdebc':j?'#ffedef':'#e6ecff')+formula(x,y,v,j?red:blue,114);
+        s+=i===1?hot(key,cell,(j?'Cost ':'Earned ')+v):cell;
+        if(!k&&i>=2)s+='<path class="s1-trace" pathLength="1" d="M'+(x-41)+' '+(y+19)+' l82 -38" stroke="'+ink+'" stroke-width="3"/>';
+       });
+     });
+     if(i>=2)s+=formula(260,217,['','','-14x-(-28x)','14x+(-65-5)','14x-70=0','14(5)-70=0'][i],violet,438);
+     return svg(s,265);
+    },summary:'At $x=5$, both totals are 240 dollars.'},
+   {title:'The delivery of 29',given:'The delivery has 29 mangoes. Count the saleable fruit, then compare money earned with money spent.',
+    steps:[
+     step('The number bought is $5x-1$. What is $x$ for this delivery?',6,'Add one to 29, then divide by five.','$5x-1=29\\Rightarrow x=6$.'),
+     step('How many mangoes are rotten?',6,'Put 6 into $2x-6$.','$2(6)-6=6$ rotten mangoes.'),
+     step('How many can he sell?',23,'Remove the six crossed mangoes from the delivery.','$29-6=23$ good mangoes.'),
+     step('How many dollars does he earn from the sale?',391,'Find the selling price $5(6)-13$ and multiply by the number sold.','$23\\times17=391$ dollars earned.'),
+     step('How many dollars did he spend on the delivery?',377,'Use the original 29 and the buying price $3(6)-5$.','$29\\times13=377$ dollars spent.'),
+     step('Enter the profit in dollars. Use a negative number for a loss.',14,'Subtract the full purchase cost from the money earned.','$391-377=14$. Yes, he makes a profit.')
+    ],paint(i){
+     let s='';
+     for(let j=0;j<29;j++)s+='<g '+(i===2&&j>=23?'class="s1-in"':'')+'>'+fruit(57+45*(j%10),37+40*Math.floor(j/10),j>=23&&i>=2)+'</g>';
+     s+=label(260,158,i<2?'29 mangoes delivered':i===2?'Crossed fruit cannot be sold':'23 to sell · 6 discarded',ink,17);
+     if(i>=3)s+=formula(260,200,i>3?'23\\times17=391':'23\\times(5\\cdot6-13)',blue,450);
+     if(i>=4)s+=formula(260,241,i>4?'29\\times13=377':'29\\times(3\\cdot6-5)',red,450);
+     if(i===6)s+=formula(260,282,'391-377=14',violet,450);
+     return svg(s,313);
+    },summary:'He paid for all 29 but sold only 23. His profit is 14 dollars.'}
+  ]);
 }
 
 /* ======================================================================= Q30 */
 function q30(root) {
-  let x = 12;
-  const svg = scene(W, HH);
-  const { stage, card } = makeStage(svg);
-  const note = H("div", { class: "jm10c-bar-math" });
-  const sld = slider({ label: "Square side x (cm)", min: 4, max: 20, step: 1, value: 12, fmt: (v) => `${v} cm`, play: false }).on((v) => { x = v; draw(); });
-  const bar = tools([
-    ["Exact Square (x = 12 cm)", () => { x = 12; sld.set(12); }],
-  ]);
-
-  function draw() {
-    clear(svg);
-    canvasBg(svg, W, HH);
-    const sc = 8.8, bx = 211, by = 262;
-    const B = [bx - 12 * sc, by], Cpt = [bx + 12 * sc, by], A = [bx, by - 24 * sc];
-    const sqW = x * sc, sqH = x * sc;
-    const Q = [bx - sqW / 2, by], M = [bx + sqW / 2, by], P = [bx - sqW / 2, by - sqH], N = [bx + sqW / 2, by - sqH];
-
-    S("polygon", { points: `${B} ${Cpt} ${A}`, fill: "#ffffff", stroke: C.ink, "stroke-width": 1.8 }, svg);
-    rect(svg, Q[0], P[1], sqW, sqH, { fill: C.blueSoft, stroke: C.blue, "stroke-width": 2 });
-    S("polygon", { points: `${P} ${N} ${A}`, fill: C.amberSoft, stroke: C.amber, "stroke-width": 1.6 }, svg);
-    S("polygon", { points: `${B} ${Q} ${P}`, fill: C.greenSoft, stroke: C.green, "stroke-width": 1.6 }, svg);
-    S("polygon", { points: `${M} ${Cpt} ${N}`, fill: C.greenSoft, stroke: C.green, "stroke-width": 1.6 }, svg);
-
-    const aTop = 12 * x - 0.5 * x * x;
-    const aBot = 0.5 * (24 - x) * x;
-    txt(svg, bx, A[1] - 14, "A  (BC = 24, AD = 24)", { fill: C.ink, "font-weight": 700, "font-size": 12 });
-    txt(svg, bx, by + 20, `MNPQ = ${x * x} cm²  |  Top = ${fmt(aTop, 1)}  |  Left+Right = ${fmt(aBot, 1)}`, {
-      fill: x === 12 ? C.green : C.ink, "font-weight": 700, "font-size": 11.2,
+  // The cross section stays on AB and AC even when the trial rectangle
+  // is not a square. In (a) slide the altitude while holding the square fixed.
+  let proof = true, foot = 16, trial = 7;
+  const svg = scene(W,HH);
+  const {stage,card} = makeStage(svg,"When D moves, which two small bases change? Compare their sum with the height above PN.");
+  const note=H('div',{class:'jm10c-bar-math'});
+  const text=H('div',{});
+  const tilt=slider({label:'Position of D from B (cm)',min:9,max:18,step:1,value:foot,play:false}).on(v=>{foot=v;draw()});
+  const height=slider({label:'Trial height (cm)',min:5,max:19,step:1,value:trial,play:false}).on(v=>{trial=v;draw()});
+  const modes=modeBar([{id:'a',label:'(a) Compare areas'},{id:'b',label:'(b) Fit the square'}],'a',m=>{proof=m==='a';draw()});
+  function draw(){
+    tilt.el.style.display=proof?'':'none';
+    height.el.style.display=proof?'none':'';
+    text.replaceChildren(question(proof?
+      'Move the foot $D$ of the altitude along $BC$. Watch the two base triangles change. Does their combined area change?':
+      'Slide the horizontal cut up or down. Stop when the height of the rectangle equals its width.'));
+    clear(svg);canvasBg(svg,W,HH);
+    const h=proof?12:trial,w=24-h,d=proof?foot:16;
+    // Use identical unit lengths on both axes.
+    const X=(a,b)=>[93+9.8*a,270-9.8*b];
+    const A=X(d,24),B=X(0,0),C1=X(24,0),D=X(d,0);
+    const l=d*h/24,r=l+w,P=X(l,h),N=X(r,h),Q=X(l,0),M=X(r,0);
+    const corner=(a,b,c,fill,stroke)=>S('polygon',{points:[a,b,c].join(' '),fill,stroke,'stroke-width':1.8},svg);
+    corner(A,P,N,'#ffead4',stall.orange);
+    corner(B,Q,P,'#ece4ff',stall.violet);
+    corner(C1,N,M,'#ece4ff',stall.violet);
+    rect(svg,Q[0],P[1],w*9.8,h*9.8,{fill:'#e8efff',stroke:stall.blue,'stroke-width':2});
+    seg(svg,A,D,{stroke:stall.ink,'stroke-width':1.6,'stroke-dasharray':'5 4'});
+    const z=Math.min(11,(M[0]-D[0])*.65);
+    S('path',{d:'M'+[D[0],D[1]-z]+' h'+z+' v'+z,stroke:stall.ink,fill:'none','stroke-width':1.7},svg);
+    function mark(a,name,dx,dy,c=stall.ink){
+      txt(svg,a[0]+dx,a[1]+dy,name,{fill:c,'font-weight':700,'font-size':14,stroke:'#fff','stroke-width':3,'paint-order':'stroke'});
+    }
+    mark(A,'A',0,-13);mark(B,'B',-14,3);mark(C1,'C',13,3);mark(D,'D',0,16);
+    mark(P,'P',-15,-6);mark(N,'N',15,-4);mark(Q,'Q',0,16);mark(M,'M',4,16);
+    mark([24,46],'AD = 24',24,0);mark([24,69],'BC = 24',24,0);
+    if(proof){
+      mark(P,'x',-13,9.8*h/2,stall.blue);mark(P,'x',w*4.9,13,stall.blue);
+      note.replaceChildren(rich('Top height $=24-x$ cm. Combined base $BQ+MC=24-x$ cm.'));
+    }else{
+      mark(P,String(h),-15,h*4.9,stall.blue);mark(P,String(w),w*4.9,14,stall.blue);
+      note.replaceChildren(rich('Height $='+h+'$ cm, width $='+w+'$ cm. '+(h===w?'All four sides match.':h<w?'Too wide. Move the cut up.':'Too tall. Move the cut down.')));
+    }
+    renderCard(card,proof?{
+      title:'Two equal areas',accent:stall.violet,lines:[
+        {text:'Top triangle',color:stall.orange,bold:true},
+        {tex:'\\frac12 x(24-x)'},
+        {text:'Two base triangles',color:stall.violet,bold:true,rule:true},
+        {tex:'\\frac12 x(BQ+MC)'},
+        {tex:'=\\frac12 x(24-x)'}]
+    }:{
+      title:'Fit the square',accent:stall.blue,lines:[
+       {text:'The whole triangle has area'},
+       {tex:'\\tfrac12(24)(24)=288'},
+       {text:'Square and three triangles',rule:true},
+       {tex:'x^2+2\\cdot\\tfrac12 x(24-x)'},
+       {tex:'=24x=288'},
+       {tex:'x=12\\text{ cm}',bold:true,color:stall.blue}]
     });
-    note.innerHTML = "";
-    note.append(rich(`Total $= ${fmt(x * x + aTop + aBot, 1)}\\text{ cm}^2$  (target $\\triangle ABC = 288\\text{ cm}^2$)`));
-
-    renderCard(card, {
-      title: "Q30 — Square in △ABC",
-      accent: x === 12 ? C.green : C.ink,
-      lines: [
-        { text: "(a) Area of $\\triangle APN$:", bold: true, color: "#9a5d00" },
-        { tex: "= \\frac{1}{2}x(24 - x) = 12x - \\frac{1}{2}x^2" },
-        { text: "$\\triangle PBQ + \\triangle NMC$:", bold: true, color: C.green, rule: true },
-        { tex: "= \\frac{1}{2}(24 - x)x = 12x - \\frac{1}{2}x^2" },
-        { tex: "\\text{(b) } 2\\!\\left(12x - \\frac{1}{2}x^2\\right) + x^2 = 288", rule: true, size: 11.8 },
-        { tex: "24x = 288 \\Rightarrow x = 12\\text{ cm}", color: C.green, bold: true, big: true },
-      ],
-      badge: { tex: "x = 12\\text{ cm}", tone: "ok" },
-    });
+    stage.querySelector('.jm10c-card>div:first-child').textContent=proof?'As D moves, which two small bases change? Compare their sum with the height above PN.':'What equation makes the width and height equal?';
   }
-
   draw();
-  root.append(question("In Q30, slide $x$ to see why $\\triangle APN$ (amber) always equals $\\triangle PBQ + \\triangle NMC$ (green) and fits the exact inscribed square at $x = 12\\text{ cm}$!"), stage, note, bar, sld.el);
+  root.append(modes.el,text,stage,note,tilt.el,height.el);
+  return ()=>{tilt.stop();height.stop()};
 }
 
 /* ======================================================================= Q31 */
 function q31(root) {
-  let x = 0.5, fold = 1;
+  let x = 0.5, fold = 0, scale = false, frame = 0;
+  const flip = H('button',{type:'button',class:'g-btn',style:'padding:9px 18px;font-weight:650;color:white;background:#344798;border:0;border-radius:8px;cursor:pointer'},['Fold corner']);
+  function cancel(){cancelAnimationFrame(frame);frame=0}
+  flip.onclick=()=>{
+    if(frame){cancel();flip.textContent='Continue fold';return}
+    const from=sF.get(),end=from>=100?0:100;
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){sF.set(end);return}
+    const start=performance.now();
+    function move(now){
+      const u=Math.min(1,Math.max(0,now-start)/1050);
+      frame=u<1?requestAnimationFrame(move):0;
+      sF.set(Math.round(from+(end-from)*u));
+    }
+    frame=requestAnimationFrame(move);
+  };
+  const mode=modeBar([{id:'book',label:'Textbook sketch'},{id:'scale',label:'Actual proportions'}],'book',v=>{scale=v==='scale';draw()});
   const svg = scene(W, HH);
-  const { stage, card } = makeStage(svg);
+  const { stage, card } = makeStage(svg, "Compare the folded triangle with the gap it leaves. How much area is unshaded?");
   const note = H("div", { class: "jm10c-bar-math" });
   const sX = slider({ label: "Parameter x", min: 0.5, max: 2.5, step: 0.5, value: 0.5, fmt: (v) => String(v), play: false }).on((v) => { x = v; draw(); });
-  const sF = slider({ label: "Fold △DCE along DE", min: 0, max: 100, step: 5, value: 100, fmt: (v) => `${v}%`, play: true }).on((v) => { fold = v / 100; draw(); });
+  const sF = slider({ label: "Fold △DCE along DE", min: 0, max: 100, step: 1, value: 0, fmt: (v) => `${v}%`, play: false }).on((v) => { fold = (1 - Math.cos(Math.PI * v / 100)) / 2; draw(); });
 
+  sF.el.addEventListener("pointerdown",cancel);
+  sF.el.addEventListener("keydown",cancel);
   function draw() {
+    flip.textContent=frame?"Pause":fold===1?"Unfold corner":fold===0?"Fold corner":"Continue fold";
     clear(svg);
     canvasBg(svg, W, HH);
     const L = 6 * x + 7, Hh = 2 * x + 1, EC = 2 * x + 4;
-    const sc = Math.min(280 / L, 150 / Hh);
-    const ox = 211 - (L * sc) / 2, oy = 148 - (Hh * sc) / 2;
-    const rw = L * sc, rh = Hh * sc, ec = EC * sc;
+    // EC exceeds AB for every stated x. A true reflection reaches past
+    // AD, whereas the printed area argument assumes the flap is contained.
+    const rw = 268, rh = scale ? rw*Hh/L : 158, ec = scale ? rw*EC/L : 73;
+    const ox = 77, oy = scale ? 153 : 54;
     const D = [ox + rw, oy], E = [ox + rw - ec, oy + rh], C0 = [ox + rw, oy + rh];
 
-    rect(svg, ox, oy, rw, rh, { fill: "#d7dbe2", stroke: C.ink, "stroke-width": 1.8 });
+    rect(svg, ox, oy, rw, rh, { fill: "#dce6ff", stroke: C.ink, "stroke-width": 1.8 });
     S("polygon", { points: `${D} ${E} ${C0}`, fill: "#ffffff", stroke: "#9aa3b2", "stroke-width": 1.2, "stroke-dasharray": "4 3" }, svg);
 
     const dx = E[0] - D[0], dy = E[1] - D[1], d2 = dx * dx + dy * dy;
@@ -860,47 +894,65 @@ function q31(root) {
     const projX = D[0] + t * dx, projY = D[1] + t * dy;
     const Cr = [2 * projX - C0[0], 2 * projY - C0[1]];
     const Cf = [C0[0] + (Cr[0] - C0[0]) * fold, C0[1] + (Cr[1] - C0[1]) * fold];
-    S("polygon", { points: `${D} ${E} ${Cf}`, fill: "#ffffff", stroke: C.red, "stroke-width": 1.8, opacity: 0.96 }, svg);
+    S("polygon", { points: `${D} ${E} ${Cf}`, fill: "#ffe5bc", stroke: stall.orange, "stroke-width": 1.8, opacity: 0.96 }, svg);
 
     const aRect = L * Hh, aTri = 0.5 * Hh * EC, aShad = aRect - 2 * aTri;
-    txt(svg, ox + rw - ec / 2 + 12, oy + rh + 16, `EC = ${EC} cm`, { fill: C.red, "font-weight": 700, "font-size": 11 });
-    txt(svg, ox + rw / 2, oy - 14, `BC = ${L} cm,  AB = ${Hh} cm`, { fill: C.ink, "font-weight": 700, "font-size": 11.8 });
-    txt(svg, 211, 276, `ABCD = ${fmt(aRect, 1)} cm²   |   Shaded ABECD = ${fmt(aShad, 1)} cm²`, { fill: C.green, "font-weight": 700, "font-size": 12.2 });
-
+    seg(svg,D,E,{stroke:stall.ink,'stroke-width':1.7,'stroke-dasharray':'6 4'});
+    function name(x,y,v,c=stall.ink){
+      txt(svg,x,y,v,{fill:c,'font-weight':700,'font-size':14,stroke:'white','stroke-width':3,'paint-order':'stroke'});
+    }
+    name(ox-12,oy,'A');name(ox-12,oy+rh,'B');name(D[0]+13,D[1],'D');name(E[0]-6,E[1]+18,'E');
+    name(Cf[0]+(fold>.5?-14:14),Cf[1]+(fold>.5?-6:3),'C',stall.orange);
+    if(fold===0||fold===1){
+      const U=[(D[0]-Cf[0])*10/rh,(D[1]-Cf[1])*10/rh],V=[(E[0]-Cf[0])*10/ec,(E[1]-Cf[1])*10/ec];
+      S('path',{d:'M'+[Cf[0]+U[0],Cf[1]+U[1]]+' l'+V+' l'+[-U[0],-U[1]],stroke:stall.orange,fill:'none','stroke-width':2},svg);
+    }
+    name(211,22,scale?'Actual proportions':'Textbook sketch · not to scale');
+    name(211,264,'AB = '+Hh+' cm     BC = '+L+' cm     EC = '+EC+' cm');
+    name(211,292,fold===1?(scale?'The corner extends beyond AD.':'Two equal triangles are unshaded.'):fold===0?'Fold the orange corner about DE.':'The crease DE stays fixed.',stall.violet);
     note.innerHTML = "";
-    if (x === 0.5) {
-      const sp = H("span", { style: `font-weight:700;color:${C.green}` });
-      sp.append(rich("At $x = \\frac{1}{2}$: $10 = \\frac{1}{2} \\times 20 \\Rightarrow$ YES, exactly half!"));
-      note.append(sp);
-    } else {
-      note.append(rich(`Ratio $= \\frac{${fmt(aShad, 1)}}{${fmt(aRect, 1)}} = ${fmt((aShad / aRect) * 100, 1)}\\%$ of $ABCD$`));
+    if(scale){
+      note.append(rich('$EC=2x+4$ is longer than $AB=2x+1$. The folded corner passes beyond the paper. The textbook uses the sketch.'));
+    }else if(fold===1){
+      note.append(rich('Using the sketch, $'+fmt(aRect,1)+' - 2\\times '+fmt(aTri,1)+' = '+fmt(aShad,1)+'\\text{ cm}^2$.'));
+    }else{
+      note.append(rich('Follow $C$ across the crease. Compare the uncovered corner and the folded triangle.'));
     }
 
+    if(scale){
+      renderCard(card,{title:"Check the dimensions", accent:stall.violet,lines:[
+        {tex:"EC=2x+4"},
+        {tex:"AB=2x+1"},
+        {tex:"EC-AB=3\\text{ cm}"},
+        {text:"The flap extends beyond AD. Use the sketch for the intended area calculation."}
+      ]});
+      return;
+    }
     renderCard(card, {
-      title: "Q31 — Challenge Fold",
-      accent: C.green,
+      title: "Textbook area model",
+      accent: stall.violet,
       lines: [
         { tex: "\\text{(a) } ABCD = (6x+7)(2x+1)", bold: true },
         { tex: "= 12x^2 + 20x + 7", color: C.blue },
         { tex: "\\text{(b) } \\triangle DCE = \\frac{1}{2}(2x+1)(2x+4)", rule: true, size: 11.6 },
         { tex: "ABECD = ABCD - 2\\triangle DCE", size: 11.8 },
-        { tex: "= 8x^2 + 10x + 3", color: C.green, bold: true, big: true },
-        { tex: "\\text{(c) } x = \\frac{1}{2}:\\; 10 = \\frac{1}{2}(20) \\Rightarrow \\text{Yes}", color: C.green, bold: true, rule: true },
+        { tex: "= 8x^2 + 10x + 3", color: stall.violet, bold: true, big: true },
+        { tex: "\\text{(c) } x = \\frac{1}{2}:\\; 10 = \\frac{1}{2}(20) \\Rightarrow \\text{Yes}", color: stall.violet, bold: true, rule: true },
       ],
       badge: { text: "✓ Yes, half of $ABCD$", tone: "ok" },
     });
   }
 
   draw();
-  root.append(question("In Q31 (Challenge), press ▶ to fold $\\triangle DCE$ over $DE$ and see why the shaded area is $ABCD - 2\\triangle DCE = 8x^2 + 10x + 3$!"), stage, note, sF.el, sX.el);
-  return () => sF.stop();
+  root.append(question("Fold $\\triangle DCE$ along $DE$. Which parts of the original rectangle must be removed to find the shaded area?"), mode.el, stage, note, flip, sF.el, sX.el);
+  return () => {cancel();sF.stop()};
 }
 
 /* ======================================================================= Q32 */
 function q32(root) {
   let a = 3, b = 1, bonus = true;
   const svg = scene(W, HH);
-  const { stage, card } = makeStage(svg);
+  const { stage, card } = makeStage(svg, "Which score disappears when a wrong answer becomes correct?");
   const sA = slider({ label: "a", min: 1, max: 5, step: 1, value: 3, fmt: (v) => String(v), play: false }).on((v) => { a = v; draw(); });
   const sB = slider({ label: "b", min: 0, max: 4, step: 1, value: 1, fmt: (v) => String(v), play: false }).on((v) => { b = v; draw(); });
   const bar = tools([
@@ -953,7 +1005,7 @@ function q32(root) {
   }
 
   draw();
-  root.append(question("In Q32 (Challenge), adjust $a$ and $b$ or toggle Miss Lee's correction in Section C to verify $B-A = ab-2b+7a-5$, total $80$, and $+11.25\\%$!"), stage, bar, sA.el, sB.el);
+  root.append(question("Compare the two marking schemes. Set $a=3$ and $b=1$, then apply the correction in Section C. Which terms change?"), stage, bar, sA.el, sB.el);
 }
 
 /* ================================================================ registry */

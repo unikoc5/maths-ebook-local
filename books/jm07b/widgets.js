@@ -484,7 +484,7 @@ function q7(root) {
   tRow.children[0].classList.add("on");
 
   root.append(
-    question("Q7. $160\\text{ cm}^3$ fills $\\tfrac{2}{3}$ of the $8\\text{ cm}\\times 5\\text{ cm}$ tank. Pour water from $\\tfrac{1}{3}$ to $\\tfrac{3}{3}$ to see full capacity ($240\\text{ cm}^3$) and height ($6$ cm)!"),
+    question("The tank measures $8\\times 5$ cm at the base. Two thirds holds $160\\text{ cm}^3$. Fill the last third and find the capacity and height."),
     svg, tRow, sVol.el,
     buttonRow([
       ["⅓ full (80 cm³)", () => sVol.set(80)],
@@ -565,7 +565,7 @@ function q10(root) {
   const s = slider({ label: "Number of metal blocks n (book max: 51)", min: 0, max: 56, step: 1, value: 51, fmt: (v) => `${v} blocks` });
   s.on((v) => { n = v; draw(); });
   root.append(
-    question("Q10. Convert $0.4\\text{ m}\\times 0.3\\text{ m}\\times 0.2\\text{ m}$ to cm first! Test $n = 51$ vs $n = 52$ to see why we round down."),
+    question("Convert the tank dimensions to centimetres. Increase the count until the next whole item would no longer fit."),
     svg, s.el,
     buttonRow([["50 blocks", () => s.set(50)], ["51 blocks (Max!)", () => s.set(51)], ["52 blocks (Overflow!)", () => s.set(52)]]),
     r.el,
@@ -643,7 +643,7 @@ function q12(root) {
   ]);
   tRow.children[0].classList.add("on");
   root.append(
-    question("Q12. Cubic glass container ($32$ cm outer, $1$ cm thick, 4 walls + 1 base, no lid). Rotate the 3D cutaway to see why height is $32 - 1 = 31$ cm!"),
+    question("Rotate the cutaway of the 32 cm glass cube. Each wall is 1 cm thick. How many layers must you subtract in each direction?"),
     svg, tRow, s.el, r.el,
   );
   draw();

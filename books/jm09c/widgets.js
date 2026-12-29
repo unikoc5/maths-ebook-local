@@ -1,3 +1,4 @@
+import { predict } from "../../engine/widgets/s1-predict.js";
 /**
  * Interactive graphics for S1 JM09 (C) — Proving Parallel Lines.
  * Covers ALL 11 diamond-marked questions (9 green + 2 blue Challenge diamonds):
@@ -8,7 +9,7 @@ import { S, C, scene, clear, slider, question } from "../../engine/widgets/kit.j
 import { seg, tabbed, tools, dragPoint, knob, rightMark } from "../../engine/widgets/story.js";
 import {
   polar, ang, meet, along, canvasBg, parArrow, angleBetween, angleWedge,
-  highlightPattern, vLetter, auxLine, calcCard, modeBar, dragHint, snapTo,
+  highlightPattern, vLetter, auxLine, modeBar, dragHint, snapTo,
 } from "../../engine/widgets/angles.js";
 
 const W = 680;
@@ -99,7 +100,7 @@ function q2a(root) {
 
     dragHint(svg, isPar ? "✓ Corr. ∠s equal ⇒ AB ∥ CD!" : "Match the corresponding angles at the two crossings.", 14, 302);
 
-    calcCard(svg, {
+    predict(svg, "Which pair of corresponding angles would prove the lines parallel?", {
       title: "Q2 (a) — Test Corr. ∠s",
       accent: isPar ? "#7035bb" : C.red,
       lines: [
@@ -192,7 +193,7 @@ function q2b(root) {
     vLetter(svg, D, "D", 14, 0);
     vLetter(svg, R, "R", -16, 12);
 
-    calcCard(svg, {
+    predict(svg, "Which angle beside DRF completes a straight angle?", {
       title: "Q2 (b) — Straight Line + F",
       accent: isPar ? "#7035bb" : C.red,
       lines: [
@@ -293,7 +294,7 @@ function q4a(root) {
     vLetter(svg, D, "D", -14, 10);
     vLetter(svg, R, "R", 6, 17);
 
-    calcCard(svg, {
+    predict(svg, "How much of the right angle is left after removing angle GRC?", {
       title: "Q4 (a) — Right ∠ + Alt. ∠s",
       accent: isPar ? "#7035bb" : C.red,
       lines: [
@@ -312,7 +313,7 @@ function q4a(root) {
 
   draw();
   root.append(
-    question("In Q4(a), $EPRF$ is a straight line and $\\angle ERG = 90^\\circ$. Slide $\\angle GRC$ to see $CD$ lock parallel to $AB$ at $45^\\circ$."),
+    question("Use the right angle at $R$. Adjust $\\angle GRC$ until the alternate angles match."),
     svg, bar, sld.el,
   );
 }
@@ -389,7 +390,7 @@ function q4b(root) {
     vLetter(svg, Cpt, "C", 12, -10);
     vLetter(svg, D, "D", -6, 16);
 
-    calcCard(svg, {
+    predict(svg, "Which two alternate angles must agree?", {
       title: "Q4 (b) — Adj. ∠s + Z-Test",
       accent: isPar ? "#7035bb" : C.red,
       lines: [
@@ -409,7 +410,7 @@ function q4b(root) {
 
   draw();
   root.append(
-    question("In Q4(b), $EBF$ is a straight line. Find $\\angle ABC = 24^\\circ$, then adjust $\\angle BCD$ to see $CD$ snap parallel to $AB$ at $24^\\circ$."),
+    question("Find $\\angle ABC$ first. Change $\\angle BCD$ until the two lines are parallel."),
     svg, modes.el, sld.el,
   );
 }
@@ -481,7 +482,7 @@ function q5a(root) {
 
     dragHint(svg, isPar ? "✓ 68° + 112° = 180° ⇒ AB ∥ CD!" : "Adjust ∠CDB so that the two interior angles total 180°.");
 
-    calcCard(svg, {
+    predict(svg, "Do the two interior angles make a straight angle?", {
       title: "Q5 (a) — Test Int. ∠s",
       accent: isPar ? "#7035bb" : C.red,
       lines: [
@@ -499,7 +500,7 @@ function q5a(root) {
 
   draw();
   root.append(
-    question("In Q5(a), check whether $AB \\parallel CD$ by testing $\\angle ABD + \\angle CDB = 180^\\circ$. Slide $\\angle CDB$ from $116^\\circ$ to $112^\\circ$ to fix the tilt!"),
+    question("Compare $\\angle ABD$ with $\\angle CDB$. Change the latter and look for the first position where the lines are parallel."),
     svg, bar, sld.el,
   );
 }
@@ -556,7 +557,7 @@ function q5b(root) {
     vLetter(svg, Cpt, "C", -14, -6);
     vLetter(svg, D, "D", 14, -12);
 
-    calcCard(svg, {
+    predict(svg, "Which smaller angle at D should you use in the test?", {
       title: "Q5 (b) — Reflex + Int. ∠s",
       accent: isPar ? "#7035bb" : C.red,
       lines: [
@@ -574,7 +575,7 @@ function q5b(root) {
 
   draw();
   root.append(
-    question("In Q5(b), convert the reflex angle $275^\\circ$ at $D$ into interior $\\angle BDC = 85^\\circ$, then slide it to test $AB \\parallel CD$."),
+    question("Convert the reflex angle of $275^\\circ$ at $D$ into the smaller angle. Test whether $AB\\parallel CD$."),
     svg, sld.el,
   );
 }
@@ -658,7 +659,7 @@ function q7(root) {
     vLetter(svg, F, "F", 14, 4);
     vLetter(svg, G, "G", -10, 14);
 
-    calcCard(svg, {
+    predict(svg, "Find the vertically opposite pair at C. Which angle at E should match?", {
       title: "Q7 — Vert. Opp. + Corr. ∠s",
       accent: isPar ? "#7035bb" : C.red,
       lines: [
@@ -678,7 +679,7 @@ function q7(root) {
 
   draw();
   root.append(
-    question("In Q7, $ACF$, $BCD$ and $CEG$ are straight lines. Trace the vertically opposite $66^\\circ$ into $\\angle DCG = 148^\\circ$, then test tilting $\\angle FEG$."),
+    question("Use the three straight lines through $C$. Find $\\angle DCG$ and adjust $\\angle FEG$ to test parallelism."),
     svg, modes.el, sld.el,
   );
 }
@@ -753,7 +754,7 @@ function q12(root) {
 
     dragHint(svg, "Slide x to see BC ∥ DE holds for EVERY value of x!");
 
-    calcCard(svg, {
+    predict(svg, "Will your argument still work when you change x?", {
       title: "Q12 — General Proof (Any x)",
       accent: "#7035bb",
       lines: [
@@ -771,7 +772,7 @@ function q12(root) {
 
   draw();
   root.append(
-    question("In Q12, $ACE$ is a straight line and $AB \\parallel CD$. Slide $x$ freely to see why the two Z-patterns force $BC \\parallel DE$ for ANY value of $x$!"),
+    question("Change $x$ and trace both pairs of alternate angles. Decide whether $BC$ and $DE$ are always parallel."),
     svg, modes.el, sld.el,
   );
 }
@@ -852,7 +853,7 @@ function q16(root) {
 
     dragHint(svg, ok ? "✓ Both Z-pairs match at x = 12°!" : "Slide x until 4x−10° = 2x+14°");
 
-    calcCard(svg, {
+    predict(svg, "Which equality determines x before you test EF and CD?", {
       title: "Q16 — Solve x & Prove EF ∥ CD",
       accent: ok ? "#7035bb" : C.red,
       lines: [
@@ -944,7 +945,7 @@ function q17a(root) {
     vLetter(svg, E, "E", 12, 10);
     vLetter(svg, F, "F", -16, -2);
 
-    calcCard(svg, {
+    predict(svg, "Which angle does DC halve? Where is its corresponding angle?", {
       title: "Q17 (a) — Bisector + Corr. ∠s",
       accent: isPar ? "#7035bb" : C.red,
       lines: [
@@ -963,7 +964,7 @@ function q17a(root) {
 
   draw();
   root.append(
-    question("In Q17(a), $DC$ bisects $\\angle ADE = 74^\\circ$. Slide $\\angle EFC$ to see $\\angle BFC = 37^\\circ$ match $\\angle ADC$ and lock $AD \\parallel BE$."),
+    question("Line $DC$ bisects $\\angle ADE=74^\\circ$. Adjust $\\angle EFC$ to test whether $AD\\parallel BE$."),
     svg, bar, sld.el,
   );
 }
@@ -1032,7 +1033,7 @@ function q17b(root) {
 
     dragHint(svg, isPar ? "✓ 74° + 106° = 180° ⇒ AC ∥ DE!" : "Slide ∠ABE from 78° to 74° to fix the tilt", 14, 302);
 
-    calcCard(svg, {
+    predict(svg, "Check the interior angles. Is the sum exactly a straight angle?", {
       title: "Q17 (b) — Test AC ∥ DE",
       accent: isPar ? "#7035bb" : C.red,
       lines: [
@@ -1051,7 +1052,7 @@ function q17b(root) {
 
   draw();
   root.append(
-    question("In Q17(b), using $AD \\parallel BE$ from (a), find $\\angle DEB = 106^\\circ$ and test $\\angle ABE + \\angle DEB$. Slide $\\angle ABE$ to see why $78^\\circ$ fails!"),
+    question("Use $AD\\parallel BE$ from part (a). Find $\\angle DEB$ and test the given value of $\\angle ABE$."),
     svg, bar, sld.el,
   );
 }
@@ -1145,7 +1146,7 @@ function q20m1(root) {
     knob(svg, knobPos, C.amber);
     dragHint(svg, hit ? "✓ Produced RQ meets TS at A ⇒ 68° = 68°!" : "Drag orange dot rightwards to produce RQ to TS");
 
-    calcCard(svg, {
+    predict(svg, "Extend RQ to A. Which angle in triangle ARS comes from the parallel lines?", {
       title: "Q20 — Method 1: Produce RQ",
       accent: hit ? "#7035bb" : C.ink,
       lines: hit ? [
@@ -1245,7 +1246,7 @@ function q20m2(root) {
     vLetter(svg, R, "R", -14, 10);
     vLetter(svg, Spt, "S", 14, 8);
 
-    calcCard(svg, {
+    predict(svg, "Which angles beside KR should add up to a straight angle?", {
       title: "Q20 — Method 2: Draw KR ∥ PQ",
       accent: showKR ? "#7035bb" : C.ink,
       lines: showKR ? [
@@ -1267,7 +1268,7 @@ function q20m2(root) {
 
   draw();
   root.append(
-    question("In Q20 (Method 2), construct vertical $KR \\parallel PQ$ at $R$ to show $\\angle KRS + \\angle TSR = 82^\\circ + 98^\\circ = 180^\\circ$."),
+    question("Draw $KR\\parallel PQ$ through $R$. Compare $\\angle KRS$ and $\\angle TSR$."),
     svg, bar,
   );
 }
@@ -1373,7 +1374,7 @@ function q22(root) {
 
     dragHint(svg, "Slide slant θ: ∠BCD = ∠CDE = 60° + θ ALWAYS!", 14, 298);
 
-    calcCard(svg, {
+    predict(svg, "Which angles match when you draw both auxiliary lines?", {
       title: "Q22 — Twin Auxiliary Lines",
       accent: "#7035bb",
       lines: [
@@ -1488,7 +1489,7 @@ function q24(root) {
     knob(svg, knobPos, C.amber);
     dragHint(svg, "Drag bounce point M along cushion QR!");
 
-    calcCard(svg, {
+    predict(svg, "Move the first bounce. How do the incoming and final directions compare?", {
       title: "Q24 — Snooker Reflection",
       accent: "#7035bb",
       lines: [
@@ -1513,7 +1514,7 @@ function q24(root) {
 
   draw();
   root.append(
-    question("In Q24 (Challenging), a snooker ball bounces off two perpendicular cushions $QR \\perp RS$ with equal bounce angles. Drag $M$ to see why $AM \\parallel DN$ holds for EVERY shot angle!"),
+    question("Move the bounce point $M$ along the cushion. Compare the two pairs of reflection angles at the perpendicular cushions."),
     svg, bar, sld.el,
   );
 }
@@ -1600,7 +1601,7 @@ function q25a(root) {
     vLetter(svg, Hpt, "H", -6, -15);
     vLetter(svg, I, "I", 14, -4);
 
-    calcCard(svg, {
+    predict(svg, "At C, which angle is vertically opposite the one you need?", {
       title: "Q25 (a) — Find ∠BCF",
       accent: "#7035bb",
       lines: [
@@ -1696,7 +1697,7 @@ function q25b(root) {
     vLetter(svg, F, "F", 12, 12);
     vLetter(svg, Hpt, "H", 8, -12);
 
-    calcCard(svg, {
+    predict(svg, "Split the angle at C. Does the result support Carmen’s claim?", {
       title: "Q25 (b) — Carmen's Claim",
       accent: isPar ? "#7035bb" : C.red,
       lines: [
@@ -1715,7 +1716,7 @@ function q25b(root) {
 
   draw();
   root.append(
-    question("In Q25(b), Carmen claims $AB$ is NOT parallel to $EF$. Draw auxiliary line $JC \\parallel AB$ to split $84^\\circ$ into $48^\\circ + 36^\\circ$ and test $36^\\circ + \\angle EFC$!"),
+    question("Carmen says $AB$ and $EF$ are not parallel. Draw $JC\\parallel AB$. Use the two parts of the angle at $C$ to test her claim."),
     svg, bar, sld.el,
   );
 }

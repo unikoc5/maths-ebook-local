@@ -511,7 +511,8 @@
       "q": "q5",
       "scene": "jm05a_guides:Q5",
       "src": "media/guide-q5.mp4",
-      "poster": "media/guide-q5.jpg"
+      "poster": "media/guide-q5.jpg",
+      "s2": true
     },
     {
       "q": "q6",

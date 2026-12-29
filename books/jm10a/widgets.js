@@ -1,3 +1,4 @@
+import {workingPanel} from "../../engine/widgets/s1-predict.js";
 /**
  * Interactive tools for S1 JM10 (A) Simple Polynomials — Laws of Indices.
  *
@@ -117,10 +118,10 @@ function rich(s) {
   return frag;
 }
 
-function makeStage(leftEl) {
+function makeStage(leftEl, cue) {
   ensureCss();
   const card = H("div", { class: "jm10a-card" });
-  const stage = H("div", { class: "jm10a-stage" }, [leftEl, card]);
+  const stage = H("div", { class: "jm10a-stage" }, [leftEl, cue ? workingPanel(card, cue) : card]);
   return { stage, card };
 }
 
@@ -437,7 +438,7 @@ function buildCancelLab(root, cfg) {
 function q6(root) {
   let y = 2, joined = false, trap = false;
   const svg = scene(W, HH);
-  const { stage, card } = makeStage(svg);
+  const { stage, card } = makeStage(svg, "Join the powers. What does one unit on the combined bar represent?");
   const eq = H("div", { class: "jm10a-bar-math" });
   const bar = tools([
     ["Snap bars together", () => { joined = !joined; trap = false; draw(); }],
@@ -526,7 +527,7 @@ function q6(root) {
 function q12(root) {
   let x = 2, snapped = 0, trap = false; // snapped: 0..3 bars placed on ruler
   const svg = scene(W, HH);
-  const { stage, card } = makeStage(svg);
+  const { stage, card } = makeStage(svg, "Which exponent matches the end of the ruler? What happens to the coefficients?");
   const eq = H("div", { class: "jm10a-bar-math" });
   const bar = tools([
     ["Snap next bar", () => { trap = false; snapped = snapped >= 3 ? 0 : snapped + 1; draw(); }],
@@ -603,7 +604,7 @@ function q12(root) {
   }
 
   draw();
-  root.append(question("Q12: Simplify $3x \\times 2x^3 \\times 4x^7$. Click the ruler to snap $x^1$, $x^3$, and $x^7$ end-to-end and verify they reach $11$."), stage, eq, bar, sld.el);
+  root.append(question("Simplify $3x\\times 2x^3\\times 4x^7$. Join the three lengths on the ruler. Which part of the product does their total represent?"), stage, eq, bar, sld.el);
 }
 
 /* ================================================================ Q21 */
@@ -694,7 +695,7 @@ function q26(root) {
 function q48(root) {
   let drainM = 0, drainN = 0, signDone = false, mVal = 2, nVal = 2;
   const svg = scene(W, HH);
-  const { stage, card } = makeStage(svg);
+  const { stage, card } = makeStage(svg, "Can the same power of a variable survive on both sides after cancellation?");
   const eq = H("div", { class: "jm10a-bar-math" });
   const bar = tools([
     ["Cancel m (−1 pair)", () => { drainM = Math.min(6, drainM + 1); draw(); }],
@@ -767,7 +768,7 @@ function q48(root) {
   }
 
   draw();
-  root.append(question("Q48: Simplify $\\dfrac{5m^4n^3 \\times (-9n^7m^2)}{-3m^8n}$. Drain equal amounts from top & bottom tanks to see why $m^2$ survives below and $n^9$ above."), stage, eq, bar, sldM.el, sldN.el);
+  root.append(question("Simplify $\\dfrac{5m^4n^3\\times(-9n^7m^2)}{-3m^8n}$. Cancel matching powers of each variable. What remains above and below the fraction bar?"), stage, eq, bar, sldM.el, sldN.el);
 }
 
 /* ================================================================ Q60 */
@@ -912,7 +913,7 @@ function buildPowerLab(root, { prompt, cardTitle, origTex, factors, outTex, n = 
 function q34(root) {
   let copies = 3, trap = false;
   const svg = scene(W, HH);
-  const { stage, card } = makeStage(svg);
+  const { stage, card } = makeStage(svg, "Which factors inside the brackets receive the outer power?");
   const eq = H("div", { class: "jm10a-bar-math" });
   const bar = tools([
     ["Trap: forget 2³", () => { trap = !trap; draw(); }],
@@ -1211,7 +1212,7 @@ function drawSignDial(svg, cx, cy, r, spins) {
 function q52(root) {
   let spins = 2;
   const svg = scene(W, HH);
-  const { stage, card } = makeStage(svg);
+  const { stage, card } = makeStage(svg, "After pairing the negative factors, is one left over?");
   const eq = H("div", { class: "jm10a-bar-math" });
   const bar = tools([
     ["Spin 180° (add −2)", () => { spins = spins >= 4 ? 1 : spins + 1; sld.set(spins); draw(); }],
@@ -1345,7 +1346,7 @@ function q45(root) {
 function q63(root) {
   let spins = 0, twoDone = false, yMerged = false;
   const svg = scene(W, HH);
-  const { stage, card } = makeStage(svg);
+  const { stage, card } = makeStage(svg, "Check the sign of the final power before cancelling factors.");
   const eq = H("div", { class: "jm10a-bar-math" });
   const bar = tools([
     ["Spin dial (−y)", () => { spins = spins >= 5 ? 0 : spins + 1; draw(); }],

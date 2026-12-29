@@ -3,17 +3,18 @@ const L='ABCDEFGHIJKLMNOPQRSTUVWXYZ', dashed='stroke-dasharray="6 5"', trace='cl
 const all={}, pair=(title,p,a,h)=>step(title,p.join(','),h,'$'+a+'('+p.join(',')+')$');
 function plane(n,points,names,i,sel,interact){
  const k=184/n,xy=([x,y])=>[229+x*k,214-y*k],seg=(p,q,c=blue,w=3,attr='')=>line(xy(p),xy(q),c,w,attr);
- let grid='',paths='',marks='',jump=n<=7?1:n<=12?2:5;
+ let grid='',paths='',marks='',hasOrigin=false,jump=n<=7?1:n<=12?2:5;
  for(let j=-n;j<=n;j++){
   if(!j)continue;
   for(const dim of [0,1])grid+=dim?seg([-n,j],[n,j],'#d9e2f4',1):seg([j,-n],[j,n],'#d9e2f4',1);
   if(j%jump===0){
-   grid+=label(xy([j,0])[0],417,j,ink,14)+label(24,xy([0,j])[1],j,ink,14);
+   grid+=label(xy([j,0])[0],422,j,ink,17)+label(21,xy([0,j])[1],j,ink,17);
   }
  }
- grid+=seg([-n,0],[n,0],ink,1.7)+seg([0,-n],[0,n],ink,1.7)+label(432,214,'x')+label(229,13,'y')+label(215,230,'0',ink,14);
+ grid+=seg([-n,0],[n,0],ink,1.7)+seg([0,-n],[0,n],ink,1.7)+label(432,214,'x')+label(229,13,'y');
  function dot(p,name,c,offset=[12,-14],action=false){
   const [x,y]=xy(p);
+  if(p[0]===0&&p[1]===0)hasOrigin=true;
   let content='<circle cx="'+x+'" cy="'+y+'" r="'+(action?10:6)+'" fill="'+c+'" stroke="white" stroke-width="2"/>';
   if(name)content+=label(x+offset[0],y+offset[1],name,c,19,'stroke="white" stroke-width="4" paint-order="stroke"');
   if(action)content+='<circle cx="'+x+'" cy="'+y+'" r="19" fill="transparent"/>';
@@ -27,11 +28,11 @@ function plane(n,points,names,i,sel,interact){
    const a=names[j],hit=sel.includes(a)||lit.includes(a);
    dot(p,a,hit?orange:blue,off[a],interact);
   });
-  return svg(grid+paths+marks,436,458);
+  return svg(grid+(hasOrigin?'':label(215,230,'0',ink,16))+paths+marks,436,458).replace('s1-fig','s1-fig s1-grid');
  };
- const arc=(p,end,turn)=>{
+ const arc=(p,end,turn,active=true)=>{
   const r=Math.hypot(...p)*k;
-  paths+='<path d="M'+xy(p)+' A'+r+' '+r+' 0 0 '+(turn<0?1:0)+' '+xy(end)+'" fill="none" stroke="'+orange+'" stroke-width="2.6" '+trace+'/>';
+  paths+='<path d="M'+xy(p)+' A'+r+' '+r+' 0 0 '+(turn<0?1:0)+' '+xy(end)+'" fill="none" stroke="'+(active?orange:'#8995b5')+'" stroke-width="2.6" '+(active?trace:dashed)+'/>';
  };
  return {render,poly,path,guide,dot,arc};
 }
@@ -98,11 +99,11 @@ all.A24=create('Divide the lower edge','$A(-20,10),\\ B(6,10)$. The width is twi
  pair('Go down from B to locate C.',[6,-3],'C','Keep x and subtract 13 from y.'),
  pair('Locate the bottom left vertex.',[-20,-3],'D','Use the x of A and the y of C.'),
  pair('Start at C. Move three quarters of the way to D. Where is E?',[-13.5,-3],'E','Move left by three lots of 6.5. Keep the height unchanged.')
-],({render,poly,path},i,p)=>{path(p[0],p[1]);if(i>1)path(p[1],p[2],violet);if(i>=4){poly(p.slice(0,4));for(let j=0;j<4;j++)path([6-j*6.5,-3],[6-(j+1)*6.5,-3],j%2?violet:orange,'',6)}return render(Math.max(2,i),['E'],{D:[-11,15],E:[0,19]})},'The three equal jumps cover 19.5 units to the left.');
+],({render,poly,path},i,p)=>{path(p[0],p[1]);if(i>1)path(p[1],p[2],violet);if(i>=4){poly(p.slice(0,4));for(let j=0;j<4;j++)path([6-j*6.5,-3],[6-(j+1)*6.5,-3],j%2?violet:orange,'',6)}if(i>=5)path(p[2],p[4],red,trace,5);return render(Math.max(2,i),['E'],{D:[-11,15],E:[0,19]})},'The three equal jumps cover 19.5 units to the left.');
 
 // Each motion leaves a ghost of its starting shape. Only verified images
 // appear. Dotted perpendiculars, arcs and broken paths show different moves.
-function transform(title,n,p,names,actions,summary){
+function transform(title,n,p,names,actions,summary,join=true){
  const steps=[],frames=[];
  for(const [task,mode,a,b,next,why] of actions){
   const dest=p.map(([x,y])=>mode==='v'?[2*a-x,y]:mode==='h'?[x,2*a-y]:mode==='turn'?(a===180?[-x,-y]:a<0?[y,-x]:[-y,x]):[x+a,y+b]);
@@ -116,7 +117,7 @@ function transform(title,n,p,names,actions,summary){
   frames.forEach((f,j)=>{
    if(i<f.start)return;
    const {a,b,mode,dest,names,p,start,next}=f,now=f===guide(i),count=i-start;
-   if(j===0){poly(p,blue,.08,p.length>2);p.forEach((pt,k)=>{if(!now||count!==k)dot(pt,names[k],blue,[12,-14])})}
+   if(j===0){if(join&&p.length>1)poly(p,blue,.08,p.length>2);p.forEach((pt,k)=>{if(!now||count!==k)dot(pt,names[k],blue,[12,-14])})}
    if(mode==='h')path([-n,a],[n,a],violet,dashed,2);
    if(mode==='v')path([a,-n],[a,n],violet,dashed,2);
    if(mode==='turn')dot([0,0],'O',ink,[-15,-14]);
@@ -125,17 +126,25 @@ function transform(title,n,p,names,actions,summary){
     if(mode==='turn')path([0,0],p[count],orange,dashed,2);
    }
    const color=now?orange:violet;
-   if(count>=p.length)poly(dest,color,.14,dest.length>2);
+   if(join&&dest.length>1&&count>=p.length)poly(dest,color,.14,dest.length>2);
    dest.slice(0,count).forEach((q,k)=>{
     const pt=p[k];
-    if(now&&k===count-1){
-     if(mode==='turn'){arc(pt,q,a);path([0,0],q,orange,dashed,2);path([0,0],pt,orange,dashed,2)}
-     else if(mode==='move'&&a&&b){path(pt,[q[0],pt[1]],orange);path([q[0],pt[1]],q,orange)}
-     else path(pt,q,color,dashed,2.3);
+    // Keep earlier construction lines in place. Only the newest path draws.
+    const latest=i===start+k+1;
+    const pen=latest?orange:'#7587ad',style=latest?trace:dashed,width=latest?3:1.8;
+    if(mode==='turn'){
+     arc(pt,q,a,latest);
+     if(latest||p.length===1){
+      path([0,0],q,pen,dashed,2);path([0,0],pt,pen,dashed,2);
+     }
+    }else if(mode==='move'&&a&&b){
+     path(pt,[q[0],pt[1]],pen,style,width);
+     path([q[0],pt[1]],q,pen,latest?trace+' style="animation-delay:.36s"':dashed,width);
+    }else if(pt.join()!==q.join()){
+     path(pt,q,pen,style,width);
     }
-    const same=pt.join()===q.join();
-    if(!same)dot(q,next[k],color,[-14,14]);
-    else dot(q,next[k],color,[-15,16]);
+    const offset=next[k]==='D′'&&mode==='move'&&a<0?[15,-14]:[-15,16];
+    dot(q,next[k],color,offset);
    });
   });
   return render();
@@ -150,7 +159,7 @@ all.B12=transform('Move only horizontally',6,[[-4,3],[-3,5],[-1,3],[-3,1]],'ABCD
 all.B15=['x','y'].map((ax,j)=>({...transform('Choose the mirror',6,[[2,5],[1,1],[4,1],[5,5]],'EFGH',[['Reflect in the '+ax+'-axis.',j?'v':'h',0,0,['E′','F′','G′','H′'],j?yAxis:xAxis]],j?yAxis:xAxis),tab:ax+'-axis'}));
 all.B18=transform('Turn the segment',6,[[-3,-2],[-3,-5]],'XY',[['Turn 90° clockwise about O.','turn',-90,0,['X₁','Y₁'],clockwise]],'The vertical segment is now horizontal. Its length is unchanged.');
 all.B19=transform('Half a turn',7,[[4,4],[6,4],[1,1]],'XYZ',[['Turn 180° anticlockwise about O.','turn',180,0,['X₁','Y₁','Z₁'],'Reverse the signs of both coordinates.']],'The origin is halfway between each point and its image.');
-all.B26=transform('Equal distances from the mirror',11,[[5,6],[10,-1]],'AB',[['Reflect in the line through (0, 3) parallel to the x-axis.','h',3,0,'CD','Keep x. Count the distance to y = 3 and continue that distance on the other side.']],'Both pairs have their midpoint on the mirror.');
+all.B26=transform('Equal distances from the mirror',11,[[5,6],[10,-1]],'AB',[['Reflect in the line through (0, 3) parallel to the x-axis.','h',3,0,'CD','Keep x. Count the distance to y = 3 and continue that distance on the other side.']],'Each point and its image are equally far from the mirror.',false);
 all.B28=transform('Reflect, then turn',9,[[7,-3]],'P',[['Reflect in y = 2.','h',2,0,'Q','P is five units below the mirror.'],['Turn Q 90° anticlockwise about O.','turn',90,0,'R','Map (x, y) to (−y, x).']],'PQ is shorter. The turn preserves OQ, not PQ.');
 all.B28.steps.push(pick('Compare the lengths. Which is longer?',['PQ','QR','Equal'],'QR','Count vertically from P to Q and horizontally from Q to R.','$PQ=10$ and $QR=14$.'));
 all.C15=transform('Two perpendicular mirrors',8,[[-7,6]],'P',[['Reflect in x = −2.','v',-2,0,'Q','Travel 5 units on each side of the vertical mirror.'],['Reflect Q in y = 3.','h',3,0,'R','Travel 3 units on each side of the horizontal mirror.']],'Reverse the reflections to return to P.');

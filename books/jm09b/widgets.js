@@ -1,3 +1,4 @@
+import { predict } from "../../engine/widgets/s1-predict.js";
 /**
  * Interactive graphics for S1 JM09 (B) — Angles related to Lines.
  * Every diamond-marked question (Q6, Q7, Q10, Q12, Q15, Q17, Q19, Q21, Q22, Q25, Q28, Q29)
@@ -8,7 +9,7 @@ import { S, H, C, scene, clear, slider, question } from "../../engine/widgets/ki
 import { seg, tabbed, tools, dragPoint, knob, mid } from "../../engine/widgets/story.js";
 import {
   polar, ang, meet, along, canvasBg, parArrow, angleBetween, angleWedge,
-  highlightPattern, vLetter, auxLine, calcCard, modeBar, dragHint, snapTo,
+  highlightPattern, vLetter, auxLine, modeBar, dragHint, snapTo,
 } from "../../engine/widgets/angles.js";
 
 const W = 680;
@@ -82,7 +83,7 @@ function q6a(root) {
     knob(svg, knobPos, C.amber);
     dragHint(svg, "Drag orange dot to tilt parallel lines", 14, 18);
 
-    calcCard(svg, {
+    predict(svg, "Which angle at G is in the same position as the marked angle at F?", {
       title: "Q6 (a) — Adj. & Corr. ∠s",
       accent: th === 65 ? "#7035bb" : C.ink,
       lines: [
@@ -179,7 +180,7 @@ function q6b(root) {
     knob(svg, knobPos, C.amber);
     dragHint(svg, "Drag orange dot to swing transversal ABCD", 14, 302);
 
-    calcCard(svg, {
+    predict(svg, "Which two angles are on opposite sides of the transversal?", {
       title: "Q6 (b) — Alt. & Adj. ∠s",
       accent: th === 110 ? "#7035bb" : C.ink,
       lines: [
@@ -271,7 +272,7 @@ function q6c(root) {
     knob(svg, knobPos, C.amber);
     dragHint(svg, "Drag orange dot C to adjust ∠BNC");
 
-    calcCard(svg, {
+    predict(svg, "Which smaller angle at C completes the full turn with p?", {
       title: "Q6 (c) — Int. ∠s & Reflex p",
       accent: th === 80 ? "#7035bb" : C.ink,
       lines: [
@@ -302,7 +303,7 @@ function q6c(root) {
 
   draw();
   root.append(
-    question("In Q6(c), $ANB$ is a straight line and $AB \\parallel CD$. Drag $C$ to see how interior angle $\\angle NCD$ and reflex angle $p$ always complete a $360^\\circ$ turn."),
+    question("Keep $ANB$ straight and $AB\\parallel CD$. Drag $C$ and compare the smaller angle at $C$ with the reflex angle at $C$."),
     svg, modes.el, sld.el,
   );
 }
@@ -384,7 +385,7 @@ function q7(root) {
 
     dragHint(svg, ok ? "✓ AB ∥ CD ∥ EF locked parallel!" : "Slide x until 2x + 3x = 180° snaps EF parallel");
 
-    calcCard(svg, {
+    predict(svg, "Which two angles must add to a straight angle?", {
       title: "Q7 — Algebraic Angle Tuner",
       accent: ok ? "#7035bb" : C.red,
       lines: [
@@ -404,7 +405,7 @@ function q7(root) {
 
   draw();
   root.append(
-    question("In Q7, $AB \\parallel CD \\parallel EF$ and $BDF$ is a straight line. Tune $x$ to see why $EF$ is parallel to $AB$ only when $2x + 3x = 180^\\circ$."),
+    question("Tune $x$ until the three lines are parallel. Compare the two angles on the same side of the transversal."),
     svg, modes.el, sld.el,
   );
 }
@@ -496,7 +497,7 @@ function q10(root) {
     knob(svg, knobPos, C.amber);
     dragHint(svg, "Drag C to shear parallelogram ABDC");
 
-    calcCard(svg, {
+    predict(svg, "Which angles can you carry along the two sets of parallel lines?", {
       title: "Q10 — 3-Step Angle Chain",
       accent: th === 112 ? "#7035bb" : C.ink,
       lines: [
@@ -526,7 +527,7 @@ function q10(root) {
 
   draw();
   root.append(
-    question("In Q10, $AB \\parallel CD$ and $AE \\parallel BD \\parallel CF$. Follow the 3-step chain or drag $C$ to see why $x$ and $y$ always match $\\angle DCF$."),
+    question("Follow the three steps, then move $C$. Compare $x$ and $y$ with $\\angle DCF$ after the move."),
     svg, modes.el, sld.el,
   );
 }
@@ -614,7 +615,7 @@ function q12(root) {
     vLetter(svg, Cpt, "C", -12, 14);
 
     const exact = bad === 59 && ced === 92;
-    calcCard(svg, {
+    predict(svg, "Which angle in triangle CDE can you find using a Z shape?", {
       title: "Q12 — Z-Angle + △CDE",
       accent: exact ? "#7035bb" : C.ink,
       lines: [
@@ -720,7 +721,7 @@ function q15(root) {
     knob(svg, knobPos, C.amber);
     dragHint(svg, "Drag orange dot E to rotate line EAF");
 
-    calcCard(svg, {
+    predict(svg, "At A, which two angles are vertically opposite?", {
       title: "Q15 — Z-Angle & Vert. Opp.",
       accent: baf === 84 ? "#7035bb" : C.ink,
       lines: [
@@ -849,7 +850,7 @@ function q17(root) {
     vLetter(svg, Hpt, "H", -14, -6);
     vLetter(svg, F, "F", 14, 6);
 
-    calcCard(svg, {
+    predict(svg, "Which parallel pair justifies each step from B to G?", {
       title: "Q17 — 3-Hop Angle Relay",
       accent: th === 65 ? "#7035bb" : C.ink,
       lines: [
@@ -976,7 +977,7 @@ function q19(root) {
     knob(svg, knobPos, C.amber);
     dragHint(svg, "Drag E along CE", 14, 18);
 
-    calcCard(svg, {
+    predict(svg, "Move E. Which angle stays fixed, and which changes?", {
       title: "Q19 — Parallel + △CED",
       accent: ced === 36 ? "#7035bb" : C.ink,
       lines: [
@@ -1014,7 +1015,7 @@ function q19(root) {
 
   draw();
   root.append(
-    question("In Q19, $BDF$ is a straight line, $AB \\parallel CD$ and $CE \\parallel BF$. Drag $E$ along $CE$ to see why $a = 84^\\circ$ never changes while $b$ adapts to keep $\\triangle CED = 180^\\circ$."),
+    question("Drag $E$ along $CE$. Use the parallel lines and the angle sum of $\\triangle CED$ to explain what changes."),
     svg, modes.el, sld.el,
   );
 }
@@ -1097,8 +1098,8 @@ function q21(root) {
 
     dragHint(svg, ok ? "✓ Three angles at G pack to 180°!" : "Slide x until the 3 wedges at G fit 180° flush");
 
-    calcCard(svg, {
-      title: "Q21 — Packing 180° at G",
+    predict(svg, "Which three angles together make a straight angle at G?", {
+      title: "Q21 — Angles at G",
       accent: ok ? "#7035bb" : C.red,
       lines: [
         { text: `Trial: x = ${x}°`, bold: true, color: C.ink },
@@ -1211,7 +1212,7 @@ function q22(root) {
 
     const xVal = a1 + a2;
     const exact = a1 === 42 && a2 === 28;
-    calcCard(svg, {
+    predict(svg, "How does the line through E divide the unknown angle?", {
       title: "Q22 — Auxiliary Line Splitter",
       accent: snapped ? "#7035bb" : C.ink,
       lines: snapped ? [
@@ -1347,7 +1348,7 @@ function q25(root) {
     knob(svg, knobPos, C.amber);
     dragHint(svg, hit ? "✓ Produced BG meets DF at P!" : "Drag orange dot rightwards to produce BG to DF");
 
-    calcCard(svg, {
+    predict(svg, "Extend BG. Which angle can you now read at P?", {
       title: "Q25 — Produce BG to P",
       accent: hit ? "#7035bb" : C.ink,
       lines: [
@@ -1478,7 +1479,7 @@ function q28(root) {
     vLetter(svg, F, "F", -14, 6);
     vLetter(svg, G, "G", 14, 0);
 
-    calcCard(svg, {
+    predict(svg, "How do the lines through C and D help compare the angles?", {
       title: "Q28 — Two Auxiliary Lines",
       accent: ok ? "#7035bb" : C.red,
       lines: [
@@ -1598,7 +1599,7 @@ function q29(root) {
     knob(svg, knobPos, C.amber);
     dragHint(svg, "Slide x & z (or pick a preset) to explore x + y + z = 360°");
 
-    calcCard(svg, {
+    predict(svg, "Change the two outer angles. What happens to the sum of all three?", {
       title: "Q29 — Obtuse Sandbox",
       accent: allObtuse ? "#7035bb" : C.red,
       lines: [
@@ -1630,7 +1631,7 @@ function q29(root) {
 
   draw();
   root.append(
-    question("In Q29, $AB \\parallel CD$ and $x, y, z$ are all obtuse angles. Explore any combination of $x$ and $z$ — with auxiliary line $FE$, $x + y + z$ is always $360^\\circ$!"),
+    question("Keep $AB\\parallel CD$. Vary the obtuse angles $x$ and $z$ and use the auxiliary line $FE$ to investigate $x+y+z$."),
     svg, bar, sldX.el, sldZ.el,
   );
 }

@@ -1,3 +1,4 @@
+import { predict } from "../../engine/widgets/s1-predict.js";
 /**
  * Interactive graphics for S1 JM01 (B) — Directed Numbers (×, ÷ & Mixed Operations).
  * Covers ALL 12 diamond-marked questions (11 green + 1 blue Challenge diamond):
@@ -6,7 +7,7 @@
 
 import { S, T, C, fmt, scene, clear, slider, question } from "../../engine/widgets/kit.js";
 import { seg, tabbed, tools } from "../../engine/widgets/story.js";
-import { canvasBg, calcCard, modeBar } from "../../engine/widgets/angles.js";
+import { canvasBg, modeBar } from "../../engine/widgets/angles.js";
 
 const W = 680;
 const HH = 316;
@@ -105,7 +106,7 @@ function q9(root) {
       fill: C.ink, "font-weight": 700, "font-size": 14,
     });
 
-    calcCard(svg, {
+    predict(svg, "How many negative factors change the sign?", {
       title: "Q9 — Sign Count Rule",
       accent: exact ? C.green : C.ink,
       lines: [
@@ -181,7 +182,7 @@ function q11(root) {
       txt(svg, 212, 204, "Without brackets, never group from the right!", { fill: "#8a1b12", "font-weight": 600, "font-size": 12.5 });
     }
 
-    calcCard(svg, {
+    predict(svg, "Which division comes first? What happens if you change the grouping?", {
       title: "Q11 — Chained Division",
       accent: trap ? C.red : C.green,
       lines: [
@@ -271,7 +272,7 @@ function q17(root) {
     rect(svg, 26, 212, 372, 64, { rx: 10, fill: "#fff8e8", stroke: "#efc884", "stroke-width": 1.3 });
     txt(svg, 212, 244, msgs[step], { fill: "#6b4200", "font-weight": 700, "font-size": 12.2 });
 
-    calcCard(svg, {
+    predict(svg, "Which fraction must you turn upside down?", {
       title: "Q17 — Fraction Chain",
       accent: step === 3 ? C.green : C.ink,
       lines: [
@@ -354,7 +355,7 @@ function q23(root) {
     rect(svg, 24, 212, 376, 62, { rx: 10, fill: "#edf7f0", stroke: "#9cd9b3", "stroke-width": 1.3 });
     txt(svg, 212, 243, notes[step], { fill: "#126836", "font-weight": 700, "font-size": 12.2 });
 
-    calcCard(svg, {
+    predict(svg, "Which factors cancel after you convert the decimal?", {
       title: "Q23 — Decimal + Fraction",
       accent: step === 3 ? C.green : C.ink,
       lines: [
@@ -438,7 +439,7 @@ function q25(root) {
       fill: step === 2 ? C.green : "#5b6474", "font-weight": 700, "font-size": 11.8,
     });
 
-    calcCard(svg, {
+    predict(svg, "Which signs remain after dividing by the mixed number?", {
       title: "Q25 — Mixed & Decimals",
       accent: step === 2 ? C.green : C.ink,
       lines: [
@@ -529,7 +530,7 @@ function q28(root) {
       fill: C.ink, "font-weight": 700, "font-size": 12,
     });
 
-    calcCard(svg, {
+    predict(svg, "Whose extra hits offset the penalty for misses?", {
       title: "Q28 — Dartboard Score",
       accent: C.green,
       lines: [
@@ -559,7 +560,7 @@ function q29(root) {
     .on((v) => { cor = v; draw(); });
   const bar = tools([
     ["Joan actual (18 correct)", () => { cor = 18; sld.set(18); }],
-    ["+1 more correct (19 → Pass!)", () => { cor = 19; sld.set(19); }],
+    ["Change one answer (19 correct)", () => { cor = 19; sld.set(19); }],
   ]);
 
   function draw() {
@@ -602,12 +603,12 @@ function q29(root) {
     txt(svg, bx + bw / 2, baseY + 16, "Score", { fill: C.line, "font-weight": 700, "font-size": 12 });
 
     // Key insight callout at bottom
-    txt(svg, 212, 286, "1 more correct flips (−2) → (+3): a +5 mark swing!", {
+    txt(svg, 212, 286, cor===18?"Change one wrong answer to a correct answer.":("Change from 18 correct: "+(score>40?"+":"")+(score-40)+" marks"), {
       fill: "#9a5d00", "font-weight": 700, "font-size": 12.2,
     });
 
-    calcCard(svg, {
-      title: "Q29 — The +5 Mark Swing!",
+    predict(svg, "One wrong answer becomes correct. How much does the score change?", {
+      title: "Q29 — A corrected answer",
       accent: pass ? C.green : C.red,
       lines: [
         { text: `Correct = ${cor},  Wrong/Blank = ${wrg}`, bold: true, color: C.ink, size: 12.2 },
@@ -625,7 +626,7 @@ function q29(root) {
 
   draw();
   root.append(
-    question("In Q29, a 25-question test awards $+3$ for correct and $-2$ for wrong/blank. Slide correct answers from $18$ to $19$ to see why $1$ extra correct answer boosts Joan's mark by $+5$!"),
+    question("A correct answer earns $+3$ and a wrong answer scores $-2$. Set the number correct to 19 instead of 18. Compare both scores."),
     svg, bar, sld.el,
   );
 }
@@ -678,7 +679,7 @@ function q30(root) {
       txt(svg, (X(-8) + X(-13)) / 2, yL - 20, "−5", { fill: C.red, "font-weight": 700, "font-size": 12 });
     }
 
-    calcCard(svg, {
+    predict(svg, "Which pair of brackets must you remove first?", {
       title: "Q30 — Bracket Peeler",
       accent: stage === 3 ? C.green : C.ink,
       lines: [
@@ -752,7 +753,7 @@ function q38(root) {
       txt(svg, 212, 268, "(−) ÷ (−) = (+)  ⇒  1/12 × 3 = 1/4!", { fill: C.green, "font-weight": 700, "font-size": 12.2 });
     }
 
-    calcCard(svg, {
+    predict(svg, "Is the sum in the first bracket positive or negative?", {
       title: "Q38 — Fraction Brackets",
       accent: stage === 2 ? C.green : C.ink,
       lines: [
@@ -820,7 +821,7 @@ function q44(root) {
       txt(svg, 212, 198, "Division binds tightly: ONLY 4 1/6 is divided by 2 1/12!", { fill: "#7a1c15", "font-weight": 600, "font-size": 12.5 });
     }
 
-    calcCard(svg, {
+    predict(svg, "Which operation must you finish before subtracting?", {
       title: "Q44 — Mixed Fractions",
       accent: trap ? C.red : C.green,
       lines: [
@@ -913,7 +914,7 @@ function q46a(root) {
       fill: C.ink, "font-weight": 700, "font-size": 12,
     });
 
-    calcCard(svg, {
+    predict(svg, "Which two temperature readings give the greatest change?", {
       title: "Q46 (a) — Wan Chai Temp",
       accent: C.green,
       lines: [
@@ -1135,7 +1136,7 @@ function q49a(root) {
       txt(svg, 212, 268, "Both terms share denominator 15 — clean addition!", { fill: "#126836", "font-size": 12, "font-weight": 600 });
     }
 
-    calcCard(svg, {
+    predict(svg, "Which bracket gives a negative result?", {
       title: "Q49 (a) — Challenge",
       accent: stage === 3 ? C.green : C.ink,
       lines: [
@@ -1201,7 +1202,7 @@ function q49b(root) {
       txt(svg, 212, 266, "Multiplying by −1 flips the negative fraction positive!", { fill: "#126836", "font-size": 12, "font-weight": 600 });
     }
 
-    calcCard(svg, {
+    predict(svg, "What is the sign of the product inside the square brackets?", {
       title: "Q49 (b) — Challenge",
       accent: stage === 3 ? C.green : C.ink,
       lines: [

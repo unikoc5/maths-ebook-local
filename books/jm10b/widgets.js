@@ -1,3 +1,4 @@
+import {workingPanel} from "../../engine/widgets/s1-predict.js";
 /**
  * Interactive tools for S1 JM10 (B) Simple Polynomials.
  *
@@ -91,10 +92,10 @@ function rich(s) {
   return frag;
 }
 
-function makeStage(svg) {
+function makeStage(svg, cue) {
   ensureCss();
   const card = H("div", { class: "jm10b-card" });
-  const stage = H("div", { class: "jm10b-stage" }, [svg, card]);
+  const stage = H("div", { class: "jm10b-stage" }, [svg, cue ? workingPanel(card, cue) : card]);
   return { stage, card };
 }
 
@@ -575,7 +576,7 @@ function q9(root) {
 function q12(root) {
   let x = -3, y = 5;
   const svg = scene(W, HH);
-  const { stage, card } = makeStage(svg);
+  const { stage, card } = makeStage(svg, "Compare the values of the terms before adding. Which terms are negative?");
   const note = H("div", { class: "jm10b-bar-math" });
   const sX = slider({ label: "x", min: -3, max: 3, step: 1, value: -3, fmt: (v) => `x = ${v}`, play: false }).on((v) => { x = v; draw(); });
   const sY = slider({ label: "y", min: 0, max: 5, step: 1, value: 5, fmt: (v) => `y = ${v}`, play: false }).on((v) => { y = v; draw(); });
@@ -959,7 +960,7 @@ function q19(root) {
 function q23(root) {
   let x = 4;
   const svg = scene(W, HH);
-  const { stage, card } = makeStage(svg);
+  const { stage, card } = makeStage(svg, "Which length do both coloured rectangles have in common?");
   const note = H("div", { class: "jm10b-bar-math" });
   const sld = slider({ label: "Variable x", min: 2, max: 7, step: 1, value: 4, fmt: (v) => `x = ${v}`, play: false }).on((v) => { x = v; draw(); });
 
@@ -1002,7 +1003,7 @@ function q23(root) {
   }
 
   draw();
-  root.append(question("In Q23, resize $x$ to see how the rectangle splits into $9x^2$ (blue) and $72x$ (amber), proving $9x(x+8) = 9x^2 + 72x$!"), stage, note, sld.el);
+  root.append(question("Resize the rectangle. Compare the two widths and multiply each by the shared height $9x$."), stage, note, sld.el);
 }
 
 /* ======================================================================= Q25 — Sign-Guess & Reveal */
@@ -1306,7 +1307,7 @@ function q31(root) {
 function q37(root) {
   let order = 0, x = 1, y = 2;
   const svg = scene(W, HH);
-  const { stage, card } = makeStage(svg);
+  const { stage, card } = makeStage(svg, "Reverse the order. Which products can still be collected together?");
   const note = H("div", { class: "jm10b-bar-math" });
   const modes = modeBar([
     { id: 0, label: "Multiply brackets first (×3 last)" },
@@ -1367,7 +1368,7 @@ function q37(root) {
   }
 
   draw();
-  root.append(question("In Q37, toggle the multiplication order to see that both ways produce $6xy + 9y^2 - 24x^2$!"), stage, note, modes.el, sX.el, sY.el);
+  root.append(question("Switch the order of multiplication. Which products move and which like terms can you collect?"), stage, note, modes.el, sX.el, sY.el);
 }
 
 /* ======================================================================= Q39 — with Quiz Mask */

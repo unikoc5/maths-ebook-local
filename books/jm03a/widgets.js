@@ -1,3 +1,4 @@
+import { predict } from "../../engine/widgets/s1-predict.js";
 /**
  * Interactive graphics for S1 JM03 (A) — Percentages I.
  * Covers ALL 11 diamond-marked questions (9 green + 2 blue Challenge diamonds):
@@ -6,7 +7,7 @@
 
 import { S, T, H, C, tex, fmt, scene, clear, slider, question } from "../../engine/widgets/kit.js";
 import { seg, tabbed, tools, dragPoint, knob } from "../../engine/widgets/story.js";
-import { canvasBg, calcCard, modeBar, dragHint } from "../../engine/widgets/angles.js";
+import { canvasBg, modeBar, dragHint } from "../../engine/widgets/angles.js";
 import { shell, banner } from "../../engine/widgets/studio.js";
 
 const W = 680;
@@ -88,7 +89,7 @@ function q4a(root) {
     txt(svg, bx + bw / 2, baseY - curH - 12, fmt(val, 2), { fill: ok ? C.green : "#9a5d00", "font-weight": 700, "font-size": 13.5 });
     txt(svg, bx + bw / 2, baseY + 16, "88% of x", { fill: C.line, "font-weight": 600, "font-size": 12 });
 
-    calcCard(svg, {
+    predict(svg, "What value does one tile represent when 88 tiles make 4.4?", {
       title: "Q4 (a) — Find Whole x",
       accent: ok ? C.green : C.ink,
       lines: [
@@ -175,7 +176,7 @@ function q4b(root) {
       fill: ok ? C.green : C.red, "font-weight": 700, "font-size": 12.2,
     });
 
-    calcCard(svg, {
+    predict(svg, "How many small squares cover one square metre?", {
       title: "Q4 (b) — Area Unit Trap",
       accent: ok ? C.green : C.red,
       lines: [
@@ -417,7 +418,7 @@ function q10(root) {
     knob(svg, knobPos, C.amber);
     dragHint(svg, "Drag orange handle to scale original crate n", 14, 24);
 
-    calcCard(svg, {
+    predict(svg, "What percentage of the crate is fresh?", {
       title: "Q10 — Complement & Reverse",
       accent: ok ? C.green : C.red,
       lines: [
@@ -444,7 +445,7 @@ function q10(root) {
 
   draw();
   root.append(
-    question("In Q10, $13\\%$ of apples are rotten and $609$ are fresh ($87\\%$). Drag the crate bar until the fresh section hits $609$."),
+    question("Rotten apples make up $13\\%$ of the crate. Match the fresh part to 609 apples and find the whole."),
     svg, bar, sld.el,
   );
 }
@@ -501,7 +502,7 @@ function q15(root) {
       });
     }
 
-    calcCard(svg, {
+    predict(svg, "Are the two changes measured from the same starting mass?", {
       title: "Q15 — Different Bases!",
       accent: pct === 10 ? C.green : C.ink,
       lines: [
@@ -521,7 +522,7 @@ function q15(root) {
 
   draw();
   root.append(
-    question("In Q15, Amanda is $10\\%$ less than Ben ($55\\text{ kg}$), while Ben is $10\\%$ more than Cathy. Slide $p\\%$ to see why $+p\\%$ and $-p\\%$ NEVER cancel out!"),
+    question("Amanda is $10\\%$ lighter than Ben. Ben weighs 55 kg and is $10\\%$ heavier than Cathy. Change the percentage and compare the starting masses."),
     svg, bar, sld.el,
   );
 }
@@ -580,7 +581,7 @@ function q16(root) {
     brace(svg, mx, mx + mw, my + mh + 8, `Total China = ${redChina} + ${greenChina} = 1,036 (fixed!)`, { color: C.ink, size: 12 });
 
     const exact = redChinaPct === 87;
-    calcCard(svg, {
+    predict(svg, "How many imported green apples do you need after counting the red ones?", {
       title: "Q16 — Orchard Matrix",
       accent: exact ? C.green : C.ink,
       lines: [
@@ -600,7 +601,7 @@ function q16(root) {
 
   draw();
   root.append(
-    question("In Q16, there are $800$ red apples and $680$ green apples ($15\\%$ less), with $1036$ imported from China. Slide Red's China percentage to see how Green's share balances it to $70\\%$!"),
+    question("Of the 800 red and 680 green apples, 1036 are imported from China. Change the imported red share and track what happens to the green share."),
     svg, bar, sld.el,
   );
 }
@@ -662,7 +663,7 @@ function q22(root) {
       txt(svg, 212, 282, `Check: ${fmtMoney(lastYr)} × ${fmt(f, 2)} = $250,000  ✓`, { fill: C.green, "font-weight": 700, "font-size": 12.5 });
     }
 
-    calcCard(svg, {
+    predict(svg, "Which amount is the original price before a year of depreciation?", {
       title: "Q22 — Forward vs Backward",
       accent: rate === 20 ? C.green : C.ink,
       lines: [
@@ -682,7 +683,7 @@ function q22(root) {
 
   draw();
   root.append(
-    question("In Q22, a car's cost drops $20\\%$ each year and is $\\$250\\,000$ this year. Compare forward ($\\times 0.8$) vs backward ($\\div 0.8$) and test why adding $20\\%$ fails!"),
+    question("The car loses $20\\%$ of its value each year. Compare a year forward with a year back. Which operation restores the original price?"),
     svg, bar, sld.el,
   );
 }
@@ -750,7 +751,7 @@ function q28(root) {
     const exact = diff === 490;
     const ansA = exact ? "33⅓%" : `${fmt(pctLess, 1)}%`;
     const ansB = `${fmt(pctMore, 1)}%`;
-    calcCard(svg, {
+    predict(svg, "Whose money represents the whole in this comparison?", {
       title: isA ? "Q28 (a) — Base: Harry" : "Q28 (b) — Base: Amy",
       accent: C.green,
       lines: [
@@ -769,7 +770,7 @@ function q28(root) {
 
   draw();
   root.append(
-    question("In Q28, Amy has $\\$980$ (less than Harry by $\\$490$). Switch the green $100\\%$ base frame between Harry and Amy to see why the same $\\$490$ gap gives $33\\frac{1}{3}\\%$ vs $50\\%$!"),
+    question("Amy has 980 dollars and Harry has 490 dollars more. Switch the base between Harry and Amy. Does the percentage gap stay the same?"),
     svg, modes.el, sld.el,
   );
 }
@@ -843,7 +844,7 @@ function q29(root) {
     const exact = dL === -25 && dW === 10;
     const pTxt = exact ? "−13⅓%" : `${pChg > 0 ? "+" : ""}${fmt(pChg, 1)}%`;
     const aTxt = `${aChg > 0 ? "+" : ""}${fmt(aChg, 1)}%`;
-    calcCard(svg, {
+    predict(svg, "Does the area change by the same percentage as the perimeter?", {
       title: "Q29 — Perimeter vs Area",
       accent: exact ? C.green : C.ink,
       lines: [
@@ -933,7 +934,7 @@ function q31(root) {
       color: ok ? C.green : C.red, size: 12.5,
     });
 
-    calcCard(svg, {
+    predict(svg, "When the gap is 480, how has the combined membership changed?", {
       title: "Q31 — Club Unit Blocks",
       accent: ok ? C.green : C.red,
       lines: [
@@ -953,7 +954,7 @@ function q31(root) {
 
   draw();
   root.append(
-    question("In Q31, Ordinary = $4n$ and VIP = $n$ last year; this year they become $3.2n$ and $1.2n$. Slide $n$ until their difference ($2n$) hits $480$ — notice total change is ALWAYS $-12\\%$!"),
+    question("Change the group size until the difference this year is 480. Compare the combined totals for the two years."),
     svg, bar, sld.el,
   );
 }
@@ -1019,7 +1020,7 @@ function q33(root) {
       txt(svg, 354, 290, "White left", { "font-size": 11.5, fill: C.line });
     }
 
-    calcCard(svg, {
+    predict(svg, "How many red balls replace the white ones? Compare both changes.", {
       title: "Q33 — 180-Ball Replacement",
       accent: ok ? C.green : C.red,
       lines: [
@@ -1123,7 +1124,7 @@ function q34(root) {
       txt(svg, 215, 265, msg, { fill: C.green, "font-weight": 700, "font-size": 12.5 });
     }
 
-    calcCard(svg, {
+    predict(svg, "Will the faster improvement offset the slower start?", {
       title: "Q34 — Speed vs Time",
       accent: C.green,
       lines: [
