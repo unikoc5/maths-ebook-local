@@ -15,6 +15,8 @@ const mkSlider = (label, min, max, value, step = 1, unit = "") =>
 
 function buildBalance(id) {
   const root=document.createElement("div");
+  // This subtree is built before it is attached to the reader.
+  root.dataset.lesson = '02d'+id;
   investigate(root,id);
   return root;
 }
@@ -547,12 +549,23 @@ function investigate(root,id){
     const box=barBlock(x,104,118,62,c,9)+caption(x+59,135,v,'white',20);
     s+=i?box:selectable(j,box,'Term '+(j+1));
    }else{
-    const y=33+(2-j)*29,box=barBlock(x,y,116,180-y,c,6)+caption(x+58,128,i===3?30:i===2?'x':['x − 4','x − 2','x'][j],'white',19);
+    const y=i>=2?33:33+(2-j)*29,box=barBlock(x,y,116,180-y,c,6)+caption(x+58,128,i===3?30:i===2?'x':['x − 4','x − 2','x'][j],'white',19);
     s+=i?box:selectable(j,box,'Bar '+(j+1));
-    if(j<2&&i>0)s+=barBlock(x,33,116,y-33,'#bb450b',4)+caption(x+58,(y+33)/2,'+'+(4-2*j),'white',17);
+    if(j<2&&i===1)s+='<g class="s1-in">'+barBlock(x,33,116,y-33,'#bb450b',4)+caption(x+58,(y+33)/2,'+'+(4-2*j),'white',17)+'</g>';
    }
   }
-  if(odd&&i>0)s+=caption(104,72,'+1','#bb450b',21)+caption(414,72,'−1','#bb450b',21)+caption(259,33,'One unit changes hands','#152f51',18);
-  return diagram(s,213);
+  if(odd){
+    if(i===1||i===3){
+      const forward=i===1;
+      const route=forward?'M385 74 Q260 31 135 74 l10 -12 M135 74 l16 4':'M135 74 Q260 31 385 74 l-10 -12 M385 74 l-16 4';
+      s+='<path d="'+route+'" fill="none" stroke="#bc4608" stroke-width="3.2" stroke-linecap="round" pathLength="1" class="s1-trace"/>';
+      s+=caption(104,72,forward?'+1':'−1','#bb450b',21)+caption(414,72,forward?'−1':'+1','#bb450b',21);
+    }
+    s+=caption(260,27,['One unit between neighbours','Move one unit to the smallest','Equal shares of the same total','Return the unit to the largest'][i],'#152f51',17);
+    s+=caption(260,198,'The total stays at −99.','#254dc1',17);
+  }else{
+    s+=caption(260,207,['The three even numbers total 84.','Add four units and two units.','Three equal bars now total 90.','Each full bar has the original tallest height.'][i],'#152f51',17);
+  }
+  return diagram(s,232);
  },summary:odd?'Check the three integers $-34-33-32=-99$.':'The original lengths are $26,28,30$. Remove the added six units to check the sum.'});
 }
