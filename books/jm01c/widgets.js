@@ -1,4 +1,3 @@
-import { predict } from "../../engine/widgets/s1-predict.js";
 /**
  * Interactive graphics for S1 JM01 (C) — Directed Numbers (Real-World Applications).
  * Covers ALL 7 diamond-marked questions: Q3, Q6, Q10, Q11, Q13, Q16, Q17.
@@ -8,7 +7,7 @@ import { S, T, C, fmt, scene, clear, slider, question } from "../../engine/widge
 import { seg, tools } from "../../engine/widgets/story.js";
 import { canvasBg, modeBar } from "../../engine/widgets/angles.js";
 
-const W = 680;
+const W = 428;
 const HH = 316;
 
 function rect(svg, x, y, w, h, attrs = {}) {
@@ -81,22 +80,6 @@ function q3(root) {
     });
 
     const exact = monTokyo === -7;
-    predict(svg, "Did Tokyo and Hong Kong warm by the same amount?", {
-      title: "Q3 — Tokyo vs HK",
-      accent: exact ? C.green : C.ink,
-      lines: [
-        { text: `(a) Monday (Tokyo = ${monTokyo}°C):`, bold: true, color: C.ink, size: 12.2 },
-        { text: `HK = ${monTokyo} + 13 = ${monHK > 0 ? "+" : ""}${monHK}°C`, color: C.red, bold: true },
-        { text: "(b) Tuesday changes:", bold: true, rule: true, size: 12.2 },
-        { text: `Tokyo: ${monTokyo} + 5 = ${tueTokyo}°C`, color: C.blue },
-        { text: `HK: ${monHK} − 2 = ${tueHK > 0 ? "+" : ""}${tueHK}°C`, color: C.red },
-        { text: `Diff = ${tueHK} − (${tueTokyo}) = ${tueHK - tueTokyo}°C`, color: C.green, bold: true, rule: true, size: 12.6 },
-        { text: "Notice: Tuesday gap is ALWAYS 6°C!", sub: true },
-      ],
-      badge: exact
-        ? { text: "✓ (a) +6°C   (b) 6°C difference", tone: "ok" }
-        : { text: `Mon HK: ${monHK}°C | Tue gap: 6°C`, tone: "info" },
-    });
   }
 
   draw();
@@ -168,21 +151,6 @@ function q6(root) {
     txt(svg, 333, 59, "Speed Ratio 2 : 1", { fill: C.ink, "font-weight": 700, "font-size": 12 });
     txt(svg, 333, 77, `Walked: J=${Math.min(30, 2 * t)}m, Je=${Math.min(50, t)}m`, { fill: "#5b6474", "font-size": 11.2 });
 
-    predict(svg, "Who arrives first? Where is the other walker at that instant?", {
-      title: "Q6 — North–South Walk",
-      accent: t === 15 ? C.green : C.ink,
-      lines: [
-        { text: "(a) Starting locations:", bold: true, color: C.ink },
-        { text: "Jenny: +50 m,  Jason: −30 m", color: C.ink, size: 12.2 },
-        { text: "(b)(i) Who arrives first?", bold: true, rule: true },
-        { text: "Jason is closer (30m < 50m)", color: C.blue, size: 12 },
-        { text: "AND twice as fast ⇒ Jason!", color: C.green, bold: true, size: 12.2 },
-        { text: "(b)(ii) When Jason walks 30 m:", bold: true, rule: true, size: 12 },
-        { text: "Jenny walks 30 ÷ 2 = 15 m", color: C.pink },
-        { text: "Jenny = +50 − 15 = +35 m", color: C.green, bold: true, size: 13.2 },
-      ],
-      badge: { text: "✓ Jason first | Jenny at +35 m", tone: "ok" },
-    });
   }
 
   draw();
@@ -253,19 +221,6 @@ function q10(root) {
       fill: score >= 0 ? C.green : C.red, "font-weight": 700, "font-size": 14,
     });
 
-    predict(svg, "Which costs more marks, a wrong answer or a blank?", {
-      title: "Q10 — 3-Category Marks",
-      accent: exact ? C.green : C.ink,
-      lines: [
-        { text: `Correct: ${cor} × (+5) = ${cor ? "+" + cor * 5 : "0"}`, color: C.green, bold: true },
-        { text: `Wrong: ${wrg} × (−3) = ${wrg ? "−" + wrg * 3 : "0"}`, color: C.red, bold: true },
-        { text: `No ans: ${blk} × (−2) = ${blk ? "−" + blk * 2 : "0"}`, color: "#5b6474", bold: true },
-        { text: "Check count: " + `${cor} + ${wrg} + ${blk} = 15`, sub: true, gap: 2 },
-        { text: "Final Score:", bold: true, rule: true },
-        { text: `${cor * 5} − ${wrg * 3} − ${blk * 2} = ${score}`, color: score >= 0 ? C.green : C.red, bold: true, size: 15 },
-      ],
-      badge: exact ? { text: "✓ Textbook: John gets 6 marks", tone: "ok" } : { text: `Live final score = ${score}`, tone: "info" },
-    });
   }
 
   draw();
@@ -356,20 +311,6 @@ function q11(root) {
       fill: C.red, "font-weight": 700, "font-size": 11.8,
     });
 
-    predict(svg, "Does the temperature ever reach the normal range?", {
-      title: "Q11 — Fever Zone Monitor",
-      accent: C.red,
-      lines: [
-        { text: `${TIMES[idx]}: ${ct}°C (${zone})`, bold: true, color: ct <= 38.3 ? "#9a5d00" : C.red, size: 12 },
-        { text: "(a) First enters low-grade:", bold: true, rule: true, size: 12 },
-        { text: "11:30 a.m. (38.2°C ≤ 38.3°C)", color: "#9a5d00", bold: true, size: 11.8 },
-        { text: "(b) Min & Max (10am–2pm):", bold: true, rule: true, size: 12 },
-        { text: "Lowest = 37.7°C (12:30 p.m.)", color: C.ink, size: 11.8 },
-        { text: "Highest = 39.8°C (2:00 p.m.)", color: C.red, bold: true, size: 11.8 },
-        { text: "(c) Never normal & rose >39.7°", color: C.red, bold: true, rule: true, size: 11.8 },
-      ],
-      badge: { text: "✗ Medicine was NOT effective", tone: "bad" },
-    });
   }
 
   draw();
@@ -439,19 +380,6 @@ function q13(root) {
     rect(svg, 48, 268, 328, 34, { rx: 9, fill: C.greenSoft, stroke: C.green, "stroke-width": 1.8 });
     txt(svg, 212, 285, `Overall Total = ${m1} + (${m2}) = ${tot} marks`, { fill: C.green, "font-weight": 700, "font-size": 14 });
 
-    predict(svg, "How many questions can Maggie try again?", {
-      title: "Q13 — 2-Attempt Quiz",
-      accent: exact ? C.green : C.ink,
-      lines: [
-        { text: "Attempt 1 (20 Qs):", bold: true, color: C.ink },
-        { text: `${c1}×10 + ${w1}×(−5) = ${m1}`, color: C.ink },
-        { text: `Attempt 2 (${w1} wrong Qs):`, bold: true, rule: true, color: "#9a5d00" },
-        { text: `${c2}×7 + ${w2}×(−5) = ${m2}`, color: "#9a5d00" },
-        { text: "Grand Total:", bold: true, rule: true },
-        { text: `${m1} + (${m2}) = ${tot}`, color: C.green, bold: true, size: 15.5 },
-      ],
-      badge: exact ? { text: "✓ Textbook: 65 + 3 = 68 marks", tone: "ok" } : { text: `Live total = ${tot} marks`, tone: "info" },
-    });
   }
 
   draw();
@@ -510,20 +438,6 @@ function q16(root) {
       fill: k === 24 ? C.green : "#9a5d00", "font-weight": 700, "font-size": 14,
     });
 
-    predict(svg, "What does one pair add? Which numbers have no partner?", {
-      title: "Q16 — Pair Telescoping",
-      accent: k === 24 ? C.green : C.ink,
-      lines: [
-        { text: "(a) Each bracket difference:", bold: true, color: C.ink, size: 12.2 },
-        { text: "(−4) − (−6) = −4 + 6 = +2", color: C.green, bold: true },
-        { text: "(b) Count brackets (4..96):", bold: true, rule: true, size: 12.2 },
-        { text: "96 ÷ 4 = 24 brackets of (+2)", color: C.ink, size: 12 },
-        { text: `Partial (${k} pairs): +${pairSum}`, color: "#9a5d00", bold: true },
-        { text: "Full sum:", bold: true, rule: true },
-        { text: "−2 + 24×(+2) − 100 = −54", color: C.green, bold: true, size: 13.5 },
-      ],
-      badge: k === 24 ? { text: "✓ (a) +2   (b) −54", tone: "ok" } : { text: `Counted ${k}/24 pairs (+${pairSum})`, tone: "info" },
-    });
   }
 
   draw();
@@ -607,21 +521,6 @@ function q17(root) {
       fill: t === 1000 ? C.green : C.ink, "font-weight": 700, "font-size": 12,
     });
 
-    predict(svg, "Who reaches the cinema first? How far behind is the other?", {
-      title: "Q17 — Cinema Walk Race",
-      accent: t === 1000 ? C.green : C.ink,
-      lines: [
-        { text: "(a) Total distances:", bold: true, color: C.ink },
-        { text: "Jack: 500 + 900 = 1400 m", color: C.blue, bold: true },
-        { text: "Tommy: 700 − (−500) = 1200 m", color: C.pink, bold: true, size: 12 },
-        { text: "(b)(i) Arrival times:", bold: true, rule: true },
-        { text: "Jack = 1400 ÷ 1.4 = 1000 s", color: C.blue, bold: true },
-        { text: "Tommy = 1200 ÷ 0.8 = 1500 s", color: C.pink },
-        { text: "(b)(ii) Gap at t = 1000 s:", bold: true, rule: true },
-        { text: "0.8 × (1500 − 1000) = 400 m", color: C.green, bold: true, size: 12.2 },
-      ],
-      badge: { text: "✓ Jack first | Tommy 400 m away", tone: "ok" },
-    });
   }
 
   draw();

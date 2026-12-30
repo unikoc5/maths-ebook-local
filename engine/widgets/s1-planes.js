@@ -28,7 +28,7 @@ function plane(n,points,names,i,sel,interact){
    const a=names[j],hit=sel.includes(a)||lit.includes(a);
    dot(p,a,hit?orange:blue,off[a],interact);
   });
-  return svg(grid+(hasOrigin?'':label(215,230,'0',ink,16))+paths+marks,436,458).replace('s1-fig','s1-fig s1-grid');
+  return svg(grid+(hasOrigin?'':label(215,230,'0',ink,16))+paths+marks,436,458).replace('<svg ','<svg data-range="'+n+'" ').replace('s1-fig','s1-fig s1-grid');
  };
  const arc=(p,end,turn,active=true)=>{
   const r=Math.hypot(...p)*k;
@@ -65,7 +65,7 @@ function plot(inter){
  const steps=ps.map(([x,y],j)=>pair('Place '+L[j]+'. Start at O, move '+Math.abs(x)+(x<0?' left':' right')+(y?', then '+Math.abs(y)+(y<0?' down':' up'):' and stay on the x-axis')+'.',[x,y],L[j],hint));
  if(inter)steps.push(pair('Where does AB cross the x-axis?',[1,0],'','The height must be zero.'),pair('Where does it cross the y-axis?',[0,2],'','The horizontal coordinate must be zero.'));
  else steps.push(pick('Which letter have you drawn?',['W','N','M','V'],'M','Read the connected segments from left to right.','The four segments form M.'));
- return create(inter?'Plot and find intercepts':'Draw the mystery letter','Enter the coordinates to place each point. The grid snaps to your answer.',5,ps,L,steps,
+ return create(inter?'Plot and find intercepts':'Draw the mystery letter','Read across from the origin, then move vertically.',5,ps,L,steps,
  ({render,path,guide,dot},i)=>{
   for(let j=1;j<Math.min(i,ps.length);j++)path(ps[j-1],ps[j],blue,j===i-1?trace:'');
   if(i&&i<=ps.length)guide(ps[i-1]);

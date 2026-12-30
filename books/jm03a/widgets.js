@@ -1,4 +1,3 @@
-import { predict } from "../../engine/widgets/s1-predict.js";
 /**
  * Interactive graphics for S1 JM03 (A) — Percentages I.
  * Covers ALL 11 diamond-marked questions (9 green + 2 blue Challenge diamonds):
@@ -10,7 +9,7 @@ import { seg, tabbed, tools, dragPoint, knob } from "../../engine/widgets/story.
 import { canvasBg, modeBar, dragHint } from "../../engine/widgets/angles.js";
 import { shell, banner } from "../../engine/widgets/studio.js";
 
-const W = 680;
+const W = 428;
 const HH = 316;
 
 function rect(svg, x, y, w, h, attrs = {}) {
@@ -89,21 +88,6 @@ function q4a(root) {
     txt(svg, bx + bw / 2, baseY - curH - 12, fmt(val, 2), { fill: ok ? C.green : "#9a5d00", "font-weight": 700, "font-size": 13.5 });
     txt(svg, bx + bw / 2, baseY + 16, "88% of x", { fill: C.line, "font-weight": 600, "font-size": 12 });
 
-    predict(svg, "What value does one tile represent when 88 tiles make 4.4?", {
-      title: "Q4 (a) — Find Whole x",
-      accent: ok ? C.green : C.ink,
-      lines: [
-        { text: `Trial whole: x = ${fmt(x, 1)}`, bold: true, color: C.ink },
-        { text: `88% × ${fmt(x, 1)} = ${fmt(val, 2)}`, color: ok ? C.green : C.red, bold: true },
-        { text: "Reverse formula:", bold: true, rule: true },
-        { text: "x × 88% = 4.4", color: C.line },
-        { text: "x = 4.4 ÷ 88%", color: C.ink },
-        { text: "x = 4.4 × (100 / 88) = 5", color: C.green, bold: true },
-      ],
-      badge: ok
-        ? { text: "✓ Solved: x = 5", tone: "ok" }
-        : { text: `88% of ${fmt(x, 1)} = ${fmt(val, 2)} ≠ 4.4`, tone: "bad" },
-    });
   }
 
   draw();
@@ -176,22 +160,6 @@ function q4b(root) {
       fill: ok ? C.green : C.red, "font-weight": 700, "font-size": 12.2,
     });
 
-    predict(svg, "How many small squares cover one square metre?", {
-      title: "Q4 (b) — Area Unit Trap",
-      accent: ok ? C.green : C.red,
-      lines: [
-        { text: "1. Convert m² to cm² first:", bold: true, color: C.red, size: 12.3 },
-        { text: "1 m² = 100 × 100 = 10,000 cm²", size: 12 },
-        { text: "0.45 m² = 4,500 cm²", color: C.ink, bold: true },
-        { text: "2. Reverse 15% to 100%:", bold: true, rule: true, size: 12.3 },
-        { text: "V × 15% = 4,500", color: C.line },
-        { text: "V = 4,500 ÷ 15% = 30,000", color: C.green, bold: true, size: 12.5 },
-        { text: `Trial: 15% × ${V.toLocaleString("en-US")} = ${part.toLocaleString("en-US")}`, sub: true },
-      ],
-      badge: ok
-        ? { text: "✓ Solved: V = 30,000", tone: "ok" }
-        : { text: `${part.toLocaleString("en-US")} ≠ 4,500 cm²`, tone: "bad" },
-    });
   }
 
   draw();
@@ -219,150 +187,56 @@ function q8(root) {
       prompt: "Among students who chose Fries, what percentage are Boys?",
       baseCell: [2, 2], baseVal: 160, baseLabel: "Fries Total",
       partCell: [0, 2], partVal: 88, partLabel: "Boys (Fries)",
-      fracTex: "\\dfrac{88}{160} \\times 100\\% = 55\\%", ansTex: "55\\%",
+
       ratio: 88 / 160,
     },
     b: {
       prompt: "Among all Girls, what percentage chose Chicken?",
       baseCell: [1, 3], baseVal: 144, baseLabel: "Girls Total",
       partCell: [1, 0], partVal: 48, partLabel: "Girls (Chicken)",
-      fracTex: "\\dfrac{48}{144} \\times 100\\% = 33\\dfrac{1}{3}\\%", ansTex: "33\\dfrac{1}{3}\\%",
+
       ratio: 48 / 144,
     },
     c: {
       prompt: "Among ALL students, what percentage chose Sausages?",
       baseCell: [2, 3], baseVal: 360, baseLabel: "Grand Total",
       partCell: [2, 1], partVal: 66, partLabel: "Sausages Total",
-      fracTex: "\\dfrac{66}{360} \\times 100\\% = 18\\dfrac{1}{3}\\%", ansTex: "18\\dfrac{1}{3}\\%",
+
       ratio: 66 / 360,
     },
   };
 
-  let mode = "a", step = 0, wrongMsg = ""; // step 0 = pick base, 1 = pick part, 2 = done
-  const { root: wrap, stage } = shell("Table Clicker", "lab", [
-    "Choose part ", H("b", {}, ["(a), (b), or (c)"]), ", then ",
-    H("b", {}, ["click the cells directly inside the table"]), " — ",
-    H("span", { style: "color:#93c5fd;font-weight:800" }, ["Blue = Total"]), " first, then ",
-    H("span", { style: "color:#fde047;font-weight:800" }, ["Amber = Part"]), "!",
-  ]);
-
-  const tabs = H("div", { class: "x2-segs" });
-  const promptCard = H("div", { style: "background:#fff;border:1.5px solid #cbd5e1;border-radius:10px;padding:9px 12px;display:flex;flex-direction:column;gap:6px" });
-  const tableWrap = H("div", { style: "background:#fff;border:1.5px solid #cbd5e1;border-radius:12px;padding:10px;overflow-x:auto" });
-  const barSlot = H("div");
-  const bannerSlot = H("div");
-  stage.append(tabs, promptCard, tableWrap, barSlot, bannerSlot);
-
-  function renderTabs() {
-    tabs.replaceChildren(...[
-      { id: "a", label: "(a) Fries → Boys" },
-      { id: "b", label: "(b) Girls → Chicken" },
-      { id: "c", label: "(c) All → Sausages" },
-    ].map((t) => {
-      const b = H("button", { class: `x2-seg${mode === t.id ? " on" : ""}` }, [t.label]);
-      b.addEventListener("click", () => { mode = t.id; step = 0; wrongMsg = ""; render(); });
-      return b;
-    }));
+  let key='a', phase=0;
+  const part=modeBar([{id:'a',label:'(a) Fries'},{id:'b',label:'(b) Girls'},{id:'c',label:'(c) All students'}],key,v=>{key=v;phase=0;draw()});
+  const svg=scene(560,313),cue=H('p',{style:'font-weight:600;font-size:17px;margin:8px 0'});
+  const bar=tools([['Outline the whole',()=>{phase=1;draw()}],['Shade the part',()=>{phase=2;draw()}],['Clear',()=>{phase=0;draw()}]]);
+  function draw(){
+   clear(svg);
+   const cfg=CFG[key],blue='#214bbc',orange='#b94308';
+   cue.textContent=cfg.prompt;
+   const label=(x,y,value,fill='#142e50',size=17)=>T(svg,x,y,value,{'text-anchor':'middle','font-weight':650,'font-size':size,fill});
+   COLS.forEach((v,j)=>label(166+107*j,28,v));
+   ROWS.forEach((v,j)=>label(56,74+50*j,v));
+   GRID.forEach((row,j)=>row.forEach((value,k)=>{
+    const group=key==='a'?k===2:key==='b'?j===1:true;
+    const base=cfg.baseCell.join()===[j,k].join(),part=cfg.partCell.join()===[j,k].join();
+    const x=166+107*k,y=68+50*j;
+    const g=S("g",{style:"cursor:pointer"},svg);
+    S("rect",{x:x-51,y:y-22,width:102,height:44,rx:5,fill:part&&phase===2?orange:base&&phase?blue:group&&phase?'#dce7ff':'#f0f4fa'},g);
+    T(g,x,y+6,''+value,{'text-anchor':'middle','font-size':18,'font-weight':650,fill:phase&&(base||part&&phase===2)?'white':'#183457'});
+    g.onclick=()=>{phase=part?2:1;draw()};
+   }));
+   if(!phase){label(280,251,'First, find the group that represents 100%.',blue);return}
+   label(280,228,cfg.baseLabel+'  ·  '+cfg.baseVal+' students',blue);
+   S("rect",{x:30,y:242,width:500,height:27,fill:'#dbe6ff',rx:6,stroke:blue,'stroke-width':1.7},svg);
+   if(phase===2){
+    const width=500*cfg.ratio;
+    const fill=S("rect",{x:30,y:242,width,height:27,rx:5,fill:orange},svg);
+    if(!matchMedia('(prefers-reduced-motion:reduce)').matches)fill.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:420,easing:'ease-out'});
+    label(280,296,cfg.partLabel+'  ·  '+cfg.partVal+' of '+cfg.baseVal,orange);
+   }
   }
-
-  function render() {
-    const cfg = CFG[mode];
-    renderTabs();
-
-    // Clear 2-step indicator banner right above the table
-    const stepBadge = step === 0
-      ? H("span", { style: "background:#dbeafe;color:#1d4ed8;border:1px solid #93c5fd;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:800" }, ["STEP 1 OF 2 · CLICK THE BLUE 100% BASE IN THE TABLE"])
-      : step === 1
-      ? H("span", { style: "background:#fef3c7;color:#b45309;border:1px solid #fcd34d;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:800" }, ["STEP 2 OF 2 · CLICK THE AMBER PART CELL IN THE TABLE"])
-      : H("span", { style: "background:#d1fae5;color:#047857;border:1px solid #6ee7b7;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:800" }, ["DONE · PART ÷ BASE × 100%"]);
-
-    promptCard.replaceChildren(
-      H("div", { style: "display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px" }, [
-        H("span", { style: "font-size:13.5px;font-weight:800;color:#0f172a" }, [`Q8 (${mode}): ${cfg.prompt}`]),
-        stepBadge,
-      ]),
-    );
-
-    // Build genuine clickable HTML table
-    const tbl = H("table", { style: "width:100%;border-collapse:separate;border-spacing:5px;text-align:center;font-size:13.5px" });
-    const thead = H("thead");
-    const hr = H("tr", {}, [H("th", { style: "padding:7px;background:#f1f5f9;border-radius:8px;color:#475569;font-size:12px" }, ["Group"])]);
-    COLS.forEach((cn, c) => {
-      hr.append(H("th", { style: `padding:7px;background:${c === 3 ? "#dbeafe" : "#f1f5f9"};border-radius:8px;color:${c === 3 ? "#1d4ed8" : "#334155"};font-size:12px;font-weight:800` }, [cn]));
-    });
-    thead.append(hr);
-    tbl.append(thead);
-
-    const tbody = H("tbody");
-    ROWS.forEach((rn, r) => {
-      const tr = H("tr", {}, [
-        H("th", { style: `padding:8px;background:${r === 2 ? "#dbeafe" : "#f8fafc"};border-radius:8px;color:${r === 2 ? "#1d4ed8" : "#0f172a"};font-weight:800;font-size:12.5px` }, [rn]),
-      ]);
-      GRID[r].forEach((val, c) => {
-        const isBase = r === cfg.baseCell[0] && c === cfg.baseCell[1];
-        const isPart = r === cfg.partCell[0] && c === cfg.partCell[1];
-        const isTot = r === 2 || c === 3;
-        const pickedBase = step >= 1 && isBase;
-        const pickedPart = step >= 2 && isPart;
-        const hintBase = step === 0 && isTot && (r === 2 || c === 3);
-        const hintPart = step === 1 && !pickedBase;
-
-        let bg = isTot ? "#eff6ff" : "#ffffff";
-        let bd = isTot ? "1.5px solid #93c5fd" : "1.5px solid #cbd5e1";
-        let fg = isTot ? "#1e40af" : "#0f172a";
-        if (hintBase) bd = "2px dashed #2563eb";
-        if (hintPart) bd = "1.8px dashed #d97706";
-        if (pickedBase) { bg = "#2563eb"; bd = "2.2px solid #1d4ed8"; fg = "#fff"; }
-        if (pickedPart) { bg = "#f59e0b"; bd = "2.2px solid #b45309"; fg = "#fff"; }
-
-        const cellBtn = H("button", {
-          style: `width:100%;padding:9px 6px;border-radius:9px;background:${bg};border:${bd};color:${fg};font-weight:800;font-size:14.5px;cursor:pointer;transition:transform .1s`,
-        }, [String(val)]);
-        cellBtn.addEventListener("mouseenter", () => { if (!pickedBase && !pickedPart) cellBtn.style.transform = "scale(1.04)"; });
-        cellBtn.addEventListener("mouseleave", () => { cellBtn.style.transform = ""; });
-        cellBtn.addEventListener("click", () => {
-          if (step === 0) {
-            if (isBase) { step = 1; wrongMsg = ""; }
-            else { wrongMsg = `Not ${val}! Read "Among ${cfg.baseLabel.replace(" Total", "")}..." — click the matching TOTAL cell.`; }
-            render();
-          } else if (step === 1) {
-            if (isPart) { step = 2; wrongMsg = ""; }
-            else { wrongMsg = `Not ${val}! Now click the cell for ${cfg.partLabel}.`; }
-            render();
-          }
-        });
-        tr.append(H("td", { style: "padding:0" }, [cellBtn]));
-      });
-      tbody.append(tr);
-    });
-    tbl.append(tbody);
-    tableWrap.replaceChildren(tbl);
-
-    // Proportional visual bar after Step 2
-    if (step === 2) {
-      const svg = scene(620, 62); svg.classList.add("x2-svg");
-      S("rect", { x: 16, y: 12, width: 588, height: 32, rx: 9, fill: "#dbeafe", stroke: "#2563eb", "stroke-width": 2 }, svg);
-      S("rect", { x: 16, y: 12, width: Math.max(44, 588 * cfg.ratio), height: 32, rx: 9, fill: "#f59e0b", stroke: "#b45309", "stroke-width": 2 }, svg);
-      T(svg, 16 + Math.max(22, (588 * cfg.ratio) / 2), 29, `${cfg.partVal}`, { "text-anchor": "middle", "font-size": 13.5, "font-weight": 800, fill: "#fff" });
-      T(svg, 594, 29, `Base = ${cfg.baseVal}`, { "text-anchor": "end", "font-size": 12.5, "font-weight": 800, fill: "#1e40af" });
-      barSlot.replaceChildren(H("div", { class: "x2-canvas", style: "padding:6px" }, [svg]));
-    } else {
-      barSlot.replaceChildren();
-    }
-
-    bannerSlot.replaceChildren(
-      step === 2
-        ? banner("done", `${cfg.partLabel} out of ${cfg.baseLabel}!`, [tex(cfg.fracTex)], tex(cfg.ansTex))
-        : wrongMsg
-        ? banner("err", wrongMsg, null, null)
-        : step === 0
-        ? banner("wait", `Step 1: Click a dashed BLUE total cell inside the table for the 100% base!`, null, null)
-        : banner("wait", `Nice! Base = ${cfg.baseVal} locked. Step 2: Click the ${cfg.partLabel} cell inside the table!`, null, null),
-    );
-  }
-
-  render();
-  root.append(wrap);
+  root.append(part.el,cue,svg,bar);draw();
 }
 
 /* ======================================================================== Q10 */
@@ -418,22 +292,6 @@ function q10(root) {
     knob(svg, knobPos, C.amber);
     dragHint(svg, "Drag orange handle to scale original crate n", 14, 24);
 
-    predict(svg, "What percentage of the crate is fresh?", {
-      title: "Q10 — Complement & Reverse",
-      accent: ok ? C.green : C.red,
-      lines: [
-        { text: "1. Fresh percentage:", bold: true },
-        { text: "100% − 13% = 87%", color: C.ink, bold: true },
-        { text: "2. Reverse to 100%:", bold: true, rule: true },
-        { text: "n × 87% = 609", color: C.line },
-        { text: "n = 609 ÷ 87%", color: C.ink },
-        { text: "n = 609 × (100 / 87) = 700", color: C.green, bold: true, size: 12.3 },
-        { text: `Trial: 87% × ${total} = ${fresh}`, color: ok ? C.green : C.red, rule: true, bold: true },
-      ],
-      badge: ok
-        ? { text: "✓ Solved: 700 original apples", tone: "ok" }
-        : { text: `${fresh} ≠ 609 fresh apples`, tone: "bad" },
-    });
   }
 
   dragPoint(svg, () => knobPos, (p) => {
@@ -502,22 +360,6 @@ function q15(root) {
       });
     }
 
-    predict(svg, "Are the two changes measured from the same starting mass?", {
-      title: "Q15 — Different Bases!",
-      accent: pct === 10 ? C.green : C.ink,
-      lines: [
-        { text: `Given: Ben = 55 kg (p = ${pct}%)`, bold: true, color: C.ink, size: 12.2 },
-        { text: "(a) Cathy (100% base):", bold: true, gap: 4 },
-        { text: `Cathy = 55 ÷ (1+${pct}%)`, color: C.green, size: 12.3 },
-        { text: `= ${fmt(cathy, 2)} kg`, color: C.green, bold: true },
-        { text: "(b) Amanda (based on Ben):", bold: true, rule: true },
-        { text: `Amanda = 55 × (1−${pct}%)`, color: C.pink, size: 12.3 },
-        { text: `= ${fmt(amanda, 2)} kg  <  Cathy!`, color: C.pink, bold: true },
-      ],
-      badge: pct === 10
-        ? { text: "✓ Least: Amanda (49.5 < 50 kg)", tone: "ok" }
-        : { text: `Amanda (${fmt(amanda, 1)}) is ALWAYS least!`, tone: "info" },
-    });
   }
 
   draw();
@@ -581,22 +423,6 @@ function q16(root) {
     brace(svg, mx, mx + mw, my + mh + 8, `Total China = ${redChina} + ${greenChina} = 1,036 (fixed!)`, { color: C.ink, size: 12 });
 
     const exact = redChinaPct === 87;
-    predict(svg, "How many imported green apples do you need after counting the red ones?", {
-      title: "Q16 — Orchard Matrix",
-      accent: exact ? C.green : C.ink,
-      lines: [
-        { text: "(a) Green = 800 × 85% = 680", color: C.green, bold: true, size: 12.3 },
-        { text: "(b)(i) Total = 800 + 680 = 1480", color: C.ink, gap: 3, size: 12.2 },
-        { text: "China % = 1036 ÷ 1480 = 70%", color: C.ink, bold: true, size: 12.2 },
-        { text: "(b)(ii) Split 1036 China apples:", bold: true, rule: true, size: 12.2 },
-        { text: `Red China = 800 × ${redChinaPct}% = ${redChina}`, color: C.red, size: 12.2 },
-        { text: `Green China = 1036 − ${redChina} = ${greenChina}`, color: C.green, size: 12.2 },
-        { text: `Green % = ${greenChina} ÷ 680 = ${fmt(greenChinaPct, 1)}%`, color: C.green, bold: true, size: 12.5 },
-      ],
-      badge: exact
-        ? { text: "✓ Textbook: 680, 70%, 50%", tone: "ok" }
-        : { text: `Live Green China % = ${fmt(greenChinaPct, 1)}%`, tone: "info" },
-    });
   }
 
   draw();
@@ -663,22 +489,6 @@ function q22(root) {
       txt(svg, 212, 282, `Check: ${fmtMoney(lastYr)} × ${fmt(f, 2)} = $250,000  ✓`, { fill: C.green, "font-weight": 700, "font-size": 12.5 });
     }
 
-    predict(svg, "Which amount is the original price before a year of depreciation?", {
-      title: "Q22 — Forward vs Backward",
-      accent: rate === 20 ? C.green : C.ink,
-      lines: [
-        { text: `This year = $250,000 (−${rate}%/yr)`, bold: true, color: C.ink, size: 12 },
-        { text: `(a) Next year (× ${fmt(f, 2)}):`, bold: true, gap: 4 },
-        { text: `$250,000 × ${fmt(f, 2)}`, color: "#9a5d00" },
-        { text: `= ${fmtMoney(nextYr)}`, color: "#9a5d00", bold: true },
-        { text: `(b) Last year (÷ ${fmt(f, 2)}):`, bold: true, rule: true },
-        { text: `$250,000 ÷ ${fmt(f, 2)}`, color: C.green },
-        { text: `= ${fmtMoney(lastYr)}`, color: C.green, bold: true },
-      ],
-      badge: rate === 20
-        ? { text: "✓ (a) $200,000   (b) $312,500", tone: "ok" }
-        : { text: `Last: ${fmtMoney(lastYr)} | Next: ${fmtMoney(nextYr)}`, tone: "info" },
-    });
   }
 
   draw();
@@ -751,21 +561,6 @@ function q28(root) {
     const exact = diff === 490;
     const ansA = exact ? "33⅓%" : `${fmt(pctLess, 1)}%`;
     const ansB = `${fmt(pctMore, 1)}%`;
-    predict(svg, "Whose money represents the whole in this comparison?", {
-      title: isA ? "Q28 (a) — Base: Harry" : "Q28 (b) — Base: Amy",
-      accent: C.green,
-      lines: [
-        { text: `Amy = $980,  Harry = $${harry}`, bold: true, color: C.ink, size: 12.2 },
-        { text: `Difference = $${diff}`, color: "#9a5d00", bold: true },
-        { text: isA ? "(a) Less than Harry (÷ Harry):" : "(b) More than Amy (÷ Amy):", bold: true, rule: true, size: 12.2 },
-        { text: isA ? `(${diff} / ${harry}) × 100%` : `(${diff} / ${amy}) × 100%`, color: C.ink },
-        { text: `= ${isA ? ansA : ansB}`, color: C.green, bold: true, size: 15 },
-        { text: "Word after 'than' = 100% base!", sub: true, gap: 4 },
-      ],
-      badge: exact
-        ? { text: isA ? "✓ Textbook (a): 33⅓%" : "✓ Textbook (b): 50%", tone: "ok" }
-        : { text: `Live: (a) ${ansA} | (b) ${ansB}`, tone: "info" },
-    });
   }
 
   draw();
@@ -844,24 +639,6 @@ function q29(root) {
     const exact = dL === -25 && dW === 10;
     const pTxt = exact ? "−13⅓%" : `${pChg > 0 ? "+" : ""}${fmt(pChg, 1)}%`;
     const aTxt = `${aChg > 0 ? "+" : ""}${fmt(aChg, 1)}%`;
-    predict(svg, "Does the area change by the same percentage as the perimeter?", {
-      title: "Q29 — Perimeter vs Area",
-      accent: exact ? C.green : C.ink,
-      lines: [
-        { text: "(a) Reverse original sides:", bold: true, size: 12.2 },
-        { text: "L = 3÷75% = 4,  W = 2.2÷110% = 2", color: C.ink, size: 11.8 },
-        { text: "(b) Perimeter % change:", bold: true, rule: true, size: 12.2 },
-        { text: `12 → ${fmt(P1, 2)} cm   (${pTxt})`, color: pChg < 0 ? C.red : C.green, bold: true, size: 12.4 },
-        { text: "(c) Area % change:", bold: true, rule: true, size: 12.2 },
-        { text: `8 → ${fmt(A1, 2)} cm²   (${aTxt})`, color: aChg < 0 ? C.red : C.green, bold: true, size: 12.4 },
-        { text: Math.abs((dL + dW) - aChg) < 1e-6
-          ? `Note: ${dL}%+${dW}% = ${aTxt} (one side unchanged)`
-          : `Note: ${dL}%+${dW}% = ${dL + dW}% ≠ ${aTxt}!`, sub: true },
-      ],
-      badge: exact
-        ? { text: "✓ Perim −13⅓% | Area −17.5%", tone: "ok" }
-        : { text: `Area change = ${aTxt}`, tone: "info" },
-    });
   }
 
   dragPoint(svg, () => knobPos, (p) => {
@@ -934,22 +711,6 @@ function q31(root) {
       color: ok ? C.green : C.red, size: 12.5,
     });
 
-    predict(svg, "When the gap is 480, how has the combined membership changed?", {
-      title: "Q31 — Club Unit Blocks",
-      accent: ok ? C.green : C.red,
-      lines: [
-        { text: `Trial VIP last year: n = ${n}`, bold: true, color: C.ink },
-        { text: "(a) Difference = 3.2n − 1.2n:", bold: true, gap: 3, size: 12.2 },
-        { text: `2n = ${diff}  ${ok ? "= 480 ✓" : "≠ 480"}`, color: ok ? C.green : C.red, bold: true },
-        { text: "(b) Total this year (4.4n):", bold: true, rule: true, size: 12.2 },
-        { text: `${ord1} + ${vip1} = ${tot1}`, color: C.ink, bold: true },
-        { text: "(c) Total % change (5n → 4.4n):", bold: true, rule: true, size: 12 },
-        { text: `(${tot1}−${tot0})/${tot0} = −12%`, color: C.green, bold: true },
-      ],
-      badge: ok
-        ? { text: "✓ (a) 240  (b) 1056  (c) −12%", tone: "ok" }
-        : { text: `Gap is ${diff} ≠ 480 (slide n!)`, tone: "bad" },
-    });
   }
 
   draw();
@@ -1020,22 +781,6 @@ function q33(root) {
       txt(svg, 354, 290, "White left", { "font-size": 11.5, fill: C.line });
     }
 
-    predict(svg, "How many red balls replace the white ones? Compare both changes.", {
-      title: "Q33 — 180-Ball Replacement",
-      accent: ok ? C.green : C.red,
-      lines: [
-        { text: `Trial: Red = ${red},  White = ${white}`, bold: true, color: C.ink, size: 12.2 },
-        { text: `10% of White = ${fmt(replaced, 1)} balls`, color: "#9a5d00" },
-        { text: `Red increase = ${fmt(replaced, 1)} / ${red}`, color: ok ? C.green : C.red },
-        { text: `= +${fmt(incPct, 1)}%  ${ok ? "(= +50% ✓)" : "(≠ +50%)"}`, color: ok ? C.green : C.red, bold: true },
-        { text: "Algebraic proof:", bold: true, rule: true, size: 12.2 },
-        { text: "0.1(180 − a) = 0.5a", color: C.ink },
-        { text: "18 = 0.6a  ⇒  a = 30", color: C.green, bold: true },
-      ],
-      badge: ok
-        ? { text: "✓ Solved: 30 original red balls", tone: "ok" }
-        : { text: `Red rose +${fmt(incPct, 1)}% ≠ +50%`, tone: "bad" },
-    });
   }
 
   draw();
@@ -1124,20 +869,6 @@ function q34(root) {
       txt(svg, 215, 265, msg, { fill: C.green, "font-weight": 700, "font-size": 12.5 });
     }
 
-    predict(svg, "Will the faster improvement offset the slower start?", {
-      title: "Q34 — Speed vs Time",
-      accent: C.green,
-      lines: [
-        { text: "Speed = Distance ÷ Time:", bold: true, color: C.ink, size: 12.2 },
-        { text: "Speed × (1+r) ⇒ Time ÷ (1+r)", color: C.red, bold: true, size: 11.8 },
-        { text: "Mary (+25% speed):", bold: true, rule: true, color: C.ink },
-        { text: "New time = 100 ÷ 1.25 = 80 s", color: C.ink, bold: true, size: 12.2 },
-        { text: "Zoe (+30% speed):", bold: true, rule: true, color: C.pink },
-        { text: "New time = 105.3 ÷ 1.30 = 81 s", color: C.pink, bold: true, size: 12.2 },
-        { text: "80 s < 81 s ⇒ Mary is faster!", color: C.green, bold: true, rule: true, size: 12.2 },
-      ],
-      badge: { text: "✓ Mary finishes first (80s < 81s)", tone: "ok" },
-    });
   }
 
   draw();

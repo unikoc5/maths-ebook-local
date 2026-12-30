@@ -1,4 +1,3 @@
-import { predict } from "../../engine/widgets/s1-predict.js";
 /**
  * Interactive graphics for S1 JM01 (B) — Directed Numbers (×, ÷ & Mixed Operations).
  * Covers ALL 12 diamond-marked questions (11 green + 1 blue Challenge diamond):
@@ -9,7 +8,7 @@ import { S, T, C, fmt, scene, clear, slider, question } from "../../engine/widge
 import { seg, tabbed, tools } from "../../engine/widgets/story.js";
 import { canvasBg, modeBar } from "../../engine/widgets/angles.js";
 
-const W = 680;
+const W = 428;
 const HH = 316;
 
 function rect(svg, x, y, w, h, attrs = {}) {
@@ -54,8 +53,8 @@ function q9(root) {
     canvasBg(svg, W, HH);
     const negs = signs.filter((s) => s < 0).length;
     const prodSign = negs % 2 === 0 ? 1 : -1;
-    const ans = prodSign * 96;
-    const exact = signs[0] === -1 && signs[1] === -1 && signs[2] === 1;
+
+
 
     txt(svg, 212, 26, "Sign-Flipping Machine: each (−) flips direction 180°!", {
       fill: C.ink, "font-weight": 700, "font-size": 12.5,
@@ -67,14 +66,14 @@ function q9(root) {
       const neg = signs[i] < 0;
       const x = xs[i];
       rect(svg, x, 50, 86, 62, {
-        rx: 10, fill: neg ? C.redSoft : C.greenSoft,
-        stroke: neg ? C.red : C.green, "stroke-width": 2.2,
+        rx: 10, fill: neg ? C.redSoft : '#eaf0ff',
+        stroke: neg ? C.red : C.blue, "stroke-width": 2.2,
       });
       txt(svg, x + 43, 73, `${neg ? "−" : "+"}${mags[i]}`, {
-        fill: neg ? C.red : C.green, "font-weight": 700, "font-size": 20,
+        fill: neg ? C.red : C.blue, "font-weight": 700, "font-size": 20,
       });
       txt(svg, x + 43, 98, neg ? "FLIPS 180°" : "Keeps sign", {
-        fill: neg ? "#9a1d14" : "#126836", "font-weight": 700, "font-size": 11,
+        fill: neg ? "#9a1d14" : "#2546a5", "font-weight": 700, "font-size": 11,
       });
       if (i < 2) txt(svg, x + 108, 81, "×", { fill: C.ink, "font-weight": 700, "font-size": 20 });
     }
@@ -84,47 +83,39 @@ function q9(root) {
     const s2 = s1 * signs[1];
     const s3 = s2 * signs[2];
     const steps = [
-      { x: 46, lbl: "Start", val: "+", col: C.green },
-      { x: 136, lbl: `×(${signs[0] < 0 ? "−" : "+"})`, val: s1 < 0 ? "−" : "+", col: s1 < 0 ? C.red : C.green },
-      { x: 226, lbl: `×(${signs[1] < 0 ? "−" : "+"})`, val: s2 < 0 ? "−" : "+", col: s2 < 0 ? C.red : C.green },
-      { x: 316, lbl: `×(${signs[2] < 0 ? "−" : "+"})`, val: s3 < 0 ? "−" : "+", col: s3 < 0 ? C.red : C.green },
+      { x: 46, lbl: "Start", val: "+", col: C.blue },
+      { x: 136, lbl: `×(${signs[0] < 0 ? "−" : "+"})`, val: s1 < 0 ? "−" : "+", col: s1 < 0 ? C.red : C.blue },
+      { x: 226, lbl: `×(${signs[1] < 0 ? "−" : "+"})`, val: s2 < 0 ? "−" : "+", col: s2 < 0 ? C.red : C.blue },
+      { x: 316, lbl: `×(${signs[2] < 0 ? "−" : "+"})`, val: s3 < 0 ? "−" : "+", col: s3 < 0 ? C.red : C.blue },
     ];
     for (let i = 0; i < steps.length; i++) {
       const st = steps[i];
-      S("circle", { cx: st.x + 26, cy: 170, r: 24, fill: st.col === C.green ? C.greenSoft : C.redSoft, stroke: st.col, "stroke-width": 2.2 }, svg);
+      S("circle", { cx: st.x + 26, cy: 170, r: 24, fill: st.col === C.blue ? '#eaf0ff' : C.redSoft, stroke: st.col, "stroke-width": 2.2 }, svg);
       txt(svg, st.x + 26, 170, st.val, { fill: st.col, "font-weight": 700, "font-size": 22 });
       txt(svg, st.x + 26, 206, st.lbl, { fill: "#5b6474", "font-weight": 700, "font-size": 11.5 });
       if (i < 3) seg(svg, [st.x + 54, 170], [st.x + 86, 170], { stroke: C.ink, "stroke-width": 2 });
     }
 
     // Result banner
-    rect(svg, 44, 232, 346, 56, { rx: 10, fill: prodSign > 0 ? C.greenSoft : C.redSoft, stroke: prodSign > 0 ? C.green : C.red, "stroke-width": 2 });
+    rect(svg, 44, 232, 346, 56, { rx: 10, fill: prodSign > 0 ? '#eaf0ff' : C.redSoft, stroke: prodSign > 0 ? C.blue : C.red, "stroke-width": 2 });
     txt(svg, 217, 250, `${negs} negative sign${negs === 1 ? "" : "s"} (${negs % 2 === 0 ? "EVEN ⇒ +" : "ODD ⇒ −"})`, {
-      fill: prodSign > 0 ? "#126836" : "#a11c12", "font-weight": 700, "font-size": 13,
+      fill: prodSign > 0 ? "#2546a5" : "#a11c12", "font-weight": 700, "font-size": 13,
     });
-    txt(svg, 217, 272, `Final Value = (${prodSign > 0 ? "+" : "−"})(12 × 4 × 2) = ${ans > 0 ? "+" : ""}${ans}`, {
-      fill: C.ink, "font-weight": 700, "font-size": 14,
+    const arrow=S('path',{d:'M189 273 H245 M235 265 L245 273 L235 281',stroke:prodSign>0?C.blue:C.red,'stroke-width':4,'stroke-linecap':'round',fill:'none'},svg);
+    arrow.style.transformOrigin='217px 273px';
+    arrow.style.transform='rotate('+(negs*180)+'deg)';
+    if(!matchMedia('(prefers-reduced-motion:reduce)').matches)
+      arrow.animate([{transform:'rotate(0deg)'},{transform:'rotate('+(negs*180)+'deg)'}],{duration:negs*430,easing:'ease-in-out'});
+    txt(svg, 126, 273, "Negative", {fill:C.red,"font-size":12});
+    txt(svg, 308, 273, "Positive", {
+      fill: C.ink, "font-weight": 700, "font-size": 13,
     });
 
-    predict(svg, "How many negative factors change the sign?", {
-      title: "Q9 — Sign Count Rule",
-      accent: exact ? C.green : C.ink,
-      lines: [
-        { text: "Rule for × and ÷ chains:", bold: true, color: C.ink },
-        { text: "Even no. of (−)  ⇒  (+)", color: C.green, bold: true },
-        { text: "Odd no. of (−)   ⇒  (−)", color: C.red, bold: true },
-        { text: "Current expression:", bold: true, rule: true },
-        { text: `Negative count = ${negs}`, color: prodSign > 0 ? C.green : C.red, bold: true },
-        { text: `= (${prodSign > 0 ? "+" : "−"})(12 × 4 × 2)`, color: C.ink },
-        { text: `= ${ans}`, color: prodSign > 0 ? C.green : C.red, bold: true, size: 15 },
-      ],
-      badge: exact ? { text: "✓ Textbook: (−12)×(−4)×2 = 96", tone: "ok" } : { text: `Live result = ${ans}`, tone: "info" },
-    });
   }
 
   draw();
   root.append(
-    question("In Q9, evaluate $(-12) \\times (-4) \\times 2$. Flip any factor's sign to see why an EVEN count of minus signs gives $(+)$, while an ODD count gives $(-)$!"),
+    question("Change a factor’s sign. Each negative factor turns the arrow through half a turn."),
     svg, bar,
   );
 }
@@ -182,22 +173,6 @@ function q11(root) {
       txt(svg, 212, 204, "Without brackets, never group from the right!", { fill: "#8a1b12", "font-weight": 600, "font-size": 12.5 });
     }
 
-    predict(svg, "Which division comes first? What happens if you change the grouping?", {
-      title: "Q11 — Chained Division",
-      accent: trap ? C.red : C.green,
-      lines: [
-        { text: "Expression:", bold: true },
-        { text: "(−96) ÷ (−4) ÷ (−8)", color: C.ink, bold: true },
-        { text: "1. Count signs: 3 (−) ⇒ (−)", color: C.red, rule: true, bold: true, size: 12.3 },
-        { text: "2. Divide left to right:", bold: true, gap: 4 },
-        { text: "96 ÷ 4 = 24", color: C.ink },
-        { text: "24 ÷ 8 = 3", color: C.ink },
-        { text: "Answer = −3", color: C.green, bold: true, rule: true, size: 15 },
-      ],
-      badge: trap
-        ? { text: "✗ Grouping right gives −192!", tone: "bad" }
-        : { text: "✓ Textbook: −3", tone: "ok" },
-    });
   }
 
   draw();
@@ -272,18 +247,6 @@ function q17(root) {
     rect(svg, 26, 212, 372, 64, { rx: 10, fill: "#fff8e8", stroke: "#efc884", "stroke-width": 1.3 });
     txt(svg, 212, 244, msgs[step], { fill: "#6b4200", "font-weight": 700, "font-size": 12.2 });
 
-    predict(svg, "Which fraction must you turn upside down?", {
-      title: "Q17 — Fraction Chain",
-      accent: step === 3 ? C.green : C.ink,
-      lines: [
-        { text: "1. Sign: 1 (−) ⇒ (−)", color: C.red, bold: step >= 1 },
-        { text: "2. Reciprocal: ÷(1/2) → ×(2/1)", color: C.green, bold: step >= 2, size: 12 },
-        { text: "3. Cancel 6 & 3 → 2 & 1", color: C.ink, bold: step >= 3, rule: true },
-        { text: "= −(2/7 × 2/1)", color: C.ink },
-        { text: "= −4/7", color: C.green, bold: true, size: 16, gap: 4 },
-      ],
-      badge: { text: "✓ Textbook: −4/7", tone: "ok" },
-    });
   }
 
   draw();
@@ -355,19 +318,6 @@ function q23(root) {
     rect(svg, 24, 212, 376, 62, { rx: 10, fill: "#edf7f0", stroke: "#9cd9b3", "stroke-width": 1.3 });
     txt(svg, 212, 243, notes[step], { fill: "#126836", "font-weight": 700, "font-size": 12.2 });
 
-    predict(svg, "Which factors cancel after you convert the decimal?", {
-      title: "Q23 — Decimal + Fraction",
-      accent: step === 3 ? C.green : C.ink,
-      lines: [
-        { text: "1. Sign: 1 (−) ⇒ (−)", color: C.red, bold: true },
-        { text: "2. Convert 0.7 = 7/10", color: "#9a5d00", bold: step >= 1 },
-        { text: "3. Flip: ÷(20/49) = ×(49/20)", color: C.green, bold: step >= 2, size: 12 },
-        { text: "4. Cancel 7&7, 2&10 → 1/5:", bold: step >= 3, rule: true, size: 12 },
-        { text: "= −(1/5 × 49/20)", color: C.ink },
-        { text: "= −49/100  (= −0.49)", color: C.green, bold: true, size: 14.5 },
-      ],
-      badge: { text: "✓ Textbook: −49/100", tone: "ok" },
-    });
   }
 
   draw();
@@ -439,20 +389,6 @@ function q25(root) {
       fill: step === 2 ? C.green : "#5b6474", "font-weight": 700, "font-size": 11.8,
     });
 
-    predict(svg, "Which signs remain after dividing by the mixed number?", {
-      title: "Q25 — Mixed & Decimals",
-      accent: step === 2 ? C.green : C.ink,
-      lines: [
-        { text: "1. Sign: 1 (−) ⇒ (−)", color: C.red, bold: true },
-        { text: "2. Rewrite all as fractions:", bold: true, gap: 3, size: 12 },
-        { text: "−(33/10 ÷ 11/8 × 7/5)", color: C.ink },
-        { text: "3. Flip & cancel:", bold: true, rule: true },
-        { text: "−(33/10 × 8/11 × 7/5)", color: C.green, size: 12.2 },
-        { text: "= −(12/5 × 7/5)", color: C.ink },
-        { text: "= −84/25 = −3 9/25", color: C.green, bold: true, size: 14.5 },
-      ],
-      badge: { text: "✓ Textbook: −84/25 (−3 9/25)", tone: "ok" },
-    });
   }
 
   draw();
@@ -464,92 +400,54 @@ function q25(root) {
 
 /* ======================================================================== Q28 */
 function q28(root) {
-  let who = "alfred"; // "alfred" | "becky" | "custom"
-  let blk = 6, wht = 2;
-  const svg = scene(W, HH);
-  const modes = modeBar([
-    { id: "alfred", label: "Alfred (6, 2, 2)" },
-    { id: "becky", label: "Becky (4, 5, 1)" },
-    { id: "custom", label: "Try your own 10 darts!" },
-  ], who, (m) => {
-    who = m;
-    if (m === "alfred") { blk = 6; wht = 2; sldB.set(6); sldW.set(2); }
-    else if (m === "becky") { blk = 4; wht = 5; sldB.set(4); sldW.set(5); }
-    draw();
-  });
-
-  const sldB = slider({ label: "Black (+5)", min: 0, max: 10, step: 1, value: 6, fmt: (v) => String(v), play: false })
-    .on((v) => { blk = v; if (blk + wht > 10) { wht = 10 - blk; sldW.set(wht); } draw(); });
-  const sldW = slider({ label: "White (+2)", min: 0, max: 10, step: 1, value: 2, fmt: (v) => String(v), play: false })
-    .on((v) => { wht = v; if (blk + wht > 10) { blk = 10 - wht; sldB.set(blk); } draw(); });
-
-  function draw() {
+  const svg=scene(W,HH);
+  let count=0, pupil=0;
+  const names=['Alfred','Becky'], batches=[[6,2,2],[4,5,1]], values=[5,2,-1];
+  const mode=modeBar(names.map((label,id)=>({label,id})),pupil,i=>{pupil=i;draw()});
+  const step=slider({label:'Darts counted',min:0,max:10,step:1,value:0,fmt:n=>n+' / 10'}).on(v=>{count=v;draw()});
+  function draw(){
     clear(svg);
-    canvasBg(svg, W, HH);
-    const out = 10 - blk - wht;
-    const score = blk * 5 + wht * 2 - out;
-    const alfScore = 32, becScore = 29;
-
-    // Dartboard on left (center 126, 146)
-    const cx = 128, cy = 148;
-    rect(svg, 22, 42, 212, 212, { rx: 14, fill: "#f7ede9", stroke: "#e4c0ba", "stroke-width": 1.4, "stroke-dasharray": "5 4" });
-    txt(svg, cx, 56, "Outside: −1 pt", { fill: C.red, "font-weight": 700, "font-size": 11.5 });
-    S("circle", { cx, cy, r: 74, fill: "#ffffff", stroke: C.line, "stroke-width": 2.2 }, svg);
-    S("circle", { cx, cy, r: 34, fill: "#2b303a", stroke: C.line, "stroke-width": 1.8 }, svg);
-    txt(svg, cx, cy, "+5", { fill: "#ffffff", "font-weight": 700, "font-size": 14 });
-    txt(svg, cx, cy - 52, "White: +2", { fill: C.ink, "font-weight": 700, "font-size": 11.5 });
-
-    // Plot dart markers on regions!
-    for (let i = 0; i < blk; i++) {
-      const a = (i / Math.max(1, blk)) * Math.PI * 2 - 0.5;
-      S("circle", { cx: cx + Math.cos(a) * 19, cy: cy + Math.sin(a) * 19, r: 4.5, fill: C.amber, stroke: "#fff", "stroke-width": 1.5 }, svg);
-    }
-    for (let i = 0; i < wht; i++) {
-      const a = (i / Math.max(1, wht)) * Math.PI * 2 + 0.3;
-      S("circle", { cx: cx + Math.cos(a) * 54, cy: cy + Math.sin(a) * 54, r: 4.8, fill: C.blue, stroke: "#fff", "stroke-width": 1.5 }, svg);
-    }
-    for (let i = 0; i < out; i++) {
-      const a = (i / Math.max(1, out)) * Math.PI * 1.4 + 0.7;
-      S("circle", { cx: cx + Math.cos(a) * 88, cy: cy + Math.sin(a) * 88, r: 4.8, fill: C.red, stroke: "#fff", "stroke-width": 1.5 }, svg);
-    }
-
-    // Score Comparison Bars beside dartboard (x = 256..406)
-    const baseY = 236, maxH = 148, sc = maxH / 52;
-    seg(svg, [252, baseY], [406, baseY], { stroke: "#b7afa0", "stroke-width": 1.5 });
-    const bars = [
-      { name: "Alfred", v: alfScore, x: 266, col: C.green, bg: C.greenSoft },
-      { name: "Becky", v: becScore, x: 338, col: C.blue, bg: C.blueSoft },
-    ];
-    for (const b of bars) {
-      const h = Math.max(6, b.v * sc);
-      rect(svg, b.x, baseY - h, 50, h, { rx: 6, fill: b.bg, stroke: b.col, "stroke-width": 2 });
-      txt(svg, b.x + 25, baseY - h - 12, `${b.v}`, { fill: b.col, "font-weight": 700, "font-size": 14 });
-      txt(svg, b.x + 25, baseY + 15, b.name, { fill: C.line, "font-weight": 700, "font-size": 12 });
-    }
-    txt(svg, 128, 276, `Current: ${blk} Black, ${wht} White, ${out} Out ⇒ ${score} pts`, {
-      fill: C.ink, "font-weight": 700, "font-size": 12,
+    const cx=119,cy=135;
+    const label=(x,y,t,fill=C.ink,size=14)=>txt(svg,x,y,t,{fill,'font-weight':650,'font-size':size});
+    const scores=batches.map(group=>group.flatMap((n,i)=>Array(n).fill(values[i])));
+    label(cx,21,names[pupil]+'’s board');
+    rect(svg,14,33,210,208,{rx:10,fill:'#fdf0e8',stroke:'#dda77c','stroke-dasharray':'4 3'});
+    S("circle",{cx,cy,r:77,fill:'white',stroke:C.ink,'stroke-width':2},svg);
+    S("circle",{cx,cy,r:36,fill:'#172842'},svg);
+    label(cx,cy,'+5','#fff');label(cx,cy-57,'+2');label(cx,cy+94,'−1','#b13245');
+    const colors=['#de7900','#244bc7','#bd2345'];
+    let start=0;
+    batches[pupil].forEach((n,j)=>{
+      for(let k=0;k<n;k++){
+        const a=j===0?k*2*Math.PI/n:j===1?-.1+k*(Math.PI+0.18)/Math.max(1,n-1):k?Math.PI:0;
+        const r=[23,57,91][j],idx=start+k;
+        const mark=S('circle',{cx:cx+r*Math.cos(a),cy:cy+r*Math.sin(a),r:6.4,fill:idx<count?colors[j]:'none',stroke:idx<count||j===0?'white':colors[j],'stroke-width':1.7},svg);
+        if(idx===count-1&&!matchMedia('(prefers-reduced-motion:reduce)').matches)mark.animate([{opacity:.2},{opacity:1}],{duration:320});
+      }
+      start+=n;
     });
-
-    predict(svg, "Whose extra hits offset the penalty for misses?", {
-      title: "Q28 — Dartboard Score",
-      accent: C.green,
-      lines: [
-        { text: `Darts: Black=${blk}, White=${wht}, Out=${out}`, bold: true, color: C.ink, size: 12 },
-        { text: `(+5)×${blk} = +${blk * 5}`, color: "#9a5d00" },
-        { text: `(+2)×${wht} = +${wht * 2}`, color: C.ink },
-        { text: `(−1)×${out} = ${out ? "−" + out : "0"}`, color: C.red },
-        { text: `Total = ${blk * 5} + ${wht * 2} − ${out} = ${score}`, color: C.green, bold: true, rule: true, size: 13.5 },
-        { text: "Compare: Alfred 32 > Becky 29", color: C.ink, bold: true, gap: 4, size: 12 },
-      ],
-      badge: { text: "✓ (a) 32 pts   (b) Alfred wins", tone: "ok" },
+    const x=267,y=209,scale=4.13;
+    label(326,22,'Running scores');
+    seg(svg,[250,y],[410,y],{stroke:'#64748b','stroke-width':1.5});
+    scores.forEach((series,j)=>{
+      let score=0;
+      series.slice(0,count).forEach((v,k)=>{
+        const next=score+v;
+        if(v>0)rect(svg,x+80*j,y-next*scale,41,v*scale,{fill:v===5?'#de7900':'#244bc7',stroke:'white','stroke-width':1});
+        else rect(svg,x+80*j,y-score*scale,41,scale,{fill:'#ffdce0',stroke:'#bd2345','stroke-width':1});
+        score=next;
+      });
+      const penalty=series.slice(0,count).filter(v=>v<0).length;
+      seg(svg,[x+80*j-4,y-score*scale],[x+80*j+45,y-score*scale],{stroke:'#142b50','stroke-width':2.3});
+      label(x+80*j+20,y-(score+penalty)*scale-13,score,C.ink,17);
+      label(x+80*j+20,228,names[j],C.ink,13);
     });
+    label(214,266,count?'Dart '+count+'     '+names.map((n,j)=>n+' '+(scores[j][count-1]>0?'+':'')+scores[j][count-1]).join('     '):'Count the black hits, the white hits, then the misses.',C.ink,13);
+    label(214,293,'A miss lowers the dark score line by one.', '#964023',13);
   }
-
+  root.append(question('Choose a dartboard. Move the slider to count both players’ throws in groups, following the table.'),mode.el,svg,step.el);
   draw();
-  root.append(
-    question("In Q28, darts score $+5$ (black), $+2$ (white), and $-1$ (outside). Compare Alfred ($6,2,2$) and Becky ($4,5,1$) or test your own 10 throws!"),
-    svg, modes.el, sldB.el, sldW.el,
-  );
+  return ()=>step.stop();
 }
 
 /* ======================================================================== Q29 */
@@ -607,21 +505,6 @@ function q29(root) {
       fill: "#9a5d00", "font-weight": 700, "font-size": 12.2,
     });
 
-    predict(svg, "One wrong answer becomes correct. How much does the score change?", {
-      title: "Q29 — A corrected answer",
-      accent: pass ? C.green : C.red,
-      lines: [
-        { text: `Correct = ${cor},  Wrong/Blank = ${wrg}`, bold: true, color: C.ink, size: 12.2 },
-        { text: `3×${cor} + (−2)×${wrg}`, color: C.line },
-        { text: `= ${3 * cor} − ${2 * wrg} = ${score} marks`, color: pass ? C.green : C.red, bold: true, size: 14 },
-        { text: "(a) At 18 correct: 54−14 = 40", color: C.ink, rule: true, size: 12 },
-        { text: "(b) At 19 correct: 57−12 = 45", color: C.green, bold: true, size: 12 },
-        { text: "45 ≥ 45 ⇒ Claim is AGREED!", color: C.green, bold: true, size: 12.2 },
-      ],
-      badge: pass
-        ? { text: `✓ PASS (${score} ≥ 45)`, tone: "ok" }
-        : { text: `✗ Below pass (${score} < 45)`, tone: "bad" },
-    });
   }
 
   draw();
@@ -679,19 +562,6 @@ function q30(root) {
       txt(svg, (X(-8) + X(-13)) / 2, yL - 20, "−5", { fill: C.red, "font-weight": 700, "font-size": 12 });
     }
 
-    predict(svg, "Which pair of brackets must you remove first?", {
-      title: "Q30 — Bracket Peeler",
-      accent: stage === 3 ? C.green : C.ink,
-      lines: [
-        { text: "[1 − (2 − 3)] × (−4) − 5", bold: true, color: C.ink, size: 12.2 },
-        { text: "1. (2 − 3) = −1", color: "#9a5d00", bold: stage === 0, gap: 4 },
-        { text: "2. 1 − (−1) = 1 + 1 = 2", color: C.green, bold: stage === 1 },
-        { text: "3. 2 × (−4) = −8", color: C.ink, bold: stage === 2 },
-        { text: "4. −8 − 5 = −13", color: C.red, bold: stage === 3, size: 14 },
-        { text: "Watch: −(−1) becomes +1!", sub: true, rule: true },
-      ],
-      badge: { text: "✓ Textbook: −13", tone: "ok" },
-    });
   }
 
   draw();
@@ -753,20 +623,6 @@ function q38(root) {
       txt(svg, 212, 268, "(−) ÷ (−) = (+)  ⇒  1/12 × 3 = 1/4!", { fill: C.green, "font-weight": 700, "font-size": 12.2 });
     }
 
-    predict(svg, "Is the sum in the first bracket positive or negative?", {
-      title: "Q38 — Fraction Brackets",
-      accent: stage === 2 ? C.green : C.ink,
-      lines: [
-        { text: "[2 1/6 + (−2 1/4)] ÷ (0 − 1/3)", bold: true, color: C.ink, size: 11.6 },
-        { text: "1. Convert to /12:", bold: true, gap: 4 },
-        { text: "13/6 − 9/4 = (26−27)/12", color: C.ink, size: 12 },
-        { text: "= −1/12", color: C.red, bold: true },
-        { text: "2. Divide by −1/3:", bold: true, rule: true },
-        { text: "(−1/12) ÷ (−1/3) = +(1/12×3)", color: C.green, size: 11.8 },
-        { text: "= 1/4", color: C.green, bold: true, size: 16 },
-      ],
-      badge: { text: "✓ Textbook: 1/4", tone: "ok" },
-    });
   }
 
   draw();
@@ -821,20 +677,6 @@ function q44(root) {
       txt(svg, 212, 198, "Division binds tightly: ONLY 4 1/6 is divided by 2 1/12!", { fill: "#7a1c15", "font-weight": 600, "font-size": 12.5 });
     }
 
-    predict(svg, "Which operation must you finish before subtracting?", {
-      title: "Q44 — Mixed Fractions",
-      accent: trap ? C.red : C.green,
-      lines: [
-        { text: "8 1/3 + 6 1/4 − 4 1/6 ÷ 2 1/12", bold: true, color: C.ink, size: 11.4 },
-        { text: "1. Divide first:", bold: true, color: "#9a5d00", gap: 4 },
-        { text: "25/6 × 12/25 = 2", color: C.green, bold: true },
-        { text: "2. Add first two terms:", bold: true, rule: true },
-        { text: "8 4/12 + 6 3/12 = 14 7/12", color: C.ink, size: 12.2 },
-        { text: "3. Subtract 2:", bold: true, rule: true },
-        { text: "14 7/12 − 2 = 12 7/12", color: C.green, bold: true, size: 15 },
-      ],
-      badge: trap ? { text: "✗ Left-to-right gives wrong 5!", tone: "bad" } : { text: "✓ Textbook: 12 7/12", tone: "ok" },
-    });
   }
 
   draw();
@@ -914,20 +756,6 @@ function q46a(root) {
       fill: C.ink, "font-weight": 700, "font-size": 12,
     });
 
-    predict(svg, "Which two temperature readings give the greatest change?", {
-      title: "Q46 (a) — Wan Chai Temp",
-      accent: C.green,
-      lines: [
-        { text: `Now: ${hr === 0 ? "12:00 noon" : hr + ":00 p.m."} = ${ct}°C`, bold: true, color: "#9a5d00", size: 13 },
-        { text: "(i) Key clock readings:", bold: true, rule: true, size: 12.2 },
-        { text: "5:00 p.m. = 27+1+3+2+0−1 = 32°C", color: C.ink, size: 11.4 },
-        { text: "8:00 p.m. = 32−2−3−3 = 24°C", color: C.ink, size: 11.8 },
-        { text: "(ii) Extremes (noon–9 p.m.):", bold: true, rule: true, size: 12.2 },
-        { text: "Highest = 33°C (at 3–4 p.m.)", color: C.red, bold: true, size: 12 },
-        { text: "Lowest = 19°C (at 9 p.m.)", color: C.ink, bold: true, size: 12 },
-      ],
-      badge: { text: "✓ 32°C, 24°C | High 33°, Low 19°", tone: "ok" },
-    });
   }
 
   draw();
@@ -1136,19 +964,6 @@ function q49a(root) {
       txt(svg, 212, 268, "Both terms share denominator 15 — clean addition!", { fill: "#126836", "font-size": 12, "font-weight": 600 });
     }
 
-    predict(svg, "Which bracket gives a negative result?", {
-      title: "Q49 (a) — Challenge",
-      accent: stage === 3 ? C.green : C.ink,
-      lines: [
-        { text: "1. 10 3/21 − 10 4/21 = −1/21", color: C.ink, size: 11.8 },
-        { text: "2. (−1/21) ÷ (−5/28) = +4/15", color: C.green, bold: stage >= 1, size: 11.8 },
-        { text: "3. 2 ÷ (−30/7) = −7/15", color: C.pink, bold: stage >= 2, rule: true, size: 12 },
-        { text: "4. Subtract:", bold: true, rule: true },
-        { text: "4/15 − (−7/15) = 4/15 + 7/15", color: C.ink, size: 11.8 },
-        { text: "= 11/15", color: C.green, bold: true, size: 16 },
-      ],
-      badge: { text: "✓ Textbook (a): 11/15", tone: "ok" },
-    });
   }
 
   draw();
@@ -1202,19 +1017,6 @@ function q49b(root) {
       txt(svg, 212, 266, "Multiplying by −1 flips the negative fraction positive!", { fill: "#126836", "font-size": 12, "font-weight": 600 });
     }
 
-    predict(svg, "What is the sign of the product inside the square brackets?", {
-      title: "Q49 (b) — Challenge",
-      accent: stage === 3 ? C.green : C.ink,
-      lines: [
-        { text: "1. (−2) − (−1) = −1", color: C.red, bold: true },
-        { text: "2. (−5/14) ÷ (−25/6):", bold: stage >= 1, rule: true, size: 12 },
-        { text: "= +(5/14 × 6/25) = 3/35", color: C.ink, size: 12 },
-        { text: "3. 3/35 − 6/7 = 3/35 − 30/35", color: C.ink, size: 11.6, gap: 2 },
-        { text: "= −27/35", color: C.red, bold: stage >= 2 },
-        { text: "4. (−1) × (−27/35) = 27/35", color: C.green, bold: true, rule: true, size: 13.2 },
-      ],
-      badge: { text: "✓ Textbook (b): 27/35", tone: "ok" },
-    });
   }
 
   draw();

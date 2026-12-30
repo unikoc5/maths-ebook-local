@@ -14,7 +14,7 @@ if (!/^[a-z0-9][a-z0-9-]*$/.test(BOOK_ID)) {
 /** Book folder relative to reader.html (for fetch, img and CSS urls). */
 export const BOOK_DIR = `books/${BOOK_ID}/`;
 const _cb = new URLSearchParams(location.search).get("cb");
-export const ASSET_Q = `?v=s2v18${_cb ? `&cb=${encodeURIComponent(_cb)}` : ""}`;
+export const ASSET_Q = `?v=${/^jm(?:0[1-9]|10)[a-z]$/.test(BOOK_ID) ? "s1class1" : "s2v18"}${_cb ? `&cb=${encodeURIComponent(_cb)}` : ""}`;
 const moduleDir = new URL(`../books/${BOOK_ID}/`, import.meta.url);
 
 const res = await fetch(`${BOOK_DIR}book.json${ASSET_Q}`, { cache: "no-cache" });
@@ -33,6 +33,8 @@ export const BOOK_NAME = [BOOK.form, BOOK.code, BOOK.title].filter(Boolean).join
 const { SOLUTIONS } = await import(new URL(`solutions.js${ASSET_Q}`, moduleDir).href);
 export const SOLUTION_BY_ID = Object.fromEntries(SOLUTIONS.map((s) => [s.id, s]));
 
+const classroom = /^jm(?:0[1-9]|10)[a-z]$/.test(BOOK_ID) && BOOK.widgets !== false
+  ? await import("./widgets/s1-classroom.js") : null;
 const widgets = BOOK.widgets === false ? {} : await import(new URL(`widgets.js${ASSET_Q}`, moduleDir).href);
 
 export function hasGraphic(id) {
@@ -41,6 +43,7 @@ export function hasGraphic(id) {
 
 export function mountGraphic(id, root, part) {
   root.replaceChildren();
+  if (classroom?.mountClassroom(BOOK_ID, id, root, part, widgets, pageImage)) return;
   widgets.mountGraphic?.(id, root, part);
 }
 

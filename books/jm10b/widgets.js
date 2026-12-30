@@ -1,4 +1,3 @@
-import {workingPanel} from "../../engine/widgets/s1-predict.js";
 /**
  * Interactive tools for S1 JM10 (B) Simple Polynomials.
  *
@@ -38,9 +37,6 @@ function ensureCss() {
   st.textContent = `
 .jm10b-stage{display:flex;gap:10px;align-items:stretch;background:${C.paper};border:1px solid #ece4d6;border-radius:12px;padding:8px;margin:6px 0 8px}
 .jm10b-stage .g-svg{flex:1 1 ${W}px;min-width:0;border:none;border-radius:8px;margin:0;background:transparent}
-.jm10b-card{flex:0 0 246px;display:flex;flex-direction:column;background:#fff;border:1.3px solid #dfd7c8;border-radius:11px;overflow:hidden;font-family:var(--font-ui,system-ui,sans-serif)}
-.jm10b-card-hd{padding:8px 12px;font-size:13px;font-weight:700;border-bottom:1px solid #e4ddd0}
-.jm10b-card-bd{flex:1;padding:10px 12px;display:flex;flex-direction:column;gap:5px;justify-content:flex-start;font-size:12.5px;line-height:1.38;color:#2b2b2b}
 .jm10b-line.rule{border-top:1px solid #ebe5d8;padding-top:6px;margin-top:2px}
 .jm10b-line .katex{font-size:0.97em}
 .jm10b-line.big .katex{font-size:1.06em}
@@ -92,46 +88,11 @@ function rich(s) {
   return frag;
 }
 
-function makeStage(svg, cue) {
+function makeStage(visual) {
   ensureCss();
-  const card = H("div", { class: "jm10b-card" });
-  const stage = H("div", { class: "jm10b-stage" }, [svg, cue ? workingPanel(card, cue) : card]);
-  return { stage, card };
+  return H("div", { class: "jm10b-stage" }, [visual]);
 }
 
-function renderCard(card, { title = "", accent = C.ink, lines = [], badge = null }) {
-  card.innerHTML = "";
-  const hdBg = accent === C.green ? "#e7f6ec" : accent === C.red ? "#fdeae8" : "#edf3fc";
-  const hd = H("div", { class: "jm10b-card-hd", style: `background:${hdBg};color:${accent}` }, [title]);
-  const bd = H("div", { class: "jm10b-card-bd" });
-  for (const item of lines) {
-    const it = typeof item === "string" ? { text: item } : item;
-    const div = H("div", { class: `jm10b-line${it.rule ? " rule" : ""}${it.big ? " big" : ""}` });
-    const styles = [];
-    if (it.color) styles.push(`color:${it.color}`);
-    if (it.bold) styles.push("font-weight:700");
-    if (it.size) styles.push(`font-size:${it.size}px`);
-    if (it.gap) styles.push(`margin-top:${it.gap}px`);
-    if (styles.length) div.setAttribute("style", styles.join(";"));
-    if (it.tex) div.append(tex(it.tex));
-    else div.append(rich(it.text || ""));
-    bd.append(div);
-  }
-  card.append(hd, bd);
-  if (badge) {
-    const tones = {
-      ok: { bg: C.greenSoft, fg: "#126836", bd: "#9cd9b3" },
-      bad: { bg: C.redSoft, fg: "#b42318", bd: "#f3b1aa" },
-      amber: { bg: C.amberSoft, fg: "#8a5200", bd: "#f0c882" },
-      info: { bg: C.blueSoft, fg: C.ink, bd: "#b4cef5" },
-    };
-    const st = tones[badge.tone || "info"] || tones.info;
-    const bEl = H("div", { class: "jm10b-badge", style: `background:${st.bg};color:${st.fg};border-color:${st.bd}` });
-    if (badge.tex) bEl.append(document.createTextNode("✓ "), tex(badge.tex));
-    else bEl.append(rich(badge.text || ""));
-    card.append(bEl);
-  }
-}
 
 function rect(svg, x, y, w, h, attrs = {}) {
   return S("rect", { x, y, width: Math.max(0, w), height: Math.max(0, h), ...attrs }, svg);
@@ -181,229 +142,67 @@ function q1(root) {
     },
   ];
 
-  let idx = 0;
-  let guess = null; // null | true | false
-  let wrongMsg = "";
-  let revealed = new Set(); // keys: x3, x2, x, y2, c
-  const board = H("div", { class: "jm10b-board" });
-  const { stage, card } = makeStage(board);
-  const exprBar = H("div", { class: "jm10b-bar-math", style: "font-size:16px;padding:10px 14px" });
-  const modes = modeBar(rows.map((r, i) => ({ id: i, label: r.label })), idx, (m) => {
-    idx = m; guess = null; wrongMsg = ""; revealed.clear(); draw();
-  });
-  const bar = tools([
-    ["Reveal all", () => { guess = rows[idx].poly; wrongMsg = ""; revealed = new Set(["x3", "x2", "x", "y2", "c"]); draw(); }],
-    ["Reset row", () => { guess = null; wrongMsg = ""; revealed.clear(); draw(); }],
-  ]);
-
-  function judge(ans) {
-    const r = rows[idx];
-    if (ans === r.poly) {
-      guess = ans;
-      wrongMsg = "";
-      draw();
-    } else {
-      wrongMsg = r.poly
-        ? "Try again! It DOES have variables with whole-number powers (constant denominators are OK)."
-        : "Try again! Look carefully — is there ANY variable (x or y) here?";
-      draw();
-      const jr = board.querySelector(".jm10b-row");
-      if (jr) { jr.classList.remove("jm10b-shake"); void jr.offsetWidth; jr.classList.add("jm10b-shake"); }
-    }
-  }
-
-  function draw() {
-    ensureCss();
-    const r = rows[idx];
-    const solved = guess === r.poly;
-
-    exprBar.innerHTML = "";
-    exprBar.append(rich(`Row ${idx + 1}:  $${solved && r.simpTex ? r.simpTex : r.tex}$`));
-
-    board.innerHTML = "";
-    board.append(
-      H("div", { class: "jm10b-bhd" }, [solved ? (r.poly ? "✓ YES — Now click each '?' slot to reveal coefficients!" : "✓ Correct — NOT a polynomial (just a constant number)!") : "Step 1: Is this expression a polynomial?"]),
-      H("div", { class: `jm10b-status ${wrongMsg ? "" : solved ? "ok" : "info"}` }, [wrongMsg || (solved ? `${r.reason}` : "Pick Yes or No below before checking the coefficients!")]),
-    );
-
-    // Step 1: Yes / No judge buttons
-    const jRow = H("div", { class: "jm10b-row" });
-    const bYes = H("button", { type: "button", class: `jm10b-chip ${solved && r.poly ? "green" : ""}`, style: `min-width:144px;padding:9px 12px;font-size:13.5px;${solved && !r.poly ? "opacity:.35" : ""}` }, ["✓ Yes, Polynomial"]);
-    const bNo = H("button", { type: "button", class: `jm10b-chip ${solved && !r.poly ? "red" : "amber"}`, style: `min-width:144px;padding:9px 12px;font-size:13.5px;${solved && r.poly ? "opacity:.35" : ""}` }, ["✗ No, Not one"]);
-    bYes.addEventListener("click", () => judge(true));
-    bNo.addEventListener("click", () => judge(false));
-    jRow.append(bYes, bNo);
-    board.append(jRow);
-
-    // Step 2: Click-to-reveal coefficient cards
-    const cols = [
-      { k: "x3", lbl: "x³", cls: "" },
-      { k: "x2", lbl: "x²", cls: "" },
-      { k: "x", lbl: "x", cls: "pink" },
-      { k: "y2", lbl: "y²", cls: "amber" },
-      { k: "c", lbl: "Const", cls: "green" },
-    ];
-    const cLabel = H("div", { style: "text-align:center;font-size:11.6px;font-weight:700;color:#5b6474" }, ["Step 2: Click each card to reveal its coefficient"]);
-    const cRow = H("div", { class: "jm10b-row", style: "gap:6px;flex-wrap:nowrap" });
-    cols.forEach((cl) => {
-      const val = r.coeffs[cl.k];
-      const open = revealed.has(cl.k);
-      const active = val !== "—";
-      const btn = H("button", {
-        type: "button",
-        class: `jm10b-chip ${open ? (active ? cl.cls : "dead") : ""}`,
-        style: `min-width:58px;flex:1;padding:7px 4px;${open ? "" : "background:#f5f1e8;border-color:#c8c0b0;color:#6c665a"}`,
-      });
-      btn.append(H("span", { style: "font-size:11px;opacity:.85" }, [cl.lbl]));
-      const valEl = H("span", { style: "font-size:13.5px;margin-top:3px;min-height:22px;display:flex;align-items:center;justify-content:center" });
-      if (open) {
-        if (active) valEl.append(tex(val));
-        else valEl.textContent = "—";
-      } else {
-        valEl.textContent = "?";
-      }
-      btn.append(valEl);
-      btn.addEventListener("click", () => {
-        revealed.add(cl.k);
-        draw();
-      });
-      cRow.append(btn);
-    });
-    board.append(cLabel, cRow);
-
-    renderCard(card, {
-      title: `Q1 — Row ${idx + 1} Detective`,
-      accent: solved ? (r.poly ? C.green : C.red) : C.ink,
-      lines: solved
-        ? [
-            { text: r.poly ? "Polynomial: Yes" : "Polynomial: No", bold: true, color: r.poly ? C.green : C.red },
-            { text: `Terms: $${r.terms}$`, bold: true },
-            { text: `Why: ${r.reason}`, color: "#4a5363", size: 11.6, rule: true },
-            { text: "Revealed coefficients:", bold: true, rule: true },
-            ...(revealed.has("x3") && r.coeffs.x3 !== "—" ? [{ tex: `x^3:\\; ${r.coeffs.x3}`, color: C.blue }] : []),
-            ...(revealed.has("x2") && r.coeffs.x2 !== "—" ? [{ tex: `x^2:\\; ${r.coeffs.x2}`, color: C.blue }] : []),
-            ...(revealed.has("x") && r.coeffs.x !== "—" ? [{ tex: `x:\\; ${r.coeffs.x}`, color: C.pink }] : []),
-            ...(revealed.has("y2") && r.coeffs.y2 !== "—" ? [{ tex: `y^2:\\; ${r.coeffs.y2}`, color: C.amber }] : []),
-            ...(revealed.has("c") ? [{ tex: `\\text{Const}:\\; ${r.coeffs.c}`, color: C.green, bold: true }] : []),
-          ]
-        : [
-            { text: "Checklist to test:", bold: true },
-            { text: "1. Has a variable ($x$ or $y$)?" },
-            { text: "2. Whole-number powers?" },
-            { text: "3. No variable in denominator?" },
-            { text: "Pick Yes or No on the left first!", color: C.ink, bold: true, rule: true },
-          ],
-      badge: solved ? { text: r.poly ? "✓ Polynomial" : "✓ Not a polynomial", tone: r.poly ? "ok" : "amber" } : { text: "Make your guess first!", tone: "info" },
-    });
-  }
-
-  draw();
-  root.append(question('In Q1, play Polynomial Detective: pick Row 1–7, judge Yes / No first, then click each "?" card to reveal its exact coefficient!'), exprBar, stage, modes.el, bar);
-}
-
-/* ======================================================================== Q3 — Missing-Term Quiz & Reveal */
-function q3(root) {
-  let missingGuess = null; // null | "x3" | "x2" | "x" | "c"
-  let wrongMsg = "";
-  let revealed = new Set();
-  const terms = [
-    { k: "x4", t: "+3x⁴", deg: 4, coef: "3", cls: "" },
-    { k: "x3", t: "−2x³", deg: 3, coef: "−2", cls: "pink" },
-    { k: "x2", t: "+0x²", deg: 2, coef: "0", cls: "red", ghost: true },
-    { k: "x", t: "+5x", deg: 1, coef: "5", cls: "amber" },
-    { k: "c", t: "−6", deg: 0, coef: "−6", cls: "green" },
+  const groups = [
+    [['3','x^2'],['-1','x'],['-1','']],
+    [['1',''],['-1','x^3']],
+    [['3^2',''],['-3',''],['-1','']],
+    [['2','x^2'],['1','y^2'],['1','']],
+    [['1','x^2'],['-3','x'],['-1','y^2']],
+    [['4^{-3}',''],['6^2',''],['-2^{-1}','']],
+    [['\\frac12','x^2'],['3','x'],['-\\frac25','y^2'],['\\frac67','']]
   ];
-  const board = H("div", { class: "jm10b-board" });
-  const { stage, card } = makeStage(board);
-  const bar = tools([
-    ["Reveal all", () => { missingGuess = "x2"; wrongMsg = ""; revealed = new Set(terms.map((t) => t.k)); draw(); }],
-    ["Reset", () => { missingGuess = null; wrongMsg = ""; revealed.clear(); draw(); }],
-  ]);
-
-  function guessMissing(k) {
-    if (k === "x2") {
-      missingGuess = "x2";
-      wrongMsg = "";
-      revealed.add("x2");
-      draw();
-    } else {
-      wrongMsg = `Look closely — ${k === "c" ? "−6" : k} IS printed in 3x⁴ − 2x³ + 5x − 6! Which power is skipped?`;
-      draw();
-      const row = board.querySelector(".jm10b-row");
-      if (row) { row.classList.remove("jm10b-shake"); void row.offsetWidth; row.classList.add("jm10b-shake"); }
-    }
-  }
-
-  function draw() {
-    ensureCss();
-    const solved = missingGuess === "x2";
-    board.innerHTML = "";
-    board.append(
-      H("div", { class: "jm10b-bhd" }, ["3x⁴ − 2x³ + 5x − 6 — Spot the missing term!"]),
-      H("div", { class: `jm10b-status ${wrongMsg ? "" : solved ? "ok" : "info"}` }, [wrongMsg || (solved ? "✓ Correct! x² is missing, so its coefficient is 0!" : "Step 1: Which power of x is missing?")]),
-    );
-
-    const gRow = H("div", { class: "jm10b-row", style: "gap:8px" });
-    [["x3", "x³"], ["x2", "x²"], ["x", "x"], ["c", "const"]].forEach(([k, lbl]) => {
-      const btn = H("button", {
-        type: "button",
-        class: `jm10b-chip ${solved && k === "x2" ? "green" : ""}`,
-        style: `min-width:68px;padding:6px 10px;font-size:13.5px;${solved && k !== "x2" ? "opacity:.35" : ""}`,
-      }, [lbl]);
-      btn.addEventListener("click", () => guessMissing(k));
-      gRow.append(btn);
-    });
-    board.append(gRow);
-
-    const lbl2 = H("div", { style: "text-align:center;font-size:11.6px;font-weight:700;color:#5b6474" }, ["Step 2: Click each card to reveal its coefficient"]);
-    const cRow = H("div", { class: "jm10b-row", style: "gap:6px;flex-wrap:nowrap" });
-    terms.forEach((tm) => {
-      const open = revealed.has(tm.k);
-      const btn = H("button", {
-        type: "button",
-        class: `jm10b-chip ${open ? tm.cls : ""}`,
-        style: `min-width:58px;flex:1;padding:7px 4px;${open ? (tm.ghost ? "border-style:dashed" : "") : "background:#f5f1e8;border-color:#c8c0b0;color:#6c665a"}`,
-      });
-      btn.append(
-        H("span", { style: "font-size:10.5px;opacity:.8" }, [`deg ${tm.deg}`]),
-        H("span", { style: "font-size:13.5px;margin-top:2px" }, [open ? tm.coef : "?"]),
-      );
-      btn.addEventListener("click", () => { revealed.add(tm.k); draw(); });
-      cRow.append(btn);
-    });
-    board.append(lbl2, cRow);
-
-    const resEl = H("div", { class: `jm10b-res${solved && revealed.size === 5 ? " ok" : ""}` });
-    resEl.textContent = solved && revealed.size === 5 ? "4 printed terms · const = −6 · coeff(x²) = 0 ✓" : "Answer the quiz & click each '?' card!";
-    board.append(resEl);
-
-    renderCard(card, {
-      title: "Q3 — Polynomial Anatomy",
-      accent: solved ? C.green : C.ink,
-      lines: solved
-        ? [
-            { tex: "3x^4 - 2x^3 + 5x - 6", bold: true, color: C.ink },
-            { text: "(a) Number of terms $= 4$", bold: true, rule: true },
-            { text: "(b) Constant term $= -6$", color: C.green, bold: true },
-            { text: "(c) Coefficients:", bold: true, rule: true },
-            { tex: "\\text{(i) } x^4 \\rightarrow 3", color: C.blue },
-            { tex: "\\text{(ii) } x^3 \\rightarrow -2", color: C.pink },
-            { tex: "\\text{(iii) } x^2 \\rightarrow 0", color: C.red, bold: true },
-          ]
-        : [
-            { tex: "3x^4 - 2x^3 + 5x - 6", bold: true },
-            { text: "Check every power from $x^4$ down to constant." },
-            { text: "Guess which power is missing first!", color: C.ink, bold: true, rule: true },
-          ],
-      badge: solved ? { tex: "4\\text{ terms} \\;|\\; -6 \\;|\\; 3, -2, 0", tone: "ok" } : { text: "Spot the missing term!", tone: "info" },
-    });
-  }
-
+  let row=0;
+  const mount=H('div');
+  const tabs=modeBar(rows.map((r,j)=>({id:j,label:r.label})),row,j=>{row=j;draw()});
+  function draw(){termBoard(mount,rows[row].tex,groups[row])}
+  root.append(question("Choose a row. Tap a term to separate its signed number from its variable part."),tabs.el,mount);
   draw();
-  root.append(question("In Q3, inspect $3x^4 - 2x^3 + 5x - 6$. Guess which power is missing first, then click each '?' card to reveal its exact coefficient!"), stage, bar);
 }
 
-/* ======================================================================== Q6 — Click-to-Swap Sorter */
+// Leave the sign attached to its coefficient. A missing power has an empty
+// place on the degree scale, even when the neighbouring terms are negative.
+function termBoard(mount,expression,groups) {
+  const board=H('div',{class:'jm10b-board'});
+  const row=H('div',{style:'display:flex;flex-wrap:wrap;justify-content:center;gap:9px;padding:10px'});
+  const caption=H('div',{style:'text-align:center;min-height:58px;font-size:17px;line-height:1.45'});
+  const expanded=new Set();
+  function draw(){
+    row.replaceChildren();
+    groups.forEach(([coefficient,power],k)=>{
+      const open=expanded.has(k), empty=coefficient==='0',variable=!!power;
+      const sign=coefficient.startsWith('-')?'':k?'+':'';
+      const raw=variable&&coefficient.endsWith('1')&&coefficient.length<3?coefficient.replace('1',''):coefficient;
+      const colour=empty?'#7241ac':coefficient.startsWith('-')?'#b32f4e':'#244bb9';
+      const token=H('button',{type:'button',style:'min-width:102px;min-height:89px;display:grid;align-content:center;justify-items:center;gap:9px;border-radius:10px;padding:11px;border:2px '+(empty?'dashed':'solid')+' '+colour+';color:'+colour+';background:'+(open?'#eff3ff':'white')+';font-size:20px;cursor:pointer'});
+      token.setAttribute('aria-pressed',String(open));
+      token.append(tex(open?sign+coefficient+(power?'\\,\\cdot\\,\\color{#152f51}{'+power+'}':''):empty?'\\square\\,x^2':sign+raw+power));
+      const tag=H('span',{style:'font:600 14px system-ui;color:#243c61'});
+      tag.textContent=empty?'Missing power':open?(variable?'Number × power':'Constant'):groups.length===5?['Fourth power','Third power','','First power','Constant'][k]:'Term '+(k+1);
+      token.append(tag);
+      token.onclick=()=>{
+        if(open)expanded.delete(k);else expanded.add(k);
+        draw();caption.replaceChildren();
+        caption.append(rich(empty?'There is no printed $x^2$ term. Adding $0x^2$ leaves the value unchanged.':
+          !variable?'This term contains no variable. Its value stays fixed when the variable changes.':
+          coefficient==='-1'?'The minus sign belongs to the term. Its hidden multiplier is $-1$.':
+          coefficient==='1'?'A variable without a printed multiplier has coefficient $1$.':
+          'The coloured number multiplies the dark variable part. Keep its sign with it.'));
+      };
+      row.append(token);
+    });
+  }
+  const main=H('div',{style:'font-size:23px;text-align:center;padding-top:12px'});
+  main.append(tex(expression));
+  board.append(main,row,caption);
+  mount.replaceChildren(makeStage(board));
+  draw();
+}
+function q3(root) {
+  const mount=H('div');
+  root.append(question('Follow the powers from four down to zero. Tap the dashed space to fill the gap.'),mount);
+  termBoard(mount,'3x^4-2x^3+5x-6',[['3','x^4'],['-2','x^3'],['0','x^2'],['5','x'],['-6','']]);
+}
+
 function q6(root) {
   let part = 0, target = "desc", sel = null, msg = "Click two bars to SWAP them into order!";
   const data = [
@@ -423,7 +222,7 @@ function q6(root) {
   let items = [...data[0].orig];
 
   const board = H("div", { class: "jm10b-board" });
-  const { stage, card } = makeStage(board);
+  const stage = makeStage(board);
   const outBar = H("div", { class: "jm10b-bar-math" });
   const modes = modeBar([
     { id: 0, label: "(a) Powers of x" },
@@ -491,18 +290,6 @@ function q6(root) {
     outBar.innerHTML = "";
     outBar.append(rich(`${target === "desc" ? "Target (Descending)" : "Target (Ascending)"}:  $${target === "desc" ? d.descTex : d.ascTex}$`));
 
-    renderCard(card, {
-      title: `Q6 (${part === 0 ? "a" : "b"}) — Sort Powers`,
-      accent: ok ? C.green : target === "desc" ? C.blue : C.pink,
-      lines: [
-        { text: "Descending:", bold: true, color: C.blue },
-        { tex: d.descTex, color: C.blue, size: 11.6 },
-        { text: "Ascending:", bold: true, color: C.pink, rule: true },
-        { tex: d.ascTex, color: C.pink, size: 11.6 },
-        { text: "Keep each term's sign attached when swapping!", color: "#525866", size: 11.5, rule: true },
-      ],
-      badge: ok ? { text: "✓ Sorted!", tone: "ok" } : { text: "Click 2 bars to swap!", tone: "info" },
-    });
   }
 
   draw();
@@ -513,7 +300,7 @@ function q6(root) {
 function q9(root) {
   let x = -2, showTrap = true;
   const svg = scene(W, HH);
-  const { stage, card } = makeStage(svg);
+  const stage = makeStage(svg);
   const note = H("div", { class: "jm10b-bar-math" });
   const sld = slider({ label: "Substitute x", min: -6, max: 2, step: 1, value: -2, fmt: (v) => `x = ${v}`, play: false }).on((v) => { x = v; draw(); });
   const bar = tools([
@@ -553,19 +340,6 @@ function q9(root) {
     note.innerHTML = "";
     note.append(rich(`At $x = ${x}$:  $-(${x})^2 + 5 - 6(${x}) = ${-(x * x)} + 5 ${-6 * x >= 0 ? "+" : "-"} ${Math.abs(6 * x)} = ${val}$`));
 
-    renderCard(card, {
-      title: "Q9 — Substitution Trap",
-      accent: x === -2 ? C.green : C.ink,
-      lines: [
-        { tex: "-x^2 + 5 - 6x", bold: true, color: C.ink },
-        { text: "Substitute $x = -2$:", bold: true, rule: true },
-        { tex: "= -(-2)^2 + 5 - 6(-2)" },
-        { tex: "= -4 + 5 + 12", color: C.red, bold: true },
-        { tex: "= 13", color: C.green, bold: true, big: true, rule: true },
-        { text: `Live at $x = ${x}$: $${val}$`, color: "#525866" },
-      ],
-      badge: { tex: "x = -2 \\Rightarrow 13", tone: "ok" },
-    });
   }
 
   draw();
@@ -576,7 +350,7 @@ function q9(root) {
 function q12(root) {
   let x = -3, y = 5;
   const svg = scene(W, HH);
-  const { stage, card } = makeStage(svg, "Compare the values of the terms before adding. Which terms are negative?");
+  const stage = makeStage(svg);
   const note = H("div", { class: "jm10b-bar-math" });
   const sX = slider({ label: "x", min: -3, max: 3, step: 1, value: -3, fmt: (v) => `x = ${v}`, play: false }).on((v) => { x = v; draw(); });
   const sY = slider({ label: "y", min: 0, max: 5, step: 1, value: 5, fmt: (v) => `y = ${v}`, play: false }).on((v) => { y = v; draw(); });
@@ -624,19 +398,6 @@ function q12(root) {
     note.innerHTML = "";
     note.append(rich(`$${fmt(t1, 2)} + (${fmt(t2, 2)}) + (${fmt(t3, 2)}) + 16 = ${fmt(tot, 2)}$`));
 
-    renderCard(card, {
-      title: "Q12 — Two-Variable Check",
-      accent: x === -3 && y === 5 ? C.green : C.ink,
-      lines: [
-        { tex: "8xy^3 - \\frac{4}{5}y^2 + \\frac{2}{3}x^3y + 16", size: 11.4 },
-        { text: "At $x = -3,\\; y = 5$:", bold: true, rule: true },
-        { tex: "= 8(-3)(125) = -3000", color: C.blue },
-        { tex: "-\\frac{4}{5}(25) = -20", color: C.pink },
-        { tex: "+\\frac{2}{3}(-27)(5) = -90", color: C.amber },
-        { tex: "+16 \\Rightarrow \\mathbf{-3094}", color: C.green, bold: true, big: true, rule: true },
-      ],
-      badge: { tex: "-3094", tone: "ok" },
-    });
   }
 
   draw();
@@ -647,7 +408,7 @@ function q12(root) {
 function q13Part(root, cfg) {
   let sel = null, mergedGroups = new Set(), msg = "Tap two LIKE terms to fuse them together!", msgTone = "info";
   const board = H("div", { class: "jm10b-board" });
-  const { stage, card } = makeStage(board);
+  const stage = makeStage(board);
   const bar = tools([
     ["Combine all", () => { cfg.sums.forEach((s) => mergedGroups.add(s.g)); sel = null; msg = "All like terms combined!"; msgTone = "ok"; draw(); }],
     ["Reset", () => { mergedGroups.clear(); sel = null; msg = "Tap two LIKE terms to fuse them together!"; msgTone = "info"; draw(); }],
@@ -711,12 +472,6 @@ function q13Part(root, cfg) {
     resEl.append(ok ? tex(`= ${cfg.ansTex}`) : document.createTextNode("Match all like-term pairs above!"));
     board.append(resEl);
 
-    renderCard(card, {
-      title: `Q13 (${cfg.part}) — Like Terms`,
-      accent: ok ? C.green : C.ink,
-      lines: cfg.lines,
-      badge: ok ? { tex: cfg.ansTex, tone: "ok" } : { text: "Tap two matching terms!", tone: "info" },
-    });
   }
 
   draw();
@@ -786,7 +541,7 @@ function subLab(root, cfg) {
   let combined = cfg.cols.map(() => false);
   let x = 2;
   const board = H("div", { class: "jm10b-board" });
-  const { stage, card } = makeStage(board);
+  const stage = makeStage(board);
   const note = H("div", { class: "jm10b-bar-math" });
   const bar = tools([
     ["Flip ALL signs −( )", () => { flipped = cfg.cols.map(() => true); draw(); }],
@@ -842,12 +597,6 @@ function subLab(root, cfg) {
     note.innerHTML = "";
     note.append(rich(`Check at $x = ${x}$:  Original $= ${lhs}$   |   Simplified $= ${rhs}$  ✓ Match!`));
 
-    renderCard(card, {
-      title: cfg.title,
-      accent: allDone ? C.green : C.ink,
-      lines: cfg.lines,
-      badge: allDone ? { tex: cfg.ansTex, tone: "ok" } : { text: "Flip signs & combine!", tone: "info" },
-    });
   }
 
   draw();
@@ -900,7 +649,7 @@ function q17(root) {
 function q19(root) {
   let flipped = true, g = 2, h = 1;
   const svg = scene(W, HH);
-  const { stage, card } = makeStage(svg);
+  const stage = makeStage(svg);
   const note = H("div", { class: "jm10b-bar-math" });
   const bar = tools([["Toggle Remove Brackets", () => { flipped = !flipped; draw(); }]]);
   const sG = slider({ label: "g", min: 1, max: 4, step: 1, value: 2, fmt: (v) => `g = ${v}`, play: false }).on((v) => { g = v; draw(); });
@@ -935,21 +684,8 @@ function q19(root) {
     const lhs = (3 * g * h * h + 5 * g * g) - (4 * h * h - g * g) + (h * h - 3 * g * h * h);
     const rhs = 6 * g * g - 3 * h * h;
     note.innerHTML = "";
-    note.append(rich(`Check $(g, h) = (${g}, ${h})$:  Original $= ${lhs}$   |   $6g^2 - 3h^2 = ${rhs}$  ✓`));
+    note.append(rich(`Check $(g, h) = (${g}, ${h})$:  Original $= ${lhs}$   |   Collected $= ${rhs}$`));
 
-    renderCard(card, {
-      title: "Q19 — 3-Bracket Lab",
-      accent: C.green,
-      lines: [
-        { tex: "(3gh^2+5g^2)-(4h^2-g^2)+(h^2-3gh^2)", size: 10.6, bold: true },
-        { tex: "= 3gh^2+5g^2-4h^2+g^2+h^2-3gh^2", color: C.red, size: 10.6, rule: true },
-        { tex: "gh^2:\\; 3 - 3 = 0", color: C.blue },
-        { tex: "g^2:\\; 5 + 1 = 6", color: C.green },
-        { tex: "h^2:\\; -4 + 1 = -3", color: C.pink },
-        { tex: "= 6g^2 - 3h^2", color: C.green, bold: true, big: true, rule: true },
-      ],
-      badge: { tex: "6g^2 - 3h^2", tone: "ok" },
-    });
   }
 
   draw();
@@ -960,7 +696,7 @@ function q19(root) {
 function q23(root) {
   let x = 4;
   const svg = scene(W, HH);
-  const { stage, card } = makeStage(svg, "Which length do both coloured rectangles have in common?");
+  const stage = makeStage(svg);
   const note = H("div", { class: "jm10b-bar-math" });
   const sld = slider({ label: "Variable x", min: 2, max: 7, step: 1, value: 4, fmt: (v) => `x = ${v}`, play: false }).on((v) => { x = v; draw(); });
 
@@ -988,18 +724,6 @@ function q23(root) {
     note.innerHTML = "";
     note.append(rich(`Check $x = ${x}$:  $9(${x})(${x} + 8) = ${9 * x * (x + 8)}$   |   $9(${x})^2 + 72(${x}) = ${9 * x * x + 72 * x}$  ✓`));
 
-    renderCard(card, {
-      title: "Q23 — Area Distribution",
-      accent: C.green,
-      lines: [
-        { tex: "9x(x + 8)", bold: true },
-        { tex: "= 9x(x) + 9x(8)", color: C.blue },
-        { tex: "= 9x^2 + 72x", color: C.green, bold: true, big: true, rule: true },
-        { text: `Height $= 9(${x}) = ${9 * x}$`, color: "#525866", rule: true },
-        { text: `Width $= ${x} + 8 = ${x + 8}$`, color: "#525866" },
-      ],
-      badge: { tex: "9x^2 + 72x", tone: "ok" },
-    });
   }
 
   draw();
@@ -1008,105 +732,33 @@ function q23(root) {
 
 /* ======================================================================= Q25 — Sign-Guess & Reveal */
 function q25(root) {
-  let desc = false;
-  let solved = [false, false, false];
-  let msg = "Pick the sign (+ or −) for each term × (−cd²)!";
-  let msgTone = "info";
-  const terms = [
-    { t: "+4d", ansSign: "-", signRule: "(+)×(−) = −", resTex: "-4cd^3", cls: "" },
-    { t: "−d²", ansSign: "+", signRule: "(−)×(−) = +", resTex: "+cd^4", cls: "green" },
-    { t: "+4", ansSign: "-", signRule: "(+)×(−) = −", resTex: "-4cd^2", cls: "pink" },
-  ];
-  const board = H("div", { class: "jm10b-board" });
-  const { stage, card } = makeStage(board);
-  const bar = tools([
-    ["Reveal all", () => { solved = [true, true, true]; msg = "All 3 terms multiplied!"; msgTone = "ok"; draw(); }],
-    ["Toggle Order (ANS / Desc)", () => { desc = !desc; draw(); }],
-    ["Reset", () => { solved = [false, false, false]; msg = "Pick the sign (+ or −) for each term × (−cd²)!"; msgTone = "info"; draw(); }],
-  ]);
-
-  function guessSign(i, s) {
-    if (s === terms[i].ansSign) {
-      solved[i] = true;
-      msg = `✓ ${terms[i].t} × (−cd²): ${terms[i].signRule}`;
-      msgTone = "ok";
-      draw();
-    } else {
-      msg = `Try again! Remember ${terms[i].t.startsWith("−") ? "minus × minus = PLUS (+)" : "plus × minus = MINUS (−)"}.`;
-      msgTone = "bad";
-      draw();
-      const row = board.querySelector(".jm10b-row");
-      if (row) { row.classList.remove("jm10b-shake"); void row.offsetWidth; row.classList.add("jm10b-shake"); }
-    }
-  }
-
-  function draw() {
-    ensureCss();
-    const ok = solved.every(Boolean);
-    board.innerHTML = "";
-    board.append(
-      H("div", { class: "jm10b-bhd" }, ["Multiply every term in (4d − d² + 4) by (−cd²)"]),
-      H("div", { class: `jm10b-status ${msgTone === "ok" ? "ok" : msgTone === "info" ? "info" : ""}` }, [msg]),
-    );
-
-    const grid = H("div", { style: "display:grid;grid-template-columns:repeat(3,1fr);gap:10px", class: "jm10b-row" });
-    terms.forEach((tm, i) => {
-      const col = H("div", { style: "display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;border-radius:10px;border:1.6px solid #dfd7c8;background:#fff" });
-      col.append(
-        H("div", { style: `font-size:15.5px;font-weight:700;color:${C.ink}` }, [tm.t]),
-        H("div", { style: "font-size:11.5px;font-weight:700;color:#b42318" }, ["× (−cd²)"]),
-      );
-      if (solved[i]) {
-        const out = H("div", { class: `jm10b-chip ${tm.cls}`, style: "min-width:86px;padding:8px 6px;cursor:default" });
-        out.append(tex(tm.resTex));
-        col.append(out);
-      } else {
-        const btns = H("div", { style: "display:flex;gap:6px" });
-        const bp = H("button", { type: "button", class: "jm10b-chip green", style: "min-width:40px;padding:6px 0;font-size:16px" }, ["+"]);
-        const bm = H("button", { type: "button", class: "jm10b-chip red", style: "min-width:40px;padding:6px 0;font-size:16px" }, ["−"]);
-        bp.addEventListener("click", () => guessSign(i, "+"));
-        bm.addEventListener("click", () => guessSign(i, "-"));
-        btns.append(bp, bm);
-        col.append(btns);
-      }
-      grid.append(col);
+  const board=H('div',{class:'jm10b-board'});
+  const terms=[['+4d','-4cd^3','1+2'],['-d^2','+cd^4','2+2'],['+4','-4cd^2','0+2']];
+  let focus=0;
+  function draw(){
+    board.innerHTML='';
+    const row=H('div',{style:'display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0'});
+    terms.forEach(([term,result,power],j)=>{
+      const on=focus===j,button=H('button',{type:'button',style:'min-height:145px;display:grid;gap:14px;place-content:center;cursor:pointer;border-radius:10px;padding:6px;font-size:clamp(14px,1.5vw,22px);border:2px solid '+(on?'#244bb9;background:#eff4ff;color:#244bb9':'#cad5e5;background:white;color:#263b56')});
+      button.setAttribute('aria-pressed',String(on));
+      button.append(tex(term),tex('\\downarrow\\,{\\color{#b73248}\\times(-cd^2)}'));
+      if(on)button.append(tex(result));
+      button.onclick=()=>{focus=j;draw()};
+      row.append(button);
     });
-    board.append(grid);
-
-    const resEl = H("div", { class: `jm10b-res${ok ? " ok" : ""}` });
-    resEl.append(ok ? tex(desc ? "cd^4 - 4cd^3 - 4cd^2" : "-4cd^3 + cd^4 - 4cd^2") : document.createTextNode("Guess the sign (+ or −) for all 3 terms!"));
-    board.append(resEl);
-
-    renderCard(card, {
-      title: "Q25 — Monomial Signs",
-      accent: ok ? C.green : C.ink,
-      lines: ok
-        ? [
-            { tex: "(4d - d^2 + 4)(-cd^2)", bold: true },
-            { tex: "= (4d)(-cd^2) - (d^2)(-cd^2) + 4(-cd^2)", size: 10.2, rule: true },
-            { tex: "= -4cd^3 + cd^4 - 4cd^2", color: C.green, bold: true, big: true, rule: true },
-            { text: "Or descending in $d$:", color: "#525866", rule: true },
-            { tex: "= cd^4 - 4cd^3 - 4cd^2", color: C.blue },
-          ]
-        : [
-            { tex: "(4d - d^2 + 4)(-cd^2)", bold: true },
-            { text: "Watch the sign of every multiplication:" },
-            { text: "$(+)\\times(-) = (-)$" },
-            { text: "$(-)\\times(-) = (+)$" },
-          ],
-      badge: ok ? { tex: "-4cd^3 + cd^4 - 4cd^2", tone: "ok" } : { text: `Solved: ${solved.filter(Boolean).length}/3`, tone: "info" },
-    });
+    const reason=H('div',{style:'text-align:center;padding:8px;font-size:17px'});
+    reason.append(rich((focus===1?'The two negative signs cancel.':'A positive term takes the minus sign.')+' Count the factors of $d$ in this column. $d^{'+terms[focus][2]+'}$'));
+    board.append(row,reason);
   }
-
+  root.append(question("Tap any term in the bracket. Follow the sign of the multiplier and count its two extra factors of $d$."),makeStage(board));
   draw();
-  root.append(question("In Q25, predict whether each product is $+$ or $-$ when multiplying $(4d - d^2 + 4)$ by $(-cd^2)$ to unlock the answer!"), stage, bar);
 }
 
 /* ======================================================================= Q27 */
 function q27(root) {
   let d = 2;
   const svg = scene(W, HH);
-  const { stage, card } = makeStage(svg);
+  const stage = makeStage(svg);
   const note = H("div", { class: "jm10b-bar-math" });
   const sld = slider({ label: "Variable d", min: -3, max: 6, step: 1, value: 2, fmt: (v) => `d = ${v}`, play: false }).on((v) => { d = v; draw(); });
 
@@ -1137,20 +789,8 @@ function q27(root) {
 
     txt(svg, 211, 268, `${v1} + (${v2}) = ${tot}   ≡   2(${d}) + 18 = ${simp}  ✓`, { fill: C.green, "font-weight": 700, "font-size": 13.6 });
     note.innerHTML = "";
-    note.append(rich(`Expanded: $12d + 3 + 15 - 10d = (12 - 10)d + (3 + 15) = 2d + 18$`));
+    note.textContent = 'Compare the two variable parts as the value of d changes.';
 
-    renderCard(card, {
-      title: "Q27 — Expand & Combine",
-      accent: C.green,
-      lines: [
-        { tex: "3(4d+1) + 5(3-2d)", bold: true },
-        { tex: "= 12d + 3 + 15 - 10d", color: C.blue, rule: true },
-        { tex: "= (12 - 10)d + (3 + 15)", color: C.amber },
-        { tex: "= 2d + 18", color: C.green, bold: true, big: true, rule: true },
-        { text: `Check at $d = ${d}$: $${tot} = ${simp}$`, color: "#525866", rule: true },
-      ],
-      badge: { tex: "2d + 18", tone: "ok" },
-    });
   }
 
   draw();
@@ -1161,11 +801,11 @@ function q27(root) {
 function q29(root) {
   let x = 4, mask = false, shown = new Set();
   const svg = scene(W, HH);
-  const { stage, card } = makeStage(svg);
+  const stage = makeStage(svg);
   const note = H("div", { class: "jm10b-bar-math" });
   const bar = tools([
-    ["Quiz mask (tap cells)", () => { mask = !mask; shown.clear(); draw(); }],
-    ["Reveal all", () => { mask = false; shown.clear(); draw(); }],
+    ["Cover labels (tap cells)", () => { mask = !mask; shown.clear(); draw(); }],
+    ["Show labels", () => { mask = false; shown.clear(); draw(); }],
   ]);
   const sld = slider({ label: "Variable x", min: 2, max: 8, step: 1, value: 4, fmt: (v) => `x = ${v}`, play: false }).on((v) => { x = v; draw(); });
 
@@ -1205,38 +845,26 @@ function q29(root) {
     txt(svg, ox - 18, oy + h1 / 2, `x`, { fill: C.blue, "font-weight": 700, "font-size": 13 });
     txt(svg, ox - 18, oy + h1 + h2 / 2, "+1", { fill: C.pink, "font-weight": 700, "font-size": 11.4 });
 
-    txt(svg, 211, 22, mask ? "Quiz Mode: click each '?' box to reveal!" : "2×2 Area Box:  (x + 1)(x + 5)", { fill: C.ink, "font-weight": 700, "font-size": 12.8 });
+    txt(svg, 211, 22, mask ? "Tap each '?' box to reveal!" : "2×2 Area Box:  (x + 1)(x + 5)", { fill: C.ink, "font-weight": 700, "font-size": 12.8 });
     txt(svg, 211, 280, mask && shown.size < 4 ? `Revealed ${shown.size}/4 cells` : `Sum = ${x * x} + ${5 * x} + ${x} + 5 = ${(x + 1) * (x + 5)}`, { fill: C.green, "font-weight": 700, "font-size": 13.5 });
     note.innerHTML = "";
-    note.append(rich(`$(${x}+1)(${x}+5) = ${x + 1}\\times${x + 5} = ${(x + 1) * (x + 5)} = x^2 + 6x + 5$`));
+    note.append(rich(`Width $${x+1}$ · Height $${x+5}$`));
 
-    renderCard(card, {
-      title: "Q29 — 2×2 Area Grid",
-      accent: C.green,
-      lines: [
-        { tex: "(x + 1)(x + 5)", bold: true },
-        { tex: "= x(x + 5) + 1(x + 5)", color: C.blue, rule: true },
-        { tex: "= x^2 + 5x + x + 5", color: C.amber },
-        { tex: "= x^2 + 6x + 5", color: C.green, bold: true, big: true, rule: true },
-        { text: "Middle term: $5x + 1x = 6x$", color: "#525866", rule: true },
-      ],
-      badge: { tex: "x^2 + 6x + 5", tone: "ok" },
-    });
   }
 
   draw();
-  root.append(question("In Q29, resize $x$ to see all 4 tiles inside $(x + 1)(x + 5)$, or turn on Quiz mask to tap and reveal each cell in class!"), stage, note, bar, sld.el);
+  root.append(question("In Q29, resize $x$ to see all 4 tiles inside $(x + 1)(x + 5)$, or cover the labels to tap and reveal each cell in class!"), stage, note, bar, sld.el);
 }
 
 /* ======================================================================= Q31 — with Quiz Mask */
 function q31(root) {
   let a = 10, mask = false, shown = new Set();
   const svg = scene(W, HH);
-  const { stage, card } = makeStage(svg);
+  const stage = makeStage(svg);
   const note = H("div", { class: "jm10b-bar-math" });
   const bar = tools([
-    ["Quiz mask (tap cells)", () => { mask = !mask; shown.clear(); draw(); }],
-    ["Reveal all", () => { mask = false; shown.clear(); draw(); }],
+    ["Cover labels (tap cells)", () => { mask = !mask; shown.clear(); draw(); }],
+    ["Show labels", () => { mask = false; shown.clear(); draw(); }],
   ]);
   const sld = slider({ label: "Side a", min: 9, max: 14, step: 1, value: 10, fmt: (v) => `a = ${v}`, play: false }).on((v) => { a = v; draw(); });
 
@@ -1279,35 +907,23 @@ function q31(root) {
     });
 
     txt(svg, ox + (a * sc) / 2, oy - 14, `a = ${a}`, { fill: C.ink, "font-weight": 700, "font-size": 12.6 });
-    txt(svg, 211, 22, mask ? "Quiz Mode: click each '?' region to reveal!" : "Why (−2)(−7) = +14? Corner was subtracted TWICE!", { fill: C.ink, "font-weight": 700, "font-size": 11.8 });
+    txt(svg, 211, 22, mask ? "Tap each '?' region to reveal!" : "Why (−2)(−7) = +14? Corner was subtracted TWICE!", { fill: C.ink, "font-weight": 700, "font-size": 11.8 });
     txt(svg, 211, 274, mask && shown.size < 4 ? `Revealed ${shown.size}/4 regions` : `${a * a} − ${7 * a} − ${2 * a} + 14 = ${(a - 2) * (a - 7)}`, { fill: C.green, "font-weight": 700, "font-size": 13.6 });
 
     note.innerHTML = "";
-    note.append(rich(`Add back green corner $+14$: $(a-2)(a-7) = a^2 - 9a + 14 = ${(a - 2) * (a - 7)}$`));
+    note.append(rich(`The strips cross in a $2\\times7$ corner. Count it only once.`));
 
-    renderCard(card, {
-      title: "Q31 — Signed 2×2 Grid",
-      accent: C.green,
-      lines: [
-        { tex: "(a - 2)(a - 7)", bold: true },
-        { tex: "= a(a - 7) - 2(a - 7)", color: C.blue, rule: true },
-        { tex: "= a^2 - 7a - 2a + 14", color: C.red },
-        { tex: "= a^2 - 9a + 14", color: C.green, bold: true, big: true, rule: true },
-        { text: "Corner $7 \\times 2 = 14$ is added back once!", color: C.green, size: 11.6, rule: true },
-      ],
-      badge: { tex: "a^2 - 9a + 14", tone: "ok" },
-    });
   }
 
   draw();
-  root.append(question("In Q31, adjust $a$ to see why subtracting both strips removes the $2\\times 7$ corner twice — try Quiz mask to tap each region!"), stage, note, bar, sld.el);
+  root.append(question("In Q31, adjust $a$ to see why subtracting both strips removes the $2\\times 7$ corner twice — try Cover labels to tap each region!"), stage, note, bar, sld.el);
 }
 
 /* ======================================================================= Q37 */
 function q37(root) {
   let order = 0, x = 1, y = 2;
   const svg = scene(W, HH);
-  const { stage, card } = makeStage(svg, "Reverse the order. Which products can still be collected together?");
+  const stage = makeStage(svg);
   const note = H("div", { class: "jm10b-bar-math" });
   const modes = modeBar([
     { id: 0, label: "Multiply brackets first (×3 last)" },
@@ -1345,26 +961,8 @@ function q37(root) {
     const orig = 3 * (2 * x + y) * (3 * y - 4 * x);
     const simp = 6 * x * y + 9 * y * y - 24 * x * x;
     note.innerHTML = "";
-    note.append(rich(`Check $(x, y) = (${x}, ${y})$:  Original $= ${orig}$   |   $6xy + 9y^2 - 24x^2 = ${simp}$  ✓`));
+    note.append(rich(`Check $(x, y) = (${x}, ${y})$:  Original $= ${orig}$   |   Collected $= ${simp}$`));
 
-    renderCard(card, {
-      title: "Q37 — Scale + 2×2 Box",
-      accent: C.green,
-      lines: [
-        { tex: "3(2x + y)(3y - 4x)", bold: true },
-        ...(order === 0
-          ? [
-              { tex: "= 3(6xy + 3y^2 - 8x^2 - 4xy)", size: 10.6, rule: true },
-              { tex: "= 3(2xy + 3y^2 - 8x^2)", color: C.blue },
-            ]
-          : [
-              { tex: "= (6x + 3y)(3y - 4x)", color: C.pink, rule: true },
-              { tex: "= 18xy - 24x^2 + 9y^2 - 12xy", size: 10.6 },
-            ]),
-        { tex: "= 6xy + 9y^2 - 24x^2", color: C.green, bold: true, big: true, rule: true },
-      ],
-      badge: { tex: "6xy + 9y^2 - 24x^2", tone: "ok" },
-    });
   }
 
   draw();
@@ -1375,14 +973,14 @@ function q37(root) {
 function q39(root) {
   let a = 2, band = 1, mask = false, shown = new Set();
   const svg = scene(W, HH);
-  const { stage, card } = makeStage(svg);
+  const stage = makeStage(svg);
   const note = H("div", { class: "jm10b-bar-math" });
   const bar = tools([
     ["a³", () => { band = 0; draw(); }],
     ["a²", () => { band = 1; draw(); }],
     ["a", () => { band = 2; draw(); }],
     ["const", () => { band = 3; draw(); }],
-    ["Quiz mask", () => { mask = !mask; shown.clear(); draw(); }],
+    ["Cover labels", () => { mask = !mask; shown.clear(); draw(); }],
   ]);
   const sld = slider({ label: "Verify with a", min: -2, max: 4, step: 1, value: 2, fmt: (v) => `a = ${v}`, play: false }).on((v) => { a = v; draw(); });
 
@@ -1400,7 +998,7 @@ function q39(root) {
     clear(svg);
     canvasBg(svg, W, HH);
     svg.style.cursor = mask ? "pointer" : "default";
-    txt(svg, 211, 22, mask ? "Quiz Mode: click each '?' cell to reveal!" : "3×2 Matrix: Diagonal bands combine like terms!", { fill: C.ink, "font-weight": 700, "font-size": 12.2 });
+    txt(svg, 211, 22, mask ? "Tap each '?' cell to reveal!" : "3×2 Matrix: Diagonal bands combine like terms!", { fill: C.ink, "font-weight": 700, "font-size": 12.2 });
 
     const cols = ["a²", "−3a", "−1"];
     const rows = ["2a", "+1"];
@@ -1440,25 +1038,12 @@ function q39(root) {
     const lhs = (a * a - 3 * a - 1) * (2 * a + 1);
     const rhs = 2 * a ** 3 - 5 * a * a - 5 * a - 1;
     note.innerHTML = "";
-    note.append(rich(`Check $a = ${a}$:  Original $= ${lhs}$   |   $2a^3 - 5a^2 - 5a - 1 = ${rhs}$  ✓`));
+    note.append(rich(`Check $a = ${a}$:  Original $= ${lhs}$   |   Collected $= ${rhs}$`));
 
-    renderCard(card, {
-      title: "Q39 — 3×2 Matrix",
-      accent: C.green,
-      lines: [
-        { tex: "(a^2 - 3a - 1)(2a + 1)", bold: true },
-        { tex: "a^3:\\; 2a^3", color: C.blue, bold: band === 0, rule: true },
-        { tex: "a^2:\\; -6a^2 + a^2 = -5a^2", color: "#9a5d00", bold: band === 1 },
-        { tex: "a:\\; -2a - 3a = -5a", color: C.pink, bold: band === 2 },
-        { tex: "\\text{Const}:\\; -1", color: C.green, bold: band === 3 },
-        { tex: "= 2a^3 - 5a^2 - 5a - 1", color: C.green, bold: true, big: true, rule: true },
-      ],
-      badge: { tex: "2a^3 - 5a^2 - 5a - 1", tone: "ok" },
-    });
   }
 
   draw();
-  root.append(question("In Q39, tap each power band ($a^3, a^2, a$, const) or toggle Quiz mask to tap and reveal each product cell!"), stage, note, bar, sld.el);
+  root.append(question("In Q39, tap each power band ($a^3, a^2, a$, const) or cover labels to tap and reveal each product cell!"), stage, note, bar, sld.el);
 }
 
 /* ================================================================ registry */

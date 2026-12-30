@@ -1,4 +1,3 @@
-import { predict } from "../../engine/widgets/s1-predict.js";
 /**
  * Interactive graphics for S1 JM09 (B) — Angles related to Lines.
  * Every diamond-marked question (Q6, Q7, Q10, Q12, Q15, Q17, Q19, Q21, Q22, Q25, Q28, Q29)
@@ -12,7 +11,7 @@ import {
   highlightPattern, vLetter, auxLine, modeBar, dragHint, snapTo,
 } from "../../engine/widgets/angles.js";
 
-const W = 680;
+const W = 428;
 const HH = 316;
 
 function round(v) {
@@ -83,23 +82,6 @@ function q6a(root) {
     knob(svg, knobPos, C.amber);
     dragHint(svg, "Drag orange dot to tilt parallel lines", 14, 18);
 
-    predict(svg, "Which angle at G is in the same position as the marked angle at F?", {
-      title: "Q6 (a) — Adj. & Corr. ∠s",
-      accent: th === 65 ? "#7035bb" : C.ink,
-      lines: [
-        { text: `Given: ∠EFB = ${th}°`, color: "#9a5d00", bold: true },
-        { text: "1. Straight line EFGH:", bold: true, gap: 4 },
-        { text: `a + ${th}° = 180°`, color: C.ink },
-        { text: "(adj. ∠s on st. line)", sub: true },
-        { text: `a = ${a}°`, color: C.ink, bold: true },
-        { text: "2. F-pattern (AB ∥ CD):", bold: true, rule: true },
-        { text: `b = a = ${b}°`, color: "#7035bb", bold: true },
-        { text: "(corr. ∠s, AB ∥ CD)", sub: true },
-      ],
-      badge: th === 65
-        ? { text: "✓ Textbook: a = 115°, b = 115°", tone: "ok" }
-        : { text: `Live: a = b = ${a}°`, tone: "info" },
-    });
   }
 
   dragPoint(svg, () => knobPos, (p) => {
@@ -180,23 +162,6 @@ function q6b(root) {
     knob(svg, knobPos, C.amber);
     dragHint(svg, "Drag orange dot to swing transversal ABCD", 14, 302);
 
-    predict(svg, "Which two angles are on opposite sides of the transversal?", {
-      title: "Q6 (b) — Alt. & Adj. ∠s",
-      accent: th === 110 ? "#7035bb" : C.ink,
-      lines: [
-        { text: `Given: ∠PBC = ${th}°`, color: "#9a5d00", bold: true },
-        { text: "1. Z-pattern (PQ ∥ RS):", bold: true, gap: 4 },
-        { text: `y = ${yVal}°`, color: "#7035bb", bold: true },
-        { text: "(alt. ∠s, PQ ∥ RS)", sub: true },
-        { text: "2. Straight line ABCD:", bold: true, rule: true },
-        { text: `y + z = 180°`, color: C.ink },
-        { text: `z = 180° − ${yVal}° = ${zVal}°`, color: C.ink, bold: true },
-        { text: "(adj. ∠s on st. line)", sub: true },
-      ],
-      badge: th === 110
-        ? { text: "✓ Textbook: y = 110°, z = 70°", tone: "ok" }
-        : { text: `Live: y = ${yVal}°, z = ${zVal}°`, tone: "info" },
-    });
   }
 
   dragPoint(svg, () => knobPos, (p) => {
@@ -272,23 +237,6 @@ function q6c(root) {
     knob(svg, knobPos, C.amber);
     dragHint(svg, "Drag orange dot C to adjust ∠BNC");
 
-    predict(svg, "Which smaller angle at C completes the full turn with p?", {
-      title: "Q6 (c) — Int. ∠s & Reflex p",
-      accent: th === 80 ? "#7035bb" : C.ink,
-      lines: [
-        { text: `Given: ∠BNC = ${th}°`, color: "#9a5d00", bold: true },
-        { text: "1. C-pattern (AB ∥ CD):", bold: true, gap: 4 },
-        { text: `∠NCD + ${th}° = 180°`, color: C.ink },
-        { text: "(int. ∠s, AB ∥ CD)", sub: true },
-        { text: `∠NCD = ${ncd}°`, color: C.ink, bold: true },
-        { text: "2. Angles at a point C:", bold: true, rule: true },
-        { text: `p = 360° − ${ncd}° = ${pVal}°`, color: "#7035bb", bold: true },
-        { text: "(∠s at a pt.)", sub: true },
-      ],
-      badge: th === 80
-        ? { text: "✓ Textbook: p = 260°", tone: "ok" }
-        : { text: `Live: p = ${pVal}°`, tone: "info" },
-    });
   }
 
   dragPoint(svg, () => knobPos, (p) => {
@@ -385,22 +333,6 @@ function q7(root) {
 
     dragHint(svg, ok ? "✓ AB ∥ CD ∥ EF locked parallel!" : "Slide x until 2x + 3x = 180° snaps EF parallel");
 
-    predict(svg, "Which two angles must add to a straight angle?", {
-      title: "Q7 — Algebraic Angle Tuner",
-      accent: ok ? "#7035bb" : C.red,
-      lines: [
-        { text: `Trial: x = ${x}°`, bold: true, color: C.ink },
-        { text: `2x = ${a2}°,   3x = ${a3}°`, color: "#9a5d00" },
-        { text: "1. Int. ∠s (AB ∥ EF):", bold: true, rule: true },
-        { text: `2x + 3x = ${sum}°`, color: ok ? "#7035bb" : C.red, bold: true },
-        { text: ok ? "5x = 180°  ⇒  x = 36°" : `Need 180° (off by ${sum > 180 ? "+" : ""}${sum - 180}°)`, sub: !ok, color: ok ? "#7035bb" : C.red },
-        { text: "2. Corr. ∠s (CD ∥ EF):", bold: true, rule: true },
-        { text: `y = 3x = ${a3}°`, color: ok ? "#7035bb" : C.grey, bold: true },
-      ],
-      badge: ok
-        ? { text: "✓ Solved: x = 36°, y = 108°", tone: "ok" }
-        : { text: `2x + 3x = ${sum}° ≠ 180°`, tone: "bad" },
-    });
   }
 
   draw();
@@ -497,22 +429,6 @@ function q10(root) {
     knob(svg, knobPos, C.amber);
     dragHint(svg, "Drag C to shear parallelogram ABDC");
 
-    predict(svg, "Which angles can you carry along the two sets of parallel lines?", {
-      title: "Q10 — 3-Step Angle Chain",
-      accent: th === 112 ? "#7035bb" : C.ink,
-      lines: [
-        { text: `Given: ∠DCF = ${th}°`, color: "#9a5d00", bold: true },
-        { text: `1. x = ${xVal}°  (alt. ∠s, BD∥CF)`, color: "#7035bb", bold: step === "s1" || step === "all", gap: 4 },
-        { text: "2. ∠ABD + x = 180°", color: C.ink, rule: true },
-        { text: `∠ABD = ${abd}°  (int. ∠s)`, color: C.ink, bold: step === "s2" },
-        { text: "3. y + ∠ABD = 180°", color: C.pink, rule: true },
-        { text: `y = ${yVal}°  (int. ∠s, AE∥BD)`, color: C.pink, bold: true },
-        { text: "Notice: x = y = ∠DCF always!", sub: true, gap: 2 },
-      ],
-      badge: th === 112
-        ? { text: "✓ Textbook: x = 112°, y = 112°", tone: "ok" }
-        : { text: `Live: x = ${xVal}°, y = ${yVal}°`, tone: "info" },
-    });
   }
 
   dragPoint(svg, () => knobPos, (p) => {
@@ -615,22 +531,6 @@ function q12(root) {
     vLetter(svg, Cpt, "C", -12, 14);
 
     const exact = bad === 59 && ced === 92;
-    predict(svg, "Which angle in triangle CDE can you find using a Z shape?", {
-      title: "Q12 — Z-Angle + △CDE",
-      accent: exact ? "#7035bb" : C.ink,
-      lines: [
-        { text: `Given: ∠BAD=${bad}°, ∠CED=${ced}°`, color: "#9a5d00", bold: true, size: 12.2 },
-        { text: "1. Z-pattern (AB ∥ CD):", bold: true, gap: 4 },
-        { text: `x = ${xVal}°`, color: "#7035bb", bold: true },
-        { text: "(alt. ∠s, AB ∥ CD)", sub: true },
-        { text: "2. In △CDE (∠ sum of △):", bold: true, rule: true },
-        { text: `y + ${xVal}° + ${ced}° = 180°`, color: C.ink },
-        { text: `y = ${yVal}°`, color: C.pink, bold: true },
-      ],
-      badge: exact
-        ? { text: "✓ Textbook: x = 59°, y = 29°", tone: "ok" }
-        : { text: `Live: x = ${xVal}°, y = ${yVal}°`, tone: "info" },
-    });
   }
 
   draw();
@@ -721,23 +621,6 @@ function q15(root) {
     knob(svg, knobPos, C.amber);
     dragHint(svg, "Drag orange dot E to rotate line EAF");
 
-    predict(svg, "At A, which two angles are vertically opposite?", {
-      title: "Q15 — Z-Angle & Vert. Opp.",
-      accent: baf === 84 ? "#7035bb" : C.ink,
-      lines: [
-        { text: `Given: ∠CDG = 115°, ∠BAF = ${baf}°`, color: "#9a5d00", bold: true, size: 12 },
-        { text: "1. Z-pattern (AB ∥ CD):", bold: true, gap: 4 },
-        { text: `∠DAF + ${baf}° = 115°`, color: C.ink },
-        { text: "(alt. ∠s, AB ∥ CD)", sub: true },
-        { text: `∠DAF = ${daf}°`, color: "#7035bb", bold: true },
-        { text: "2. Crossing lines DAG & EAF:", bold: true, rule: true },
-        { text: `∠EAG = ∠DAF = ${eag}°`, color: C.pink, bold: true },
-        { text: "(vert. opp. ∠s)", sub: true },
-      ],
-      badge: baf === 84
-        ? { text: "✓ Textbook: ∠EAG = 31°", tone: "ok" }
-        : { text: `Live: ∠EAG = ${eag}°`, tone: "info" },
-    });
   }
 
   dragPoint(svg, () => knobPos, (p) => {
@@ -850,22 +733,6 @@ function q17(root) {
     vLetter(svg, Hpt, "H", -14, -6);
     vLetter(svg, F, "F", 14, 6);
 
-    predict(svg, "Which parallel pair justifies each step from B to G?", {
-      title: "Q17 — 3-Hop Angle Relay",
-      accent: th === 65 ? "#7035bb" : C.ink,
-      lines: [
-        { text: `Given: ∠CBD = ${th}°`, color: "#9a5d00", bold: true },
-        { text: `Hop 1: ∠BDE = 180°−${th}° = ${mVal}°`, color: C.ink, bold: hop === "h1", gap: 4, size: 12.3 },
-        { text: "(int. ∠s, ED ∥ CA)", sub: true },
-        { text: `Hop 2: ∠DEG = ∠BDE = ${mVal}°`, color: C.pink, bold: hop === "h2", rule: true, size: 12.3 },
-        { text: "(alt. ∠s, EG ∥ BD)", sub: true },
-        { text: `Hop 3: m = ∠DEG = ${mVal}°`, color: "#7035bb", bold: true, rule: true, size: 12.5 },
-        { text: "(alt. ∠s, HF ∥ ED)", sub: true },
-      ],
-      badge: th === 65
-        ? { text: "✓ Textbook: m = 115°", tone: "ok" }
-        : { text: `Live: m = ${mVal}°`, tone: "info" },
-    });
   }
 
   draw();
@@ -977,22 +844,6 @@ function q19(root) {
     knob(svg, knobPos, C.amber);
     dragHint(svg, "Drag E along CE", 14, 18);
 
-    predict(svg, "Move E. Which angle stays fixed, and which changes?", {
-      title: "Q19 — Parallel + △CED",
-      accent: ced === 36 ? "#7035bb" : C.ink,
-      lines: [
-        { text: "1. Int. ∠s (AB ∥ CD):", bold: true },
-        { text: "∠BDC = 180° − 96° = 84°", color: C.ink },
-        { text: "2. Alt. ∠s (CE ∥ BF):", bold: true, rule: true },
-        { text: `a = ∠BDC = ${aVal}°`, color: "#7035bb", bold: true },
-        { text: "3. In △CED (∠ sum of △):", bold: true, rule: true },
-        { text: `${ced}° + 84° + b = 180°`, color: C.pink },
-        { text: `b = ${bVal}°`, color: C.pink, bold: true },
-      ],
-      badge: ced === 36
-        ? { text: "✓ Textbook: a = 84°, b = 60°", tone: "ok" }
-        : { text: `Live: a = 84°, b = ${bVal}°`, tone: "info" },
-    });
   }
 
   dragPoint(svg, () => knobPos, (p) => {
@@ -1098,22 +949,6 @@ function q21(root) {
 
     dragHint(svg, ok ? "✓ Three angles at G pack to 180°!" : "Slide x until the 3 wedges at G fit 180° flush");
 
-    predict(svg, "Which three angles together make a straight angle at G?", {
-      title: "Q21 — Angles at G",
-      accent: ok ? "#7035bb" : C.red,
-      lines: [
-        { text: `Trial: x = ${x}°`, bold: true, color: C.ink },
-        { text: `∠CGB = 170°−2x = ${cgb}°`, color: "#9a5d00", gap: 3 },
-        { text: "(int. ∠s, AB ∥ CD)", sub: true },
-        { text: "∠DGE = 180°−113° = 67°", color: C.ink },
-        { text: "(int. ∠s, EF ∥ CD)", sub: true },
-        { text: "On straight line CGD:", bold: true, rule: true },
-        { text: `${cgb}° + ${x}° + 67° = ${sumG}°`, color: ok ? "#7035bb" : C.red, bold: true },
-      ],
-      badge: ok
-        ? { text: "✓ Exact fit! x = 57°", tone: "ok" }
-        : { text: `Sum = ${sumG}° ≠ 180°`, tone: "bad" },
-    });
   }
 
   draw();
@@ -1212,27 +1047,6 @@ function q22(root) {
 
     const xVal = a1 + a2;
     const exact = a1 === 42 && a2 === 28;
-    predict(svg, "How does the line through E divide the unknown angle?", {
-      title: "Q22 — Auxiliary Line Splitter",
-      accent: snapped ? "#7035bb" : C.ink,
-      lines: snapped ? [
-        { text: "Draw EF ∥ AB ∥ CD through E:", bold: true, color: "#7035bb", size: 12.2 },
-        { text: `∠BEF = ${a1}°`, color: "#9a5d00", bold: true, gap: 4 },
-        { text: "(alt. ∠s, AB ∥ EF)", sub: true },
-        { text: `∠DEF = ${a2}°`, color: C.ink, bold: true, gap: 2 },
-        { text: "(alt. ∠s, EF ∥ CD)", sub: true },
-        { text: `x = ${a1}° + ${a2}° = ${xVal}°`, color: "#7035bb", bold: true, rule: true, size: 14.5 },
-      ] : [
-        { text: `Given: ∠ABE = ${a1}°, ∠CDE = ${a2}°`, color: "#9a5d00", bold: true, size: 12 },
-        { text: "No direct Z or C pattern yet!", color: C.red, bold: true, gap: 6 },
-        { text: "Drag the purple dashed line", gap: 4 },
-        { text: "down to touch bend vertex E", },
-        { text: "to split x into 2 Z-angles.", },
-      ],
-      badge: snapped
-        ? (exact ? { text: "✓ Textbook: x = 70°", tone: "ok" } : { text: `Live: x = ${a1}° + ${a2}° = ${xVal}°`, tone: "info" })
-        : { text: "Drag EF down to E →", tone: "amber" },
-    });
   }
 
   dragPoint(svg, () => knobPos, (p) => {
@@ -1348,26 +1162,6 @@ function q25(root) {
     knob(svg, knobPos, C.amber);
     dragHint(svg, hit ? "✓ Produced BG meets DF at P!" : "Drag orange dot rightwards to produce BG to DF");
 
-    predict(svg, "Extend BG. Which angle can you now read at P?", {
-      title: "Q25 — Produce BG to P",
-      accent: hit ? "#7035bb" : C.ink,
-      lines: [
-        { text: "1. Find a (∠s at a pt. G):", bold: true },
-        { text: "∠BGH = 360° − 310° = 50°", color: C.pink },
-        { text: "a = ∠BGH = 50°  (alt. ∠s)", color: C.pink, bold: true },
-        { text: "2. Produce BG to meet DF at P:", bold: true, rule: true, color: hit ? "#7035bb" : C.amber, size: 12.2 },
-        ...(hit ? [
-          { text: "∠BPE = ∠ABG = 68° (alt.)", color: C.ink },
-          { text: "b = ∠BPE = 68° (corr.)", color: "#7035bb", bold: true },
-        ] : [
-          { text: "Drag the orange dot right", sub: true },
-          { text: "until ray BG hits DF at P.", sub: true },
-        ]),
-      ],
-      badge: hit
-        ? { text: "✓ Solved: a = 50°, b = 68°", tone: "ok" }
-        : { text: "Drag dot to produce BG →", tone: "amber" },
-    });
   }
 
   dragPoint(svg, () => knobPos, (p) => {
@@ -1479,23 +1273,6 @@ function q28(root) {
     vLetter(svg, F, "F", -14, 6);
     vLetter(svg, G, "G", 14, 0);
 
-    predict(svg, "How do the lines through C and D help compare the angles?", {
-      title: "Q28 — Two Auxiliary Lines",
-      accent: ok ? "#7035bb" : C.red,
-      lines: [
-        { text: `Let ∠BCD = x = ${x}°`, bold: true, color: C.ink },
-        { text: `∠ABC = ∠CDE = 2x = ${lhs}°`, color: "#9a5d00", size: 12.2 },
-        { text: "1. Draw CJ ∥ DE:", bold: true, rule: true, color: "#7035bb" },
-        { text: `∠DCJ = 180° − 2x = ${dcj}°`, color: C.ink, size: 12.3 },
-        { text: `∠BCJ = x + ∠DCJ = ${rhs}°`, color: ok ? "#7035bb" : C.red, bold: true, size: 12.3 },
-        { text: `Need ∠BCJ = ∠ABC (${lhs}°)!`, sub: true },
-        { text: "2. Draw DH ∥ BC:", bold: true, rule: true, color: C.pink },
-        { text: `∠EFG = ∠EDH = x = ${x}°`, color: C.pink, bold: true, size: 12.5 },
-      ],
-      badge: ok
-        ? { text: "✓ 2x = 180°−x ⇒ ∠EFG = 60°", tone: "ok" }
-        : { text: `∠ABC=${lhs}° ≠ ∠BCJ=${rhs}°`, tone: "bad" },
-    });
   }
 
   draw();
@@ -1599,22 +1376,6 @@ function q29(root) {
     knob(svg, knobPos, C.amber);
     dragHint(svg, "Slide x & z (or pick a preset) to explore x + y + z = 360°");
 
-    predict(svg, "Change the two outer angles. What happens to the sum of all three?", {
-      title: "Q29 — Obtuse Sandbox",
-      accent: allObtuse ? "#7035bb" : C.red,
-      lines: [
-        { text: "Draw vertical FE ∥ AB ∥ CD:", bold: true, color: "#7035bb", size: 12.2 },
-        { text: `∠BEF = 180° − x = ${bef}°`, color: "#9a5d00", gap: 3 },
-        { text: `∠DEF = 180° − z = ${def}°`, color: C.ink },
-        { text: `y = ${bef}° + ${def}° = ${y}°`, color: allObtuse ? "#7035bb" : C.red, bold: true, rule: true },
-        { text: `Always: x + y + z = 360°`, bold: true, color: C.ink, gap: 4 },
-        { text: `Check obtuse (90° < ∠ < 180°):`, sub: true },
-        { text: `x=${x}°, y=${y}°, z=${z}°`, color: allObtuse ? "#7035bb" : C.red, bold: true },
-      ],
-      badge: allObtuse
-        ? { text: "✓ Valid! All 3 angles obtuse", tone: "ok" }
-        : { text: `✗ y = ${y}° is NOT obtuse!`, tone: "bad" },
-    });
   }
 
   dragPoint(svg, () => knobPos, (p) => {

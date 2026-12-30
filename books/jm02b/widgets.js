@@ -6,95 +6,97 @@
  */
 
 import { S, T, H, tex, scene, clear, slider, fmt } from "../../engine/widgets/kit.js";
-import { shell, banner, progressDots, stat, lineMatcher } from "../../engine/widgets/studio.js";
+import { shell, banner, progressDots, stat } from "../../engine/widgets/studio.js";
 
 const SW = 660;
 const mkSlider = (label, min, max, value, step = 1, unit = "") =>
   slider({ label, min, max, step, value, fmt: (v) => `${v}${unit}`, play: false });
 
 /* ── Q2: TRUE Line Match 4-Sequence Rule Matcher ── */
-function q2() {
-  const { root, stage } = shell("🔗 Line Match", "match", [
-    "Drag or click lines to match each sequence to its ", H("b", {}, ["pattern rule"]),
-    "! Watch the next two terms ", tex("(T_5,\\; T_6)"), " unlock on snap!",
-  ]);
-  const canvas = H("div", { class: "x2-canvas" });
-  const bannerSlot = H("div");
-  const leftItems = [
-    { id: "a", tex: "(a)\\; 20,\\,16,\\,12,\\,8,\\,\\dots", afterTex: "20,16,12,8 \\to \\mathbf{4,\\;0}", target: "sub4", color: "#2563eb", bg: "#eff6ff" },
-    { id: "b", tex: "(b)\\; 2,\\,6,\\,18,\\,54,\\,\\dots", afterTex: "2,6,18,54 \\to \\mathbf{162,\\;486}", target: "mul3", color: "#7c3aed", bg: "#f5f3ff" },
-    { id: "c", tex: "(c)\\; \\tfrac{2}{11},\\,\\tfrac{5}{11},\\,\\tfrac{8}{11},\\,1,\\,\\dots", afterTex: "\\dots,1 \\to \\mathbf{\\tfrac{14}{11},\\;\\tfrac{17}{11}}", target: "add311", color: "#0d9488", bg: "#f0fdfa" },
-    { id: "d", tex: "(d)\\; 81,\\,27,\\,9,\\,3,\\,\\dots", afterTex: "81,27,9,3 \\to \\mathbf{1,\\;\\tfrac{1}{3}}", target: "div3", color: "#e11d48", bg: "#fff1f2" },
-  ];
-  const rightItems = [
-    { id: "mul3", tex: "\\times 3\\text{ each step}" },
-    { id: "div3", tex: "\\div 3\\text{ each step}" },
-    { id: "sub4", tex: "- 4\\text{ each step}" },
-    { id: "add311", tex: "+ \\dfrac{3}{11}\\text{ each step}" },
-  ];
-  const matcher = lineMatcher({
-    leftItems, rightItems,
-    wrongHint: (it) => `Check the jump between consecutive terms in (${it.id})!`,
-    onUpdate: (links, ev) => {
-      const done = links.size;
-      if (done === 4) {
-        bannerSlot.replaceChildren(banner("done", "🎉 All 4 sequences decoded!", [tex("(a)\\,4,0\\quad (b)\\,162,486\\quad (c)\\,\\tfrac{14}{11},\\tfrac{17}{11}\\quad (d)\\,1,\\tfrac{1}{3}")], "4/4 ✓"));
-      } else if (ev?.ok === false) {
-        bannerSlot.replaceChildren(banner("err", ev.msg, null, null, progressDots(done, 4)));
-      } else {
-        bannerSlot.replaceChildren(banner("wait", "Drag a wire (or click left → right) to connect all 4 sequences!", null, null, progressDots(done, 4)));
-      }
-    },
-  });
-  const rst = H("button", { class: "x2-btn sm" }, ["↺ Reset Lines"]); rst.onclick = () => matcher.reset();
-  canvas.append(H("div", { class: "x2-between", style: "margin-bottom:4px" }, [H("span", { style: "font-size:12px;font-weight:700;color:#475569" }, ["Match sequence → rule:"]), rst]), matcher.el);
-  stage.append(canvas, bannerSlot);
-  matcher.reset();
-  return root;
+function q2(){
+ const root=H('div'),row=H('div',{class:'s1-series'}),tabs=H('div',{class:'s1-series-tabs'});
+ const defs=[
+  ['-4',n=>String(20-4*n),'Remove four each time.'],
+  ['\\times3',n=>String(2*3**n),'Make three copies of each group.'],
+  ['+\\frac{3}{11}',n=>'\\frac{'+(2+3*n)+'}{11}','Keep the pieces in elevenths. Eleven pieces fill one whole.'],
+  ['\\div3',n=>n===5?'\\frac13':String(81/3**n),'Divide each group into three equal parts.']
+ ];
+ let active=0,position=0;
+ const css=H('style');css.textContent='.s1-series-tabs,.s1-series{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:10px auto}.s1-series-tabs button{font:600 16px system-ui;color:#1a386d;min-width:58px;padding:9px;border:1px solid #acbad6;background:white;cursor:pointer;border-radius:8px}.s1-series-tabs button[aria-pressed=true]{color:white;background:#234bb6}.s1-series{background:white;min-height:185px;font-size:22px;border:1px solid #d5e1f4;border-radius:11px}';
+ const cue=H('p',{style:'text-align:center;font-size:17px'});
+ const buttons=H('div',{class:'s1-series-tabs'});
+ const button=(txt,fn)=>{const el=H('button',{type:'button'},[txt]);el.onclick=fn;return el};
+ for(let i=0;i<4;i++)tabs.append(button('('+String.fromCharCode(97+i)+')',()=>{position=0;active=i;draw()}));
+ const back=button('Previous pair',()=>{position--;draw()}),forward=button('Next pair',()=>{position++;draw()});
+ buttons.append(back,forward);
+ function draw(){
+  Array.from(tabs.children).forEach((e,j)=>e.setAttribute('aria-pressed',String(active===j)));
+  const [operation,term,why]=defs[active];
+  cue.textContent=why;
+  row.replaceChildren();
+  for(let k=0;k<2;k++){
+   const j=position+k;
+   if(k)row.append(H('span',{style:'color:#b5490e;font-size:25px'},[tex('\\xrightarrow{'+operation+'}')]));
+   const cell=H('div',{style:'display:grid;gap:15px;text-align:center;color:#20449e'},[tex(term(j)),H('small',{style:'font-size:14px;color:#475f82'},['Term '+(j+1)])]);
+   if(active===2){
+    const band=H('div',{style:'display:grid;grid-template-columns:repeat(11,7px);gap:2px'});
+    for(let z=0;z<22;z++)band.append(H('span',{style:'height:14px;background:'+(z>=2+3*j?'#dce4f1':k&&z>=2+3*position?'#c5500a':'#244ab4')}));
+    cell.append(band);
+   }
+   row.append(cell);
+  }
+  back.disabled=position===0;forward.disabled=position===4;
+ }
+ root.append(css,tabs,cue,row,buttons);draw();return root;
 }
 
 /* ── Q7: Diamond Dot Staircase (5, 11, 18, 26, 35, 45) ── */
 function q7() {
-  const { root, stage } = shell("📈 Step Adder", "lab", [
-    "Tap each ", H("b", {}, ["+step block"]), " to climb from Figure 1 to Figure 6 and reveal the dot count!",
-  ]);
-  const counts = [5, 11, 18, 26, 35, 45];
-  const jumps = [6, 7, 8, 9, 10];
-  let open = 1;
-  const svg = scene(SW, 224); svg.classList.add("x2-svg");
-  const canvas = H("div", { class: "x2-canvas" }, [svg]);
-  const bannerSlot = H("div");
-  stage.append(canvas, bannerSlot);
-
-  function render() {
-    clear(svg);
-    const sc = 3.2;
-    counts.forEach((v, i) => {
-      const bx = 56 + i * 94, shown = i < open;
-      const h = shown ? v * sc : 28;
-      S("rect", { x: bx, y: 186 - h, width: 62, height: h, rx: 8, fill: shown ? (i === 5 ? "#10b981" : "#3b82f6") : "#e2e8f0", stroke: shown ? (i === 5 ? "#047857" : "#1d4ed8") : "#94a3b8", "stroke-width": 2 }, svg);
-      T(svg, bx + 31, 186 - h - 8, shown ? String(v) : "?", { "text-anchor": "middle", "font-size": 16, "font-weight": 800, fill: shown ? (i === 5 ? "#047857" : "#1e40af") : "#64748b" });
-      T(svg, bx + 31, 208, `Fig ${i + 1}`, { "text-anchor": "middle", "font-size": 12, "font-weight": 800, fill: "#475569" });
-      if (i < 5 && i < open) {
-        T(svg, bx + 78, 174 - (shown ? Math.min(h, 90) : 20), `+${jumps[i]}`, { "text-anchor": "middle", "font-size": 12.5, "font-weight": 800, fill: "#d97706" });
-      }
-    });
-    const row = H("div", { class: "x2-row" });
-    if (open < 6) {
-      const b = H("button", { class: "x2-btn amb" }, [`Unlock Fig ${open + 1} (+${jumps[open - 1]})`]);
-      b.onclick = () => { open++; render(); };
-      row.append(b);
-    } else {
-      const r = H("button", { class: "x2-btn sm" }, ["↺ Replay"]);
-      r.onclick = () => { open = 1; render(); };
-      row.append(r);
-    }
-    bannerSlot.replaceChildren(open === 6
-      ? banner("done", "🎉 6th figure unlocked! Differences grow +6, +7, +8, +9, +10:", [tex("35 + 10 = 45\\text{ dots}")], "45\\text{ dots}", row)
-      : banner("wait", "Notice each jump increases by +1!", null, null, row));
+  const root = H("div"), svg = scene(680, 267);
+  const row = H("div", {style:"display:flex;justify-content:center;flex-wrap:wrap;gap:7px"});
+  let n=2, isolate=false;
+  // A triangular corner and three runs on the diamond. Do not count either
+  // end of the last run twice. Keep old dots aligned as the figure grows.
+  function dots(m) {
+    const a=[];
+    for(let x=0;x<=m;x++)for(let y=0;y<=x;y++) a.push([x,y,x===m]);
+    for(let j=1;j<=m;j++)a.push([-j,j,j===m],[-m+j,m+j,j===m]);
+    for(let j=1;j<m;j++)a.push([m-j,m+j,j===m-1]);
+    return a;
   }
-  render();
-  return root;
+  function draw(){
+    clear(svg);
+    const pitch=Math.min(34,91/n);
+    const label=(x,y,t,c="#16365b",size=17)=>T(svg,x,y,t,{"text-anchor":"middle",fill:c,"font-weight":650,"font-size":size});
+    function pattern(m,cx,compare) {
+      label(cx,24,"Figure "+m);
+      let added=0;
+      const a=dots(m);
+      for(const [x,y,newDot] of a){
+        const bright=compare && newDot && n>1;
+        const px=cx+x*pitch,py=133+(y-m)*pitch;
+        const dot=S("circle",{cx:px,cy:py,r:Math.min(8,pitch*.35),fill:bright?"#c54b0c":"#254bb5",opacity:isolate&&compare&&!bright&&n>1?.14:1},svg);
+        if(bright&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
+          dot.animate([{opacity:0},{opacity:1}],{duration:210,delay:55*added++,fill:"backwards"});
+        }
+      }
+      label(cx,254,compare&&n>1?(n+4)+" new dots":a.length+" dots",compare&&n>1?"#ae3d08":"#254bb5");
+    }
+    if(n>1){
+      pattern(n-1,161,false);
+      S("path",{d:"M305 133 H369 M356 121 L369 133 L356 145",stroke:"#8294ad","stroke-width":4,fill:"none"},svg);
+      pattern(n,519,true);
+    }else pattern(1,340,false);
+    row.replaceChildren();
+    function button(txt,action,on,disabled=false){
+      const el=H("button",{type:"button",style:"font:600 16px system-ui;border:1px solid #bccde2;border-radius:9px;min-height:40px;padding:6px 14px;cursor:pointer;color:"+(on?"white;background:#254bb5":"#16365b;background:white")},[txt]);
+      el.disabled=disabled;el.setAttribute('aria-pressed',String(on));el.onclick=action;row.append(el);
+    }
+    for(let k=1;k<=6;k++)button("Fig. "+k,()=>{n=k;draw()},k===n);
+    button(isolate?"Show all dots":"Isolate new dots",()=>{isolate=!isolate;draw()},isolate,n===1);
+  }
+  root.append(H("p",{style:"text-align:center;font-size:17px;margin:4px 0 9px"},["Change the figure. Orange shows the new column and the extra dots on the outline."]),svg,row);
+  draw();return root;
 }
 
 /* ── Q9: 40-Cell Fraction Strip Comparator (vs 4/5 = 32/40) ── */

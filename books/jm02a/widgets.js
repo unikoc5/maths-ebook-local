@@ -2,9 +2,7 @@
  * Interactive tools for S1 JM02 (A) Algebraic Expressions — v2 Bold Studio Redesign.
  * Signature high-contrast classroom style:
  *   - Clean white stage, deep slate/indigo/teal/coral/emerald color language
- *   - True SVG drag/click Line Match (line-matching) with live rubber-band wire on Q10 & Q15
  *   - Real unfolded 2D room net SVG on Q40
- *   - Unmistakable completion / "What happens next?" step-by-step Answer Reveal Banner on every tool
  *   - Zero spoilers before interaction, zero overlap, all math in KaTeX.
  *
  * Diamonds (11): q10, q11, q15, q18, q20, q21, q23, q29, q33, q36, q40.
@@ -190,274 +188,62 @@ function stat(label, value, cls = "") {
  * rightItems: [{ id, tex, label?, color? }]
  * onUpdate(links, lastEvent) -> updates banner/reveal
  */
-function lineMatcher({ leftItems, rightItems, onUpdate, wrongHint }) {
-  const wrap = H("div", { class: "x2-match-wrap" });
-  const wires = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  wires.setAttribute("class", "x2-wires");
-  const leftCol = H("div", { class: "x2-col x2-left" });
-  const midGap = H("div");
-  const rightCol = H("div", { class: "x2-col x2-right" });
-  wrap.append(wires, leftCol, midGap, rightCol);
 
-  const links = new Map(); // leftId -> rightId
-  const leftEls = new Map();
-  const rightEls = new Map();
-  let selLeft = null;
-  let dragFrom = null;
-  let badPair = null;
-  let pointerPos = null;
-
-  function relCenter(el, side) {
-    const wr = wrap.getBoundingClientRect();
-    const r = el.getBoundingClientRect();
-    const x = side === "left" ? r.right - wr.left : r.left - wr.left;
-    const y = r.top + r.height / 2 - wr.top;
-    return [x, y];
-  }
-
-  function bezierPath(x1, y1, x2, y2) {
-    const dx = Math.max(36, Math.abs(x2 - x1) * 0.5);
-    return `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
-  }
-
-  function drawWires() {
-    const wr = wrap.getBoundingClientRect();
-    if (!wr.width) return;
-    wires.setAttribute("viewBox", `0 0 ${wr.width} ${wr.height}`);
-    wires.replaceChildren();
-    for (const [lid, rid] of links) {
-      const lEl = leftEls.get(lid), rEl = rightEls.get(rid);
-      if (!lEl || !rEl) continue;
-      const item = leftItems.find((x) => x.id === lid);
-      const col = item?.color || "#059669";
-      const [x1, y1] = relCenter(lEl, "left");
-      const [x2, y2] = relCenter(rEl, "right");
-      const d = bezierPath(x1, y1, x2, y2);
-      S("path", { d, fill: "none", stroke: col, "stroke-width": 7, opacity: 0.16, "stroke-linecap": "round" }, wires);
-      S("path", { d, fill: "none", stroke: col, "stroke-width": 3.2, "stroke-linecap": "round" }, wires);
-      S("circle", { cx: x1, cy: y1, r: 4.5, fill: col }, wires);
-      S("circle", { cx: x2, cy: y2, r: 4.5, fill: col }, wires);
-    }
-    const active = dragFrom || selLeft;
-    if (active && pointerPos && !links.has(active)) {
-      const lEl = leftEls.get(active);
-      if (lEl) {
-        const [x1, y1] = relCenter(lEl, "left");
-        S("path", {
-          d: bezierPath(x1, y1, pointerPos[0], pointerPos[1]),
-          fill: "none", stroke: "#d97706", "stroke-width": 3, "stroke-dasharray": "6,5", "stroke-linecap": "round",
-        }, wires);
-      }
-    }
-  }
-
-  function syncClasses() {
-    for (const [lid, el] of leftEls) {
-      const ok = links.has(lid);
-      el.classList.toggle("ok", ok);
-      el.classList.toggle("sel", !ok && (selLeft === lid || dragFrom === lid));
-      el.classList.toggle("bad", badPair?.left === lid);
-      const item = leftItems.find((x) => x.id === lid);
-      if (item?.color && ok) {
-        el.style.borderColor = item.color;
-        el.style.background = item.bg || "#ecfdf5";
-        el.querySelector(".x2-pin").style.background = item.color;
-        el.querySelector(".x2-pin").style.borderColor = item.color;
-      } else {
-        el.style.borderColor = "";
-        el.style.background = "";
-        el.querySelector(".x2-pin").style.background = "";
-        el.querySelector(".x2-pin").style.borderColor = "";
-      }
-      if (item?.afterTex && ok) {
-        const lbl = el.querySelector(".x2-lbl");
-        if (lbl && !lbl.dataset.done) {
-          lbl.dataset.done = "1";
-          lbl.replaceChildren(tex(item.afterTex));
-        }
-      }
-    }
-    for (const [rid, el] of rightEls) {
-      const linkedItems = [...links.entries()].filter(([, r]) => r === rid).map(([l]) => leftItems.find((x) => x.id === l));
-      const full = leftItems.filter((x) => x.target === rid).every((x) => links.has(x.id));
-      el.classList.toggle("ok", full);
-      el.classList.toggle("bad", badPair?.right === rid);
-      const cnt = el.querySelector(".sub");
-      if (cnt) {
-        const need = leftItems.filter((x) => x.target === rid).length;
-        cnt.textContent = `${linkedItems.length} / ${need} linked`;
-      }
-    }
-    requestAnimationFrame(drawWires);
-  }
-
-  function tryConnect(lid, rid) {
-    if (!lid || links.has(lid)) return;
-    const item = leftItems.find((x) => x.id === lid);
-    if (!item) return;
-    if (item.target === rid) {
-      links.set(lid, rid);
-      selLeft = null;
-      badPair = null;
-      syncClasses();
-      onUpdate(links, { ok: true, item });
-    } else {
-      badPair = { left: lid, right: rid };
-      selLeft = lid;
-      syncClasses();
-      onUpdate(links, { ok: false, item, msg: wrongHint ? wrongHint(item, rid) : "Not a match — check again!" });
-      setTimeout(() => { badPair = null; syncClasses(); }, 450);
-    }
-  }
-
-  for (const it of leftItems) {
-    const lbl = H("span", { class: "x2-lbl" }, [tex(it.tex)]);
-    const pin = H("span", { class: "x2-pin" });
-    const el = H("button", { class: "x2-node", type: "button" }, [lbl, pin]);
-    el.addEventListener("pointerdown", (e) => {
-      if (links.has(it.id)) return;
-      e.preventDefault();
-      selLeft = it.id;
-      dragFrom = it.id;
-      const wr = wrap.getBoundingClientRect();
-      pointerPos = [e.clientX - wr.left, e.clientY - wr.top];
-      syncClasses();
-    });
-    el.addEventListener("click", () => {
-      if (links.has(it.id)) return;
-      selLeft = selLeft === it.id ? null : it.id;
-      syncClasses();
-    });
-    leftEls.set(it.id, el);
-    leftCol.append(el);
-  }
-
-  for (const rt of rightItems) {
-    const pin = H("span", { class: "x2-pin" });
-    const body = H("div", { style: "text-align:center" }, [
-      H("div", {}, [tex(rt.tex)]),
-      H("span", { class: "sub" }, [`0 / ${leftItems.filter((x) => x.target === rt.id).length} linked`]),
-    ]);
-    const el = H("button", { class: "x2-node", type: "button" }, [pin, body]);
-    el.addEventListener("click", () => {
-      if (selLeft) tryConnect(selLeft, rt.id);
-    });
-    rightEls.set(rt.id, el);
-    rightCol.append(el);
-  }
-
-  wrap.addEventListener("pointermove", (e) => {
-    if (!dragFrom) return;
-    const wr = wrap.getBoundingClientRect();
-    pointerPos = [e.clientX - wr.left, e.clientY - wr.top];
-    drawWires();
-  });
-  wrap.addEventListener("pointerup", (e) => {
-    if (!dragFrom) return;
-    const from = dragFrom;
-    dragFrom = null;
-    pointerPos = null;
-    const targetEl = document.elementFromPoint(e.clientX, e.clientY)?.closest?.(".x2-right .x2-node");
-    if (targetEl) {
-      const rid = [...rightEls.entries()].find(([, el]) => el === targetEl)?.[0];
-      if (rid) tryConnect(from, rid);
-      return;
-    }
-    drawWires();
-  });
-  wrap.addEventListener("pointerleave", () => {
-    if (dragFrom) { dragFrom = null; pointerPos = null; drawWires(); }
-  });
-
-  function reset() {
-    links.clear();
-    selLeft = null;
-    dragFrom = null;
-    badPair = null;
-    for (const it of leftItems) {
-      const lbl = leftEls.get(it.id)?.querySelector(".x2-lbl");
-      if (lbl && lbl.dataset.done) {
-        delete lbl.dataset.done;
-        lbl.replaceChildren(tex(it.tex));
-      }
-    }
-    syncClasses();
-    onUpdate(links, { reset: true });
-  }
-
-  new ResizeObserver(() => drawWires()).observe(wrap);
-  setTimeout(drawWires, 60);
-  return { el: wrap, reset, links };
-}
 
 /* ── Q10: Line Match Factor Grouping (3b × 2b × b² × 3) ── */
-function q10() {
-  const { root, stage } = shell("🔗 Line Match", "match", [
-    "Drag or click lines to group ", tex("3b \\times 2b \\times b^2 \\times 3"),
-    " into ", H("b", {}, ["Numbers (×)"]), " vs ", H("b", {}, ["Powers of b (+)"]), "!",
-  ]);
-  const canvas = H("div", { class: "x2-canvas" });
-  const bannerSlot = H("div");
-  const statsSlot = H("div", { class: "x2-stats" });
-
-  const leftItems = [
-    { id: "n1", tex: "3", target: "num", color: "#e11d48", bg: "#fff1f2" },
-    { id: "b1", tex: "b", afterTex: "b^1", target: "var", color: "#2563eb", bg: "#eff6ff" },
-    { id: "n2", tex: "2", target: "num", color: "#e11d48", bg: "#fff1f2" },
-    { id: "b2", tex: "b", afterTex: "b^1", target: "var", color: "#2563eb", bg: "#eff6ff" },
-    { id: "b3", tex: "b^2", target: "var", color: "#2563eb", bg: "#eff6ff" },
-    { id: "n3", tex: "3", target: "num", color: "#e11d48", bg: "#fff1f2" },
-  ];
-  const rightItems = [
-    { id: "num", tex: "\\text{Numbers (}\\times\\text{)}" },
-    { id: "var", tex: "\\text{Powers of } b\\text{ (add exp)}" },
-  ];
-
-  const matcher = lineMatcher({
-    leftItems,
-    rightItems,
-    wrongHint: (item) => item.target === "num"
-      ? `${item.tex} is a plain number — connect it to Numbers (×)!`
-      : `${item.tex} is a power of b — connect it to Powers of b!`,
-    onUpdate: (links, ev) => {
-      const done = links.size;
-      const nCount = [...links.entries()].filter(([, r]) => r === "num").length;
-      const vCount = [...links.entries()].filter(([, r]) => r === "var").length;
-      statsSlot.replaceChildren(
-        stat("Number Product", nCount === 3 ? tex("3 \\times 2 \\times 3 = 18") : `${nCount} / 3 numbers linked`, "coral"),
-        stat("b Exponent Sum", vCount === 3 ? tex("b^{1+1+2} = b^4") : `${vCount} / 3 powers linked`, "blue"),
-      );
-      if (done === leftItems.length) {
-        bannerSlot.replaceChildren(banner(
-          "done",
-          "All 6 connected! Now multiply the two groups together:",
-          [tex("18"), H("span", {}, ["×"]), tex("b^4"), H("span", {}, ["="]), tex("18b^4")],
-          "18b^4",
-        ));
-      } else if (ev?.ok === false) {
-        bannerSlot.replaceChildren(banner("err", ev.msg, null, null, progressDots(done, 6)));
-      } else {
-        bannerSlot.replaceChildren(banner(
-          "wait",
-          "Drag from any left card (or click left → click right) to connect!",
-          null, null, progressDots(done, 6),
-        ));
-      }
-    },
+// Keep the coefficient and every copy of the variable visible. Switching
+// the arrangement moves the same tiles instead of writing out a solution.
+function factorTable(rows,groupTerms){
+ const root=H('div'),strip=H('div',{class:'s1-factor-strip'}),controls=H('div',{class:'s1-factor-controls'});
+ const cue=H('p',{style:'font-size:17px;margin:8px 0 14px;font-weight:600'},[groupTerms?
+   'Tap a term to unpack its letters. Compare the rows that have the same letters in the same quantities.':
+   'Tap a factor to unpack it. Each blue tile represents one copy of b.']);
+ const tiles=rows.map(([source,number,vars],i)=>{
+  const face=H('button',{type:'button'},[tex(source)]);
+  const parts=[number,...vars].filter(Boolean).map(t=>{
+    const piece=H('span',{class:t==='w'?'s1-w':t==='u'||t==='b'?'s1-var':'s1-num'},[tex(t)]);
+    return {piece,t};
   });
-
-  const rst = H("button", { class: "x2-btn sm" }, ["↺ Reset Lines"]);
-  rst.onclick = () => matcher.reset();
-  canvas.append(
-    H("div", { class: "x2-between", style: "margin-bottom:4px" }, [
-      H("span", { style: "font-size:12px;font-weight:700;color:#475569" }, ["Original: ", tex("3b \\times 2b \\times b^2 \\times 3")]),
-      rst,
-    ]),
-    matcher.el,
-  );
-  stage.append(canvas, statsSlot, bannerSlot);
-  matcher.reset();
-  return root;
+  const cells=H('div',{class:'s1-pieces'});
+  const line=H('div',{class:'s1-factor-line'},[face,cells]);
+  face.onclick=()=>{if(grouped)grouped=false;else open[i]=!open[i];render()};
+  return {face,parts,cells,line};
+ });
+ let grouped=false,open=rows.map(()=>false);
+ const split=H('button',{type:'button'},['Unpack all']),sort=H('button',{type:'button'},[groupTerms?'Align like terms':'Collect the factors']);
+ split.onclick=()=>{grouped=false;open.fill(true);render()};
+ sort.onclick=()=>{grouped=!grouped;open.fill(true);render()};
+ controls.append(split,sort);
+ function render(){
+  const before=new Map();
+  for(const e of strip.querySelectorAll('.s1-pieces > span'))before.set(e,e.getBoundingClientRect());
+  strip.replaceChildren();
+  for(const [i,r] of tiles.entries()){
+   r.face.setAttribute('aria-pressed',String(open[i]));
+   r.cells.replaceChildren(...(open[i]?r.parts.map(p=>p.piece):[]));
+  }
+  if(grouped&&!groupTerms){
+   for(const [name,isNumber] of [['Numbers',true],['Copies of b',false]]){
+    const pieces=tiles.flatMap(t=>t.parts).filter(p=>(p.t!=='b')===isNumber).map(p=>p.piece);
+    strip.append(H('div',{class:'s1-factor-line'},[H('strong',{},[name]),H('div',{class:'s1-pieces'},pieces)]));
+   }
+  }else{
+   for(const i of grouped?[0,2,1]:tiles.map((_,j)=>j)){
+    const t=tiles[i];t.line.style.background=grouped&&i!==1?'#e8efff':'white';strip.append(t.line);
+   }
+  }
+  sort.textContent=grouped?'Restore order':groupTerms?'Align like terms':'Collect the factors';
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)for(const [el,old] of before){
+    if(!el.isConnected)continue;
+    const rect=el.getBoundingClientRect();
+    el.animate([{transform:'translate('+(old.left-rect.left)+'px,'+(old.top-rect.top)+'px)'},{transform:'none'}],{duration:400,easing:'ease-out'});
+  }
+ }
+ const css=H('style');css.textContent='.s1-factor-strip{display:grid;gap:7px;min-height:220px}.s1-factor-line,.s1-pieces,.s1-factor-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.s1-factor-line{padding:9px;border-radius:10px;border:1px solid #d3def0}.s1-factor-line>*:first-child{min-width:115px}.s1-pieces > span{font-size:21px;display:grid;place-items:center;border-radius:7px;min-width:43px;height:46px;padding:0 4px;font-weight:bold}.s1-num{background:#ffead4;color:#923605}.s1-var{background:#d5e4ff;color:#173997}.s1-w{background:#ebdbff;color:#6824a4}.s1-factor-controls{margin:13px 0}.s1-factor-line button,.s1-factor-controls button{background:white;color:#204374;cursor:pointer;border:1px solid #91aacc;border-radius:8px;padding:8px 12px;font-size:17px}.s1-factor-controls button:last-child{background:#254bb5;color:white}';
+ root.append(css,cue,strip,controls);render();return root;
+}
+function q10() {
+ return factorTable([['3b','3','b'],['2b','2','b'],['b^2','','bb'],['3','3','']],false);
 }
 
 /* ── Q11: Reciprocal Flip Gates (a ÷ b ÷ 1/c) ── */
@@ -529,69 +315,7 @@ function q11() {
 
 /* ── Q15: TRUE Line Match Like-Term Matcher (2uw² − 7u²w + 6uw²) ── */
 function q15() {
-  const { root, stage } = shell("🔗 Line Match", "match", [
-    "Connect each expression to its ", H("b", {}, ["like-term family"]),
-    " (watch ", tex("u"), " and ", tex("w"), " exponents!). Watch them merge at the bottom!",
-  ]);
-  const canvas = H("div", { class: "x2-canvas" });
-  const statsSlot = H("div", { class: "x2-stats" });
-  const bannerSlot = H("div");
-
-  const leftItems = [
-    { id: "t1", tex: "2u \\times w^2", afterTex: "+2uw^2", target: "uw2", color: "#2563eb", bg: "#eff6ff" },
-    { id: "t2", tex: "-7u \\times uw", afterTex: "-7u^2w", target: "u2w", color: "#e11d48", bg: "#fff1f2" },
-    { id: "t3", tex: "+6uw \\times w", afterTex: "+6uw^2", target: "uw2", color: "#2563eb", bg: "#eff6ff" },
-  ];
-  const rightItems = [
-    { id: "uw2", tex: "uw^2\\text{ family}" },
-    { id: "u2w", tex: "u^2w\\text{ family}" },
-  ];
-
-  const matcher = lineMatcher({
-    leftItems,
-    rightItems,
-    wrongHint: (item) => item.target === "uw2"
-      ? `${item.afterTex} has u¹ and w² — link it to the uw² family!`
-      : `${item.afterTex} has u² and w¹ — link it to the u²w family!`,
-    onUpdate: (links, ev) => {
-      const done = links.size;
-      const g1 = [...links.entries()].filter(([, r]) => r === "uw2").length;
-      const g2 = [...links.entries()].filter(([, r]) => r === "u2w").length;
-      statsSlot.replaceChildren(
-        stat("uw² Family", g1 === 2 ? tex("2uw^2 + 6uw^2 = 8uw^2") : g1 === 1 ? "1 term matched — find the other!" : "Not matched yet", "blue"),
-        stat("u²w Family", g2 === 1 ? tex("-7u^2w\\text{ (alone)}") : "Not matched yet", "coral"),
-      );
-      if (done === 3) {
-        bannerSlot.replaceChildren(banner(
-          "done",
-          "Matched! Now combine coefficients inside each family:",
-          [tex("(2 + 6)uw^2 - 7u^2w"), H("span", {}, ["="]), tex("8uw^2 - 7u^2w")],
-          "8uw^2 - 7u^2w",
-        ));
-      } else if (ev?.ok === false) {
-        bannerSlot.replaceChildren(banner("err", ev.msg, null, null, progressDots(done, 3)));
-      } else {
-        bannerSlot.replaceChildren(banner(
-          "wait",
-          "Drag a wire (or click left → right) to link all 3 terms! Each card simplifies on snap.",
-          null, null, progressDots(done, 3),
-        ));
-      }
-    },
-  });
-
-  const rst = H("button", { class: "x2-btn sm" }, ["↺ Reset Lines"]);
-  rst.onclick = () => matcher.reset();
-  canvas.append(
-    H("div", { class: "x2-between", style: "margin-bottom:4px" }, [
-      H("span", { style: "font-size:12px;font-weight:700;color:#475569" }, ["Simplify & link: ", tex("2u\\cdot w^2 - 7u\\cdot uw + 6uw\\cdot w")]),
-      rst,
-    ]),
-    matcher.el,
-  );
-  stage.append(canvas, statsSlot, bannerSlot);
-  matcher.reset();
-  return root;
+ return factorTable([['2u\\times w^2','2','uww'],['-7u\\times uw','-7','uuw'],['+6uw\\times w','+6','uww']],true);
 }
 
 /* ── Q18: Rectangle Area Split Explorer (w × (3w − 2)) ── */

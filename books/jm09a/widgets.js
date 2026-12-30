@@ -11,7 +11,7 @@ function fan(rays,wedges,focus=[],extra=''){
   let areas='',edges='',terms='';
   for(const [a,b,t,known,from,details={}] of wedges){
    const key=a+b,start=rays[a],span=(rays[b]-start+360)%360,mid=start+span/2;
-   const selected=chosen.includes(key)||active.includes(key),color=selected?(active.indexOf(key)===1?orange:blue):ink;
+   const picked=chosen.includes(key),selected=picked||active.includes(key),color=picked?orange:selected?(active.indexOf(key)===1?orange:blue):ink;
    const r=details.r||61, right=t==='square';
    const p=at(start,r),q=at(start+span,r);
    const path=right?'M260,148 L'+at(start,26)+' L'+at(mid,26*Math.SQRT2)+' L'+at(start+span,26)+' Z':
@@ -24,7 +24,7 @@ function fan(rays,wedges,focus=[],extra=''){
    areas+='<g class="'+(selected?'s1-in':'')+'">'+shape+'</g>';
    const text=known!=null&&i>=from?known+'^\\circ':t;
    if(text&&text!=='square')terms+=notation(...loc,text,color);
-   if(active.includes('tap')){
+   {
     const end=at(start+span,115);
     terms+=hot(key,'<path d="M260 148 L'+at(start,115)+' A115 115 0 '+(span>180?1:0)+' 0 '+end+' Z" fill="transparent"/>','Sector '+a+' O '+b);
    }

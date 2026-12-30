@@ -1,4 +1,3 @@
-import { predict } from "../../engine/widgets/s1-predict.js";
 /**
  * Interactive graphics for S1 JM09 (C) — Proving Parallel Lines.
  * Covers ALL 11 diamond-marked questions (9 green + 2 blue Challenge diamonds):
@@ -12,7 +11,7 @@ import {
   highlightPattern, vLetter, auxLine, modeBar, dragHint, snapTo,
 } from "../../engine/widgets/angles.js";
 
-const W = 680;
+const W = 428;
 const HH = 316;
 const round = (v) => Math.round(v);
 
@@ -100,21 +99,6 @@ function q2a(root) {
 
     dragHint(svg, isPar ? "✓ Corr. ∠s equal ⇒ AB ∥ CD!" : "Match the corresponding angles at the two crossings.", 14, 302);
 
-    predict(svg, "Which pair of corresponding angles would prove the lines parallel?", {
-      title: "Q2 (a) — Test Corr. ∠s",
-      accent: isPar ? "#7035bb" : C.red,
-      lines: [
-        { text: "Find total ∠CRF:", bold: true },
-        { text: `∠CRF = ${crh}° + 75° = ${crf}°`, color: C.ink, bold: true },
-        { text: "Compare with ∠APR:", bold: true, rule: true },
-        { text: `∠APR = 119°`, color: "#9a5d00" },
-        { text: isPar ? "∠APR = ∠CRF = 119°" : `119° ≠ ${crf}°  (off by ${Math.abs(diff)}°)`, color: isPar ? "#7035bb" : C.red, bold: true },
-        { text: isPar ? "(corr. ∠s equal)" : "Lines tilt & will intersect!", sub: true },
-      ],
-      badge: isPar
-        ? { text: "✓ AB ∥ CD (corr. ∠s equal)", tone: "ok" }
-        : { text: crh === 47 ? "✗ Textbook: AB is NOT ∥ CD" : "✗ Not parallel", tone: "bad" },
-    });
   }
 
   draw();
@@ -193,21 +177,6 @@ function q2b(root) {
     vLetter(svg, D, "D", 14, 0);
     vLetter(svg, R, "R", -16, 12);
 
-    predict(svg, "Which angle beside DRF completes a straight angle?", {
-      title: "Q2 (b) — Straight Line + F",
-      accent: isPar ? "#7035bb" : C.red,
-      lines: [
-        { text: "1. Adj. ∠s on st. line EF:", bold: true },
-        { text: `∠DRE = 180° − ${drf}° = ${dre}°`, color: isPar ? "#7035bb" : C.red, bold: true },
-        { text: "2. Compare corr. ∠s:", bold: true, rule: true },
-        { text: "∠BPE = 120°", color: "#9a5d00" },
-        { text: isPar ? "∠DRE = ∠BPE = 120°" : `${dre}° ≠ 120°`, color: isPar ? "#7035bb" : C.red, bold: true },
-        { text: isPar ? "(corr. ∠s equal)" : "Adjust ∠DRF to 60°!", sub: true },
-      ],
-      badge: isPar
-        ? { text: "✓ Textbook: AB ∥ CD", tone: "ok" }
-        : { text: "✗ Not parallel", tone: "bad" },
-    });
   }
 
   draw();
@@ -294,21 +263,6 @@ function q4a(root) {
     vLetter(svg, D, "D", -14, 10);
     vLetter(svg, R, "R", 6, 17);
 
-    predict(svg, "How much of the right angle is left after removing angle GRC?", {
-      title: "Q4 (a) — Right ∠ + Alt. ∠s",
-      accent: isPar ? "#7035bb" : C.red,
-      lines: [
-        { text: "Combine ∠ERG = 90° & ∠GRC:", bold: true, size: 12.2 },
-        { text: `∠CRE = 90° + ${grc}° = ${cre}°`, color: C.ink, bold: true },
-        { text: "Check Z-pattern (alt. ∠s):", bold: true, rule: true },
-        { text: "∠BPR = 135°", color: "#9a5d00" },
-        { text: isPar ? "∠CRE = ∠BPR = 135°" : `${cre}° ≠ 135°`, color: isPar ? "#7035bb" : C.red, bold: true },
-        { text: isPar ? "(alt. ∠s equal)" : "Lines are NOT parallel!", sub: true },
-      ],
-      badge: isPar
-        ? { text: "✓ Textbook: AB ∥ CD", tone: "ok" }
-        : { text: "✗ Not parallel", tone: "bad" },
-    });
   }
 
   draw();
@@ -390,22 +344,6 @@ function q4b(root) {
     vLetter(svg, Cpt, "C", 12, -10);
     vLetter(svg, D, "D", -6, 16);
 
-    predict(svg, "Which two alternate angles must agree?", {
-      title: "Q4 (b) — Adj. ∠s + Z-Test",
-      accent: isPar ? "#7035bb" : C.red,
-      lines: [
-        { text: "1. Straight line EBF:", bold: true },
-        { text: "∠ABC + 76° + 80° = 180°", color: C.ink, size: 12.2 },
-        { text: "∠ABC = 24°", color: "#7035bb", bold: true },
-        { text: "2. Compare alt. ∠s (Z):", bold: true, rule: true },
-        { text: `∠BCD = ${bcd}°`, color: isPar ? "#7035bb" : C.red },
-        { text: isPar ? "∠ABC = ∠BCD = 24°" : `24° ≠ ${bcd}°`, color: isPar ? "#7035bb" : C.red, bold: true },
-        { text: isPar ? "(alt. ∠s equal)" : "Lines tilt apart!", sub: true },
-      ],
-      badge: isPar
-        ? { text: "✓ Textbook: AB ∥ CD", tone: "ok" }
-        : { text: "✗ Not parallel", tone: "bad" },
-    });
   }
 
   draw();
@@ -482,20 +420,6 @@ function q5a(root) {
 
     dragHint(svg, isPar ? "✓ 68° + 112° = 180° ⇒ AB ∥ CD!" : "Adjust ∠CDB so that the two interior angles total 180°.");
 
-    predict(svg, "Do the two interior angles make a straight angle?", {
-      title: "Q5 (a) — Test Int. ∠s",
-      accent: isPar ? "#7035bb" : C.red,
-      lines: [
-        { text: "Combine ∠ABD:", bold: true },
-        { text: "∠ABD = 46° + 22° = 68°", color: C.ink },
-        { text: "Add interior angles (C):", bold: true, rule: true },
-        { text: `68° + ${cdb}° = ${sum}°`, color: isPar ? "#7035bb" : C.red, bold: true, size: 14.5 },
-        { text: isPar ? "= 180°  (int. ∠s supp.)" : `≠ 180°  (off by ${diff > 0 ? "+" : ""}${diff}°)`, color: isPar ? "#7035bb" : C.red },
-      ],
-      badge: isPar
-        ? { text: "✓ AB ∥ CD (int. ∠s supp.)", tone: "ok" }
-        : { text: cdb === 116 ? "✗ Textbook: AB is NOT ∥ CD" : "✗ Not parallel", tone: "bad" },
-    });
   }
 
   draw();
@@ -557,20 +481,6 @@ function q5b(root) {
     vLetter(svg, Cpt, "C", -14, -6);
     vLetter(svg, D, "D", 14, -12);
 
-    predict(svg, "Which smaller angle at D should you use in the test?", {
-      title: "Q5 (b) — Reflex + Int. ∠s",
-      accent: isPar ? "#7035bb" : C.red,
-      lines: [
-        { text: "1. Angles at a point D:", bold: true },
-        { text: `∠BDC = 360° − ${reflex}° = ${bdc}°`, color: C.ink, bold: true },
-        { text: "2. Sum interior ∠s (C):", bold: true, rule: true },
-        { text: `95° + ${bdc}° = ${sum}°`, color: isPar ? "#7035bb" : C.red, bold: true, size: 14.5 },
-        { text: isPar ? "= 180° (int. ∠s supp.)" : "≠ 180° (not parallel)", color: isPar ? "#7035bb" : C.red },
-      ],
-      badge: isPar
-        ? { text: "✓ Textbook: AB ∥ CD", tone: "ok" }
-        : { text: "✗ Not parallel", tone: "bad" },
-    });
   }
 
   draw();
@@ -659,22 +569,6 @@ function q7(root) {
     vLetter(svg, F, "F", 14, 4);
     vLetter(svg, G, "G", -10, 14);
 
-    predict(svg, "Find the vertically opposite pair at C. Which angle at E should match?", {
-      title: "Q7 — Vert. Opp. + Corr. ∠s",
-      accent: isPar ? "#7035bb" : C.red,
-      lines: [
-        { text: "1. Vertically opposite ∠s:", bold: true },
-        { text: "∠DCF = ∠ACB = 66°", color: "#9a5d00" },
-        { text: "2. Combine ∠DCG:", bold: true, rule: true },
-        { text: "∠DCG = 66° + 82° = 148°", color: C.ink, bold: true },
-        { text: "3. Compare with ∠FEG:", bold: true, rule: true },
-        { text: `∠FEG = ${feg}°`, color: isPar ? "#7035bb" : C.red },
-        { text: isPar ? "∠DCG = ∠FEG (corr. ∠s =)" : `148° ≠ ${feg}°`, color: isPar ? "#7035bb" : C.red, bold: true },
-      ],
-      badge: isPar
-        ? { text: "✓ Textbook: BD ∥ EF", tone: "ok" }
-        : { text: "✗ Not parallel", tone: "bad" },
-    });
   }
 
   draw();
@@ -754,20 +648,6 @@ function q12(root) {
 
     dragHint(svg, "Slide x to see BC ∥ DE holds for EVERY value of x!");
 
-    predict(svg, "Will your argument still work when you change x?", {
-      title: "Q12 — General Proof (Any x)",
-      accent: "#7035bb",
-      lines: [
-        { text: `Current x = ${x}° (any angle!)`, color: "#9a5d00", bold: true },
-        { text: "1. Use given AB ∥ CD (Z₁):", bold: true, gap: 4 },
-        { text: `∠BCD = ∠ABC = x (${x}°)`, color: C.ink },
-        { text: "(alt. ∠s, AB ∥ CD)", sub: true },
-        { text: "2. Compare with ∠CDE (Z₂):", bold: true, rule: true },
-        { text: `∠BCD = ∠CDE = x (${x}°)`, color: "#7035bb", bold: true },
-        { text: "(alt. ∠s equal)", sub: true },
-      ],
-      badge: { text: "✓ Always BC ∥ DE for any x!", tone: "ok" },
-    });
   }
 
   draw();
@@ -853,22 +733,6 @@ function q16(root) {
 
     dragHint(svg, ok ? "✓ Both Z-pairs match at x = 12°!" : "Slide x until 4x−10° = 2x+14°");
 
-    predict(svg, "Which equality determines x before you test EF and CD?", {
-      title: "Q16 — Solve x & Prove EF ∥ CD",
-      accent: ok ? "#7035bb" : C.red,
-      lines: [
-        { text: `Trial: x = ${x}°`, bold: true, color: C.ink },
-        { text: "(a) Given AB ∥ CD (alt. ∠s):", bold: true, gap: 3, size: 12.2 },
-        { text: `4x−10° = ${bad}°,  2x+14° = ${adc}°`, color: ok ? "#7035bb" : C.red, size: 12.2 },
-        { text: ok ? "Equal!  ⇒  x = 12°" : "Not equal yet!", bold: ok, sub: !ok, color: ok ? "#7035bb" : C.red },
-        { text: "(b) Test EF ∥ CD (alt. ∠s):", bold: true, rule: true, size: 12.2 },
-        { text: `∠CDE = 6x = ${cde}°`, color: C.ink },
-        { text: `∠DEF = 7x−12° = ${def}°`, color: ok ? "#7035bb" : C.red, bold: true },
-      ],
-      badge: ok
-        ? { text: "✓ x = 12° and EF ∥ CD!", tone: "ok" }
-        : { text: `x = ${x}° fails AB ∥ CD`, tone: "bad" },
-    });
   }
 
   draw();
@@ -945,21 +809,6 @@ function q17a(root) {
     vLetter(svg, E, "E", 12, 10);
     vLetter(svg, F, "F", -16, -2);
 
-    predict(svg, "Which angle does DC halve? Where is its corresponding angle?", {
-      title: "Q17 (a) — Bisector + Corr. ∠s",
-      accent: isPar ? "#7035bb" : C.red,
-      lines: [
-        { text: "1. DC bisects ∠ADE = 74°:", bold: true, size: 12.2 },
-        { text: "∠ADC = 74° ÷ 2 = 37°", color: "#9a5d00", bold: true },
-        { text: "2. Straight line BFE:", bold: true, rule: true },
-        { text: `∠BFC = 180° − ${efc}° = ${bfc}°`, color: isPar ? "#7035bb" : C.red, bold: true },
-        { text: "3. Compare corr. ∠s (F):", bold: true, rule: true },
-        { text: isPar ? "∠ADC = ∠BFC = 37°" : `37° ≠ ${bfc}°`, color: isPar ? "#7035bb" : C.red, bold: true },
-      ],
-      badge: isPar
-        ? { text: "✓ Textbook: AD ∥ BE", tone: "ok" }
-        : { text: "✗ AD is NOT ∥ BE", tone: "bad" },
-    });
   }
 
   draw();
@@ -1033,21 +882,6 @@ function q17b(root) {
 
     dragHint(svg, isPar ? "✓ 74° + 106° = 180° ⇒ AC ∥ DE!" : "Slide ∠ABE from 78° to 74° to fix the tilt", 14, 302);
 
-    predict(svg, "Check the interior angles. Is the sum exactly a straight angle?", {
-      title: "Q17 (b) — Test AC ∥ DE",
-      accent: isPar ? "#7035bb" : C.red,
-      lines: [
-        { text: "1. From (a), AD ∥ BE:", bold: true },
-        { text: "∠DEB = 180° − 74° = 106°", color: C.ink },
-        { text: "(int. ∠s, AD ∥ BE)", sub: true },
-        { text: "2. Test C-pattern for AC ∥ DE:", bold: true, rule: true, size: 12.2 },
-        { text: `∠ABE + ∠DEB = ${abe}° + 106°`, color: C.ink, size: 12.2 },
-        { text: `= ${sum}° ${isPar ? "= 180°" : "≠ 180°"}`, color: isPar ? "#7035bb" : C.red, bold: true, size: 14.5 },
-      ],
-      badge: isPar
-        ? { text: "✓ AC ∥ DE (int. ∠s supp.)", tone: "ok" }
-        : { text: abe === 78 ? "✗ Textbook: AC is NOT ∥ DE" : "✗ Not parallel", tone: "bad" },
-    });
   }
 
   draw();
@@ -1146,28 +980,6 @@ function q20m1(root) {
     knob(svg, knobPos, C.amber);
     dragHint(svg, hit ? "✓ Produced RQ meets TS at A ⇒ 68° = 68°!" : "Drag orange dot rightwards to produce RQ to TS");
 
-    predict(svg, "Extend RQ to A. Which angle in triangle ARS comes from the parallel lines?", {
-      title: "Q20 — Method 1: Produce RQ",
-      accent: hit ? "#7035bb" : C.ink,
-      lines: hit ? [
-        { text: "1. In △ARS (∠ sum of △):", bold: true },
-        { text: "∠RAS = 180°−14°−98° = 68°", color: "#7035bb", bold: true, size: 12.2 },
-        { text: "2. On straight line RQA:", bold: true, rule: true },
-        { text: "∠PQA = 248° − 180° = 68°", color: "#7035bb", bold: true, size: 12.2 },
-        { text: "3. Compare alt. ∠s (Z):", bold: true, rule: true },
-        { text: "∠RAS = ∠PQA = 68°", color: "#7035bb", bold: true },
-        { text: "(alt. ∠s equal)", sub: true },
-      ] : [
-        { text: "Given: reflex ∠PQR = 248°,", color: "#9a5d00", size: 12.2 },
-        { text: "∠QRS = 14°, ∠RST = 98°.", color: C.ink, size: 12.2 },
-        { text: "Drag the orange dot along", bold: true, gap: 8 },
-        { text: "RQ until it meets TS at A", bold: true },
-        { text: "to form △ARS!", bold: true, color: "#7035bb" },
-      ],
-      badge: hit
-        ? { text: "✓ Proved: PQ ∥ TS", tone: "ok" }
-        : { text: "Drag dot to produce RQ →", tone: "amber" },
-    });
   }
 
   dragPoint(svg, () => knobPos, (p) => {
@@ -1246,24 +1058,6 @@ function q20m2(root) {
     vLetter(svg, R, "R", -14, 10);
     vLetter(svg, Spt, "S", 14, 8);
 
-    predict(svg, "Which angles beside KR should add up to a straight angle?", {
-      title: "Q20 — Method 2: Draw KR ∥ PQ",
-      accent: showKR ? "#7035bb" : C.ink,
-      lines: showKR ? [
-        { text: "1. ∠PQR = 360° − 248° = 112°", color: C.ink, size: 12.2 },
-        { text: "2. Int. ∠s (KR ∥ PQ):", bold: true, gap: 3 },
-        { text: "∠KRQ = 180° − 112° = 68°", color: "#7035bb", bold: true, size: 12.2 },
-        { text: "3. Test C-pattern (KR ∥ TS):", bold: true, rule: true, size: 12.2 },
-        { text: "∠KRS = 68° + 14° = 82°", color: C.ink },
-        { text: "82° + 98° = 180° ⇒ KR ∥ TS", color: "#7035bb", bold: true, size: 12.2 },
-        { text: "∴ PQ ∥ TS", color: "#7035bb", bold: true },
-      ] : [
-        { text: "Click 'Toggle KR ∥ PQ' to", bold: true, gap: 6 },
-        { text: "construct a vertical line", },
-        { text: "through R parallel to PQ!", color: "#7035bb", bold: true },
-      ],
-      badge: showKR ? { text: "✓ KR ∥ PQ & KR ∥ TS ⇒ PQ ∥ TS", tone: "ok" } : { text: "Toggle KR ∥ PQ above", tone: "amber" },
-    });
   }
 
   draw();
@@ -1374,20 +1168,6 @@ function q22(root) {
 
     dragHint(svg, "Slide slant θ: ∠BCD = ∠CDE = 60° + θ ALWAYS!", 14, 298);
 
-    predict(svg, "Which angles match when you draw both auxiliary lines?", {
-      title: "Q22 — Twin Auxiliary Lines",
-      accent: "#7035bb",
-      lines: [
-        { text: "Draw GC ∥ DH ∥ AB ∥ EF:", bold: true, color: "#7035bb", size: 12.2 },
-        { text: "∠GCB = 180° − 120° = 60°", color: "#9a5d00", gap: 3, size: 12.2 },
-        { text: "∠EDH = 180° − 120° = 60°", color: "#9a5d00", size: 12.2 },
-        { text: `∠GCD = ∠CDH = ${th}° (alt.)`, color: C.ink, rule: true, size: 12.2 },
-        { text: `∠BCD = 60° + ${th}° = ${total}°`, color: "#7035bb", bold: true, gap: 2, size: 12.3 },
-        { text: `∠CDE = 60° + ${th}° = ${total}°`, color: "#7035bb", bold: true, size: 12.3 },
-        { text: "∴ BC ∥ DE  (alt. ∠s equal)", color: "#7035bb", bold: true, rule: true },
-      ],
-      badge: { text: "✓ Proved: BC ∥ DE always!", tone: "ok" },
-    });
   }
 
   draw();
@@ -1489,20 +1269,6 @@ function q24(root) {
     knob(svg, knobPos, C.amber);
     dragHint(svg, "Drag bounce point M along cushion QR!");
 
-    predict(svg, "Move the first bounce. How do the incoming and final directions compare?", {
-      title: "Q24 — Snooker Reflection",
-      accent: "#7035bb",
-      lines: [
-        { text: `Shot: x = ${x}°,  y = 90°−x = ${y}°`, color: "#9a5d00", bold: true, size: 12.2 },
-        { text: "1. In right △MNR (∠R=90°):", bold: true, gap: 3, size: 12.2 },
-        { text: `x + y = ${x}° + ${y}° = 90°`, color: C.ink },
-        { text: "2. Straight cushions QR & RS:", bold: true, rule: true, size: 12.2 },
-        { text: `∠AMN = 180° − 2x = ${amn}°`, color: "#7035bb" },
-        { text: `∠DNM = 180° − 2y = ${dnm}°`, color: "#7035bb" },
-        { text: `Sum = ${amn}° + ${dnm}° = 180°`, color: "#7035bb", bold: true, rule: true },
-      ],
-      badge: { text: "✓ Always AM ∥ DN (int. ∠s supp.)", tone: "ok" },
-    });
   }
 
   dragPoint(svg, () => knobPos, (p) => {
@@ -1601,19 +1367,6 @@ function q25a(root) {
     vLetter(svg, Hpt, "H", -6, -15);
     vLetter(svg, I, "I", 14, -4);
 
-    predict(svg, "At C, which angle is vertically opposite the one you need?", {
-      title: "Q25 (a) — Find ∠BCF",
-      accent: "#7035bb",
-      lines: [
-        { text: "1. Int. ∠s (HI ∥ CG):", bold: true },
-        { text: "∠HCG + 152° = 180°", color: C.ink },
-        { text: "∠HCG = 28°", color: C.ink, bold: true },
-        { text: "2. Vertically opposite ∠s:", bold: true, rule: true },
-        { text: "∠BCF = ∠HCD", color: "#7035bb" },
-        { text: "= 28° + 56° = 84°", color: "#7035bb", bold: true, size: 14.5 },
-      ],
-      badge: { text: "✓ Answer (a): ∠BCF = 84°", tone: "ok" },
-    });
   }
 
   draw();
@@ -1697,21 +1450,6 @@ function q25b(root) {
     vLetter(svg, F, "F", 12, 12);
     vLetter(svg, Hpt, "H", 8, -12);
 
-    predict(svg, "Split the angle at C. Does the result support Carmen’s claim?", {
-      title: "Q25 (b) — Carmen's Claim",
-      accent: isPar ? "#7035bb" : C.red,
-      lines: [
-        { text: "Draw JC ∥ AB through C:", bold: true, color: "#7035bb", size: 12.2 },
-        { text: "x = 180° − 132° = 48°", color: "#9a5d00", gap: 2 },
-        { text: "y = 84° − 48° = 36°", color: "#7035bb", bold: true },
-        { text: "Test JC ∥ EF (int. ∠s):", bold: true, rule: true, size: 12.2 },
-        { text: `y + ∠EFC = 36° + ${efc}° = ${sum}°`, color: isPar ? "#7035bb" : C.red, bold: true, size: 12.2 },
-        { text: isPar ? "= 180° ⇒ JC ∥ EF ⇒ AB ∥ EF" : "≠ 180° ⇒ AB not ∥ EF", color: isPar ? "#7035bb" : C.red, size: 12 },
-      ],
-      badge: isPar
-        ? { text: "✓ Disagree! AB IS parallel to EF", tone: "ok" }
-        : { text: "Carmen would be right here!", tone: "bad" },
-    });
   }
 
   draw();

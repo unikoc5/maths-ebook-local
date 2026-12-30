@@ -4,13 +4,12 @@ const ask=(q,a,h,t)=>step(q,a,h,'$'+t+'$');
 function investigate(number,title,given,steps,draw,summary){
  lessons['q'+number]={title,given,steps,summary,paint:i=>svg(draw(i),240)};
 }
-// All lengths within a diagram share a scale. Hidden numbers are revealed
-// only once the learner has committed to the corresponding operation.
+// The teacher can place a vertical guide at any bar endpoint.
 function bars(rows,max,i){
  let s='';
  rows.forEach(([name,v,show,parts=1,c],k)=>{
   const w=319*v/max,y=10+k*220/rows.length,h=Math.min(42,185/rows.length);
-  s+=label(67,y+h/2,name,ink,15)+panel(134,y,w,h,c||[blue,orange,violet,red,ink][k],4);
+  s+=label(67,y+h/2,name,ink,15)+panel(134,y,w,h,c||[blue,orange,violet,red,ink][k],4,'data-measure="'+name+'"');
   for(let j=1;j<parts;j++)s+=line([134+j*w/parts,y+2],[134+j*w/parts,y+h-2],'white',2);
   s+=label(483,y+h/2,i>=show?v:'?',ink,15);
  });
@@ -86,7 +85,7 @@ investigate(3,'Two toys, one receipt','A car sells for 300 at 20% profit. A doll
  ask('Recover the cost of the doll.',150,'The first price is 80% of cost.','120\\div0.8=150'),
  ask('How much do both toys sell for after the extra discounts?',384,'Apply each discount to its own selling price.','300(0.9)+120(0.95)=384'),
  ask('What is the final loss percentage?',4,'Compare the shortfall with the combined cost of 400.','\\tfrac{16}{400}\\times100\\%=4\\%')
-],i=>i<2?bars([['Car price',300,0],['Car cost',250,1],['Doll price',120,0],['Doll cost',150,2]],300,i):bars([['Cost',400,2],['Before',420,2],['After',384,3]],420,i),'The original 5% profit becomes a 4% loss.');
+],i=>i<=2?bars([['Car price',300,0],['Car cost',250,1],['Doll price',120,0],['Doll cost',150,2]],300,i):bars([['Cost',400,2],['Before',420,2],['After',384,3]],420,i),'The original 5% profit becomes a 4% loss.');
 investigate(4,'Ten car price tags','Each car costs 100,000 and lists for 120,000. Eight get 2.5% off. The last two get 5% off.',[
  ask('Find the sale price of one blue car.',117000,'Keep 97.5% of the list price.','120000(0.975)=117000'),
  ask('Find the sale price of one orange car.',114000,'Keep 95% of the list price.','120000(0.95)=114000'),
@@ -150,13 +149,15 @@ investigate(14,'Price the juice blend','Mix 100 mL of orange juice at 0.04 per m
  ask('How much did the cranberry juice cost in total?',9,'Remove the cost of 100 mL of orange juice.','13-100(0.04)=9'),
  ask('Find the cost per mL of cranberry juice.',0.06,'Share its cost over 150 mL.','9\\div150=0.06'),
  ask('Orange rises 13% and cranberry falls 13%. Find the new total cost.',12.35,'Apply the changes to 4 and 9 separately.','4(1.13)+9(0.87)=12.35')
-],i=>Array.from({length:5},(_,j)=>{let x=39+j*90;return panel(x+12,27,46,18,ink)+panel(x,43,70,112,j<2?orange:red)+panel(x+6,71,58,46,'white')+label(x+35,94,'50 mL',ink,14)}).join('')+label(116,187,i?'Orange · 4':'Orange',orange)+label(346,187,i>1?'Cranberry · 9':'Cranberry',red)+label(260,218,i===4?'Cost falls by 5%':'Each carton holds the same volume.',ink,15),'The larger ingredient cost receives the decrease.');
+],i=>Array.from({length:5},(_,j)=>{let x=39+j*90;return panel(x+12,27,46,18,ink)+panel(x,43,70,112,j<2?orange:red)+panel(x+6,71,58,46,'white')+label(x+35,94,'50 mL',ink,14)}).join('')+label(116,187,i===4?'Orange · 4.52':i?'Orange · 4':'Orange',orange)+label(346,187,i===4?'Cranberry · 7.83':i>1?'Cranberry · 9':'Cranberry',red)+label(260,218,i===4?'Orange rises 13%. Cranberry falls 13% on a larger cost.':'Each carton holds the same volume.',ink,15),'The larger ingredient cost receives the decrease.');
 investigate(15,'Compare the two offers','Spend 1,000. Method 1 saves 10% on stationery and 5% on books. Method 2 saves 12 per complete 150. The savings match.',[
  ask('How many full groups of 150 are there?',6,'The final 100 cannot earn another voucher.','1000=6(150)+100'),
  ask('Find the value of the vouchers.',72,'Each group earns 12.','6(12)=72'),
  ask('At 5% on everything the saving is 50. How much extra comes from stationery?',22,'Subtract the basic saving from the voucher saving.','72-50=22'),
  ask('Recover the amount spent on stationery.',440,'Only the extra 5% comes from stationery.','22\\div0.05=440')
-],i=>tiles(20,10,j=>j<18?[blue,violet][Math.floor(j/3)%2]:'#c4cce0')+label(260,204,i>=4?'Stationery 440  ·  Books 560':'Read across the rows. Each tile represents 50.',ink,16),'The last two tiles leave a remainder of 100.');
+],i=>i===0?tiles(20,10,j=>j<18?[blue,violet][Math.floor(j/3)%2]:'#c4cce0')+label(260,204,'Each tile represents 50. Group three tiles per voucher.',ink,16):
+  panel(40,48,440,53,blue)+panel(40,48,193.6,53,violet)+label(136,75,'Stationery', 'white',18)+label(358,75,'Books','white',18)+
+  panel(40,122,440,29,'#e7eaff')+panel(40,122,193.6,29,orange)+label(260,185,'Both get 5% off. Only stationery gets the extra 5%.',ink,17),'The last two tiles leave a remainder of 100.');
 investigate(16,'Change the base','A bracelet earns 150% profit. Express the gap as a percentage of its selling price. Use a cost of 100.',[
  ask('Find the selling price.',250,'Add the profit to the cost.','100+150=250'),
  pick('Cost is x% below selling price. Which amount is the denominator?',['100','150','250'],'250','The starting amount is the selling price.','Measure 150 against the full selling price.'),

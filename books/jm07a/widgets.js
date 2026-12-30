@@ -12,9 +12,15 @@ import {
 } from "../../engine/widgets/story.js";
 
 function roomyReadout() {
-  const r = readout();
-  r.el.querySelector(".g-expr").style.padding = "4px 0";
-  return r;
+  // Leave the readout to the geometry itself. Only the manipulation cue
+  // belongs below it, never a second worked solution or an answer badge.
+  const el = document.createElement("p");
+  el.className = "g-cap";
+  return {el, set(_value, _check, caption) {
+    el.textContent = caption && /drag|pull|tap|turn|slide|rotate|click|move|toggle|lift|tilt|swap/i.test(caption)
+      && !/[=✓]|book.s answer/i.test(caption) ? caption : "";
+    el.hidden = !el.textContent;
+  }};
 }
 
 /** Point-in-polygon test (2D screen pixels). */
@@ -36,26 +42,6 @@ function distSeg(P, A, B) {
 }
 
 /** Clean right-hand calculation card inside an SVG (x0..x0+w). */
-function calcCard(svg, x0, y0, w, h, title, rows, totalText, totalColor = "#7035bb") {
-  S("rect", { x: x0, y: y0, width: w, height: h, rx: 12, fill: "#fff", stroke: "#e4dccd", "stroke-width": 1.4 }, svg);
-  label(svg, [x0 + w / 2, y0 + 24], title, C.ink, 14.5);
-  seg(svg, [x0 + 14, y0 + 40], [x0 + w - 14, y0 + 40], { stroke: "#ece4d6", "stroke-width": 1.2 });
-  let cy = y0 + 62;
-  for (const row of rows) {
-    if (row.active) {
-      S("rect", { x: x0 + 8, y: cy - 15, width: w - 16, height: row.sub ? 42 : 26, rx: 7, fill: row.bg || "#f3f7ff", stroke: row.color, "stroke-width": 1.2 }, svg);
-    }
-    label(svg, [x0 + w / 2, cy], row.head, row.color || C.line, 13.5);
-    if (row.sub) {
-      cy += 20;
-      label(svg, [x0 + w / 2, cy], row.sub, C.line, 13);
-    }
-    cy += 28;
-  }
-  if (totalText) {
-    tag(svg, [x0 + w / 2, y0 + h - 24], totalText, totalColor, 15);
-  }
-}
 
 /** Interactive drag-any-piece handler on an SVG. `pieces()` returns [{ id, ptsPx, onDrag(dx,dy), onClick() }]. */
 function interactPieces(svg, getPieces, onCutLine) {
@@ -152,18 +138,7 @@ function makeSplitLab(host, cfg) {
     }
 
     const total = items.reduce((a, { pc }) => a + pc.area(g), 0);
-    calcCard(
-      svg, 424, 18, 232, 268,
-      "Click / Drag Any Piece",
-      items.map(({ pc, i }) => ({
-        head: pc.title(g),
-        sub: `${pc.formula(g)} = ${fmt(pc.area(g))} cm²`,
-        color: pc.color,
-        active: sel === i,
-      })),
-      `Total = ${fmt(total)} cm²`,
-      param == null || param === cfg.param.book ? "#7035bb" : C.ink,
-    );
+    svg.setAttribute("viewBox", "0 0 428 " + svg.viewBox.baseVal.height);
 
     const ok = param == null || param === cfg.param.book;
     r.set(
@@ -490,22 +465,7 @@ function makeFillLab(host, cfg) {
     const shown = wholeArea - subArea;
     const allOut = out.every((v) => v > 0.85);
 
-    calcCard(
-      svg, 424, 18, 232, 268,
-      "Filling Method",
-      [
-        { head: cfg.wholeTitle, sub: `${cfg.wholeFormula(g)} = ${fmt(wholeArea)} cm²`, color: C.ink, active: out.every((v) => v < 0.2) },
-        ...cfg.cuts.map((c, i) => ({
-          head: `− ${c.title}`,
-          sub: `${c.formula(g)} = −${fmt(c.area(g))} cm²`,
-          color: c.color,
-          bg: "#fff5f5",
-          active: out[i] > 0.25,
-        })),
-      ],
-      allOut ? `Shaded = ${fmt(wholeArea - cfg.cuts.reduce((a, c) => a + c.area(g), 0))} cm²` : `Current = ${fmt(shown)} cm²`,
-      allOut ? "#7035bb" : C.ink,
-    );
+    svg.setAttribute("viewBox", "0 0 428 " + svg.viewBox.baseVal.height);
 
     r.set(
       cfg.tex(g),
@@ -830,11 +790,7 @@ function q6(root) {
     sideOut(A, B, Cc, book ? "x = 6 cm" : `${fmt(ab, 1)} cm`, book ? C.red : C.line);
     label(svg, mid(B, D), "4.8", C.red, 13, { "paint-order": "stroke", stroke: "#fbf8f2", "stroke-width": 4 });
 
-    calcCard(svg, 424, 18, 232, 268, "Two Base-Height Pairs", [
-      { head: "(a) Base AC & Height BD", sub: "½ × 10 × 4.8 = 24 cm²", color: C.ink, active: turn > 0.5 },
-      { head: `∠ABC = ${fmt(ang, 1)}°`, sub: book ? "Right angle! AB ⊥ BC" : "Drag B until ∠ABC = 90°", color: book ? "#7035bb" : C.amber, active: false },
-      { head: "(b) Base BC & Height AB", sub: book ? "½ × 8 × x = 24 ⇒ x = 6" : "Needs ∠ABC = 90°", color: book ? "#7035bb" : C.grey, active: turn <= 0.5 && book },
-    ], "Area = 24 cm² (Always!)", "#7035bb");
+    svg.setAttribute("viewBox", "0 0 428 " + svg.viewBox.baseVal.height);
 
     r.set(
       book
@@ -918,11 +874,7 @@ function q11(root) {
     dim(svg, B, Cc, `BC = ${ratio}x`, { off: 26, color: C.blue, size: 13 });
     dim(svg, Cc, D, "CD = x", { off: 26, color: "#7035bb", size: 13 });
 
-    calcCard(svg, 424, 18, 232, 264, "Common Height h", [
-      { head: `h = ${fmt(h, 1)} cm  ⇒  x = ${fmt(x, 2)} cm`, sub: "½ · x · h = 5  ⇒  xh = 10", color: C.red, active: false },
-      { head: `(a) △ABC = ${ratio} × △ACD`, sub: `½(${ratio}x)h = ${ratio} × 5 = ${5 * ratio} cm²`, color: C.blue, active: true },
-      { head: "(b) Whole △ABD", sub: `${5 * ratio} + 5 = ${5 * (ratio + 1)} cm²`, color: "#7035bb", active: false },
-    ], `△ABC = ${5 * ratio},  △ABD = ${5 * (ratio + 1)}`, ratio === 3 ? "#7035bb" : C.ink);
+    svg.setAttribute("viewBox", "0 0 428 " + svg.viewBox.baseVal.height);
 
     r.set(
       `\\triangle ABC = \\tfrac{1}{2}(${ratio}x)h = ${ratio}\\left(\\tfrac{1}{2}xh\\right) = ${ratio}\\times 5 = ${5 * ratio}\\text{ cm}^2,\\quad \\triangle ABD = ${5 * (ratio + 1)}\\text{ cm}^2`,
@@ -1028,11 +980,7 @@ function q14(root) {
 
     // 4. Right Calculation Card
     const cDesc = mode === 0 ? "½(4+6)×5 + 10×3 = 55" : mode === 1 ? "32 + 11 + 12 = 55" : "10×8 − ½(6+4)×5 = 55";
-    calcCard(svg, 430, 18, 226, 276, "Floor Plans & Cost", [
-      { head: "Courtyard (55 m²)", sub: cDesc, color: C.blue, active: true },
-      { head: "Garage (29 m²)", sub: "6×4 + ½(3+2)×2 = 24 + 5", color: "#b36b00", active: false },
-      { head: "Total = 55 + 29 = 84 m²", sub: `$${rate} × 84 = $${cost.toLocaleString("en-US")}`, color: ok ? "#7035bb" : C.red, active: false },
-    ], ok ? `✓ Enough ($${(28000 - cost).toLocaleString("en-US")} left)` : `✗ Short by $${(cost - 28000).toLocaleString("en-US")}`, ok ? "#7035bb" : C.red);
+    svg.setAttribute("viewBox", "0 0 434 " + svg.viewBox.baseVal.height);
 
     r.set(
       `\\text{Total} = 55 + 29 = 84\\text{ m}^2,\\quad \\text{Cost} = \\$${rate}\\times 84 = \\$${cost.toLocaleString("en-US")}\\ ${ok ? "<" : "\\ge"}\\ \\$28\\,000`,
@@ -1110,11 +1058,7 @@ function q17(root) {
     label(svg, M([16, hRect]), "14 cm", C.line, 12, { dy: -11 });
 
     const bothOut = out[0] > 0.7 && out[1] > 0.7;
-    calcCard(svg, 424, 16, 232, 276, "Click Triangles or Drag F", [
-      { head: "Square ABCG + Rect CDEF", sub: `81 + 14×${hRect} = ${81 + rcA} cm²`, color: C.ink, active: !bothOut },
-      { head: "− Triangle ABD (click red)", sub: "− ½(9+14)×9 = −103.5 cm²", color: C.red, bg: "#fff5f5", active: out[0] > 0.5 },
-      { head: "− Triangle DEF (click pink)", sub: `− ½×14×${hRect} = −${t2A} cm²`, color: C.pink, bg: "#fff5fa", active: out[1] > 0.5 },
-    ], `Shaded = ${fmt(shA)} cm²`, hRect === 20 && bothOut ? "#7035bb" : C.ink);
+    svg.setAttribute("viewBox", "0 0 428 " + svg.viewBox.baseVal.height);
 
     r.set(
       `81 + ${rcA} - 103.5 - ${t2A} = ${fmt(shA)}\\text{ cm}^2`,
@@ -1212,11 +1156,7 @@ function q18(root) {
     dim(svg, M(Cc), M(E), `CE = ${ce} m (each tick = ${fmt(w)} m)`, { off: 26, color: C.red, size: 12 });
 
     const bothOut = out[0] > 0.7 && out[1] > 0.7;
-    calcCard(svg, 424, 14, 232, 280, "Equal Ticks & Subtraction", [
-      { head: `(a) BC = FE = DE = ½(${ce}) = ${fmt(w)} m`, sub: `AC = 6 + ${fmt(w)} = ${fmt(ac)} m`, color: C.ink, active: true },
-      { head: `Square (36) + Rect (${fmt(rcA)})`, sub: `− △ACD (${fmt(t1A)}) − △DEF (${fmt(t2A)})`, color: C.red, active: bothOut },
-      { head: "(b) Shaded Polygon ADFGH", sub: `${36 + rcA} − ${fmt(t1A + t2A)} = ${fmt(polyA)} m²`, color: "#7035bb", active: false },
-    ], `AC = ${fmt(ac)} m,  Area = ${fmt(polyA)} m²`, ce === 16 && bothOut ? "#7035bb" : C.ink);
+    svg.setAttribute("viewBox", "0 0 428 " + svg.viewBox.baseVal.height);
 
     r.set(
       `\\text{(a) } AC = 6 + ${fmt(w)} = ${fmt(ac)}\\text{ m},\\qquad \\text{(b) } 36 + ${fmt(rcA)} - ${fmt(t1A)} - ${fmt(t2A)} = ${fmt(polyA)}\\text{ m}^2`,
@@ -1301,11 +1241,7 @@ function q19(root) {
     label(svg, sh([fx + 0.9, 3.0], offR), "6", C.red, 12, { "text-anchor": "start" });
     dim(svg, sh(Cc, offR), sh(B, offR), `y = ${fmt(y)} cm`, { off: 20, color: book ? "#7035bb" : C.red, size: 13 });
 
-    calcCard(svg, 424, 16, 232, 276, "Overlap Inclusion-Exclusion", [
-      { head: "Trapezium ABCG = 8 + 4y", sub: `½(2 + ${fmt(y)}) × 8 = ${fmt(trap)} cm²`, color: C.blue, active: false },
-      { head: "Parallelogram BCDE = 12y", sub: `${fmt(y)} × 12 = ${fmt(para)} cm²`, color: "#b36b00", active: false },
-      { head: "− Overlap △BCF = −3y", sub: `− ½ × ${fmt(y)} × 6 = −${fmt(tri)} cm²`, color: C.red, bg: "#fff5f5", active: sep > 0.2 },
-    ], `8 + 13y = ${fmt(total)} cm²`, book ? "#7035bb" : C.red);
+    svg.setAttribute("viewBox", "0 0 428 " + svg.viewBox.baseVal.height);
 
     r.set(
       `(8 + 4y) + 12y - 3y = 8 + 13(${fmt(y)}) = ${fmt(total)}\\text{ cm}^2`,
@@ -1333,7 +1269,7 @@ function q19(root) {
     svg, sSep.el, sY.el,
     buttonRow([
       ["Pull Apart (Show Double-Count)", () => sSep.set(1)],
-      ["Book Answer (y = 7, Overlapped)", () => { sSep.set(0); sY.set(7); }],
+      ["Restore the overlap", () => { sSep.set(0); sY.set(7); }],
     ]),
     r.el,
   );
@@ -1392,11 +1328,7 @@ function q23(root) {
         label(svg, M([50, 108]), "100 cm", fold > 0.4 ? C.grey : C.line, 12, { dy: -11 });
         dim(svg, M(S0), M(Tt), "33 cm", { off: 12, size: 12 });
 
-        calcCard(svg, 416, 14, 240, 282, "Click Any Piece in Fig. B", [
-          { head: "① Folded △PUT = 3750 cm²", sub: "½ × (108 − 33) × 100", color: C.blue, active: sel === 0 },
-          { head: "② Trapezium PQRU = 60x", sub: "½(12 + 108) × x", color: "#7035bb", active: sel === 1 },
-          { head: "③ Trapezium URST = 2250−22.5x", sub: "½(12 + 33)(100 − x)", color: "#b36b00", active: sel === 2 },
-        ], "PQST = 7050 ⇒ x = 28 cm", "#7035bb");
+        svg.setAttribute("viewBox", "0 0 420 " + svg.viewBox.baseVal.height);
 
         r.set(
           `3750 + 60x + (2250 - 22.5x) = 7050 \\implies 37.5x = 1050 \\implies QR = 28,\\ RS = 72`,
@@ -1475,11 +1407,7 @@ function q23(root) {
         dim(svg, M(Q), M(R), `${x}`, { off: 20, color: book ? "#7035bb" : C.red, size: 12.5 });
         dim(svg, M(R), M(S0), `${100 - x}`, { off: 20, color: book ? "#7035bb" : "#b36b00", size: 12.5 });
 
-        calcCard(svg, 416, 14, 240, 282, `Test QR = x = ${x} cm`, [
-          { head: `PQRU = 60(${x}) = ${fmt(pqru)} cm²`, sub: `URST = ${fmt(urst)} cm²`, color: "#7035bb", active: false },
-          { head: `Sum = 3750 + ${fmt(pqru + urst)}`, sub: `= ${fmt(sum)} cm²  (need 7050)`, color: book ? "#7035bb" : C.red, active: true },
-          { head: `Check PU = ${fmt(pu, 1)} cm`, sub: book ? "✓ Matches unfolded 100 cm!" : "✗ Unfolded PU must be 100 cm", color: book ? "#7035bb" : C.grey, active: false },
-        ], book ? "✓ QR = 28, RS = 72 cm" : "Drag R until sum = 7050", book ? "#7035bb" : C.red);
+        svg.setAttribute("viewBox", "0 0 420 " + svg.viewBox.baseVal.height);
 
         r.set(
           `x = ${x}:\\ 6000 + 37.5(${x}) = ${fmt(sum)}\\ ${book ? "=" : "\\ne"}\\ 7050`,
@@ -1584,17 +1512,9 @@ function q24(root) {
     letter(svg, N, "N", 0, 15);
 
     if (method === 0) {
-      calcCard(svg, 392, 16, 262, 286, "Inclusion-Exclusion (Click Regions!)", [
-        { head: "Corners (x): 1×   Sides (y): 2×", sub: `Centre △ABC (${fmt(abc, 1)} cm²): 3×`, color: C.ink, active: false },
-        { head: "2(△PMW) − 3(small △) + △ABC", sub: `= 2(50) − 3(${eachArea}) + ${fmt(abc, 1)}`, color: C.blue, active: true },
-        { head: "Why?  x: 2−1=1,  y: 2−2=0", sub: "ABC: 2 − 3 + 1 = 0 (cancels!)", color: C.grey, active: false },
-      ], `Shaded = ${fmt(shaded, 1)} cm²`, eachArea === 32 ? C.pink : C.ink);
+      svg.setAttribute("viewBox", "0 0 396 " + svg.viewBox.baseVal.height);
     } else {
-      calcCard(svg, 392, 16, 262, 286, "Simultaneous Equations (x, y)", [
-        { head: `① △PMW:  3x + 3y + ${fmt(abc, 1)} = 50`, sub: `② △PQR:   x + 2y + ${fmt(abc, 1)} = ${eachArea}`, color: C.ink, active: false },
-        { head: "Eliminate y:  ① × 2 − ② × 3", sub: `3x − ${fmt(abc, 1)} = 100 − ${3 * eachArea}`, color: C.blue, active: true },
-        { head: `x = ${fmt(xVal, 1)},  y = ${fmt(yVal, 1)}`, sub: `Shaded = 3x = ${fmt(3 * xVal, 1)} cm²`, color: C.pink, active: false },
-      ], `Shaded (3x) = ${fmt(3 * xVal, 1)} cm²`, eachArea === 32 ? C.pink : C.ink);
+      svg.setAttribute("viewBox", "0 0 396 " + svg.viewBox.baseVal.height);
     }
 
     r.set(

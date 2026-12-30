@@ -1,4 +1,3 @@
-import {workingPanel} from "../../engine/widgets/s1-predict.js";
 import * as stall from "../../engine/widgets/s1-workbench.js";
 import {weekly, sixths} from "../../engine/widgets/s1-groups.js";
 /**
@@ -35,9 +34,6 @@ function ensureCss() {
   st.textContent = `
 .jm10c-stage{display:flex;gap:10px;align-items:stretch;background:${C.paper};border:1px solid #ece4d6;border-radius:12px;padding:8px;margin:6px 0 8px}
 .jm10c-stage .g-svg{flex:1 1 ${W}px;min-width:0;border:none;border-radius:8px;margin:0;background:transparent}
-.jm10c-card{flex:0 0 246px;display:flex;flex-direction:column;background:#fff;border:1.3px solid #dfd7c8;border-radius:11px;overflow:hidden;font-family:var(--font-ui,system-ui,sans-serif)}
-.jm10c-card-hd{padding:8px 12px;font-size:13px;font-weight:700;border-bottom:1px solid #e4ddd0}
-.jm10c-card-bd{flex:1;padding:10px 12px;display:flex;flex-direction:column;gap:5px;justify-content:flex-start;font-size:12.6px;line-height:1.38;color:#2b2b2b}
 .jm10c-line.rule{border-top:1px solid #ebe5d8;padding-top:6px;margin-top:2px}
 .jm10c-line .katex{font-size:0.98em}
 .jm10c-line.big .katex{font-size:1.08em}
@@ -89,46 +85,11 @@ function rich(s) {
   return frag;
 }
 
-function makeStage(svg, cue) {
+function makeStage(visual) {
   ensureCss();
-  const card = H("div", { class: "jm10c-card" });
-  const stage = H("div", { class: "jm10c-stage" }, [svg, cue ? workingPanel(card, cue) : card]);
-  return { stage, card };
+  return H("div", { class: "jm10c-stage" }, [visual]);
 }
 
-function renderCard(card, { title = "", accent = C.ink, lines = [], badge = null }) {
-  card.innerHTML = "";
-  const hdBg = accent === C.green ? "#e7f6ec" : accent === C.red ? "#fdeae8" : "#edf3fc";
-  const hd = H("div", { class: "jm10c-card-hd", style: `background:${hdBg};color:${accent}` }, [title]);
-  const bd = H("div", { class: "jm10c-card-bd" });
-  for (const item of lines) {
-    const it = typeof item === "string" ? { text: item } : item;
-    const div = H("div", { class: `jm10c-line${it.rule ? " rule" : ""}${it.big ? " big" : ""}` });
-    const styles = [];
-    if (it.color) styles.push(`color:${it.color}`);
-    if (it.bold) styles.push("font-weight:700");
-    if (it.size) styles.push(`font-size:${it.size}px`);
-    if (it.gap) styles.push(`margin-top:${it.gap}px`);
-    if (styles.length) div.setAttribute("style", styles.join(";"));
-    if (it.tex) div.append(tex(it.tex));
-    else div.append(rich(it.text || ""));
-    bd.append(div);
-  }
-  card.append(hd, bd);
-  if (badge) {
-    const tones = {
-      ok: { bg: C.greenSoft, fg: "#126836", bd: "#9cd9b3" },
-      bad: { bg: C.redSoft, fg: "#b42318", bd: "#f3b1aa" },
-      amber: { bg: C.amberSoft, fg: "#8a5200", bd: "#f0c882" },
-      info: { bg: C.blueSoft, fg: C.ink, bd: "#b4cef5" },
-    };
-    const st = tones[badge.tone || "info"] || tones.info;
-    const bEl = H("div", { class: "jm10c-badge", style: `background:${st.bg};color:${st.fg};border-color:${st.bd}` });
-    if (badge.tex) bEl.append(document.createTextNode("✓ "), tex(badge.tex));
-    else bEl.append(rich(badge.text || ""));
-    card.append(bEl);
-  }
-}
 
 function rect(svg, x, y, w, h, attrs = {}) {
   return S("rect", { x, y, width: Math.max(0, w), height: Math.max(0, h), ...attrs }, svg);
@@ -150,7 +111,7 @@ function pill(svg, cx, cy, label, color = C.blue, size = 11.4) {
 function q5Part(root, cfg) {
   let sel = null, mergedGroups = new Set(), msg = "Tap two LIKE terms to fuse them together!", msgTone = "info";
   const board = H("div", { class: "jm10c-board" });
-  const { stage, card } = makeStage(board);
+  const stage = makeStage(board);
   const bar = tools([
     ["Combine all", () => { cfg.sums.forEach((s) => mergedGroups.add(s.g)); sel = null; msg = "All like terms combined!"; msgTone = "ok"; draw(); }],
     ["Reset", () => { mergedGroups.clear(); sel = null; msg = "Tap two LIKE terms to fuse them together!"; msgTone = "info"; draw(); }],
@@ -214,12 +175,6 @@ function q5Part(root, cfg) {
     resEl.append(ok ? tex(`= ${cfg.ansTex}`) : document.createTextNode("Match all like-term pairs above!"));
     board.append(resEl);
 
-    renderCard(card, {
-      title: `Q5 (${cfg.part}) — Like Terms`,
-      accent: ok ? C.green : C.ink,
-      lines: cfg.lines,
-      badge: ok ? { tex: cfg.ansTex, tone: "ok" } : { text: "Tap two matching terms!", tone: "info" },
-    });
   }
 
   draw();
@@ -287,7 +242,7 @@ function q5(root) {
 function q8(root) {
   let part = 0, flipped = [false, false, false], combined = [false, false, false];
   const board = H("div", { class: "jm10c-board" });
-  const { stage, card } = makeStage(board);
+  const stage = makeStage(board);
   const modes = modeBar([
     { id: 0, label: "(a) Add to (5p−2q−2r)" },
     { id: 1, label: "(b) Subtract from (−5a+6b−9)" },
@@ -342,25 +297,6 @@ function q8(root) {
     resEl.append(allDone ? tex(`= ${ansTex}`) : document.createTextNode("Open & combine every column above!"));
     board.append(resEl);
 
-    renderCard(card, {
-      title: part === 0 ? "Q8 (a) — Add Polynomials" : "Q8 (b) — Subtract Polynomials",
-      accent: allDone ? C.green : C.ink,
-      lines: part === 0
-        ? [
-            { tex: "(-3p+8q-4r)", bold: true },
-            { tex: "+ (5p-2q-2r)", bold: true },
-            { tex: "= (-3+5)p+(8-2)q+(-4-2)r", color: C.blue, size: 11.2, rule: true },
-            { tex: "= 2p + 6q - 6r", color: C.green, bold: true, big: true, rule: true },
-          ]
-        : [
-            { tex: "(-5a+6b-9)", bold: true },
-            { tex: "- (-2a-7b+3)", bold: true },
-            { tex: "= -5a+6b-9+2a+7b-3", color: C.red, size: 11.4, rule: true },
-            { tex: "= (-5+2)a+(6+7)b+(-9-3)", color: C.blue, size: 11.2 },
-            { tex: "= -3a + 13b - 12", color: C.green, bold: true, big: true, rule: true },
-          ],
-      badge: allDone ? { tex: ansTex, tone: "ok" } : { text: part === 0 ? "Tap +( ) & combine!" : "Flip −( ) signs & combine!", tone: "info" },
-    });
   }
 
   draw();
@@ -371,7 +307,7 @@ function q8(root) {
 function q10(root) {
   let a = 12, b = 10, x = 1.5, slide = 0;
   const svg = scene(W, HH);
-  const { stage, card } = makeStage(svg, "When the strips reach the edges, which lengths are left?");
+  const stage = makeStage(svg);
   const note = H("div", { class: "jm10c-bar-math" });
   const sA = slider({ label: "Width a", min: 8, max: 16, step: 1, value: 12, fmt: (v) => String(v), play: false }).on((v) => { a = v; draw(); });
   const sB = slider({ label: "Height b", min: 7, max: 14, step: 1, value: 10, fmt: (v) => String(v), play: false }).on((v) => { b = v; draw(); });
@@ -409,19 +345,6 @@ function q10(root) {
     note.innerHTML = "";
     note.append(rich(`$(${a} - ${x})(${b} - ${2 * x}) = ${fmt(area, 2)}$  |  $ab - (2a+b)x + 2x^2 = ${fmt(poly, 2)}$`));
 
-    renderCard(card, {
-      title: "Q10 — Shaded Strips",
-      accent: C.green,
-      lines: [
-        { text: "Outer rectangle $= ab$", bold: true },
-        { text: "Vertical strip $= bx$", color: C.amber },
-        { text: "2 horizontal strips:", color: C.pink, gap: 2 },
-        { tex: "= 2x(a - x) = 2ax - 2x^2", color: C.pink },
-        { text: "Shaded area:", bold: true, rule: true },
-        { tex: "ab - (2a + b)x + 2x^2", color: C.green, bold: true, big: true },
-      ],
-      badge: { tex: "ab - (2a+b)x + 2x^2", tone: "ok" },
-    });
   }
 
   draw();
@@ -433,7 +356,7 @@ function q10(root) {
 function q13(root) {
   let x = 9, y = 6;
   const svg = scene(W, HH);
-  const { stage, card } = makeStage(svg, "Where do your two rectangles overlap? How many times have you counted the corner?");
+  const stage = makeStage(svg);
   const note = H("div", { class: "jm10c-bar-math" });
   const sX = slider({ label: "Room length x (m)", min: 6, max: 14, step: 1, value: 9, fmt: (v) => `${v} m`, play: false }).on((v) => { x = v; draw(); });
   const sY = slider({ label: "Room width y (m)", min: 4, max: 10, step: 1, value: 6, fmt: (v) => `${v} m`, play: false }).on((v) => { y = v; draw(); });
@@ -468,19 +391,6 @@ function q13(root) {
     note.innerHTML = "";
     note.append(rich(`Uncovered $= ${x * y} - ${(x - 5) * (y - 2)} = ${unc}\\text{ m}^2 = 2(${x}) + 5(${y}) - 10$`));
 
-    renderCard(card, {
-      title: "Q13 — Uncovered Floor",
-      accent: C.green,
-      lines: [
-        { text: "Room $= xy$", bold: true },
-        { text: "Carpet $= (x - 5)(y - 2)$", color: C.blue },
-        { tex: "= xy - 2x - 5y + 10", color: C.blue },
-        { text: "Room − Carpet:", bold: true, rule: true },
-        { tex: "= (2x + 5y - 10)\\text{ m}^2", color: C.green, bold: true, big: true },
-        { text: `Live $(${x}, ${y})$: $${unc}\\text{ m}^2$`, color: "#525866" },
-      ],
-      badge: { tex: "(2x + 5y - 10)\\text{ m}^2", tone: "ok" },
-    });
   }
 
   draw();
@@ -491,7 +401,7 @@ function q13(root) {
 function q16(root) {
   let p = 20;
   const svg = scene(W, HH);
-  const { stage, card } = makeStage(svg, "How much does the wallet lose when one large coin is exchanged?");
+  const stage = makeStage(svg);
   const headerBar = H("div", { class: "jm10c-bar-math" });
   headerBar.append(rich("50 coins total:  $p$ ($50\\text{¢}$)  |  $\\dfrac{p}{2}$ ($\\$1$)  |  $50 - \\dfrac{3p}{2}$ ($\\$5$)"));
   const sld = slider({ label: "50-cent coins (p, even)", min: 0, max: 32, step: 2, value: 20, fmt: (v) => String(v), play: false }).on((v) => { p = v; draw(); });
@@ -530,19 +440,6 @@ function q16(root) {
     rect(svg, 45, 262, 332, 34, { rx: 9, fill: C.greenSoft, stroke: C.green, "stroke-width": 1.7 });
     txt(svg, 211, 279, `Total Value = $${fmt(tot, 1)}  (drops $6.50 per +1 of p)`, { fill: C.green, "font-weight": 700, "font-size": 12.6 });
 
-    renderCard(card, {
-      title: "Q16 — 50-Coin Wallet",
-      accent: C.green,
-      lines: [
-        { text: "(a) Coin counts:", bold: true },
-        { tex: "50\\text{¢}:\\; p, \\quad \\$1:\\; \\frac{p}{2}", color: C.blue },
-        { tex: "\\$5:\\; 50 - p - \\frac{p}{2} = 50 - \\frac{3p}{2}", color: C.blue },
-        { text: "(b) Total value:", bold: true, rule: true },
-        { tex: "0.5p + \\frac{p}{2} + 5\\!\\left(50 - \\frac{3p}{2}\\right)" },
-        { tex: "= \\$\\!\\left(250 - \\frac{13p}{2}\\right)", color: C.green, bold: true, big: true },
-      ],
-      badge: { tex: "\\$\\!\\left(250 - \\frac{13p}{2}\\right)", tone: "ok" },
-    });
   }
 
   draw();
@@ -553,7 +450,7 @@ function q16(root) {
 function q18(root) {
   let x = 1.5;
   const svg = scene(W, HH);
-  const { stage, card } = makeStage(svg, "How many border widths do you remove from each dimension?");
+  const stage = makeStage(svg);
   const note = H("div", { class: "jm10c-bar-math" });
   const sld = slider({ label: "Frame thickness x", min: 0, max: 4.5, step: 0.5, value: 1.5, fmt: (v) => String(v), play: false }).on((v) => { x = v; draw(); });
 
@@ -582,19 +479,6 @@ function q18(root) {
     note.innerHTML = "";
     note.append(rich(`$EFGH = ${efgh}$  |  Shaded border $= 150 - ${efgh} = ${shad}$`));
 
-    renderCard(card, {
-      title: "Q18 — 15×10 Frame",
-      accent: C.green,
-      lines: [
-        { text: "(a) Area of $EFGH$:", bold: true },
-        { tex: "(15 - 2x)(10 - 2x)", color: C.blue },
-        { tex: "= 150 - 50x + 4x^2", color: C.blue, bold: true },
-        { text: "(b) Shaded border:", bold: true, rule: true },
-        { tex: "150 - (150 - 50x + 4x^2)" },
-        { tex: "= 50x - 4x^2", color: C.green, bold: true, big: true },
-      ],
-      badge: { tex: "\\text{(b) } 50x - 4x^2", tone: "ok" },
-    });
   }
 
   draw();
@@ -605,7 +489,7 @@ function q18(root) {
 function q25(root) {
   let x = -1, ordered = true;
   const svg = scene(W, HH);
-  const { stage, card } = makeStage(svg, "What happens to the signs of the powers when you use a negative value?");
+  const stage = makeStage(svg);
   const sld = slider({ label: "Substitute x", min: -2, max: 2, step: 1, value: -1, fmt: (v) => String(v), play: false }).on((v) => { x = v; draw(); });
   const bar = tools([
     ["x = −1 (10)", () => { x = -1; sld.set(-1); }],
@@ -640,19 +524,6 @@ function q25(root) {
     txt(svg, 211, 219, `When x = ${x}:`, { fill: C.ink, "font-weight": 700, "font-size": 13 });
     txt(svg, 211, 243, `P(${x}) = ${tot}`, { fill: C.green, "font-weight": 700, "font-size": 20 });
 
-    renderCard(card, {
-      title: "Q25 — Degree & Value",
-      accent: C.green,
-      lines: [
-        { tex: "\\text{(a) } -4x^5 + x^3 - x + 6", bold: true, color: C.blue },
-        { text: "(b) Degree $= 5$", bold: true, color: "#9a5d00", rule: true },
-        { text: "(c) Substitutions:", bold: true, rule: true },
-        { tex: "x = -1 \\Rightarrow 10", color: x === -1 ? C.green : C.ink, bold: x === -1 },
-        { tex: "x = 0 \\Rightarrow 6", color: x === 0 ? C.green : C.ink, bold: x === 0 },
-        { tex: "x = 2 \\Rightarrow -116", color: x === 2 ? C.green : C.ink, bold: x === 2 },
-      ],
-      badge: { tex: `P(${x}) = ${tot}`, tone: "ok" },
-    });
   }
 
   draw();
@@ -663,7 +534,7 @@ function q25(root) {
 function q28(root) {
   let x = 2;
   const svg = scene(W, HH);
-  const { stage, card } = makeStage(svg, "Which rectangle must be subtracted to leave only the frame?");
+  const stage = makeStage(svg);
   const note = H("div", { class: "jm10c-bar-math" });
   const sld = slider({ label: "Variable x", min: 1, max: 5, step: 1, value: 2, fmt: (v) => String(v), play: false }).on((v) => { x = v; draw(); });
 
@@ -691,19 +562,6 @@ function q28(root) {
     note.innerHTML = "";
     note.append(rich(`Outer $${ow * oh}$ − Inner $${iw * ih} = ${shad}\\text{ cm}^2 = 22(${x})^2 + 10(${x})$`));
 
-    renderCard(card, {
-      title: "Q28 — Algebraic Frame",
-      accent: C.green,
-      lines: [
-        { tex: "ABCD = (8x-3)(5x+8)", bold: true },
-        { tex: "= 40x^2 + 49x - 24" },
-        { tex: "EFGH = (6x-3)(3x+8)", bold: true, color: C.blue, rule: true },
-        { tex: "= 18x^2 + 39x - 24", color: C.blue },
-        { text: "Shaded $= ABCD - EFGH$", bold: true, rule: true },
-        { tex: "= (22x^2 + 10x)\\text{ cm}^2", color: C.green, bold: true, big: true },
-      ],
-      badge: { tex: "(22x^2 + 10x)\\text{ cm}^2", tone: "ok" },
-    });
   }
 
   draw();
@@ -737,7 +595,7 @@ function q29(root) {
         const x=216+j%2*172,y=j<2?93:177,c=j===0?blue:j===3?violet:orange;
         out+=panel(x-82,y-39,164,78,j===3&&i>=3?'#f1eaff':j===1||j===2?'#fff0df':'#edf2ff',6)+formula(x,y,v,c);
       });
-      return svg(out+formula(260,255,['','',String.raw`-39x+25x`,'15x^2-14x+5(-13)','15x^2-14x-65'][i],i===2?orange:ink,460),289);
+      return svg(out+formula(260,255,['','',String.raw`-39x+25x`,'-39x+25x=-14x','15x^2-14x-65'][i],i===2?orange:ink,460),289);
     },summary:'Only the good mangoes earn money. Read each cell as a product.'},
    {title:'Break even',given:'The hawker paid $3x-5$ dollars per mango. At break-even, the money earned equals the full cost.',
     steps:[
@@ -773,10 +631,24 @@ function q29(root) {
      let s='';
      for(let j=0;j<29;j++)s+='<g '+(i===2&&j>=23?'class="s1-in"':'')+'>'+fruit(57+45*(j%10),37+40*Math.floor(j/10),j>=23&&i>=2)+'</g>';
      s+=label(260,158,i<2?'29 mangoes delivered':i===2?'Crossed fruit cannot be sold':'23 to sell · 6 discarded',ink,17);
-     if(i>=3)s+=formula(260,200,i>3?'23\\times17=391':'23\\times(5\\cdot6-13)',blue,450);
-     if(i>=4)s+=formula(260,241,i>4?'29\\times13=377':'29\\times(3\\cdot6-5)',red,450);
-     if(i===6)s+=formula(260,282,'391-377=14',violet,450);
-     return svg(s,313);
+     // Separate what was paid for from what earns money. Use the same
+     // horizontal scale so the short gap on the right has a visible meaning.
+     if(i>=3){
+      const strip=(y,name,count,unit,c)=>{
+       const w=327/391;
+       let row=label(73,y+18,name,ink,16);
+       for(let j=0;j<count;j++)row+=panel(149+j*unit*w,y,unit*w-1.1,36,c,2);
+       return row;
+      };
+      if(i===3){
+       for(let j=0;j<29;j++)s+=panel(43+j*15,193,13,42,j<23?blue:'#c7d1e2',3);
+       s+=label(214,262,'Sold',blue)+label(434,262,'Rotten',red);
+      }else{
+       s+=strip(190,'23 at $17',23,17,blue);
+       if(i===5)s+=strip(243,'29 at $13',29,13,red)+'<path d="M476 181 V291" stroke="'+blue+'" stroke-width="2" stroke-dasharray="4 4"/>';
+      }
+     }
+     return svg(s,300);
     },summary:'He paid for all 29 but sold only 23. His profit is 14 dollars.'}
   ]);
 }
@@ -787,7 +659,7 @@ function q30(root) {
   // is not a square. In (a) slide the altitude while holding the square fixed.
   let proof = true, foot = 16, trial = 7;
   const svg = scene(W,HH);
-  const {stage,card} = makeStage(svg,"When D moves, which two small bases change? Compare their sum with the height above PN.");
+  const stage = makeStage(svg);
   const note=H('div',{class:'jm10c-bar-math'});
   const text=H('div',{});
   const tilt=slider({label:'Position of D from B (cm)',min:9,max:18,step:1,value:foot,play:false}).on(v=>{foot=v;draw()});
@@ -826,23 +698,6 @@ function q30(root) {
       mark(P,String(h),-15,h*4.9,stall.blue);mark(P,String(w),w*4.9,14,stall.blue);
       note.replaceChildren(rich('Height $='+h+'$ cm, width $='+w+'$ cm. '+(h===w?'All four sides match.':h<w?'Too wide. Move the cut up.':'Too tall. Move the cut down.')));
     }
-    renderCard(card,proof?{
-      title:'Two equal areas',accent:stall.violet,lines:[
-        {text:'Top triangle',color:stall.orange,bold:true},
-        {tex:'\\frac12 x(24-x)'},
-        {text:'Two base triangles',color:stall.violet,bold:true,rule:true},
-        {tex:'\\frac12 x(BQ+MC)'},
-        {tex:'=\\frac12 x(24-x)'}]
-    }:{
-      title:'Fit the square',accent:stall.blue,lines:[
-       {text:'The whole triangle has area'},
-       {tex:'\\tfrac12(24)(24)=288'},
-       {text:'Square and three triangles',rule:true},
-       {tex:'x^2+2\\cdot\\tfrac12 x(24-x)'},
-       {tex:'=24x=288'},
-       {tex:'x=12\\text{ cm}',bold:true,color:stall.blue}]
-    });
-    stage.querySelector('.jm10c-card>div:first-child').textContent=proof?'As D moves, which two small bases change? Compare their sum with the height above PN.':'What equation makes the width and height equal?';
   }
   draw();
   root.append(modes.el,text,stage,note,tilt.el,height.el);
@@ -868,7 +723,7 @@ function q31(root) {
   };
   const mode=modeBar([{id:'book',label:'Textbook sketch'},{id:'scale',label:'Actual proportions'}],'book',v=>{scale=v==='scale';draw()});
   const svg = scene(W, HH);
-  const { stage, card } = makeStage(svg, "Compare the folded triangle with the gap it leaves. How much area is unshaded?");
+  const stage = makeStage(svg);
   const note = H("div", { class: "jm10c-bar-math" });
   const sX = slider({ label: "Parameter x", min: 0.5, max: 2.5, step: 0.5, value: 0.5, fmt: (v) => String(v), play: false }).on((v) => { x = v; draw(); });
   const sF = slider({ label: "Fold △DCE along DE", min: 0, max: 100, step: 1, value: 0, fmt: (v) => `${v}%`, play: false }).on((v) => { fold = (1 - Math.cos(Math.PI * v / 100)) / 2; draw(); });
@@ -919,28 +774,6 @@ function q31(root) {
       note.append(rich('Follow $C$ across the crease. Compare the uncovered corner and the folded triangle.'));
     }
 
-    if(scale){
-      renderCard(card,{title:"Check the dimensions", accent:stall.violet,lines:[
-        {tex:"EC=2x+4"},
-        {tex:"AB=2x+1"},
-        {tex:"EC-AB=3\\text{ cm}"},
-        {text:"The flap extends beyond AD. Use the sketch for the intended area calculation."}
-      ]});
-      return;
-    }
-    renderCard(card, {
-      title: "Textbook area model",
-      accent: stall.violet,
-      lines: [
-        { tex: "\\text{(a) } ABCD = (6x+7)(2x+1)", bold: true },
-        { tex: "= 12x^2 + 20x + 7", color: C.blue },
-        { tex: "\\text{(b) } \\triangle DCE = \\frac{1}{2}(2x+1)(2x+4)", rule: true, size: 11.6 },
-        { tex: "ABECD = ABCD - 2\\triangle DCE", size: 11.8 },
-        { tex: "= 8x^2 + 10x + 3", color: stall.violet, bold: true, big: true },
-        { tex: "\\text{(c) } x = \\frac{1}{2}:\\; 10 = \\frac{1}{2}(20) \\Rightarrow \\text{Yes}", color: stall.violet, bold: true, rule: true },
-      ],
-      badge: { text: "✓ Yes, half of $ABCD$", tone: "ok" },
-    });
   }
 
   draw();
@@ -952,7 +785,7 @@ function q31(root) {
 function q32(root) {
   let a = 3, b = 1, bonus = true;
   const svg = scene(W, HH);
-  const { stage, card } = makeStage(svg, "Which score disappears when a wrong answer becomes correct?");
+  const stage = makeStage(svg);
   const sA = slider({ label: "a", min: 1, max: 5, step: 1, value: 3, fmt: (v) => String(v), play: false }).on((v) => { a = v; draw(); });
   const sB = slider({ label: "b", min: 0, max: 4, step: 1, value: 1, fmt: (v) => String(v), play: false }).on((v) => { b = v; draw(); });
   const bar = tools([
@@ -989,19 +822,6 @@ function q32(root) {
       fill: C.green, "font-weight": 700, "font-size": 12.6,
     });
 
-    renderCard(card, {
-      title: "Q32 — Exam Adjustment",
-      accent: C.green,
-      lines: [
-        { tex: "\\text{(a) } B - A = ab - 2b + 7a - 5", bold: true, color: C.blue, size: 11.6 },
-        { text: "(b)(i) $a = 3, b = 1$:", bold: true, rule: true },
-        { tex: "18 + 35 + 27 = 80\\text{ marks}", bold: true },
-        { text: "(b)(ii) $+1$ correct in C:", bold: true, rule: true },
-        { text: "Increase $= 1 + 8 = 9$ marks", color: C.green },
-        { tex: "\\frac{9}{80} \\times 100\\% = 11.25\\%", color: C.green, bold: true, big: true },
-      ],
-      badge: { tex: "80\\text{ marks} \\;|\\; +11.25\\%", tone: "ok" },
-    });
   }
 
   draw();

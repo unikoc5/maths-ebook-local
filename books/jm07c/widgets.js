@@ -10,9 +10,15 @@ import { story, tabbed, tools, frame, poly, seg, label, tag, rightMark } from ".
 import { camera, drawFaces, drawHollowSquarePrism, prism, box as box3, wire, unroll, netYaw, orbit, label3 } from "../../engine/widgets/solid.js";
 
 function roomyReadout() {
-  const r = readout();
-  r.el.querySelector(".g-expr").style.padding = "4px 0";
-  return r;
+  // Leave the readout to the geometry itself. Only the manipulation cue
+  // belongs below it, never a second worked solution or an answer badge.
+  const el = document.createElement("p");
+  el.className = "g-cap";
+  return {el, set(_value, _check, caption) {
+    el.textContent = caption && /drag|pull|tap|turn|slide|rotate|click|move|toggle|lift|tilt|swap/i.test(caption)
+      && !/[=✓]|book.s answer/i.test(caption) ? caption : "";
+    el.hidden = !el.textContent;
+  }};
 }
 
 /** Extrude a 2D front profile along y (y0..y0+depth). */

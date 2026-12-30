@@ -128,13 +128,7 @@ function angleSum(root, cfg) {
   const svg = scene(640, 270);
   const s = slider(cfg.slider);
   const r = readout();
-  const test = document.createElement("form");
-  test.style.cssText = "display:flex;gap:10px;align-items:center;flex-wrap:wrap";
-  test.innerHTML = '<label>Predict x in degrees <input type="number" aria-label="Angle in degrees" style="font:inherit;width:5em;padding:6px" required></label><button type="submit" style="font:inherit;background:#3544ad;color:white;border:0;border-radius:8px;padding:9px 16px">Test angle</button>';
-  const field = test.querySelector("input");
-  for (const k of ["min","max","step"]) field[k] = cfg.slider[k];
-  test.onsubmit = event => {event.preventDefault();s.set(Number(field.value))};
-  root.append(question(cfg.q, [...cfg.lets, "The gap or overlap shows how much of a straight angle is left."]), svg, test, s.el, r.el);
+  root.append(question("Move the angle slider. Watch the three sectors meet on a straight line, leave a gap or overlap."), svg, s.el);
   const draw = (u) => {
     clear(svg);
     const parts = cfg.parts(u);

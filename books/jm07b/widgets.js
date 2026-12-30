@@ -11,9 +11,15 @@ import {
 import { camera, drawFaces, drawHollowSquarePrism, prism, box as box3, wire, orbit, label3, line3 } from "../../engine/widgets/solid.js";
 
 function roomyReadout() {
-  const r = readout();
-  r.el.querySelector(".g-expr").style.padding = "4px 0";
-  return r;
+  // Leave the readout to the geometry itself. Only the manipulation cue
+  // belongs below it, never a second worked solution or an answer badge.
+  const el = document.createElement("p");
+  el.className = "g-cap";
+  return {el, set(_value, _check, caption) {
+    el.textContent = caption && /drag|pull|tap|turn|slide|rotate|click|move|toggle|lift|tilt|swap/i.test(caption)
+      && !/[=✓]|book.s answer/i.test(caption) ? caption : "";
+    el.hidden = !el.textContent;
+  }};
 }
 
 const regPoly = (n, R, rot = 0) =>
@@ -487,9 +493,9 @@ function q7(root) {
     question("The tank measures $8\\times 5$ cm at the base. Two thirds holds $160\\text{ cm}^3$. Fill the last third and find the capacity and height."),
     svg, tRow, sVol.el,
     buttonRow([
-      ["⅓ full (80 cm³)", () => sVol.set(80)],
-      ["⅔ full: Book (160 cm³)", () => sVol.set(160)],
-      ["Full Capacity (240 cm³)", () => sVol.set(240)],
+      ["⅓ full", () => sVol.set(80)],
+      ["⅔ full", () => sVol.set(160)],
+      ["Fill the tank", () => sVol.set(240)],
     ]),
     r.el,
   );
@@ -562,12 +568,12 @@ function q10(root) {
     );
   };
   orbit(svg, cam, draw);
-  const s = slider({ label: "Number of metal blocks n (book max: 51)", min: 0, max: 56, step: 1, value: 51, fmt: (v) => `${v} blocks` });
+  const s = slider({ label: "Number of metal blocks", min: 0, max: 56, step: 1, value: 40, fmt: (v) => `${v} blocks` });
   s.on((v) => { n = v; draw(); });
   root.append(
     question("Convert the tank dimensions to centimetres. Increase the count until the next whole item would no longer fit."),
     svg, s.el,
-    buttonRow([["50 blocks", () => s.set(50)], ["51 blocks (Max!)", () => s.set(51)], ["52 blocks (Overflow!)", () => s.set(52)]]),
+    buttonRow([["50 blocks", () => s.set(50)], ["51 blocks", () => s.set(51)], ["52 blocks", () => s.set(52)]]),
     r.el,
   );
   draw();
@@ -948,8 +954,8 @@ function q16(root) {
     question("Q16 (Challenge). Hexagonal tank (base $90\\text{ cm}^2$, height $30$ cm) + triangular prism (base $26\\text{ cm}^2$, height $27$ cm). Compare partial vs full immersion!"),
     svg, s.el,
     buttonRow([
-      ["Part (a): d = 19.2 cm (Flush)", () => s.set(19.2)],
-      ["Part (b): d = 16 cm (Rise 6.5)", () => s.set(16)],
+      ["Part (a) · Water at the rim", () => s.set(19.2)],
+      ["Part (b) · Set d to 16 cm", () => s.set(16)],
       ["Full immersion: d = 21 cm", () => s.set(21)],
     ]),
     r.el,
