@@ -1,4 +1,4 @@
-import { BOOK_DIR, GUIDE_BY_ID, getS2Lesson } from "../book.js?v=s2v8";
+import { ASSET_Q, BOOK_DIR, GUIDE_BY_ID, getS2Lesson } from "../book.js?v=s2v19";
 import { openS2Film } from "./s2-studio.js";
 
 /**
@@ -27,6 +27,9 @@ let trigger = null;
 let frame = 0;
 let stops = [];
 let target = null;
+const SPEEDS = [0.6, 0.75, 1, 1.25];
+let speedRate = 1;
+let userPickedSpeed = false;
 
 const $ = (sel) => modal.querySelector(sel);
 
@@ -147,6 +150,30 @@ function showStep() {
   btn.textContent = (workSheet ? "Pause each step" : "Pause each slide") + (on ? " ✓" : "");
 }
 
+function applySpeed(rate) {
+  speedRate = rate;
+  const v = $("video");
+  if (v) v.playbackRate = speedRate;
+  const btn = $('[data-gd="speed"]');
+  if (btn) {
+    btn.textContent = `${speedRate}×`;
+    btn.title = `Playback speed (${speedRate}×). Click to cycle.`;
+  }
+}
+
+function defaultSpeedFor(v) {
+  const d = v.duration || (stops.length ? stops[stops.length - 1] : 0);
+  // Videos shorter than 15.5 s move quickly (~2x); default them to a calm 0.6x classroom pace.
+  // Already-paced guides (>= 15.5 s, e.g. JM00A/B 17-24 s) play natively at 1x.
+  return d > 0 && d < 15.5 ? 0.6 : 1;
+}
+
+function cycleSpeed() {
+  userPickedSpeed = true;
+  const i = SPEEDS.indexOf(speedRate);
+  applySpeed(SPEEDS[(i + 1) % SPEEDS.length]);
+}
+
 function toggleStep() {
   if (workSheet) pauseOnStep = !pauseOnStep;
   else localStorage.setItem(STEP_KEY, stepping() ? "off" : "on");
@@ -187,6 +214,7 @@ function build() {
         <button type="button" data-gd="play">▶</button>
         <button type="button" data-gd="next" class="gd-slides" title="Next slide (→ or Page Down)" aria-label="Next slide">›</button>
         <input class="gd-seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Position in the guide">
+        <button type="button" data-gd="speed" class="gd-speed" title="Playback speed">1×</button>
         <span class="gd-slide gd-slides"></span>
         <span class="gd-time">0:00 / 0:00</span>
       </div>
@@ -210,10 +238,12 @@ function build() {
   }
   v.addEventListener("loadedmetadata", () => {
     if (v.videoWidth && v.videoHeight) modal.firstElementChild.style.setProperty("--ar", String(v.videoWidth / v.videoHeight));
+    if (!userPickedSpeed) applySpeed(defaultSpeedFor(v));
+    else v.playbackRate = speedRate;
     showTime();
   });
   for (const type of ["play", "pause", "ended", "seeked"]) v.addEventListener(type, showState);
-  v.addEventListener("play", arm);
+  v.addEventListener("play", () => { v.playbackRate = speedRate; arm(); });
   v.addEventListener("timeupdate", hold);
   v.addEventListener("seeked", () => {
     if (!v.paused) arm();
@@ -229,6 +259,7 @@ function build() {
     else if (act === "prev") prev();
     else if (act === "next") next();
     else if (act === "step") toggleStep();
+    else if (act === "speed") cycleSpeed();
     else if (act === "full") toggleFull();
     else if (act === "play" || event.target === v) toggle();
     if (workSheet?.hidden && act && event.detail) v.focus({preventScroll:true});
@@ -282,6 +313,7 @@ export function openGuide(id, label) {
   trigger = document.activeElement;
   stops = Array.isArray(guide.stops) ? guide.stops : [];
   target = null;
+  userPickedSpeed = false;
   modal.querySelectorAll(".gd-slides").forEach((el) => { el.hidden = !stops.length; });
   showDerivation(guide);
   showStep();
@@ -290,10 +322,11 @@ export function openGuide(id, label) {
   v.setAttribute("aria-label", `Animated solution guide for ${label}`);
   if (v.dataset.src !== guide.src) {
     v.dataset.src = guide.src;
-    v.poster = BOOK_DIR + guide.poster;
-    v.src = BOOK_DIR + guide.src;
+    v.poster = BOOK_DIR + guide.poster + ASSET_Q;
+    v.src = BOOK_DIR + guide.src + ASSET_Q;
   } else {
     v.currentTime = 0;
+    applySpeed(defaultSpeedFor(v));
   }
   modal.hidden = false;
   showState();

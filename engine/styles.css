@@ -383,7 +383,7 @@ body:is([data-book^="jm20"],[data-book^="jm22"],[data-book^="jm23"]) .tbo.pin .t
   align-items: center;
   justify-content: center;
   flex-wrap: nowrap;
-  white-space: nowrap;
+  white-space: pre;
   min-width: 0;
   min-height: 0;
   padding: 0 2px;
@@ -493,6 +493,19 @@ body:not([data-mode="read"]) .ln.hid.next::after { content: "▸"; }
 .ctl.printed { right: auto; }
 .qa.pack .abox { padding-top: 1px; padding-bottom: 2px; }
 .qa.pack .ln { padding-top: 0; padding-bottom: 0.1em; }
+/* Restore clear vertical separation between stacked display-mode fractions across all pack/bare books. */
+.qa:not(.tight) .abox.bare .ln.m + .ln.m:has(.mfrac),
+.qa.pack:not(.tight) .ln.m + .ln.m:has(.mfrac),
+.qa:not(.tight) .abox.bare .ln.m:has(.mfrac) + .ln.m,
+.qa.pack:not(.tight) .ln.m:has(.mfrac) + .ln.m { padding-top: 0.22em; }
+.qa:not(.tight) .abox.bare .ln.m:has(.mfrac) + .ln.m:has(.mfrac),
+.qa.pack:not(.tight) .ln.m:has(.mfrac) + .ln.m:has(.mfrac) { padding-top: 0.46em; }
+body[data-book="jm00a"] .qa .abox.bare .ln.m + .ln.m:has(.mfrac),
+body[data-book="jm00a"] .qa.pack .ln.m + .ln.m:has(.mfrac),
+body[data-book="jm00a"] .qa .abox.bare .ln.m:has(.mfrac) + .ln.m,
+body[data-book="jm00a"] .qa.pack .ln.m:has(.mfrac) + .ln.m { padding-top: 0.24em; }
+body[data-book="jm00a"] .qa .abox.bare .ln.m:has(.mfrac) + .ln.m:has(.mfrac),
+body[data-book="jm00a"] .qa.pack .ln.m:has(.mfrac) + .ln.m:has(.mfrac) { padding-top: 0.48em; }
 /* Steps sit in the blank under a one-line question, with a short gap between
    them. The gap is capped in the viewer so two lines are not thrown apart. */
 /* A step stays on one line. A wrapped "=" sitting alone is not a new step. */
@@ -835,6 +848,16 @@ body.tools-collapsed #tools-collapse { opacity: 1; }
 .gd-time { flex: none; min-width: 84px; text-align: right; font-variant-numeric: tabular-nums; }
 .gd-slide { flex: none; min-width: 84px; text-align: center; color: #26313d; font-variant-numeric: tabular-nums; }
 .gd-bar button[data-gd="prev"], .gd-bar button[data-gd="next"] { font-size: 20px; }
+.gd-bar button.gd-speed {
+  width: auto;
+  min-width: 48px;
+  padding: 0 9px;
+  border-color: #c9cfdb;
+  background: #fff;
+  color: #26313d;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
 .gd-card header button[aria-pressed="true"] { border-color: #1d8a4a; background: #e3f5e9; color: #12703a; }
 .gd-card:fullscreen { width: 100vw; height: 100vh; border-radius: 0; background: #0f172a; }
 .gd-card:fullscreen video { flex: 1 1 auto; min-height: 0; aspect-ratio: auto; object-fit: contain; background: #0f172a; }

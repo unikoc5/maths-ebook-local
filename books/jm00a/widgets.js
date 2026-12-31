@@ -136,8 +136,8 @@ function q11() {
     T(svg, x0 + rw / 2, y0 + rh / 2 - 4, ok ? `${trees} trees planted!` : "⚠ Uneven gap!", { "text-anchor": "middle", "font-size": 21, "font-weight": 800, fill: ok ? "#2547aa" : "#be123c" });
     T(svg, x0 + rw / 2, y0 + rh / 2 + 20, ok ? `${144 / d} × ${108 / d} gaps (interval ${d} m)` : `Leftover red gaps: ${108 % d} m & ${144 % d} m`, { "text-anchor": "middle", "font-size": 12.5, "font-weight": 700, fill: "#475569" });
     statsSlot.replaceChildren(
-      stat("108 ÷ " + d, okW ? `${108 / d} gaps ✓` : `rem ${108 % d} ✗`, okW ? "em" : "coral"),
-      stat("144 ÷ " + d, okL ? `${144 / d} gaps ✓` : `rem ${144 % d} ✗`, okL ? "em" : "coral"),
+      stat("108 ÷ " + d, okW ? `${108 / d} gaps ✓` : `${Math.floor(108 / d)}...${108 % d} ✗`, okW ? "em" : "coral"),
+      stat("144 ÷ " + d, okL ? `${144 / d} gaps ✓` : `${Math.floor(144 / d)}...${144 % d} ✗`, okL ? "em" : "coral"),
 
     );
   }

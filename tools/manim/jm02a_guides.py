@@ -29,40 +29,53 @@ from manim import (
 
 from anim_fx import AMBER, CORAL, TEAL, collide_cancel, make_badge
 from guide import BLUE, GREEN, INK, RED
+from jm00a_guides import Jm00Film
 from jm10c_guides import Jm10cFilm
 
 
-class Q11(Jm10cFilm):
+class Q11(Jm00Film):
     PAGE = 2
 
     def construct(self):
         super().construct()
         self.title_card("Q11: Flip Reciprocals")
 
-        # ── ACT 1: Write b as b/1 so students see EVERY flip ──
+        # ── ACT 1: Write b as b/1 so students see EVERY upright swap ──
         self.step_line("1. Rewrite ÷ as fractions:", INK, size=4.0, bold=True, dy=4.8)
         ta = self.tex_at(r"\dfrac{a}{1}", 20, 34, INK, 5.0, max_w=12)
         d1 = self.tex_at(r"\div", 35, 34, RED, 5.4, max_w=10)
-        tb = self.tex_at(r"\dfrac{b}{1}", 50, 34, BLUE, 5.0, max_w=12)
+        # Separate upright numerator, fraction bar, and denominator for b/1 and 1/c
+        bx, by = 50.0, 34.0
+        b_bar = Line(self.P(bx - 4.5, by), self.P(bx + 4.5, by), color=BLUE, stroke_width=2.6)
+        b_top = self.tex_at(r"b", bx, by - 5.2, BLUE, 4.8, max_w=10)
+        b_bot = self.tex_at(r"1", bx, by + 5.2, BLUE, 4.8, max_w=10)
+
         d2 = self.tex_at(r"\div", 65, 34, RED, 5.4, max_w=10)
-        tc = self.tex_at(r"\dfrac{1}{c}", 82, 34, AMBER, 5.0, max_w=12)
-        self.play(FadeIn(ta, d1, tb, d2, tc), run_time=0.55)
+        cx, cy = 82.0, 34.0
+        c_bar = Line(self.P(cx - 4.5, cy), self.P(cx + 4.5, cy), color=AMBER, stroke_width=2.6)
+        c_top = self.tex_at(r"1", cx, cy - 5.2, AMBER, 4.8, max_w=10)
+        c_bot = self.tex_at(r"c", cx, cy + 5.2, AMBER, 4.8, max_w=10)
+
+        self.play(FadeIn(ta, d1, b_bar, b_top, b_bot, d2, c_bar, c_top, c_bot), run_time=0.55)
         self.mark_stop(0.35)
 
-        # ── ACT 2: Rotate ÷ -> × AND flip b/1 -> 1/b, 1/c -> c/1 ──
-        self.step_line("2. Flip each ÷ to × reciprocal:", BLUE, size=4.0, bold=True, dy=4.8)
+        # ── ACT 2: Change ÷ -> × AND swap top/bottom upright along curved arcs (NEVER upside-down!) ──
+        self.step_line("2. Change ÷ to × and swap:", BLUE, size=4.0, bold=True, dy=4.8)
         x1 = self.tex_at(r"\times", 35, 34, GREEN, 5.4, max_w=10)
         x2 = self.tex_at(r"\times", 65, 34, GREEN, 5.4, max_w=10)
-        ib = self.tex_at(r"\dfrac{1}{b}", 50, 34, BLUE, 5.0, max_w=12)
-        ic = self.tex_at(r"\dfrac{c}{1}", 82, 34, AMBER, 5.0, max_w=12)
+        pb_top, pb_bot = b_top.get_center().copy(), b_bot.get_center().copy()
+        pc_top, pc_bot = c_top.get_center().copy(), c_bot.get_center().copy()
         self.play(
             ReplacementTransform(d1, x1),
             ReplacementTransform(d2, x2),
-            Rotate(tb, angle=PI, axis=np.array([1, 0, 0])),
-            Rotate(tc, angle=PI, axis=np.array([1, 0, 0])),
-            run_time=0.75,
+            b_top.animate(path_arc=-PI).move_to(pb_bot),
+            b_bot.animate(path_arc=-PI).move_to(pb_top),
+            c_top.animate(path_arc=-PI).move_to(pc_bot),
+            c_bot.animate(path_arc=-PI).move_to(pc_top),
+            Flash(self.P(bx, by), color=BLUE, line_length=0.22, num_lines=8),
+            Flash(self.P(cx, cy), color=AMBER, line_length=0.22, num_lines=8),
+            run_time=0.85,
         )
-        self.play(ReplacementTransform(tb, ib), ReplacementTransform(tc, ic), run_time=0.5)
         self.tex_line(r"= a \times \dfrac{1}{b} \times c", BLUE, size=4.4, gap=2.7)
         self.mark_stop(0.35)
 

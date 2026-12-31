@@ -1,15 +1,15 @@
-import { ASSET_Q, BOOK, BOOK_DIR, BOOK_ID, BOOK_NAME, STORAGE, SOLUTION_BY_ID, mountGraphic, pageImage } from "../book.js?v=s2v8";
+import { ASSET_Q, BOOK, BOOK_DIR, BOOK_ID, BOOK_NAME, STORAGE, SOLUTION_BY_ID, mountGraphic, pageImage } from "../book.js?v=s2v19";
 import { createInk } from "../ink/ink.js";
 import { exportAnnotations, exportPdf } from "../export/export.js";
 import {
   ANSWER_SIZES, answerScroller, answerSize, buildOverlay, keepInView, layoutAnswers, onAnswerScroll, onPageRows, paint, setAnswerSize, totalSteps,
-} from "./answers.js?v=s2v8";
-import { renderLinks, clearLinks } from "./links.js?v=s2v8";
-import { addMedia, toggleMedia } from "./media.js?v=s2v8";
-import { openGuide } from "./guide.js?v=s2v8";
-import { addInfographics } from "../infographic/infographic.js?v=s2v8";
-import { END_PAGES, mountEndPage } from "./endpages.js?v=s2v8";
-import { FRONT_PAGES, mountFrontPage } from "./frontpages.js?v=s2v8";
+} from "./answers.js?v=s2v19";
+import { renderLinks, clearLinks } from "./links.js?v=s2v19";
+import { addMedia, toggleMedia } from "./media.js?v=s2v19";
+import { openGuide } from "./guide.js?v=s2v19";
+import { addInfographics } from "../infographic/infographic.js?v=s2v19";
+import { END_PAGES, mountEndPage } from "./endpages.js?v=s2v19";
+import { FRONT_PAGES, mountFrontPage } from "./frontpages.js?v=s2v19";
 
 document.body.dataset.book = BOOK_ID;
 
@@ -259,7 +259,7 @@ function layout() {
   // The highlighter snaps to printed lines, which sit lower on a page opened up under an answer.
   for (const page of state.layout.pages) {
     const sy = world.querySelector(`.sheet[data-key="p${page.page}"]`)?.shiftY;
-    ink.setText(`p${page.page}`, sy ? page.text.map(([y0, y1, words]) => [sy(y0), sy(y1), words]) : page.text);
+    ink.setText(`p${page.page}`, sy && page.text ? page.text.map(([y0, y1, words]) => [sy(y0), sy(y1), words]) : (page.text || []));
   }
   paintAll();
   layoutWorld();

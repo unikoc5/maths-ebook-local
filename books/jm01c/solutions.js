@@ -247,10 +247,21 @@ const UNDER = {
   "q17": [6, 98, 1]
 };
 
+const JM01C_FIVE = new Set(["q3", "q10", "q13", "q16"]);
+const JM01C_SIX = new Set(["q6", "q11", "q17"]);
+
 for (const s of SOLUTIONS) {
   const spec = UNDER[s.id];
   s.ctlAt = [spec[0], spec[1]];
-  s.ctlRows = 4;
-  if (spec[2] && spec[2] < 1) s.ctlScale = spec[2];
+  if (JM01C_SIX.has(s.id)) {
+    s.ctlRows = 6;
+    s.ctlScale = 0.82;
+  } else if (JM01C_FIVE.has(s.id)) {
+    s.ctlRows = 5;
+    s.ctlScale = 0.82;
+  } else {
+    s.ctlRows = 4;
+    if (spec[2] && spec[2] < 1) s.ctlScale = spec[2];
+  }
   if (!s.boxes[0].bare) s.pack = true;
 }

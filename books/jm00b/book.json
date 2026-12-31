@@ -52,9 +52,9 @@
       "src": "media/guide-q11.mp4",
       "poster": "media/guide-q11.jpg",
       "stops": [
-        2.03,
-        5.5,
-        8.2
+        5.07,
+        12.63,
+        18.47
       ]
     },
     {
@@ -63,10 +63,10 @@
       "src": "media/guide-q16.mp4",
       "poster": "media/guide-q16.jpg",
       "stops": [
-        2.1,
-        4.63,
-        6.4,
-        7.8
+        5.13,
+        11.07,
+        15.53,
+        18.9
       ]
     },
     {
@@ -75,9 +75,9 @@
       "src": "media/guide-q22.mp4",
       "poster": "media/guide-q22.jpg",
       "stops": [
-        0.73,
-        3.7,
-        7.5
+        2.6,
+        9.17,
+        16.93
       ]
     },
     {
@@ -86,8 +86,8 @@
       "src": "media/guide-q25.mp4",
       "poster": "media/guide-q25.jpg",
       "stops": [
-        3.03,
-        8.3
+        6.73,
+        17.03
       ]
     }
   ]

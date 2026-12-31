@@ -1,5 +1,5 @@
-import { BOOK, SOLUTION_BY_ID, hasGraphic, hasGuide } from "../book.js?v=s2v8";
-import { guideButton } from "./guide.js?v=s2v8";
+import { BOOK, SOLUTION_BY_ID, hasGraphic, hasGuide } from "../book.js?v=s2v19";
+import { guideButton } from "./guide.js?v=s2v19";
 
 const GAP = 7;
 const CTL = 30;
@@ -372,6 +372,7 @@ function place(els, plan, W, H, flow, x0, nowrap = false, strict = false) {
     let colRight = 0;
     let y = 0;
     els.forEach((el, k) => {
+      if (plan[k].box.offsetY != null) y = Math.max(y, plan[k].box.offsetY);
       const want = plan[k].box.w;
       el.style.width = want ? `${want}px` : "max-content";
       el.style.maxWidth = "none";
@@ -954,7 +955,9 @@ function fit(page, q, qa) {
           const wRatio = (w-4) / Math.max(1,math.offsetWidth);
           const hRatio = (span.clientHeight-1) / Math.max(1,math.offsetHeight);
           const ratio = Math.min(1,wRatio,hRatio);
-          if (ratio < 1) span.style.fontSize = parseFloat(getComputedStyle(span).fontSize)*ratio+"px";
+          // Grok JM22 books keep type at 0.85 or larger. GPT jm22/jm23 may shrink further.
+          const floor = String(BOOK.id).includes("grok") ? 0.85 : 0;
+          if (ratio < 1) span.style.fontSize = parseFloat(getComputedStyle(span).fontSize)*Math.max(floor, ratio)+"px";
         }
         continue;
       }
@@ -1085,23 +1088,28 @@ function flowFit(q, qa, k, mode) {
     const W = answerRight(q, qa, bar, wide);
     inner.style.width = `${W}px`;
     const els = renderPlan(inner, full, q.id, true);
+    const x0 = q.region[0];
     let x = 0;
     let rowTop = 0;
     let rowH = 0;
     let cost = 0;
-    for (const el of els) {
-      cost += fitInWidth(el, W, k);
+    els.forEach((el, idx) => {
+      const box = full[idx].box;
+      const targetX = box.left != null ? Math.max(0, box.left - x0) : null;
+      if (targetX != null) x = Math.max(x, targetX);
+      const availW = targetX != null ? Math.max(80, W - x) : W;
+      cost += fitInWidth(el, availW, k);
       const w = Math.max(el.offsetWidth, inkWidth(el));
       if (x > 0 && x + w > W + 0.5) {
         rowTop += rowH + GAP;
         rowH = 0;
-        x = 0;
+        x = targetX != null && targetX + w <= W + 0.5 ? targetX : 0;
       }
       el.style.left = `${x}px`;
       el.style.top = `${rowTop}px`;
       rowH = Math.max(rowH, el.offsetHeight);
       x += w + GAP;
-    }
+    });
     return { els, used: rowTop + rowH + 4, cost };
   };
   let out = draw(false);

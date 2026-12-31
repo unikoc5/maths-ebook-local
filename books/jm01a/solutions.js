@@ -480,11 +480,18 @@ const UNDER = {
   "q41": [6, 532, 1]
 };
 
+const JM01A_FIVE = new Set(["q2", "q8", "q9", "q21", "q27", "q33", "q35", "q38", "q40", "q41"]);
+
 for (const s of SOLUTIONS) {
   const spec = UNDER[s.id];
   s.ctlAt = [spec[0], spec[1]];
-  s.ctlRows = 4;
-  if (spec[2] && spec[2] < 1) s.ctlScale = spec[2];
+  if (JM01A_FIVE.has(s.id)) {
+    s.ctlRows = 5;
+    s.ctlScale = 0.78;
+  } else {
+    s.ctlRows = 4;
+    if (spec[2] && spec[2] < 1) s.ctlScale = spec[2];
+  }
   if (!s.boxes[0].bare) s.pack = true;
   if (s.id === "q11b" || s.id === "q12" || s.id === "q13" || s.id === "q14" || s.id === "q15" || s.id === "q16" || s.id === "q17" || s.id === "q18" || s.id === "q20" || s.id === "q19" || s.id === "q21" || s.id === "q22" || s.id === "q23" || s.id === "q24" || s.id === "q25" || s.id === "q26" || s.id === "q27" || s.id === "q28" || s.id === "q29" || s.id === "q30" || s.id === "q31" || s.id === "q32" || s.id === "q34" || s.id === "q33" || s.id === "q36" || s.id === "q35") s.spread = true;
 }

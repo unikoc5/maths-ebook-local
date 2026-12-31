@@ -24,6 +24,7 @@ from manim import (
 
 from anim_fx import AMBER, CORAL, VIOLET, collide_cancel, make_badge
 from guide import BLUE, GREEN, INK, RED
+from jm00a_guides import Jm00Film
 from jm10c_guides import Jm10cFilm
 
 
@@ -80,7 +81,7 @@ class Q7(Jm10cFilm):
         self.mark_stop(0.6)
 
 
-class Q18(Jm10cFilm):
+class Q18(Jm00Film):
     PAGE = 6
 
     def construct(self):
@@ -90,32 +91,36 @@ class Q18(Jm10cFilm):
         n = 5
         bw, sc = 11.0, 6.2
         ox, by = 30.0, 64.0
-        blue_g = VGroup()
-        amber_g = VGroup()
+        blue_bars = VGroup()
+        blue_lbls = VGroup()
+        amber_bars = VGroup()
+        amber_lbls = VGroup()
 
         for i in range(n):
             h1 = (i + 1) * sc
             bx = ox + i * bw
             r1 = Rectangle(width=(bw - 1.0) * self.k, height=h1 * self.k, fill_color=BLUE, fill_opacity=0.88, stroke_color="#1d4ed8", stroke_width=1.4).move_to(self.P(bx, by - h1 / 2))
             t1 = self.tex_at(str(i + 1), bx, by - h1 / 2, "#ffffff", 3.6, max_w=8)
-            blue_g.add(r1, t1)
+            blue_bars.add(r1)
+            blue_lbls.add(t1)
 
             h2 = (n - i) * sc
             r2 = Rectangle(width=(bw - 1.0) * self.k, height=h2 * self.k, fill_color=AMBER, fill_opacity=0.88, stroke_color="#b45309", stroke_width=1.4).move_to(self.P(bx, by - (n + 1) * sc + h2 / 2))
             t2 = self.tex_at(str(n - i), bx, by - (n + 1) * sc + h2 / 2, "#ffffff", 3.6, max_w=8)
-            amber_g.add(r2, t2)
+            amber_bars.add(r2)
+            amber_lbls.add(t2)
 
-        self.play(FadeIn(blue_g), run_time=0.6)
+        self.play(FadeIn(blue_bars, blue_lbls), run_time=0.6)
         self.step_line("Clone, rotate 180°, lock together:", INK, size=3.9, bold=True, dy=5.0)
         self.mark_stop(0.35)
 
-        # Clone blue staircase, shift up, rotate 180 degrees, drop to lock into rectangle!
-        clone = blue_g.copy().set_color(AMBER)
+        # Clone ONLY the geometry bars (so numbers NEVER turn upside-down!), rotate 180°, lock, then fade in upright numbers!
+        clone = blue_bars.copy().set_fill(AMBER, opacity=0.88).set_stroke("#b45309", width=1.4)
         self.play(FadeIn(clone), run_time=0.25)
         self.play(clone.animate.shift(np.array([0, 0.9, 0])), run_time=0.35)
         self.play(Rotate(clone, angle=PI), run_time=0.75)
-        self.play(clone.animate.move_to(amber_g.get_center()), run_time=0.55)
-        self.play(FadeOut(clone), FadeIn(amber_g), run_time=0.25)
+        self.play(clone.animate.move_to(amber_bars.get_center()), run_time=0.55)
+        self.play(FadeOut(clone), FadeIn(amber_bars, amber_lbls), run_time=0.3)
 
         rec_lbl = self.tex_at(r"n \times (n+1) \;\implies\; E = n(n+1)", 57, 78, GREEN, 4.3, max_w=88)
         self.play(FadeIn(rec_lbl), Flash(self.P(57, 78), color=GREEN, line_length=0.22, num_lines=8), run_time=0.5)

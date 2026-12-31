@@ -21,7 +21,6 @@ export const SOLUTIONS = [
     boxes: [
       {
         bare: true,
-        at: [60, 218, 345, 336],
         steps: [
           m(`${P("(a)")}\\text{Proper fraction: } \\dfrac{1}{3}`),
           m(`${Ph("(a)")}\\text{Improper fraction: } \\dfrac{7}{6}`),
@@ -31,7 +30,7 @@ export const SOLUTIONS = [
       },
       {
         bare: true,
-        at: [355, 218, 558, 310],
+        left: 356,
         steps: [
           m(`${P("(b)(i)")} ${uu(`2,\\; 7`)}`),
           m(`${P("(b)(ii)")} ${uu(`2,\\; 8`)}`),
@@ -44,7 +43,6 @@ export const SOLUTIONS = [
     boxes: [
       {
         bare: true,
-        at: [60, 416, 300, 514],
         steps: [
           m(`${P("(i)")}\\text{L.C.M.}(3, 5, 7) = 3 \\times 5 \\times 7 = 105`),
           m(`\\dfrac{1}{3} = \\dfrac{35}{105},\\; \\dfrac{2}{5} = \\dfrac{42}{105},\\; \\dfrac{3}{7} = \\dfrac{45}{105}`),
@@ -53,7 +51,7 @@ export const SOLUTIONS = [
       },
       {
         bare: true,
-        at: [308, 416, 558, 514],
+        left: 312,
         steps: [
           m(`${P("(ii)")}\\text{L.C.M.}(2, 9, 17) = 2 \\times 9 \\times 17 = 306`),
           m(`\\dfrac{2}{17} = \\dfrac{36}{306},\\; \\dfrac{1}{2} = \\dfrac{153}{306},\\; \\dfrac{5}{9} = \\dfrac{170}{306}`),
@@ -79,7 +77,6 @@ export const SOLUTIONS = [
     boxes: [
       {
         bare: true,
-        at: [60, 712, 326, 800],
         steps: [
           m(`${P("(a)")}\\text{Candy gets } 1 - \\dfrac{5}{12} - \\dfrac{1}{4}`),
           m(`= 1 - \\dfrac{5}{12} - \\dfrac{3}{12} = \\dfrac{4}{12} = ${uu(`\\dfrac{1}{3}`)}`),
@@ -87,7 +84,7 @@ export const SOLUTIONS = [
       },
       {
         bare: true,
-        at: [338, 712, 558, 800],
+        left: 326,
         steps: [
           m(`${P("(b)")}\\text{Tom: } \\$6000 \\times \\dfrac{5}{12} = ${uu(`\\$2500`)}`),
           m(`${Ph("(b)")}\\text{Jerry: } \\$6000 \\times \\dfrac{1}{4} = ${uu(`\\$1500`)}`),
@@ -137,7 +134,7 @@ export const SOLUTIONS = [
     boxes: [
       {
         bare: true,
-        at: [60, 672, 286, 796],
+        left: 64,
         steps: [
           m(`= \\dfrac{24}{20} - \\dfrac{9}{20} + \\dfrac{14}{20}`),
           m(`= \\dfrac{15}{20} + \\dfrac{14}{20}`),
@@ -146,7 +143,7 @@ export const SOLUTIONS = [
       },
       {
         bare: true,
-        at: [318, 672, 558, 796],
+        left: 328,
         steps: [
           m(`= \\dfrac{15}{22} \\div \\dfrac{25}{11} \\div \\dfrac{9}{8}`),
           m(`= \\dfrac{15}{22} \\times \\dfrac{11}{25} \\times \\dfrac{8}{9}`),
@@ -283,7 +280,7 @@ export const SOLUTIONS = [
     boxes: [
       {
         bare: true,
-        at: [60, 118, 290, 240],
+        left: 64,
         steps: [
           m(`${P("(a)")} 54 = 2 \\times 3^3`),
           m(`${Ph("(a)")} 90 = 2 \\times 3^2 \\times 5`),
@@ -293,7 +290,7 @@ export const SOLUTIONS = [
       },
       {
         bare: true,
-        at: [308, 118, 558, 240],
+        left: 280,
         steps: [
           m(`${P("(b)")} 72 = 2^3 \\times 3^2`),
           m(`${Ph("(b)")} 96 = 2^5 \\times 3`),
@@ -308,7 +305,7 @@ export const SOLUTIONS = [
     boxes: [
       {
         bare: true,
-        at: [60, 308, 290, 434],
+        left: 56,
         steps: [
           m(`${P("(a)")} 10 = 2 \\times 5`),
           m(`${Ph("(a)")} 20 = 2^2 \\times 5`),
@@ -318,7 +315,7 @@ export const SOLUTIONS = [
       },
       {
         bare: true,
-        at: [308, 308, 558, 434],
+        left: 273,
         steps: [
           m(`${P("(b)")} 27 = 3^3`),
           m(`${Ph("(b)")} 45 = 3^2 \\times 5`),
@@ -391,9 +388,9 @@ export const SOLUTIONS = [
 // [x, y, rows, scale]
 const UNDER = {
   // p2
-  q1: [16, 100, 6, 0.72],
+  q1: [16, 100, 5, 0.72],
   q2: [16, 368, 4, 0.72],
-  q3: [16, 544, 4, 0.72],
+  q3: [16, 542, 5, 0.70],
   q4: [16, 650, 4, 0.72],
   // p3
   q5: [16, 86, 4, 0.72],
@@ -417,7 +414,7 @@ const UNDER = {
   // p8
   q23: [16, 84, 4, 0.72],
   q24: [16, 302, 5, 0.72],
-  q25: [16, 692, 5, 0.72],
+  q25: [16, 692, 6, 0.72],
 };
 
 for (const s of SOLUTIONS) {

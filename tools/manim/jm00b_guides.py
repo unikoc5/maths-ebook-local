@@ -22,21 +22,21 @@ from manim import (
 
 from anim_fx import AMBER, CORAL, VIOLET, make_badge
 from guide import BLUE, GREEN, INK, RED
-from jm10c_guides import Jm10cFilm
+from jm00a_guides import Jm00Film
 
 
-class Q11(Jm10cFilm):
+class Q11(Jm00Film):
     PAGE = 3
 
     def construct(self):
         super().construct()
         self.title_card("Q11: Largest ÷6")
 
-        # ── ACT 1: Divide 9999 ÷ 6 = 1666 R 3 with remainder bar ──
+        # ── ACT 1: Divide 9999 ÷ 6 = 1666...3 with remainder bar ──
         self.step_line("1. Test 9999 ÷ 6:", INK, size=4.0, bold=True, dy=4.8)
-        div_card = make_badge(self, r"9999 \div 6 = 1666 \text{ R } 3", 57, 26, 78, 13, "#fff1f2", CORAL, CORAL, size=4.5, sw=1.8)
+        div_card = make_badge(self, r"9999 \div 6 = 1666\cdots 3", 57, 26, 78, 13, "#fff1f2", CORAL, CORAL, size=4.5, sw=1.8)
         self.play(GrowFromCenter(div_card), run_time=0.5)
-        self.tex_line(r"9999 \div 6 = 1666\text{ R }3", RED, size=4.1, gap=2.6)
+        self.tex_line(r"9999 \div 6 = 1666\cdots 3", RED, size=4.1, gap=2.6)
 
         ox, bw = 22.0, 70.0
         track = Rectangle(width=bw * self.k, height=10 * self.k, fill_color="#f1f5f9", fill_opacity=1.0, stroke_color="#cbd5e1", stroke_width=1.8).move_to(self.P(ox + bw / 2, 54))
@@ -46,11 +46,12 @@ class Q11(Jm10cFilm):
 
         # ── ACT 2: Step down 9999 -> 9998 -> 9997 -> 9996 ──
         self.step_line("2. Subtract remainder 3:", BLUE, size=4.0, bold=True, dy=4.8)
-        num_badge = make_badge(self, r"9999 \;\text{(R 3)}", 57, 39, 58, 12, "#fff1f2", CORAL, CORAL, size=4.5, sw=1.6)
+        num_badge = make_badge(self, r"9999 \div 6 = 1666\cdots 3", 57, 39, 78, 12, "#fff1f2", CORAL, CORAL, size=4.2, sw=1.6)
         self.play(FadeOut(div_card), FadeIn(num_badge), run_time=0.35)
         for n, r in [(9998, 2), (9997, 1), (9996, 0)]:
             ok = r == 0
-            new_b = make_badge(self, rf"{n}\;\text{{(R {r})}}", 57, 39, 58, 12, "#dff3e6" if ok else "#fff1f2", GREEN if ok else CORAL, GREEN if ok else CORAL, size=4.5, sw=1.8)
+            lbl = rf"{n} \div 6 = 1666" if ok else rf"{n} \div 6 = 1666\cdots {r}"
+            new_b = make_badge(self, lbl, 57, 39, 78, 12, "#dff3e6" if ok else "#fff1f2", GREEN if ok else CORAL, GREEN if ok else CORAL, size=4.2, sw=1.8)
             new_w = max(0.01, (r / 6) * bw * self.k)
             new_bar = Rectangle(width=new_w, height=10 * self.k, fill_color=GREEN if ok else CORAL, fill_opacity=0.0 if ok else 0.92, stroke_width=0).move_to(self.P(ox + (r / 12) * bw, 54))
             self.play(FadeOut(num_badge), FadeIn(new_b), rem_bar.animate.become(new_bar), run_time=0.48)
@@ -71,7 +72,7 @@ class Q11(Jm10cFilm):
         self.mark_stop(0.6)
 
 
-class Q16(Jm10cFilm):
+class Q16(Jm00Film):
     PAGE = 4
 
     def construct(self):
@@ -116,7 +117,7 @@ class Q16(Jm10cFilm):
         self.mark_stop(0.6)
 
 
-class Q22(Jm10cFilm):
+class Q22(Jm00Film):
     PAGE = 6
 
     def construct(self):
@@ -174,7 +175,7 @@ class Q22(Jm10cFilm):
         self.mark_stop(0.6)
 
 
-class Q25(Jm10cFilm):
+class Q25(Jm00Film):
     PAGE = 6
 
     def construct(self):

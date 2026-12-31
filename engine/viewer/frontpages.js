@@ -1,4 +1,4 @@
-import { BOOK, BOOK_DIR } from "../book.js?v=s2v8";
+import { BOOK, BOOK_DIR } from "../book.js?v=s2v19";
 
 /** Landscape 16:9 film plus a control strip, at the notes' width. */
 export const FRONT_H = 380;

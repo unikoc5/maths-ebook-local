@@ -496,11 +496,22 @@ const UNDER = {
   "q34": [6, 490, 1]
 };
 
+const JM03A_FIVE = new Set(["q4", "q8", "q10", "q16", "q28", "q31", "q34"]);
+const JM03A_SIX = new Set(["q15", "q22", "q29", "q33"]);
+
 for (const s of SOLUTIONS) {
   const spec = UNDER[s.id];
   s.ctlAt = [spec[0], spec[1]];
-  s.ctlRows = 4;
-  if (spec[2] && spec[2] < 1) s.ctlScale = spec[2];
+  if (JM03A_SIX.has(s.id)) {
+    s.ctlRows = 6;
+    s.ctlScale = 0.72;
+  } else if (JM03A_FIVE.has(s.id)) {
+    s.ctlRows = 5;
+    s.ctlScale = 0.72;
+  } else {
+    s.ctlRows = 4;
+    if (spec[2] && spec[2] < 1) s.ctlScale = spec[2];
+  }
   if (!s.boxes[0].bare) s.pack = true;
   if (s.id === "q16" || s.id === "q21" || s.id === "q23" || s.id === "q25" || s.id === "q26" || s.id === "q27" || s.id === "q28" || s.id === "q29" || s.id === "q30" || s.id === "q31" || s.id === "q32" || s.id === "q33" || s.id === "q34") s.air = true;
 }

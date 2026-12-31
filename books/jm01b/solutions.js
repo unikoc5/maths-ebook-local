@@ -594,11 +594,31 @@ const UNDER = {
   "q49": [6, 398, 1]
 };
 
+const JM01B_CTL = {
+  q9: [3, 0.72],
+  q11: [3, 0.72],
+  q17: [6, 0.72],
+  q23: [6, 0.72],
+  q25: [6, 0.72],
+  q28: [5, 0.78],
+  q29: [6, 0.78],
+  q30: [3, 0.72],
+  q38: [6, 0.78],
+  q44: [6, 0.78],
+  q46: [6, 0.78],
+  q49: [6, 0.78],
+};
+
 for (const s of SOLUTIONS) {
   const spec = UNDER[s.id];
   s.ctlAt = [spec[0], spec[1]];
-  s.ctlRows = 4;
-  if (spec[2] && spec[2] < 1) s.ctlScale = spec[2];
+  if (JM01B_CTL[s.id]) {
+    s.ctlRows = JM01B_CTL[s.id][0];
+    s.ctlScale = JM01B_CTL[s.id][1];
+  } else {
+    s.ctlRows = 4;
+    if (spec[2] && spec[2] < 1) s.ctlScale = spec[2];
+  }
   if (!s.boxes[0].bare) s.pack = true;
   if (s.id === "q1" || s.id === "q2" || s.id === "q3" || s.id === "q4" || s.id === "q7" || s.id === "q8" || s.id === "q10" || s.id === "q9" || s.id === "q11" || s.id === "q12" || s.id === "q14" || s.id === "q13" || s.id === "q16" || s.id === "q15" || s.id === "q17" || s.id === "q18" || s.id === "q19" || s.id === "q20" || s.id === "q22" || s.id === "q21" || s.id === "q23" || s.id === "q24" || s.id === "q26" || s.id === "q25" || s.id === "q31" || s.id === "q30" || s.id === "q33" || s.id === "q32" || s.id === "q35" || s.id === "q34" || s.id === "q36" || s.id === "q37" || s.id === "q39" || s.id === "q38" || s.id === "q41" || s.id === "q40" || s.id === "q43" || s.id === "q42" || s.id === "q45" || s.id === "q44") s.spread = true;
   if (s.id === "q42" || s.id === "q43") s.scale = 1.25;

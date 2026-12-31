@@ -159,7 +159,7 @@ export const SOLUTIONS = [
     boxes: [{
       bare: true,
       steps: [
-        m(`9999 \\div 6 = 1666\\text{ R } 3`),
+        m(`9999 \\div 6 = 1666\\cdots 3`),
         m(`\\therefore\\; \\text{Largest 4-digit number} = 1666 \\times 6 = ${uu(`9996`)}`),
       ],
     }],
@@ -169,7 +169,7 @@ export const SOLUTIONS = [
     boxes: [{
       bare: true,
       steps: [
-        m(`100\\,000 \\div 3 = 33\\,333\\text{ R } 1`),
+        m(`100\\,000 \\div 3 = 33\\,333\\cdots 1`),
         m(`\\therefore\\; \\text{Smallest 6-digit number} = 100\\,000 + 2 = ${uu(`100\\,002`)}`),
       ],
     }],
@@ -179,7 +179,7 @@ export const SOLUTIONS = [
     boxes: [{
       bare: true,
       steps: [
-        m(`57 \\div 4 = 14\\text{ R } 1`),
+        m(`57 \\div 4 = 14\\cdots 1`),
         m(`\\therefore\\; \\text{Required number} = 885\\,457 - 1 = ${uu(`885\\,456`)}`),
       ],
     }],
@@ -189,7 +189,7 @@ export const SOLUTIONS = [
     boxes: [{
       bare: true,
       steps: [
-        m(`823 \\div 8 = 102\\text{ R } 7`),
+        m(`823 \\div 8 = 102\\cdots 7`),
         m(`\\therefore\\; \\text{Required number} = 96\\,823 + 1 = ${uu(`96\\,824`)}`),
       ],
     }],

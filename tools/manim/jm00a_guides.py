@@ -31,6 +31,20 @@ from guide import BLUE, GREEN, INK, RED
 from jm10c_guides import Jm10cFilm
 
 
+class Jm00Film(Jm10cFilm):
+    """Calm classroom teaching pace (1.85x slower than original fast transitions)."""
+
+    PACE = 1.85
+
+    def play(self, *args, **kwargs):
+        rt = kwargs.get("run_time", 1.0)
+        kwargs["run_time"] = round(rt * self.PACE, 2)
+        return super().play(*args, **kwargs)
+
+    def wait(self, duration=1.0, *args, **kwargs):
+        return super().wait(round(duration * self.PACE, 2), *args, **kwargs)
+
+
 def draw_ladder(scene, cx, top_y, rows, title_tex=None):
     """Build animated short-division ladder rows: [(divisor, vals_tuple), ...]. Returns list of VGroups."""
     groups = []
@@ -62,7 +76,7 @@ def draw_ladder(scene, cx, top_y, rows, title_tex=None):
     return groups
 
 
-class Q11(Jm10cFilm):
+class Q11(Jm00Film):
     PAGE = 5
 
     def construct(self):
@@ -138,7 +152,7 @@ class Q11(Jm10cFilm):
         self.mark_stop(0.6)
 
 
-class Q12(Jm10cFilm):
+class Q12(Jm00Film):
     PAGE = 5
 
     def construct(self):
@@ -212,7 +226,7 @@ class Q12(Jm10cFilm):
         self.mark_stop(0.6)
 
 
-class Q21(Jm10cFilm):
+class Q21(Jm00Film):
     PAGE = 7
 
     def construct(self):
@@ -274,66 +288,116 @@ class Q21(Jm10cFilm):
         self.mark_stop(0.6)
 
 
-class Q25(Jm10cFilm):
+class Q25(Jm00Film):
     PAGE = 8
 
     def construct(self):
         super().construct()
         self.title_card("Q25: Fraction Tower")
 
-        # 4 acts: spotlight bottom rung -> add -> 180° Rotate reciprocal flip -> slot up!
+        # 3 bottom-up steps: highlight bottom rung -> add -> upright reciprocal swap (num <-> den) -> collapse!
         rungs = [
             (
                 r"\dfrac{1}{1+\dfrac{1}{1+\dfrac{1}{1+\tfrac{1}{2}}}}",
                 r"1+\dfrac{1}{2} = \dfrac{3}{2}",
-                r"\dfrac{2}{3}",
+                "3", "2",
                 r"\dfrac{1}{1+\dfrac{1}{1+\tfrac{2}{3}}}",
-                r"1+\tfrac{1}{2}=\tfrac{3}{2}\;\to\;\tfrac{2}{3}",
+                r"1+\tfrac{1}{2}=\tfrac{3}{2}\;\Rightarrow\;1\div\tfrac{3}{2}=\tfrac{2}{3}",
+                (0.76, 0.24, 15.0, 9.5),
             ),
             (
                 r"\dfrac{1}{1+\dfrac{1}{1+\tfrac{2}{3}}}",
                 r"1+\dfrac{2}{3} = \dfrac{5}{3}",
-                r"\dfrac{3}{5}",
+                "5", "3",
                 r"\dfrac{1}{1+\tfrac{3}{5}}",
-                r"1+\tfrac{2}{3}=\tfrac{5}{3}\;\to\;\tfrac{3}{5}",
+                r"1+\tfrac{2}{3}=\tfrac{5}{3}\;\Rightarrow\;1\div\tfrac{5}{3}=\tfrac{3}{5}",
+                (0.72, 0.28, 14.5, 9.5),
             ),
             (
                 r"\dfrac{1}{1+\tfrac{3}{5}}",
                 r"1+\dfrac{3}{5} = \dfrac{8}{5}",
+                "8", "5",
                 r"\dfrac{5}{8}",
-                r"\dfrac{5}{8}",
-                r"1+\tfrac{3}{5}=\tfrac{8}{5}\;\to\;\tfrac{5}{8}",
+                r"1+\tfrac{3}{5}=\tfrac{8}{5}\;\Rightarrow\;1\div\tfrac{8}{5}=\tfrac{5}{8}",
+                (0.55, 0.28, 14.5, 9.5),
             ),
         ]
 
-        cur = self.tex_at(rungs[0][0], 34, 48, INK, 4.9, max_w=54)
+        cur = self.tex_at(rungs[0][0], 31, 48, INK, 4.9, max_w=50)
         self.add(cur)
-        self.step_line("Flip each bottom rung UP:", INK, size=4.0, bold=True, dy=4.8)
+        self.step_line("Collapse from the bottom UP:", INK, size=3.9, bold=True, dy=4.8)
         self.mark_stop(0.35)
 
-        for i, (_, sum_tex, flip_tex, next_tex, note_tex) in enumerate(rungs):
-            # Side card computes sum, then physically rotates 180° to flip reciprocal!
-            card = make_badge(self, sum_tex, 82, 34, 44, 16, "#fffbeb", AMBER, AMBER, size=4.2, sw=1.8)
-            self.play(GrowFromCenter(card), run_time=0.4)
-            flip_lbl = make_badge(self, flip_tex, 82, 58, 30, 16, "#eff6ff" if i < 2 else "#dff3e6", BLUE if i < 2 else GREEN, BLUE if i < 2 else GREEN, size=4.8, sw=1.8)
-            rot_c = card.copy().set_z_index(20)
-            self.play(
-                Rotate(rot_c, angle=PI, axis=np.array([1, 0, 0])),
-                FadeIn(flip_lbl),
-                run_time=0.6,
-            )
-            nxt = self.tex_at(next_tex, 34, 48, GREEN if i == 2 else BLUE, 5.8 if i == 2 else 4.9, max_w=54)
-            self.play(
-                ReplacementTransform(cur, nxt),
-                FadeOut(card, rot_c, flip_lbl),
-                Flash(self.P(34, 48), color=AMBER if i < 2 else GREEN, line_length=0.25, num_lines=8),
-                run_time=0.65,
-            )
-            cur = nxt
-            self.tex_line(note_tex, BLUE if i < 2 else GREEN, size=4.1, gap=2.7)
-            self.mark_stop(0.35)
+        for i, (_, sum_tex, num_s, den_s, next_tex, note_tex, (rx_f, ry_f, hw, hh)) in enumerate(rungs):
+            # Step A: Highlight active bottom rung using cur's actual bounding box + add (1 + fraction) cleanly upright
+            c_left = cur.get_left()[0]
+            c_right = cur.get_right()[0]
+            c_bot = cur.get_bottom()[1]
+            c_top = cur.get_top()[1]
+            box_center = np.array([
+                c_left + (c_right - c_left) * rx_f,
+                c_bot + (c_top - c_bot) * ry_f,
+                0.0,
+            ])
+            hl_box = Rectangle(
+                width=hw * self.k, height=hh * self.k,
+                fill_color="#fffbeb", fill_opacity=0.22, stroke_color=AMBER, stroke_width=2.2,
+            ).round_corners(0.09).move_to(box_center)
+            add_lbl = self.tex_at(r"\text{1. Add bottom rung:}", 82, 18, AMBER, 3.4, max_w=46)
+            card = make_badge(self, sum_tex, 82, 31, 46, 15, "#fffbeb", AMBER, AMBER, size=4.1, sw=1.8)
+            self.play(Create(hl_box), FadeIn(add_lbl), GrowFromCenter(card), run_time=0.45)
 
-        ans = make_badge(self, r"\dfrac{5}{8}", 57, 82, 44, 16, "#dff3e6", GREEN, GREEN, size=6.2, sw=2.0)
-        self.play(GrowFromCenter(ans), Flash(self.P(57, 82), color=GREEN, line_length=0.28, num_lines=12), run_time=0.55)
-        self.tex_line(r"\therefore\; \dfrac{5}{8}", GREEN, size=5.4, gap=2.6)
-        self.mark_stop(0.6)
+            # Step B: Upright reciprocal swap (numerator <-> denominator glide around separate curved arcs, NEVER colliding or upside-down!)
+            accent = BLUE if i < 2 else GREEN
+            bg_col = "#eff6ff" if i < 2 else "#dff3e6"
+            rec_lbl = self.tex_at(r"\text{2. Reciprocal (swap top \& bottom):}", 82, 48, accent, 3.1, max_w=52)
+            rec_box = Rectangle(
+                width=46 * self.k, height=22 * self.k,
+                fill_color=bg_col, fill_opacity=0.95, stroke_color=accent, stroke_width=1.8,
+            ).round_corners(0.14).move_to(self.P(82, 65))
+            lhs_div = self.tex_at(rf"\dfrac{{1}}{{\;\tfrac{{{num_s}}}{{{den_s}}}\;}}", 69.5, 65, INK, 3.9, max_w=16)
+            arrow_m = self.tex_at(r"\to", 80.5, 65, accent, 3.8, max_w=8)
+            eq_m = self.tex_at(r"=", 80.5, 65, accent, 3.8, max_w=8)
+
+            # Separate upright numerator, fraction bar, and denominator that swap smoothly around the outside!
+            fx = 92.5
+            fy = 65.0
+            bar = Line(self.P(fx - 4.2, fy), self.P(fx + 4.2, fy), color=accent, stroke_width=2.6)
+            top_m = self.tex_at(num_s, fx, fy - 4.6, AMBER, 4.4, max_w=10)
+            bot_m = self.tex_at(den_s, fx, fy + 4.6, accent, 4.4, max_w=10)
+
+            self.play(FadeIn(rec_lbl, rec_box, lhs_div, arrow_m, bar, top_m, bot_m), run_time=0.4)
+            p_top = top_m.get_center().copy()
+            p_bot = bot_m.get_center().copy()
+            # Same-sign path_arc=-PI sends top_m clockwise (right arc) and bot_m clockwise (left arc) — zero collision!
+            self.play(
+                top_m.animate(path_arc=-PI).move_to(p_bot).set_color(accent),
+                bot_m.animate(path_arc=-PI).move_to(p_top).set_color(accent),
+                ReplacementTransform(arrow_m, eq_m),
+                Flash(self.P(fx, fy), color=accent, line_length=0.22, num_lines=8),
+                run_time=0.8,
+            )
+
+            # Step C: Collapse tower on the left
+            if i < 2:
+                nxt = self.tex_at(next_tex, 31, 48, BLUE, 4.9, max_w=50)
+                self.play(
+                    FadeOut(cur, hl_box, add_lbl, card, rec_lbl, rec_box, lhs_div, eq_m, bar, top_m, bot_m),
+                    FadeIn(nxt),
+                    Flash(self.P(31, 48), color=AMBER, line_length=0.25, num_lines=8),
+                    run_time=0.55,
+                )
+                cur = nxt
+                self.tex_line(note_tex, BLUE, size=3.55, gap=2.7)
+                self.mark_stop(0.35)
+            else:
+                ans = make_badge(self, r"\dfrac{5}{8}", 57, 50, 44, 22, "#dff3e6", GREEN, GREEN, size=6.6, sw=2.2)
+                self.play(
+                    FadeOut(cur, hl_box, add_lbl, card, rec_lbl, rec_box, lhs_div, eq_m, bar, top_m, bot_m),
+                    GrowFromCenter(ans),
+                    Flash(self.P(57, 50), color=GREEN, line_length=0.32, num_lines=12),
+                    run_time=0.65,
+                )
+                self.tex_line(note_tex, GREEN, size=3.55, gap=2.7)
+                self.tex_line(r"\therefore\; \dfrac{5}{8}", GREEN, size=5.2, gap=2.6)
+                self.mark_stop(0.6)
