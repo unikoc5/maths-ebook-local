@@ -608,7 +608,7 @@ export const SOLUTIONS = [
    282.63,
    387
   ],
-  "ctlRows": 3,
+  "ctlRows": 4,
   "ctlScale": 0.87,
   "boxes": [
    {

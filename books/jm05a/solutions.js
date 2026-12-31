@@ -431,17 +431,15 @@ export const SOLUTIONS = [
       {
         steps: [
           h("(a)"),
-          m("\\text{Length of a side of }STUVW = \\dfrac{120}{5}\\text{ cm} = 24\\text{ cm}"),
-          m("\\text{Perimeter of }PQRSWX = 24 \\times 6\\text{ cm} = \\underline{144\\text{ cm}}"),
+          m("\\text{Side of }STUVW = \\dfrac{120}{5} = 24\\text{ cm}"),
+          m("\\text{Perimeter of }PQRSWX = 24 \\times 6 = \\underline{144\\text{ cm}}"),
         ],
       },
       {
         steps: [
           h("(b)"),
-          m("\\text{Size of each interior angle of }PQRSWX = \\dfrac{720^\\circ}{6} = 120^\\circ"),
-          note("$\\angle RSW = 120^\\circ$"),
-          m("\\text{Size of each interior angle of }STUVW = \\dfrac{540^\\circ}{5} = 108^\\circ"),
-          note("$\\angle WST = 108^\\circ$"),
+          m("\\angle RSW = \\dfrac{720^\\circ}{6} = 120^\\circ"),
+          m("\\angle WST = \\dfrac{540^\\circ}{5} = 108^\\circ"),
           m("\\text{Reflex }\\angle RST = \\angle RSW + \\angle WST"),
           m("= 120^\\circ + 108^\\circ = \\underline{228^\\circ}"),
         ],

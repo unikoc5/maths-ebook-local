@@ -13,7 +13,7 @@ function ensureCss() {
   cssLoaded = true;
   const link = document.createElement("link");
   link.rel = "stylesheet";
-  link.href = new URL("./s2-studio.css?v=s2v14", import.meta.url).href;
+  link.href = new URL("./s2-studio.css?v=s2v18", import.meta.url).href;
   document.head.appendChild(link);
 }
 

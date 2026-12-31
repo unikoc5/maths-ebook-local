@@ -3,7 +3,7 @@ import { createInk } from "../ink/ink.js";
 import { exportAnnotations, exportPdf } from "../export/export.js";
 import {
   ANSWER_SIZES, answerScroller, answerSize, buildOverlay, keepInView, layoutAnswers, onAnswerScroll, onPageRows, paint, setAnswerSize, totalSteps,
-} from "./answers.js?v=s2v19";
+} from "./answers.js?v=s2v20";
 import { renderLinks, clearLinks } from "./links.js?v=s2v19";
 import { addMedia, toggleMedia } from "./media.js?v=s2v19";
 import { openGuide } from "./guide.js?v=s2v19";

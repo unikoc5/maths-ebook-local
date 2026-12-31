@@ -1,6 +1,6 @@
 /**
- * Worked solutions for S2 JM17 (D) Advanced Similarity Problems.
- * 11 questions (q1–q11).
+ * Worked solutions for S2 JM17 (D) Extra Exercises.
+ * 12 questions (q1–q12).
  */
 
 import { m, t, h, align } from "../../engine/authoring.js";
@@ -228,40 +228,90 @@ export const SOLUTIONS = [
     ],
   },
 
-  /* ── PAGE 5 ── */
+  /* ── PAGE 6 ── */
   {
     id: "q9",
+    flow: "row",
     boxes: [
       {
         bare: true,
         steps: [
-          m(`\\because\\; QR // ST // UV \\implies \\triangle PQR \\sim \\triangle PST \\sim \\triangle PUV`, `AAA`),
-          m(`\\dfrac{PQ}{PU} = \\dfrac{QR}{UV} = \\dfrac{4}{9} \\implies PQ : QU = 4 : 5 = 32 : 40`, `corr. sides, $\\sim\\triangle$s`),
-          m(`\\dfrac{QS}{SU} = \\dfrac{RT}{TV} = \\dfrac{5}{3} = \\dfrac{25}{15}`),
-          m(`\\therefore\\; PQ : QS = ${uu(`32 : 25`)} \\quad \\text{(Answer: } ${uu(`\\text{C}`)} \\text{)}`),
+          h("(a)"),
+          m(`\\because\\; \\angle AFD = \\angle FGC = 90^\\circ`, `given`),
+          m(`\\therefore\\; AE // GC`, `alt. $\\angle$s equal`),
+          t(`Let $\\angle BAE = x$. In $\\triangle ABE$,`),
+          m(`\\angle AEB = 180^\\circ - 90^\\circ - x = 90^\\circ - x`, `$\\angle$ sum of $\\triangle$`),
+          m(`\\angle GCE = \\angle AEB = 90^\\circ - x`, `corr. $\\angle$s, $AE // GC$`),
+          m(`\\angle GCD = 90^\\circ - (90^\\circ - x) = x`),
+          m(`\\angle CDG = 180^\\circ - 90^\\circ - x = 90^\\circ - x`, `$\\angle$ sum of $\\triangle$`),
+          t(`In $\\triangle ABE$ and $\\triangle CGD$: $\\angle ABE = \\angle CGD = 90^\\circ$, $\\angle BAE = \\angle GCD = x$, $\\angle AEB = \\angle CDG = 90^\\circ - x$.`),
+          m(`\\therefore\\; \\triangle ABE \\sim \\triangle CGD`, `AAA`),
+          m(`\\dfrac{AB}{CG} = \\dfrac{AE}{CD}`, `corr. sides, $\\sim\\triangle$s`),
+          m(`\\because\\; CD = AB \\implies AB^2 = AE \\times CG`),
+        ],
+      },
+      {
+        bare: true,
+        steps: [
+          h("(b)"),
+          m(`\\angle FDA = 90^\\circ - \\angle CDG = 90^\\circ - (90^\\circ - x) = x`),
+          m(`\\angle DAF = 90^\\circ - \\angle BAE = 90^\\circ - x`),
+          t(`In $\\triangle ABE$ and $\\triangle DFA$,`),
+          m(`\\angle ABE = \\angle DFA = 90^\\circ`, `given`),
+          m(`\\angle BAE = \\angle FDA = x,\\quad \\angle AEB = \\angle DAF = 90^\\circ - x`),
+          m(`\\therefore\\; \\triangle ABE \\sim \\triangle DFA`, `AAA`),
+          m(`\\therefore\\; \\dfrac{AB}{DF} = \\dfrac{AE}{DA}`, `corr. sides, $\\sim\\triangle$s`),
+          m(`AB \\times DA = AE \\times DF`),
+          m(`\\text{i.e. Area of rectangle } ABCD = AE \\times DF`),
+          t(`$\\therefore$ **Yes, the claim is agreed.**`),
         ],
       },
     ],
   },
+
+  /* ── PAGE 7 ── */
   {
     id: "q10",
     boxes: [
       {
         bare: true,
         steps: [
-          t(`Join $BD$. In $\\triangle AEF$ and $\\triangle ABD$: $\\dfrac{AE}{AB} = \\dfrac{AF}{AD} = \\dfrac{3}{5}$, $\\angle EAF = \\angle BAD$ (common $\\angle$).`),
-          m(`\\therefore\\; \\triangle AEF \\sim \\triangle ABD`, `ratio of 2 sides, inc. $\\angle$`),
-          m(`\\dfrac{EF}{BD} = \\dfrac{3}{5} \\implies \\dfrac{9\\text{ cm}}{BD} = \\dfrac{3}{5} \\implies BD = 15\\text{ cm}`, `corr. sides, $\\sim\\triangle$s`),
-          t(`Similarly, $\\triangle CGH \\sim \\triangle CBD$ (ratio of 2 sides, inc. $\\angle$) with $\\dfrac{CG}{CB} = \\dfrac{CH}{CD} = \\dfrac{1}{3}$.`),
-          m(`\\therefore\\; GH = \\dfrac{1}{3} BD = \\dfrac{1}{3}(15\\text{ cm}) = ${uu(`5\\text{ cm}`)} \\quad \\text{(Answer: } ${uu(`\\text{B}`)} \\text{)}`),
+          m(`\\because\\; QR // ST // UV`),
+          m(`\\therefore\\; \\triangle PQR \\sim \\triangle PST \\sim \\triangle PUV`, `AAA`),
+          m(`\\dfrac{PQ}{PU} = \\dfrac{QR}{UV} = \\dfrac{4}{9}`, `corr. sides, $\\sim\\triangle$s`),
+          m(`\\implies PQ : QU = 4 : 5 = 32 : 40`),
+          m(`QS : SU = RT : TV = 5 : 3 = 25 : 15`),
+          m(`\\therefore\\; PQ : QS = 32 : 25 \\quad \\text{Answer: } ${uu(`\\text{C}`)}`),
         ],
       },
     ],
   },
-
-  /* ── PAGE 6 ── */
   {
     id: "q11",
+    flow: "row",
+    boxes: [
+      {
+        bare: true,
+        steps: [
+          t(`Join $BD$. In $\\triangle AEF$ and $\\triangle ABD$,`),
+          m(`\\tfrac{AE}{AB} = \\tfrac{AF}{AD} = \\tfrac{3}{5},\\; \\angle EAF = \\angle BAD`, `common $\\angle$`),
+          m(`\\therefore\\; \\triangle AEF \\sim \\triangle ABD`, `ratio of 2 sides, inc. $\\angle$`),
+          m(`\\tfrac{9\\text{ cm}}{BD} = \\tfrac{3}{5} \\implies BD = 15\\text{ cm}`, `corr. sides, $\\sim\\triangle$s`),
+        ],
+      },
+      {
+        bare: true,
+        steps: [
+          t(`Similarly, in $\\triangle CGH$ and $\\triangle CBD$,`),
+          m(`\\tfrac{CG}{CB} = \\tfrac{CH}{CD} = \\tfrac{1}{3},\\; \\angle GCH = \\angle BCD`, `common $\\angle$`),
+          m(`\\therefore\\; \\triangle CGH \\sim \\triangle CBD`, `ratio of 2 sides, inc. $\\angle$`),
+          m(`GH = \\tfrac{1}{3}(15\\text{ cm}) = 5\\text{ cm} \\quad \\text{Answer: } ${uu(`\\text{B}`)}`),
+        ],
+      },
+    ],
+  },
+  {
+    id: "q12",
     boxes: [
       {
         bare: true,
@@ -269,9 +319,8 @@ export const SOLUTIONS = [
           t(`Since $DE // BC$ and $\\triangle ABC$ is equilateral, $\\triangle ADE$ is also equilateral.`),
           t(`Let $AD = AE = DE = x$ and $DB = EC = y$. Then $BC = x + y$.`),
           m(`\\text{Perimeter of } \\triangle ADE = \\text{perimeter of trapezium } BCED`),
-          m(`3x = x + y + (x + y) + y`),
-          m(`3x = 2x + 3y \\implies x = 3y`),
-          m(`\\therefore\\; AD : DB = x : y = ${uu(`3 : 1`)} \\quad \\text{(Answer: } ${uu(`\\text{D}`)} \\text{)}`),
+          m(`3x = (x + y) + y + x + y \\implies 3x = 2x + 3y \\implies x = 3y`),
+          m(`\\therefore\\; AD : DB = x : y = 3 : 1 \\quad \\text{Answer: } ${uu(`\\text{D}`)}`),
         ],
       },
     ],
@@ -280,17 +329,18 @@ export const SOLUTIONS = [
 
 /* ── LEFT-MARGIN CONTROLS ── */
 const UNDER = {
-  q1: [41.3, 77.5, 6, 0.72],
-  q2: [41.3, 458.5, 6, 0.72],
-  q3: [41.3, 77.5, 6, 0.72],
-  q4: [41.3, 458.5, 6, 0.72],
-  q5: [41.3, 77.5, 6, 0.72],
-  q6: [41.3, 458.5, 6, 0.72],
-  q7: [41.3, 77.5, 6, 0.72],
-  q8: [41.3, 458.5, 6, 0.72],
-  q9: [45.7, 77.5, 6, 0.72],
-  q10: [45.7, 458.5, 6, 0.72],
-  q11: [45.7, 77.5, 6, 0.72],
+  q1: [38.1, 222.2, 6, 0.72],
+  q2: [38.1, 458.6, 6, 0.72],
+  q3: [38.1, 96.4, 6, 0.72],
+  q4: [38.1, 330.2, 6, 0.72],
+  q5: [38.1, 96.4, 6, 0.72],
+  q6: [38.1, 456.4, 6, 0.72],
+  q7: [38.1, 96.4, 6, 0.72],
+  q8: [38.1, 96.4, 6, 0.72],
+  q9: [38.1, 95.9, 6, 0.72],
+  q10: [44.1, 95.9, 6, 0.72],
+  q11: [44.1, 294.2, 6, 0.72],
+  q12: [44.1, 546.2, 6, 0.72],
 };
 for (const s of SOLUTIONS) {
   const u = UNDER[s.id];

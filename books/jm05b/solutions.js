@@ -199,30 +199,19 @@ export const SOLUTIONS = [
     boxes: [
       {
         steps: [
-          h("(a)"),
-          m("\\because 10^\\circ + 100^\\circ + 70^\\circ = 180^\\circ"),
-          t("$\\therefore$ $10^\\circ$, $100^\\circ$ and $70^\\circ$ can be the three interior angles of a triangle."),
+          t("**(a)** $\\because 10^\\circ + 100^\\circ + 70^\\circ = 180^\\circ$"),
+          t("$\\therefore$ Yes, they can form a $\\triangle$."),
+          t("**(c)** $\\because 83^\\circ + 35^\\circ + 62^\\circ = 180^\\circ$"),
+          t("$\\therefore$ Yes, they can form a $\\triangle$."),
         ],
       },
       {
+        left: 304,
         steps: [
-          h("(b)"),
-          m("\\because 55^\\circ + 50^\\circ + 65^\\circ = 170^\\circ \\ne 180^\\circ"),
-          t("$\\therefore$ $55^\\circ$, $50^\\circ$ and $65^\\circ$ cannot be the three interior angles of a triangle."),
-        ],
-      },
-      {
-        steps: [
-          h("(c)"),
-          m("\\because 83^\\circ + 35^\\circ + 62^\\circ = 180^\\circ"),
-          t("$\\therefore$ $83^\\circ$, $35^\\circ$ and $62^\\circ$ can be the three interior angles of a triangle."),
-        ],
-      },
-      {
-        steps: [
-          h("(d)"),
-          m("\\because 104^\\circ + 47^\\circ + 39^\\circ = 190^\\circ \\ne 180^\\circ"),
-          t("$\\therefore$ $104^\\circ$, $47^\\circ$ and $39^\\circ$ cannot be the three interior angles of a triangle."),
+          t("**(b)** $\\because 55^\\circ + 50^\\circ + 65^\\circ = 170^\\circ \\ne 180^\\circ$"),
+          t("$\\therefore$ No, they cannot form a $\\triangle$."),
+          t("**(d)** $\\because 104^\\circ + 47^\\circ + 39^\\circ = 190^\\circ \\ne 180^\\circ$"),
+          t("$\\therefore$ No, they cannot form a $\\triangle$."),
         ],
       },
     ],
@@ -358,18 +347,15 @@ export const SOLUTIONS = [
     id: "q26",
     boxes: [
       {
-        w: 165,
         steps: [
           t("In $\\triangle PQR$,"),
           m("\\angle QRP + \\angle RPQ + \\angle PQR = 180^\\circ", "∠ sum of △"),
           m("\\angle QRP + 50^\\circ + 90^\\circ = 180^\\circ"),
           m("\\angle QRP = 40^\\circ"),
-          m("\\angle PRS = 73^\\circ - 40^\\circ"),
-          m("= 33^\\circ"),
+          m("\\angle PRS = 73^\\circ - 40^\\circ = 33^\\circ"),
         ],
       },
       {
-        w: 165,
         steps: [
           t("In $\\triangle PRS$,"),
           m("\\angle SPR + \\angle PRS + \\angle PSR = 180^\\circ", "∠ sum of △"),
@@ -384,18 +370,15 @@ export const SOLUTIONS = [
     id: "q27",
     boxes: [
       {
-        w: 165,
         steps: [
           t("In $\\triangle ABD$,"),
           m("\\angle ABD + \\angle BDA + \\angle BAD = 180^\\circ", "∠ sum of △"),
           m("103^\\circ + x + (x + 17^\\circ) = 180^\\circ"),
           m("2x + 120^\\circ = 180^\\circ"),
-          m("2x = 60^\\circ"),
-          m("x = \\underline{\\underline{30^\\circ}}"),
+          m("2x = 60^\\circ \\implies x = \\underline{\\underline{30^\\circ}}"),
         ],
       },
       {
-        w: 165,
         steps: [
           t("In $\\triangle ACD$,"),
           m("\\angle CAD + \\angle ACD + \\angle CDA = 180^\\circ", "∠ sum of △"),
@@ -411,17 +394,14 @@ export const SOLUTIONS = [
     id: "q28",
     boxes: [
       {
-        w: 160,
         steps: [
           t("In $\\triangle PRS$,"),
           m("\\angle RPS + \\angle PRS + \\angle PSR = 180^\\circ", "∠ sum of △"),
           m("40^\\circ + 82^\\circ + x = 180^\\circ"),
-          m("x = 180^\\circ - 40^\\circ - 82^\\circ"),
-          m("= \\underline{\\underline{58^\\circ}}"),
+          m("x = 180^\\circ - 40^\\circ - 82^\\circ = \\underline{\\underline{58^\\circ}}"),
         ],
       },
       {
-        w: 160,
         steps: [
           t("In $\\triangle PQS$,"),
           m("\\angle QPS + \\angle PQS + \\angle PSQ = 180^\\circ", "∠ sum of △"),
@@ -575,18 +555,14 @@ export const SOLUTIONS = [
         steps: [
           m("a + (b - 180^\\circ) + (f - 180^\\circ) = 180^\\circ", "∠ sum of △"),
           m("a + b + f - 360^\\circ = 180^\\circ"),
-          m("a + b + f = 180^\\circ + 360^\\circ"),
-          m("= 540^\\circ"),
+          m("a + b + f = 540^\\circ"),
         ],
       },
       {
         steps: [
           m("c + d + e = 180^\\circ", "∠ sum of △"),
-          m("\\therefore a + b + c + d + e + f"),
-          m("= a + b + f + c + d + e"),
-          m("= 540^\\circ + 180^\\circ"),
-          m("= \\underline{\\underline{720^\\circ}}"),
-          t("$\\therefore$ The answer is D."),
+          m("\\text{Sum} = (a+b+f) + (c+d+e)"),
+          m("= 540^\\circ + 180^\\circ = \\underline{\\underline{720^\\circ}} \\;(\\mathbf{D})"),
         ],
       },
     ],

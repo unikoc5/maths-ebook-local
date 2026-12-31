@@ -544,7 +544,9 @@ function graphicButton(id, part) {
 /** The control grid for a region `h` tall: the buttons wrap into columns when it is short. */
 function ctlGrid(qa, h) {
   const count = qa.querySelectorAll(".ctl button").length;
-  const rows = Math.max(2, Math.min(count, Math.floor((h + 3) / 25)));
+  let rows = Math.max(2, Math.min(count, Math.floor((h + 3) / 25)));
+  // Avoid awkward orphan-button wraps (3+1 -> 2x2, 4+1 -> 3+2, 5+1 -> 3x2).
+  if (rows < count && count % rows === 1) rows = Math.ceil(count / Math.ceil(count / rows));
   const cols = Math.ceil(count / rows);
   // In a short region the step counter would hang well below the buttons, over the next question.
   const side = rows * 25 + 12 > h + 13;
@@ -1014,7 +1016,7 @@ function fit(page, q, qa) {
     return !!cols && place(renderPlan(inner, cols, q.id), cols, W, H, "col", x0, false, true);
   };
   // Stacked fractions keep their breathing room unless only the tight spacing fits.
-  const isS2NoScroll = /^jm(16|17|19|20)/.test(String(BOOK.id || ""));
+  const isS2NoScroll = /^jm(05|15|16|17|19|20)/.test(String(BOOK.id || ""));
   const attemptRowFit = (tight, curK) => {
     if (!isS2NoScroll || full.length < 2) return false;
     qa.classList.toggle("tight", tight);
@@ -1051,10 +1053,10 @@ function fit(page, q, qa) {
       }
     }
     // 4. Fallback for very dense multi-box or tall single-box answers: rowFit / columns at scaled sizes
-    for (const sc of [0.94, 0.86, 0.78, 0.70]) {
+    for (const sc of [0.94, 0.86, 0.78, 0.70, 0.64, 0.58]) {
       const ck = +(k * sc).toFixed(3);
       inner.style.setProperty("--k", ck);
-      if ((full.length >= 2 && (attemptRowFit(false, ck) || attemptRowFit(true, ck))) || (full.length < 2 && columns(true))) {
+      if ((full.length >= 2 && (attemptRowFit(false, ck) || attemptRowFit(true, ck))) || columns(true)) {
         placeCtl(qa, [...inner.children], q);
         return;
       }
@@ -1136,7 +1138,7 @@ function answerRight(q, qa, bar, wide) {
   const parked = Array.isArray(sol?.ctlAt);
   // The buttons are outside the region. The step uses the whole box, so a line
   // that fits is not shrunk and the "=" stays with its working.
-  if (parked && /^jm(10|15|16|17|19|20)/.test(String(BOOK.id || ""))) {
+  if (parked && /^jm(05|10|15|16|17|19|20)/.test(String(BOOK.id || ""))) {
     if (sol?.boxes?.some((b) => b.left != null)) {
       return Math.max(40, q.region[2] - x0 - bar);
     }

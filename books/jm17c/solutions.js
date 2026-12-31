@@ -3,7 +3,7 @@
  * 24 questions (q1–q24).
  */
 
-import { m, t, h, align } from "../../engine/authoring.js";
+import { m, t, h, align, pin } from "../../engine/authoring.js";
 
 const uu = (tex) => `\\underline{\\underline{${tex}}}`;
 
@@ -11,6 +11,7 @@ export const SOLUTIONS = [
   /* ── PAGE 1 ── */
   {
     id: "q1",
+    flow: "row",
     boxes: [
       {
         bare: true,
@@ -18,8 +19,12 @@ export const SOLUTIONS = [
           t(`In $\\triangle ABC$ and $\\triangle EDC$,`),
           m(`\\angle ABC = \\angle EDC`, `given`),
           m(`\\angle ACB = \\angle ECD`, `vert. opp. $\\angle$s`),
-          m(`\\angle BAC = 180^\\circ - \\angle ABC - \\angle ACB`, `$\\angle$ sum of $\\triangle$`),
-          m(`\\angle DEC = 180^\\circ - \\angle EDC - \\angle ECD = \\angle BAC`, `$\\angle$ sum of $\\triangle$`),
+        ],
+      },
+      {
+        bare: true,
+        steps: [
+          m(`\\angle BAC = \\angle DEC`, `$\\angle$ sum of $\\triangle$`),
           m(`\\therefore\\; \\triangle ABC \\sim \\triangle EDC`, `AAA`),
         ],
       },
@@ -50,17 +55,15 @@ export const SOLUTIONS = [
         bare: true,
         steps: [
           t(`In $\\triangle ABE$ and $\\triangle DBC$,`),
-          m(`\\angle ABE + \\angle DBC = 180^\\circ`, `adj. $\\angle$s on st. line`),
-          m(`90^\\circ + \\angle DBC = 180^\\circ \\implies \\angle DBC = 90^\\circ`),
-          m(`\\therefore\\; \\angle ABE = \\angle DBC`),
-          m(`\\angle BAE = \\angle BDC`, `given`),
+          m(`90^\\circ + \\angle DBC = 180^\\circ`, `adj. $\\angle$s on st. line`),
+          m(`\\therefore\\; \\angle DBC = 90^\\circ = \\angle ABE`),
         ],
       },
       {
         bare: true,
         steps: [
-          m(`\\angle AEB = 180^\\circ - \\angle ABE - \\angle BAE`, `$\\angle$ sum of $\\triangle$`),
-          m(`\\angle DCB = 180^\\circ - \\angle DBC - \\angle BDC = \\angle AEB`, `$\\angle$ sum of $\\triangle$`),
+          m(`\\angle BAE = \\angle BDC`, `given`),
+          m(`\\angle AEB = \\angle DCB`, `$\\angle$ sum of $\\triangle$`),
           m(`\\therefore\\; \\triangle ABE \\sim \\triangle DBC`, `AAA`),
         ],
       },
@@ -107,9 +110,8 @@ export const SOLUTIONS = [
         steps: [
           h("(a)"),
           t(`In $\\triangle PST$ and $\\triangle PRQ$,`),
-          m(`\\dfrac{PS}{PR} = \\dfrac{9}{6 + 12} = \\dfrac{1}{2},\\quad \\dfrac{PT}{PQ} = \\dfrac{6}{9 + 3} = \\dfrac{1}{2}`),
-          m(`\\therefore\\; \\dfrac{PS}{PR} = \\dfrac{PT}{PQ}`),
-          m(`\\angle SPT = \\angle RPQ`, `common $\\angle$`),
+          m(`\\tfrac{PS}{PR} = \\tfrac{9}{18} = \\tfrac{1}{2},\\; \\tfrac{PT}{PQ} = \\tfrac{6}{12} = \\tfrac{1}{2}`),
+          m(`\\therefore\\; \\tfrac{PS}{PR} = \\tfrac{PT}{PQ},\\; \\angle SPT = \\angle RPQ`, `common $\\angle$`),
           m(`\\therefore\\; \\triangle PST \\sim \\triangle PRQ`, `ratio of 2 sides, inc. $\\angle$`),
         ],
       },
@@ -117,7 +119,7 @@ export const SOLUTIONS = [
         bare: true,
         steps: [
           h("(b)"),
-          m(`\\because\\; \\triangle PST \\sim \\triangle PRQ`, `proved in (a)`),
+          m(`\\because\\; \\triangle PST \\sim \\triangle PRQ`),
           m(`\\therefore\\; \\angle PST = \\angle PRQ`, `corr. $\\angle$s, $\\sim\\triangle$s`),
         ],
       },
@@ -134,8 +136,8 @@ export const SOLUTIONS = [
         steps: [
           h("(a)"),
           t(`In $\\triangle QRS$ and $\\triangle PSQ$,`),
-          m(`\\dfrac{QR}{PS} = \\dfrac{18}{14.4} = \\dfrac{5}{4},\\; \\dfrac{QS}{PQ} = \\dfrac{12}{9.6} = \\dfrac{5}{4},\\; \\dfrac{RS}{SQ} = \\dfrac{15}{12} = \\dfrac{5}{4}`),
-          m(`\\therefore\\; \\dfrac{QR}{PS} = \\dfrac{QS}{PQ} = \\dfrac{RS}{SQ}`),
+          m(`\\tfrac{QR}{PS} = \\tfrac{18}{14.4} = \\tfrac{5}{4},\\; \\tfrac{QS}{PQ} = \\tfrac{12}{9.6} = \\tfrac{5}{4}`),
+          m(`\\tfrac{RS}{SQ} = \\tfrac{15}{12} = \\tfrac{5}{4} \\implies \\tfrac{QR}{PS} = \\tfrac{QS}{PQ} = \\tfrac{RS}{SQ}`),
           m(`\\therefore\\; \\triangle QRS \\sim \\triangle PSQ`, `3 sides prop.`),
         ],
       },
@@ -143,7 +145,7 @@ export const SOLUTIONS = [
         bare: true,
         steps: [
           h("(b)"),
-          m(`\\because\\; \\triangle QRS \\sim \\triangle PSQ`, `proved in (a)`),
+          m(`\\because\\; \\triangle QRS \\sim \\triangle PSQ`),
           m(`\\therefore\\; \\angle QSR = \\angle PQS`, `corr. $\\angle$s, $\\sim\\triangle$s`),
           m(`\\therefore\\; QP // RS`, `alt. $\\angle$s equal`),
         ],
@@ -188,9 +190,8 @@ export const SOLUTIONS = [
           h("(a)"),
           t(`In $\\triangle ABC$ and $\\triangle CDE$,`),
           m(`\\angle ABC = \\angle CDE = 90^\\circ`, `given`),
-          m(`\\angle ABC + \\angle BAC = \\angle ACD`, `ext. $\\angle$ of $\\triangle$`),
-          m(`90^\\circ + \\angle BAC = 90^\\circ + \\angle DCE \\implies \\angle BAC = \\angle DCE`),
-          m(`\\angle ACB = 180^\\circ - \\angle ABC - \\angle BAC = \\angle CED`, `$\\angle$ sum of $\\triangle$`),
+          m(`90^\\circ + \\angle BAC = 90^\\circ + \\angle DCE`, `ext. $\\angle$ of $\\triangle$`),
+          m(`\\therefore\\; \\angle BAC = \\angle DCE,\\; \\angle ACB = \\angle CED`, `$\\angle$ sum of $\\triangle$`),
           m(`\\therefore\\; \\triangle ABC \\sim \\triangle CDE`, `AAA`),
         ],
       },
@@ -198,9 +199,8 @@ export const SOLUTIONS = [
         bare: true,
         steps: [
           h("(b)"),
-          m(`\\because\\; \\triangle ABC \\sim \\triangle CDE`, `proved in (a)`),
-          m(`\\therefore\\; \\dfrac{DE}{BC} = \\dfrac{CD}{AB}`, `corr. sides, $\\sim\\triangle$s`),
-          m(`\\dfrac{DE}{(14.5 - 2.5)\\text{ cm}} = \\dfrac{2.5\\text{ cm}}{5\\text{ cm}}`),
+          m(`\\dfrac{DE}{BC} = \\dfrac{CD}{AB}`, `corr. sides, $\\sim\\triangle$s`),
+          m(`\\dfrac{DE}{14.5 - 2.5} = \\dfrac{2.5}{5}`),
           m(`DE = ${uu(`6\\text{ cm}`)}`),
         ],
       },
@@ -237,20 +237,12 @@ export const SOLUTIONS = [
   /* ── PAGE 6 ── */
   {
     id: "q11",
-    flow: "row",
     boxes: [
       {
         bare: true,
         steps: [
-          h("(a)"),
-          t(`Plane figures **$B$** and **$D$** are similar.`),
-        ],
-      },
-      {
-        bare: true,
-        steps: [
-          h("(b)"),
-          t(`Plane figures **$C$** and **$D$** are similar.`),
+          pin(432, 244, 578, 272, `$\\text{Plane figures }\\mathbf{B}\\text{ and }\\mathbf{D}\\text{ are similar.}$`, { left: true }),
+          pin(432, 354, 578, 382, `$\\text{Plane figures }\\mathbf{C}\\text{ and }\\mathbf{D}\\text{ are similar.}$`, { left: true }),
         ],
       },
     ],
@@ -405,8 +397,7 @@ export const SOLUTIONS = [
         steps: [
           h("(a)"),
           t(`In $\\triangle AFB$ and $\\triangle CFD$,`),
-          m(`\\dfrac{AF}{CF} = \\dfrac{16 + 8}{8} = 3,\\quad \\dfrac{BF}{DF} = \\dfrac{20 + 10}{10} = 3`),
-          m(`\\therefore\\; \\dfrac{AF}{CF} = \\dfrac{BF}{DF}`),
+          m(`\\tfrac{AF}{CF} = \\tfrac{24}{8} = 3 = \\tfrac{30}{10} = \\tfrac{BF}{DF}`),
           m(`\\angle AFB = \\angle CFD`, `common $\\angle$`),
           m(`\\therefore\\; \\triangle AFB \\sim \\triangle CFD`, `ratio of 2 sides, inc. $\\angle$`),
         ],
@@ -415,8 +406,7 @@ export const SOLUTIONS = [
         bare: true,
         steps: [
           h("(b)"),
-          m(`\\because\\; \\triangle AFB \\sim \\triangle CFD`, `proved in (a)`),
-          m(`\\therefore\\; \\angle BAF = \\angle DCF`, `corr. $\\angle$s, $\\sim\\triangle$s`),
+          m(`\\angle BAF = \\angle DCF`, `corr. $\\angle$s, $\\sim\\triangle$s`),
           m(`\\therefore\\; AB // CD`, `corr. $\\angle$s equal`),
           m(`\\therefore\\; \\angle ABC = \\angle BCD`, `alt. $\\angle$s, $AB // CD$`),
         ],
@@ -431,8 +421,8 @@ export const SOLUTIONS = [
         bare: true,
         steps: [
           h("(a)"),
-          m(`\\angle GHC + \\angle DCH = 180^\\circ`, `int. $\\angle$s, $HG // CD$`),
-          m(`\\angle GHC + 70^\\circ = 180^\\circ \\implies \\angle GHC = 110^\\circ`),
+          m(`\\angle GHC + 70^\\circ = 180^\\circ`, `int. $\\angle$s, $HG // CD$`),
+          m(`\\angle GHC = 110^\\circ`),
           m(`\\because\\; ABCDE \\sim DFGHC`),
           m(`\\therefore\\; \\angle CDE = \\angle GHC = ${uu(`110^\\circ`)}`),
         ],
@@ -441,10 +431,9 @@ export const SOLUTIONS = [
         bare: true,
         steps: [
           h("(b)"),
-          m(`\\angle DCH + \\angle CDE = 70^\\circ + 110^\\circ = 180^\\circ`),
-          m(`\\therefore\\; CH // DE`, `int. $\\angle$s supp.`),
-          m(`\\because\\; ABCDE \\sim DFGHC \\implies \\angle AED = \\angle DCH = 70^\\circ,\\; \\angle BAE = \\angle FDC = 110^\\circ`),
-          m(`\\angle BAE + \\angle AED = 110^\\circ + 70^\\circ = 180^\\circ \\implies BA // DE`, `int. $\\angle$s supp.`),
+          m(`\\angle DCH + \\angle CDE = 70^\\circ + 110^\\circ = 180^\\circ \\implies CH // DE`, `int. $\\angle$s supp.`),
+          m(`\\angle AED = \\angle DCH = 70^\\circ,\\; \\angle BAE = \\angle FDC = 110^\\circ`),
+          m(`\\angle BAE + \\angle AED = 180^\\circ \\implies BA // DE`, `int. $\\angle$s supp.`),
           t(`$\\therefore$ **Yes, $BA // CH // DE$.**`),
         ],
       },
@@ -520,9 +509,8 @@ export const SOLUTIONS = [
         bare: true,
         steps: [
           h("(a)"),
-          t(`Let $AB = 4u$. Then $BD = 6u$, $BE = 8u$ and $CE = 5u$.`),
-          m(`BC = BE - CE = 8u - 5u = 3u`),
-          m(`\\dfrac{AC}{ED} = \\dfrac{1}{2},\\quad \\dfrac{AB}{EB} = \\dfrac{4u}{8u} = \\dfrac{1}{2},\\quad \\dfrac{BC}{BD} = \\dfrac{3u}{6u} = \\dfrac{1}{2}`),
+          t(`Let $AB = 4k$ ($k > 0$), so $BD = 6k$, $BE = 8k$, $CE = 5k$ and $BC = 3k$.`),
+          m(`\\tfrac{AC}{ED} = \\tfrac{1}{2},\\quad \\tfrac{AB}{EB} = \\tfrac{4k}{8k} = \\tfrac{1}{2},\\quad \\tfrac{BC}{BD} = \\tfrac{3k}{6k} = \\tfrac{1}{2}`),
           m(`\\therefore\\; \\triangle ABC \\sim \\triangle EBD`, `3 sides prop.`),
         ],
       },
@@ -569,30 +557,30 @@ export const SOLUTIONS = [
 
 /* ── LEFT-MARGIN CONTROLS ── */
 const UNDER = {
-  q1: [41.3, 77.5, 4, 0.72],
-  q2: [41.3, 458.5, 4, 0.72],
-  q3: [41.3, 77.5, 4, 0.72],
-  q4: [41.3, 458.5, 4, 0.72],
-  q5: [41.3, 77.5, 6, 0.72],
-  q6: [41.3, 458.5, 4, 0.72],
-  q7: [41.3, 77.5, 4, 0.72],
-  q8: [41.3, 458.5, 6, 0.72],
-  q9: [45.7, 77.5, 4, 0.72],
-  q10: [45.7, 458.5, 4, 0.72],
-  q11: [45.7, 77.5, 4, 0.72],
-  q12: [45.7, 458.5, 4, 0.72],
-  q13: [45.7, 77.5, 4, 0.72],
-  q14: [45.7, 458.5, 4, 0.72],
-  q15: [45.7, 77.5, 4, 0.72],
-  q16: [45.7, 458.5, 4, 0.72],
-  q17: [45.7, 77.5, 6, 0.72],
-  q18: [45.7, 458.5, 6, 0.72],
-  q19: [45.7, 77.5, 4, 0.72],
-  q20: [45.7, 458.5, 4, 0.72],
-  q21: [45.7, 77.5, 6, 0.72],
-  q22: [45.7, 458.5, 4, 0.72],
-  q23: [45.7, 77.5, 4, 0.72],
-  q24: [45.7, 458.5, 4, 0.72],
+  q1: [38.3, 456.1, 4, 0.72],
+  q2: [38.3, 564.2, 4, 0.72],
+  q3: [38.3, 690.2, 4, 0.72],
+  q4: [38.3, 98.8, 4, 0.72],
+  q5: [38.3, 260.2, 6, 0.72],
+  q6: [38.3, 422.2, 4, 0.72],
+  q7: [38.3, 620.8, 4, 0.72],
+  q8: [44.2, 96.2, 6, 0.72],
+  q9: [44.2, 350.6, 4, 0.72],
+  q10: [44.2, 585.1, 4, 0.72],
+  q11: [44.2, 204.0, 4, 0.72],
+  q12: [44.2, 448.1, 4, 0.72],
+  q13: [44.2, 561.7, 4, 0.72],
+  q14: [44.2, 708.2, 4, 0.72],
+  q15: [44.2, 98.8, 4, 0.72],
+  q16: [44.2, 314.8, 4, 0.72],
+  q17: [44.2, 582.0, 6, 0.72],
+  q18: [44.2, 114.2, 6, 0.72],
+  q19: [44.2, 366.3, 4, 0.72],
+  q20: [44.2, 566.6, 4, 0.72],
+  q21: [44.2, 96.4, 6, 0.72],
+  q22: [44.2, 365.9, 4, 0.72],
+  q23: [44.2, 96.4, 4, 0.72],
+  q24: [44.2, 440.3, 4, 0.72],
 };
 for (const s of SOLUTIONS) {
   const u = UNDER[s.id];

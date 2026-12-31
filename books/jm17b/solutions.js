@@ -3,7 +3,7 @@
  * 22 questions (q1–q22).
  */
 
-import { m, t, h, align } from "../../engine/authoring.js";
+import { m, t, h, align, pin } from "../../engine/authoring.js";
 
 const uu = (tex) => `\\underline{\\underline{${tex}}}`;
 
@@ -11,48 +11,28 @@ export const SOLUTIONS = [
   /* ── PAGE 1 ── */
   {
     id: "q1",
-    flow: "row",
     boxes: [
       {
-        bare: true, w: 158,
+        bare: true,
         steps: [
-          h("(a)"),
-          t(`**3 sides prop.** (each side doubles)`),
+          pin(82, 567, 215, 583, `3 sides prop.`),
+          pin(285, 569, 365, 583, `AAA`),
+          pin(506, 496, 586, 518, `3 sides prop.`),
+          pin(75, 675, 225, 688, `ratio of 2 sides, inc. $\\angle$`),
+          pin(242, 672, 392, 688, `ratio of 2 sides, inc. $\\angle$`),
+          pin(515, 662, 578, 684, `AAA`),
         ],
       },
+    ],
+  },
+  {
+    id: "q2",
+    boxes: [
       {
-        bare: true, w: 158,
+        bare: true,
         steps: [
-          h("(b)"),
-          t(`**AAA** (corresponding angles equal)`),
-        ],
-      },
-      {
-        bare: true, w: 158,
-        steps: [
-          h("(c)"),
-          t(`**3 sides prop.** (each side scaled by $\\tfrac{1}{3}$)`),
-        ],
-      },
-      {
-        bare: true, w: 158,
-        steps: [
-          h("(d)"),
-          t(`**ratio of 2 sides, inc. $\\angle$** ($\\tfrac{10}{8} = \\tfrac{15}{12}$, inc. $\\angle = 35^\\circ$)`),
-        ],
-      },
-      {
-        bare: true, w: 158,
-        steps: [
-          h("(e)"),
-          t(`**ratio of 2 sides, inc. $\\angle$** ($\\tfrac{6}{3} = \\tfrac{8}{4}$, inc. $\\angle = 65^\\circ$)`),
-        ],
-      },
-      {
-        bare: true, w: 158,
-        steps: [
-          h("(f)"),
-          t(`**AAA** (both triangles are equilateral)`),
+          pin(235, 780, 295, 802, `No.`),
+          pin(345, 781, 558, 804, `$\\triangle UVW \\sim \\triangle XZY$ (3 sides prop.)`),
         ],
       },
     ],
@@ -60,55 +40,19 @@ export const SOLUTIONS = [
 
   /* ── PAGE 2 ── */
   {
-    id: "q2",
-    flow: "row",
+    id: "q2c",
     boxes: [
       {
-        bare: true, w: 158,
+        bare: true,
         steps: [
-          h("(a)"),
-          t(`No.`),
-        ],
-      },
-      {
-        bare: true, w: 158,
-        steps: [
-          h("(b)"),
-          m(`\\triangle UVW \\sim \\triangle XZY`, `3 sides prop.`),
-        ],
-      },
-      {
-        bare: true, w: 158,
-        steps: [
-          h("(c)"),
-          m(`\\triangle PQR \\sim \\triangle MNL`, `ratio of 2 sides, inc. $\\angle$`),
-        ],
-      },
-      {
-        bare: true, w: 158,
-        steps: [
-          h("(d)"),
-          t(`No.`),
-        ],
-      },
-      {
-        bare: true, w: 158,
-        steps: [
-          h("(e)"),
-          m(`\\triangle ABC \\sim \\triangle ZXY`, `ratio of 2 sides, inc. $\\angle$`),
-        ],
-      },
-      {
-        bare: true, w: 158,
-        steps: [
-          h("(f)"),
-          m(`\\triangle DEF \\sim \\triangle SUT`, `AAA`),
+          pin(85, 149, 294, 168, `$\\triangle PQR \\sim \\triangle MNL$ (ratio of 2 sides, inc. $\\angle$)`),
+          pin(508, 108, 575, 132, `No.`),
+          pin(120, 236, 238, 268, `$\\begin{array}{c}\\triangle ABC \\sim \\triangle ZXY \\\\[-2pt] \\text{(ratio of 2 sides, inc. }\\angle\\text{)}\\end{array}$`),
+          pin(372, 241, 515, 265, `$\\triangle DEF \\sim \\triangle SUT$ (AAA)`),
         ],
       },
     ],
   },
-
-  /* ── PAGE 3 ── */
   {
     id: "q3",
     boxes: [
@@ -116,8 +60,7 @@ export const SOLUTIONS = [
         bare: true,
         steps: [
           t(`In $\\triangle ABC$ and $\\triangle EFD$,`),
-          m(`\\angle A = \\angle E`, `given`),
-          m(`\\angle B = \\angle F`, `given`),
+          m(`\\angle A = \\angle E,\\; \\angle B = \\angle F`, `given`),
           m(`\\angle C = \\angle D`, `given`),
           m(`\\therefore\\; \\triangle ABC \\sim \\triangle EFD`, `AAA`),
         ],
@@ -126,20 +69,11 @@ export const SOLUTIONS = [
   },
   {
     id: "q4",
-    flow: "row",
     boxes: [
       {
         bare: true,
         steps: [
-          t(`In $\\triangle EFG$ and $\\triangle LMN$,`),
-          m(`\\because\\; \\dfrac{EF}{LM} = \\dfrac{9\\text{ cm}}{3\\text{ cm}} = 3`),
-          m(`\\dfrac{EG}{LN} = \\dfrac{12\\text{ cm}}{4\\text{ cm}} = 3`),
-          m(`\\therefore\\; \\dfrac{EF}{LM} = \\dfrac{EG}{LN}`),
-        ],
-      },
-      {
-        bare: true,
-        steps: [
+          t(`In $\\triangle EFG$ and $\\triangle LMN$: $\\tfrac{EF}{LM} = \\tfrac{9}{3} = 3 = \\tfrac{12}{4} = \\tfrac{EG}{LN}$,`),
           m(`\\angle E = \\angle L`, `given`),
           m(`\\therefore\\; \\triangle EFG \\sim \\triangle LMN`, `ratio of 2 sides, inc. $\\angle$`),
         ],
@@ -147,7 +81,7 @@ export const SOLUTIONS = [
     ],
   },
 
-  /* ── PAGE 4 ── */
+  /* ── PAGE 2 (BOTTOM) ── */
   {
     id: "q5",
     flow: "row",
@@ -156,9 +90,8 @@ export const SOLUTIONS = [
         bare: true,
         steps: [
           t(`In $\\triangle ABC$ and $\\triangle XYZ$,`),
-          m(`\\because\\; \\dfrac{AB}{XY} = \\dfrac{3\\text{ cm}}{4.5\\text{ cm}} = \\dfrac{2}{3}`),
-          m(`\\dfrac{AC}{XZ} = \\dfrac{6\\text{ cm}}{9\\text{ cm}} = \\dfrac{2}{3}`),
-          m(`\\dfrac{BC}{YZ} = \\dfrac{5\\text{ cm}}{7.5\\text{ cm}} = \\dfrac{2}{3}`),
+          m(`\\dfrac{AB}{XY} = \\dfrac{3}{4.5} = \\dfrac{2}{3},\\; \\dfrac{AC}{XZ} = \\dfrac{6}{9} = \\dfrac{2}{3}`),
+          m(`\\dfrac{BC}{YZ} = \\dfrac{5}{7.5} = \\dfrac{2}{3}`),
         ],
       },
       {
@@ -176,27 +109,23 @@ export const SOLUTIONS = [
     boxes: [
       {
         bare: true,
-        steps: align([
+        steps: [
           t(`In $\\triangle EFG$ and $\\triangle NKM$,`),
-          m(`\\angle G = \\angle M`, `given`),
-          m(`\\angle E = 180^\\circ - \\angle F - \\angle G`, `$\\angle$ sum of $\\triangle$`),
-          m(`= 180^\\circ - 35^\\circ - 80^\\circ = 65^\\circ`),
-          m(`\\therefore\\; \\angle E = \\angle N`),
-        ]),
+          m(`\\angle G = \\angle M = 80^\\circ`, `given`),
+          m(`\\angle E = 180^\\circ - 35^\\circ - 80^\\circ = 65^\\circ = \\angle N`, `$\\angle$ sum of $\\triangle$`),
+        ],
       },
       {
         bare: true,
-        steps: align([
-          m(`\\angle K = 180^\\circ - \\angle M - \\angle N`, `$\\angle$ sum of $\\triangle$`),
-          m(`= 180^\\circ - 80^\\circ - 65^\\circ = 35^\\circ`),
-          m(`\\therefore\\; \\angle F = \\angle K`),
+        steps: [
+          m(`\\angle K = 180^\\circ - 80^\\circ - 65^\\circ = 35^\\circ = \\angle F`, `$\\angle$ sum of $\\triangle$`),
           m(`\\therefore\\; \\triangle EFG \\sim \\triangle NKM`, `AAA`),
-        ]),
+        ],
       },
     ],
   },
 
-  /* ── PAGE 5 ── */
+  /* ── PAGE 3 ── */
   {
     id: "q7",
     boxes: [
@@ -220,9 +149,8 @@ export const SOLUTIONS = [
         bare: true,
         steps: [
           t(`In $\\triangle ABC$ and $\\triangle FED$,`),
-          m(`\\because\\; \\dfrac{AB}{FE} = \\dfrac{5\\text{ cm}}{6\\text{ cm}} = \\dfrac{5}{6}`),
-          m(`\\dfrac{BC}{ED} = \\dfrac{7.5\\text{ cm}}{9\\text{ cm}} = \\dfrac{5}{6}`),
-          m(`\\dfrac{AC}{FD} = \\dfrac{6\\text{ cm}}{7.2\\text{ cm}} = \\dfrac{5}{6}`),
+          m(`\\dfrac{AB}{FE} = \\dfrac{5}{6},\\; \\dfrac{BC}{ED} = \\dfrac{7.5}{9} = \\dfrac{5}{6}`),
+          m(`\\dfrac{AC}{FD} = \\dfrac{6}{7.2} = \\dfrac{5}{6}`),
         ],
       },
       {
@@ -234,69 +162,77 @@ export const SOLUTIONS = [
       },
     ],
   },
-
-  /* ── PAGE 6 ── */
   {
     id: "q9",
-    flow: "row",
+    flow: "col",
     boxes: [
       {
-        bare: true, w: 158,
+        bare: true,
+        offsetY: 0,
         steps: [
-          h("(a)"),
-          m(`\\dfrac{PQ}{YX} = \\dfrac{QR}{XZ} = \\dfrac{PR}{YZ} = \\dfrac{2}{5}`),
-          m(`\\triangle PQR \\sim \\triangle YXZ`),
-          t(`(3 sides prop.)`),
+          t(`In $\\triangle PQR$ and $\\triangle YXZ$,`),
+          m(`\\tfrac{4.8}{12} = \\tfrac{4}{10} = \\tfrac{3}{7.5} = \\tfrac{2}{5}`),
+          m(`\\therefore\\; \\tfrac{PQ}{YX} = \\tfrac{QR}{XZ} = \\tfrac{PR}{YZ}`),
+          m(`\\therefore\\; \\triangle PQR \\sim \\triangle YXZ`, `3 sides prop.`),
         ],
       },
       {
-        bare: true, w: 158,
+        bare: true,
+        offsetY: 144,
         steps: [
-          h("(b)"),
-          m(`\\angle A = \\angle G`),
-          m(`\\angle B = \\angle I`),
-          m(`\\angle C = \\angle H`),
-          m(`\\triangle ABC \\sim \\triangle GIH`),
-          t(`(AAA)`),
+          t(`In $\\triangle ABC$ and $\\triangle GIH$,`),
+          m(`\\angle A = \\angle G = 60^\\circ,\\; \\angle B = \\angle I = 58^\\circ`),
+          m(`\\angle C = \\angle H = 62^\\circ`, `given`),
+          m(`\\therefore\\; \\triangle ABC \\sim \\triangle GIH`, `AAA`),
         ],
       },
       {
-        bare: true, w: 158,
+        bare: true,
+        offsetY: 288,
         steps: [
-          h("(c)"),
-          m(`\\dfrac{AB}{XZ} = \\dfrac{AC}{XY} = \\dfrac{3}{2}`),
-          m(`\\angle A = \\angle X`),
-          m(`\\triangle ABC \\sim \\triangle XZY`),
-          t(`(ratio of 2 sides, inc. $\\angle$)`),
+          t(`In $\\triangle ABC$ and $\\triangle XZY$,`),
+          m(`\\tfrac{AB}{XZ} = \\tfrac{6}{4} = \\tfrac{3}{2} = \\tfrac{9}{6} = \\tfrac{AC}{XY}`),
+          m(`\\angle A = \\angle X = 80^\\circ`, `given`),
+          m(`\\therefore\\; \\triangle ABC \\sim \\triangle XZY`, `ratio of 2 sides, inc. $\\angle$`),
+        ],
+      },
+    ],
+  },
+
+  /* ── PAGE 4 ── */
+  {
+    id: "q9d",
+    flow: "col",
+    boxes: [
+      {
+        bare: true,
+        offsetY: 0,
+        steps: [
+          t(`In $\\triangle PQR$ and $\\triangle YXZ$,`),
+          m(`\\angle R = \\angle Z = 52^\\circ`, `given`),
+          m(`\\angle P = 180^\\circ - 78^\\circ - 52^\\circ = 50^\\circ = \\angle Y`),
+          m(`\\angle Q = 78^\\circ = \\angle X`, `$\\angle$ sum of $\\triangle$`),
+          m(`\\therefore\\; \\triangle PQR \\sim \\triangle YXZ`, `AAA`),
         ],
       },
       {
-        bare: true, w: 158,
+        bare: true,
+        offsetY: 144,
         steps: [
-          h("(d)"),
-          m(`\\angle P = 180^\\circ - 78^\\circ - 52^\\circ`),
-          m(`= 50^\\circ = \\angle Y`),
-          m(`\\triangle PQR \\sim \\triangle YXZ`),
-          t(`(AAA)`),
+          t(`In $\\triangle ACB$ and $\\triangle PQR$,`),
+          m(`\\tfrac{12}{15} = \\tfrac{6}{7.5} = \\tfrac{16}{20} = \\tfrac{4}{5}`),
+          m(`\\therefore\\; \\tfrac{AC}{PQ} = \\tfrac{CB}{QR} = \\tfrac{AB}{PR}`),
+          m(`\\therefore\\; \\triangle ACB \\sim \\triangle PQR`, `3 sides prop.`),
         ],
       },
       {
-        bare: true, w: 158,
+        bare: true,
+        offsetY: 288,
         steps: [
-          h("(e)"),
-          m(`\\dfrac{AC}{PQ} = \\dfrac{CB}{QR} = \\dfrac{AB}{PR} = \\dfrac{4}{5}`),
-          m(`\\triangle ACB \\sim \\triangle PQR`),
-          t(`(3 sides prop.)`),
-        ],
-      },
-      {
-        bare: true, w: 158,
-        steps: [
-          h("(f)"),
-          m(`\\dfrac{PQ}{YZ} = \\dfrac{PR}{YX} = \\dfrac{3}{2}`),
-          m(`\\angle P = \\angle Y`),
-          m(`\\triangle PQR \\sim \\triangle YZX`),
-          t(`(ratio of 2 sides, inc. $\\angle$)`),
+          t(`In $\\triangle PQR$ and $\\triangle YZX$,`),
+          m(`\\tfrac{PQ}{YZ} = \\tfrac{7.5}{5} = \\tfrac{3}{2} = \\tfrac{10.5}{7} = \\tfrac{PR}{YX}`),
+          m(`\\angle P = \\angle Y = 60^\\circ`, `given`),
+          m(`\\therefore\\; \\triangle PQR \\sim \\triangle YZX`, `ratio of 2 sides, inc. $\\angle$`),
         ],
       },
     ],
@@ -395,7 +331,7 @@ export const SOLUTIONS = [
           t(`In $\\triangle ABC$ and $\\triangle CBD$,`),
           m(`\\angle ABC = \\angle CBD`, `given`),
           m(`\\angle ACB = \\angle CDB = 90^\\circ`, `given`),
-          m(`\\angle BAC = 180^\\circ - 90^\\circ - \\angle ABC = \\angle BCD`, `$\\angle$ sum of $\\triangle$`),
+          m(`\\angle BAC = \\angle BCD`, `$\\angle$ sum of $\\triangle$`),
           m(`\\therefore\\; \\triangle ABC \\sim \\triangle CBD`, `AAA`),
         ],
       },
@@ -403,10 +339,9 @@ export const SOLUTIONS = [
         bare: true,
         steps: [
           h("(b)"),
-          m(`\\because\\; \\triangle ABC \\sim \\triangle CBD`, `proved in (a)`),
-          m(`\\therefore\\; \\dfrac{BA}{BC} = \\dfrac{BC}{BD}`, `corr. sides, $\\sim\\triangle$s`),
+          m(`\\dfrac{BA}{BC} = \\dfrac{BC}{BD}`, `corr. sides, $\\sim\\triangle$s`),
           m(`\\dfrac{BA}{10\\text{ cm}} = \\dfrac{10\\text{ cm}}{8\\text{ cm}}`),
-          m(`BA = \\dfrac{100}{8}\\text{ cm} = ${uu(`12.5\\text{ cm}`)}`),
+          m(`BA = ${uu(`12.5\\text{ cm}`)}`),
         ],
       },
     ],
@@ -554,7 +489,7 @@ export const SOLUTIONS = [
           t(`In $\\triangle ABE$ and $\\triangle CDE$,`),
           m(`\\angle ABE = \\angle CDE = 90^\\circ`, `given`),
           m(`\\angle AEB = \\angle CED`, `common $\\angle$`),
-          m(`\\angle BAE = 180^\\circ - 90^\\circ - \\angle AEB = \\angle DCE`, `$\\angle$ sum of $\\triangle$`),
+          m(`\\angle BAE = \\angle DCE`, `$\\angle$ sum of $\\triangle$`),
           m(`\\therefore\\; \\triangle ABE \\sim \\triangle CDE`, `AAA`),
         ],
       },
@@ -562,10 +497,9 @@ export const SOLUTIONS = [
         bare: true,
         steps: [
           h("(b)"),
-          t(`Let $DE = x\\text{ m}$. Then $BE = (4 + x)\\text{ m}$.`),
-          m(`\\dfrac{BE}{DE} = \\dfrac{AB}{CD}`, `corr. sides, $\\sim\\triangle$s`),
-          m(`\\dfrac{4 + x}{x} = \\dfrac{9}{1.5} = 6`),
-          m(`4 + x = 6x \\implies 5x = 4 \\implies DE = ${uu(`0.8\\text{ m}`)}`),
+          t(`Let $DE = x\\text{ m}$, so $BE = (4 + x)\\text{ m}$.`),
+          m(`\\dfrac{4 + x}{x} = \\dfrac{9}{1.5} = 6`, `corr. sides, $\\sim\\triangle$s`),
+          m(`4 + x = 6x \\implies DE = ${uu(`0.8\\text{ m}`)}`),
         ],
       },
     ],
@@ -578,25 +512,21 @@ export const SOLUTIONS = [
         bare: true,
         steps: [
           h("(a)"),
-          t(`In $\\triangle ABC$ and $\\triangle DBA$,`),
-          m(`\\angle ACB = \\angle DAB = 90^\\circ`, `given`),
-          m(`\\angle ABC = \\angle DBA`, `common $\\angle$`),
-          m(`\\angle BAC = 180^\\circ - \\angle ACB - \\angle ABC = \\angle BDA`, `$\\angle$ sum of $\\triangle$`),
+          t(`In $\\triangle ABC$ and $\\triangle DBA$: $\\angle ACB = \\angle DAB = 90^\\circ$ (given),`),
+          t(`$\\angle ABC = \\angle DBA$ (common $\\angle$), $\\angle BAC = \\angle BDA$ ($\\angle$ sum of $\\triangle$).`),
           m(`\\therefore\\; \\triangle ABC \\sim \\triangle DBA`, `AAA`),
-          t(`Similarly, in $\\triangle DAC$ and $\\triangle DBA$: $\\angle ACD = \\angle BAD = 90^\\circ$, $\\angle ADC = \\angle BDA$ (common $\\angle$), $\\angle CAD = \\angle ABD$ ($\\angle$ sum of $\\triangle$).`),
-          m(`\\therefore\\; \\triangle DAC \\sim \\triangle DBA`, `AAA`),
-          m(`\\therefore\\; \\triangle ABC \\sim \\triangle DBA \\sim \\triangle DAC`),
+          t(`Similarly, $\\angle ACD = \\angle BAD = 90^\\circ$, $\\angle ADC = \\angle BDA$, $\\angle CAD = \\angle ABD$.`),
+          m(`\\therefore\\; \\triangle DAC \\sim \\triangle DBA \\sim \\triangle ABC`, `AAA`),
         ],
       },
       {
         bare: true,
         steps: [
           h("(b)"),
-          m(`\\because\\; \\triangle DAC \\sim \\triangle ABC`, `proved in (a)`),
-          m(`\\therefore\\; \\dfrac{DA}{AB} = \\dfrac{AC}{BC}`, `corr. sides, $\\sim\\triangle$s`),
-          m(`\\dfrac{DA}{13\\text{ cm}} = \\dfrac{12\\text{ cm}}{5\\text{ cm}} \\implies DA = ${uu(`31.2\\text{ cm}`)}`),
-          m(`\\dfrac{CD}{CA} = \\dfrac{CA}{CB}`, `corr. sides, $\\sim\\triangle$s`),
-          m(`\\dfrac{CD}{12\\text{ cm}} = \\dfrac{12\\text{ cm}}{5\\text{ cm}} \\implies CD = ${uu(`28.8\\text{ cm}`)}`),
+          m(`\\because\\; \\triangle DAC \\sim \\triangle ABC`),
+          m(`\\dfrac{DA}{AB} = \\dfrac{AC}{BC}`, `corr. sides, $\\sim\\triangle$s`),
+          m(`\\dfrac{DA}{13} = \\dfrac{12}{5} \\implies DA = ${uu(`31.2\\text{ cm}`)}`),
+          m(`\\dfrac{CD}{12} = \\dfrac{12}{5} \\implies CD = ${uu(`28.8\\text{ cm}`)}`),
         ],
       },
     ],
@@ -643,28 +573,30 @@ export const SOLUTIONS = [
 
 /* ── LEFT-MARGIN CONTROLS ── */
 const UNDER = {
-  q1: [41.3, 77.5, 4, 0.72],
-  q2: [41.3, 77.5, 6, 0.72],
-  q3: [41.3, 77.5, 4, 0.72],
-  q4: [41.3, 458.5, 4, 0.72],
-  q5: [41.3, 77.5, 4, 0.72],
-  q6: [41.3, 458.5, 4, 0.72],
-  q7: [41.3, 77.5, 4, 0.72],
-  q8: [41.3, 458.5, 4, 0.72],
-  q9: [41.3, 77.5, 6, 0.72],
-  q10: [45.7, 77.5, 6, 0.72],
-  q11: [45.7, 458.5, 4, 0.72],
-  q12: [45.7, 77.5, 4, 0.72],
-  q13: [45.7, 458.5, 4, 0.72],
-  q14: [45.7, 77.5, 6, 0.72],
-  q15: [45.7, 458.5, 4, 0.72],
-  q16: [45.7, 77.5, 4, 0.72],
-  q17: [45.7, 458.5, 4, 0.72],
-  q18: [45.7, 77.5, 4, 0.72],
-  q19: [45.7, 458.5, 4, 0.72],
-  q20: [45.7, 77.5, 6, 0.72],
-  q21: [45.7, 458.5, 4, 0.72],
-  q22: [45.7, 77.5, 4, 0.72],
+  q1: [38.3, 494.1, 4, 0.72],
+  q2: [20.9, 708.1, 3, 0.68],
+  q2c: [38.3, 98.7, 4, 0.72],
+  q3: [38.3, 440.6, 4, 0.72],
+  q4: [297.0, 440.6, 4, 0.72],
+  q5: [38.3, 620.6, 4, 0.72],
+  q6: [297.0, 620.6, 4, 0.72],
+  q7: [38.3, 98.4, 4, 0.72],
+  q8: [297.0, 98.8, 4, 0.72],
+  q9: [38.3, 384.7, 6, 0.72],
+  q9d: [26.7, 96.0, 2, 0.68],
+  q10: [44.1, 581.8, 6, 0.72],
+  q11: [44.1, 113.9, 4, 0.72],
+  q12: [44.1, 257.9, 4, 0.72],
+  q13: [44.1, 437.9, 4, 0.72],
+  q14: [44.1, 600.4, 6, 0.72],
+  q15: [44.1, 96.4, 4, 0.72],
+  q16: [44.1, 257.9, 4, 0.72],
+  q17: [44.1, 440.3, 4, 0.72],
+  q18: [44.1, 603.0, 4, 0.72],
+  q19: [44.1, 96.4, 4, 0.72],
+  q20: [44.1, 366.2, 6, 0.72],
+  q21: [44.1, 567.0, 4, 0.72],
+  q22: [44.1, 96.4, 4, 0.72],
 };
 for (const s of SOLUTIONS) {
   const u = UNDER[s.id];
