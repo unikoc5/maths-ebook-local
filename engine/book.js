@@ -33,10 +33,38 @@ export const BOOK_NAME = [BOOK.form, BOOK.code, BOOK.title].filter(Boolean).join
 const { SOLUTIONS } = await import(new URL(`solutions.js${ASSET_Q}`, moduleDir).href);
 export const SOLUTION_BY_ID = Object.fromEntries(SOLUTIONS.map((s) => [s.id, s]));
 
-const upper = /^jm(?:1[2-79][a-e]|20[a-e]|2[23][abc]|1517)$/.test(BOOK_ID);
+if (BOOK.links) {
+  try {
+    const lr = await fetch(`${BOOK_DIR}links.json${ASSET_Q}`, { cache: "no-cache" });
+    if (lr.ok) {
+      const lmap = await lr.json();
+      for (const [qid, spec] of Object.entries(lmap)) {
+        const sol = SOLUTION_BY_ID[qid];
+        if (!sol || sol.links?.length || !spec?.links?.length) continue;
+        sol.links = spec.links;
+        const flat = [];
+        for (const box of sol.boxes || []) {
+          for (const st of box.steps || []) if (!st.h) flat.push(st);
+        }
+        for (const lk of spec.links) {
+          for (const idx of lk.steps || []) {
+            const st = flat[idx < 0 ? flat.length + idx : idx];
+            if (!st) continue;
+            if (!st.lk) st.lk = lk.key;
+            else if (Array.isArray(st.lk)) { if (!st.lk.includes(lk.key)) st.lk.push(lk.key); }
+            else if (st.lk !== lk.key) st.lk = [st.lk, lk.key];
+          }
+        }
+      }
+    }
+  } catch {}
+}
+
+const indices = /^jm24[abc]$/.test(BOOK_ID);
+const upper = indices || /^jm(?:1[2-79][a-e]|20[a-e]|2[23][abc]|1517)$/.test(BOOK_ID);
 const classroom = upper ? await import("./widgets/s2-classroom.js") : /^jm(?:0[0-9]|10)[a-z]$/.test(BOOK_ID) && BOOK.widgets !== false
   ? await import("./widgets/s1-classroom.js") : null;
-const widgets = BOOK.widgets === false ? {} : await import(new URL(`widgets.js${ASSET_Q}`, moduleDir).href);
+const widgets = indices ? (await import("./widgets/jm24/index.js")).workshop(BOOK_ID) : BOOK.widgets === false ? {} : await import(new URL(`widgets.js${ASSET_Q}`, moduleDir).href);
 
 export function hasGraphic(id) {
   return Boolean(widgets.hasGraphic?.(id));
@@ -53,7 +81,7 @@ export function getS2Lesson(id) {
 }
 
 /** Solution-guide videos (book.json "guides"), keyed by question id. */
-export const GUIDE_BY_ID = Object.fromEntries((BOOK.guides || []).map((g) => [g.q, g]));
+export const GUIDE_BY_ID = Object.fromEntries((BOOK.guides || []).map((g) => [g.q, indices ? {...g, s2:true} : g]));
 
 export function hasGuide(id) {
   return Boolean(GUIDE_BY_ID[id]);

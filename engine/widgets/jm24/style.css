@@ -1,0 +1,84 @@
+.j24,.jf24{--ink:#182f51;--b:#224dc0;--o:#ae420e;--p:#7135a8;color:var(--ink);font:500 clamp(16px,2.45cqw,21px)/1.48 system-ui;text-align:center}
+.j24 h2{font:700 clamp(22px,4cqw,30px)/1.16 system-ui;margin:12px 0 7px;letter-spacing:-.03em}
+.j24 p{max-width:65ch;margin:0 auto 14px;color:#405675}
+.j24 .jpanel{border:1px solid #d7e1ee;border-radius:16px;background:white;padding:clamp(8px,2cqw,22px);margin:9px 0;overflow-wrap:anywhere}
+.j24 :is(button,select){min-height:42px;padding:8px 14px;border-radius:9px;border:1px solid #a8bada;background:white;color:#1d3e7e;cursor:pointer;font:600 clamp(15px,2.45cqw,18px)/1.32 system-ui}
+.j24 button:hover{background:#e5edff;border-color:#264fc9}
+.j24 button[aria-pressed=true]{background:#274eb4;border-color:#274eb4;color:white}
+.j24 button:focus-visible{outline:3px solid #e98b19;outline-offset:2px}
+.j24 .jfooter button:first-child:not([aria-pressed=true]){background:#ebf0ff}
+:is(.j24,.jf24) .jrow{display:flex;gap:.36em;align-items:center;justify-content:center;flex-wrap:wrap;margin:.55em 0}
+:is(.j24,.jf24) .jrow:empty{display:none}
+:is(.j24,.jf24) .jnote{font-size:.92em;background:#f0f4fc;color:#284169;padding:10px;border-radius:9px;margin:10px auto 0}
+:is(.j24,.jf24) .jt{display:inline-flex;align-items:center;justify-content:center;background:var(--pale);color:var(--tone);border:1px solid color-mix(in srgb,var(--tone) 28%,white);border-radius:8px;padding:.25em .48em;min-width:1.45em;font-weight:650;box-sizing:border-box}
+:is(.j24,.jf24) .t0{--tone:var(--b);--pale:#edf3ff}
+:is(.j24,.jf24) .t1{--tone:var(--o);--pale:#fff0de}
+:is(.j24,.jf24) .t2{--tone:var(--p);--pale:#f4ecff}
+:is(.j24,.jf24) .t3{--tone:#536b89;--pale:#f1f4f9}
+:is(.j24,.jf24) .jbar{display:grid;grid-template-columns:minmax(3em,auto) 1fr auto;align-items:center;color:var(--tone);gap:12px;margin:16px 0}
+:is(.j24,.jf24) .jbar span{height:1.35em;background:#edf1f6;border-radius:6px;overflow:hidden}
+:is(.j24,.jf24) .jbar i{display:block;background:var(--tone);height:100%;border-radius:6px}
+:is(.j24,.jf24) table{width:100%;margin:auto;border-collapse:collapse}
+:is(.j24,.jf24) :is(td,th){padding:7px 3px;border-bottom:1px solid #dee6ef}
+:is(.j24,.jf24) th{font-size:.85em;color:#48618a;background:#f5f8fd}
+:is(.j24,.jf24) .jbits{display:flex;justify-content:center;gap:3px;font:700 clamp(13px,4cqw,24px)/1.45 system-ui;align-items:end;margin:10px 0}
+:is(.j24,.jf24) .jbits>span{flex:1;max-width:3.2em;min-width:0}
+:is(.j24,.jf24) .jbits small{display:block;font-size:.67em}
+:is(.j24,.jf24) .jbits :is(button,.jt){width:100%;padding:4px 0;min-width:0;font-size:1em}
+:is(.j24,.jf24) .jbits.long{font-size:clamp(11px,3.6cqw,20px)}
+:is(.j24,.jf24) .jout{position:relative}.j24 .jout .jt{opacity:.58}
+:is(.j24,.jf24) .jout:after{content:"";position:absolute;left:0;right:0;top:48%;height:3px;transform:rotate(-28deg);background:#bd3518}
+.j24 .katex{white-space:normal}
+.s2s-stage:has(.jf24){background:#f4f7fe}
+.s2s-visual:has(.jf24){container-type:size}
+.jf24{width:99%;max-height:100%;overflow:auto;font-size:min(clamp(14px,4.5cqw,24px),max(14px,7.6cqh));padding:4px;box-sizing:border-box}
+.jf24 .jnote{background:white}
+.jf24 .jrow{margin:.42em auto}
+.jf24 .jt{padding:.21em .36em}
+.jf24 .jbits{margin:5px auto}
+.jf24 .jbar{margin:10px auto}
+.jf24 td{padding:3px}
+.j24 .jshift{display:inline-block;color:#ad3b08;transition:transform .25s}
+.j24 .jband{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;margin:5px 0}
+.j24 .jband .jt{font-size:.9em}
+@container(max-width:490px){.j24 button{padding:7px}.j24 .jbar{font-size:.88em;gap:6px}.j24 .jpanel{padding:7px}.j24 .jbits{gap:2px}.j24 .katex{font-size:1.08em}}
+
+
+.jf24 .jcopies .jrow{margin:.12em auto}
+.jf24 .jcopies{font-size:min(1em,6cqh)}
+.jf24 .jcopies .jt{padding:.1em .32em}
+.jf24 .jbits.long small{font-size:clamp(9px,2.9cqw,13px)}
+.jf24 .jbits.long{gap:1px}
+
+@container (height < 355px){
+ .jf24{padding:3px;font-size:clamp(14px,6.6cqh,21px)}
+ .jf24 .jrow{margin:.24em auto;gap:.24em}
+ .jf24 .jt{padding:.1em .26em}
+ .jf24 :is(th,td){padding:2px}
+ .jf24 .jnote{margin:4px auto;padding:4px}
+ .jf24 .jbits{margin:2px auto}
+ .jf24 .jbits .jt{padding:1px 0}
+ .jf24[data-scene=c22] :is(th,td){padding:0}
+ .jf24[data-scene=c22] td .jt{padding:0 .24em}
+ .jf24[data-scene=c22] .jrow:first-child{font-size:.86em;gap:2px}
+}
+@container (height < 225px){
+ .jf24 .jrow{margin:2px auto}
+ .jf24 .jbits.long{font-size:14px}
+ .jf24 .jnote{padding:2px}
+ .jf24[data-scene^=a79] .jt{padding:0 .2em}
+ .jf24[data-scene^=a79] :is(th,td){padding:1px}
+ .jf24 .jbar{margin:4px auto}
+}
+
+@container (height < 225px){
+ .jf24[data-scene=c54b] .jbits small{display:none}
+ .jf24[data-scene=c54b] .jbits:first-of-type small{display:block}
+ .jf24[data-scene=c54b] .jbits:nth-child(2) small{display:block}
+}
+
+.j24 .jfooter .jrow .jrow{margin:0}
+.j24 .jpanel:has(svg){padding:10px}
+.j24 .jpanel svg{display:block;margin:auto}
+.j24 .jpanel:has(svg) .jnote{margin:2px auto;padding:5px}
+.j24 .jpanel:has(svg) .jrow{margin:6px auto}

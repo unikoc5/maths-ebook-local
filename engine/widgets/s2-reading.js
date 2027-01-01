@@ -24,6 +24,7 @@ const clues={
 };
 export function instruction(book,id){
  const b=book.slice(2),n=+id.slice(1);
+ if(print[book]?.heading)return print[book].heading(n);
  if(b==='12a')return 'Factorize.';
  if(b==='12b'&&n<32)return n===4?'Prove the identity.':n<=13?'Test whether the equation is an identity.':'Find the unknowns.';
  if(b==='12c')return n<23||n===50||n===59?'Expand and simplify.':'Factorize.';
@@ -53,7 +54,8 @@ export function reading(card,id,book,image,guide,pause){
  const ratio=mountPaper(paper,rects,image,book.toUpperCase()+' '+id.toUpperCase());
  paper.style.setProperty('--fit',ratio*18+'dvh');
  const starter=clues[book.slice(2)]?.[id.replace(/^q/,'')]||guide?.working?.[0]?.why;
- const targets=signals[book+id]||[];
+ const part=book.startsWith('jm24')?card.querySelector('[data-do^="part:"][aria-pressed="true"]')?.dataset.do.split(':')[1]:null;
+ const targets=signals[book+id+':'+part]||signals[book+id]||[];
  const cycle=document.createElement('button');
  cycle.className='clue-next';
  cycle.hidden=true;
@@ -77,6 +79,10 @@ export function reading(card,id,book,image,guide,pause){
   if(!manual&&targets.length>1&&book==='jm19d'&&(id==='q20'||id==='q17')){
    const next=Number(i>=(id==='q20'?2:1));
    if(next!==index){index=next;locate()}
+  }
+  if(!manual&&targets.length>1&&book.startsWith('jm24')){
+   const next=Math.min(targets.length-1,Math.floor(i/2));
+   if(index!==next){index=next;locate()}
   }
   current=guide?.working?.[i]?.why||cue||'';
   hint.textContent=targets.length?actions[targets[index][5]]:starter||current;
