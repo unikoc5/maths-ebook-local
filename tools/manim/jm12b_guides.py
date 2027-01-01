@@ -46,7 +46,7 @@ class Q30(Jm10cFilm):
         c2 = make_badge(self, r"\text{const}:\; -2B = 12 \implies B = -6", 56, 63, 78, 12, "#f5f3ff", VIOLET, VIOLET, size=4.2, sw=1.8)
         c3 = make_badge(self, r"x:\; A = (-6)(-3)+2 = 20", 56, 78, 78, 12, "#fef3c7", AMBER, INK, size=4.3, sw=1.8)
 
-        self.step_line("Match x^2 & const:", BLUE, size=4.0, bold=True, dy=4.8)
+        self.step_line("Match x² & const:", BLUE, size=4.0, bold=True, dy=4.8)
         self.play(GrowFromCenter(c1), run_time=0.45)
         self.tex_line(r"C = -3,\; B = -6", VIOLET, size=4.2, gap=2.6)
         self.play(GrowFromCenter(c2), run_time=0.45)

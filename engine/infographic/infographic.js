@@ -1,4 +1,4 @@
-import { BOOK, BOOK_ID } from "../book.js?v=s2v19";
+import { BOOK, BOOK_ID } from "../book.js?v=s2v21";
 import { render } from "./kit.js";
 
 /**

@@ -1,4 +1,4 @@
-import { BOOK, BOOK_DIR } from "../book.js?v=s2v19";
+import { BOOK, BOOK_DIR } from "../book.js?v=s2v21";
 
 const PAGE_W = 595.32;
 /** Half the play button: it straddles the panel's top-right corner. */

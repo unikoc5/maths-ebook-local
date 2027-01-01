@@ -144,10 +144,19 @@ function drawing(m, t, play = null) {
     const B = z.B;
     const point = ([x, y]) => [190 + (x * 139) / B, 166 - (y * 139) / B];
     const step = B > 14 ? Math.ceil(B / 6) : B > 8 ? 2 : 1;
-    for (let i = -Math.floor(B / step) * step; i <= B; i += step) {
+    const maxTick = Math.floor(B / step) * step;
+    const maxChars = String(-maxTick).length;
+    const tickFs = maxChars >= 5 ? 11 : maxChars >= 4 ? 12 : 13;
+    const pxStep = (step * 139) / B;
+    const xLabelEvery = Math.max(1, Math.ceil((maxChars * tickFs * 0.65 + 8) / pxStep));
+    for (let i = -maxTick; i <= B; i += step) {
       const x = point([i, i]);
       s += L([x[0], 27], [x[0], 305], i ? "#d5e2e5" : inkBlue, i ? 1 : 1.5) + L([51, x[1]], [329, x[1]], i ? "#d5e2e5" : inkBlue, i ? 1 : 1.5);
-      if (i && (B >= 8 || i % 2 === 0)) s += C(i, x[0], 322, "middle", 13) + C(i, 42, x[1] + 5, "end", 13);
+      if (i && (B >= 8 || i % 2 === 0)) {
+        const idx = Math.round(i / step);
+        if (idx % xLabelEvery === 0) s += C(i, x[0], 322, "middle", tickFs);
+        s += C(i, 42, x[1] + 4, "end", tickFs);
+      }
     }
     const vars = /19C(14|15|26)$/.test(m.id) ? ["a", "b"] : ["x", "y"];
     s += C(vars[0], 348, 171) + C(vars[1], 190, 18);

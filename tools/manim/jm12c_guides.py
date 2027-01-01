@@ -104,7 +104,7 @@ class Q76(Jm10cFilm):
         a_box = make_badge(self, r"A = 5(p+2q) = 5p+10q", 56, 24, 86, 12, "#eff6ff", BLUE, BLUE, size=4.1, sw=2.0)
         b_box = make_badge(self, r"B = 4(q-p) = 4q-4p", 56, 39, 86, 12, "#fff1f2", CORAL, CORAL, size=4.1, sw=2.0)
         self.play(FadeIn(a_box, b_box), run_time=0.45)
-        self.step_line("Rewrite as A^2 - B^2:", INK, size=4.0, bold=True, dy=4.8)
+        self.step_line("Rewrite as A² − B²:", INK, size=4.0, bold=True, dy=4.8)
         self.tex_line(r"[A + B][A - B]", INK, size=4.2, gap=2.6)
         self.mark_stop(0.35)
 
@@ -149,7 +149,7 @@ class Q81(Jm10cFilm):
 
         # Split via A^2 - B^2
         ans = make_badge(self, r"(10y + 2z - 3)(10y - 2z - 3)", 56, 82, 90, 15, "#dff3e6", GREEN, GREEN, size=4.2, sw=2.2)
-        self.step_line("Split A^2 - B^2:", GREEN, size=4.0, bold=True, dy=4.8)
+        self.step_line("Split A² − B²:", GREEN, size=4.0, bold=True, dy=4.8)
         self.play(GrowFromCenter(ans), Flash(self.P(56, 82), color=GREEN, num_lines=10), run_time=0.55)
         self.tex_line(r"= (10y+2z-3)(10y-2z-3)", GREEN, size=3.4, gap=2.6)
         self.mark_stop(0.55)

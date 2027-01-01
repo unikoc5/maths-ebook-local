@@ -28,7 +28,7 @@ class Q17(Jm10cFilm):
         # Act 1: Rewrite using (2k-1)(2k+1) = (2k)^2 - 1^2
         r1 = make_badge(self, r"(2^2-1^2) - (4^2-1^2) + (6^2-1^2) - (8^2-1^2) + \cdots", 56, 26, 94, 13, "#eff6ff", BLUE, BLUE, size=3.2, sw=2.0)
         self.play(FadeIn(r1), run_time=0.45)
-        self.step_line("Rewrite as (2k)^2 - 1^2:", INK, size=3.9, bold=True, dy=4.8)
+        self.step_line("Rewrite as (2k)² − 1²:", INK, size=3.9, bold=True, dy=4.8)
         self.tex_line(r"2^2 - 1^2 - 4^2 + 1^2 + \cdots", BLUE, size=3.6, gap=2.6)
         self.mark_stop(0.35)
 
@@ -38,7 +38,7 @@ class Q17(Jm10cFilm):
         m2 = self.tex_at(r"-1^2", 72, 46, CORAL, 5.0, max_w=16)
         p2 = self.tex_at(r"+1^2", 92, 46, CORAL, 5.0, max_w=16)
         self.play(FadeIn(m1, p1, m2, p2), run_time=0.35)
-        self.step_line("Collide all -1^2 & +1^2:", CORAL, size=3.9, bold=True, dy=4.8)
+        self.step_line("Collide all −1² & +1²:", CORAL, size=3.9, bold=True, dy=4.8)
         collide_cancel(self, m1, p1, result_tex=r"0", result_color=GREEN, size=4.2, mid_pt=self.P(40, 46), result_pos=self.P(40, 56))
         collide_cancel(self, m2, p2, result_tex=r"0", result_color=GREEN, size=4.2, mid_pt=self.P(82, 46), result_pos=self.P(82, 56))
         self.tex_line(r"(2^2-4^2)+(6^2-8^2)+\cdots", INK, size=3.6, gap=2.6)
@@ -71,7 +71,7 @@ class Q18(Jm10cFilm):
         mq = self.tex_at(r"-q^2", 78, 28, TEAL, 4.6, max_w=14)
         pq = self.tex_at(r"+4pq", 96, 28, GREEN, 4.6, max_w=16)
         self.play(FadeIn(pa, qa, mp, mq, pq), run_time=0.4)
-        self.step_line("(a) Cancel p^2 and q^2:", BLUE, size=3.9, bold=True, dy=4.6)
+        self.step_line("(a) Cancel p² and q²:", BLUE, size=3.9, bold=True, dy=4.6)
         collide_cancel(self, pa, mp, result_tex=r"0", result_color=GREEN, size=4.0, mid_pt=self.P(38, 39), result_pos=self.P(38, 44))
         collide_cancel(self, qa, mq, result_tex=r"0", result_color=GREEN, size=4.0, mid_pt=self.P(60, 39), result_pos=self.P(60, 44))
         self.tex_line(r"(a)\; 4pq", GREEN, size=4.5, gap=2.4)

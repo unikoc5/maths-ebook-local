@@ -16,10 +16,10 @@ class Q6(PctFilm):
         self.title_card("Q6: Food Shop Walk")
 
         ax = 48.0
-        Y = lambda m: 18.0 + ((55.0 - m) / 90.0) * 74.0
-        road = Line(self.P(ax, 15.0), self.P(ax, 95.0), color=INK, stroke_width=self.w(1.6))
-        tN = self.lbl("NORTH (+)", ax, 10.0, GREEN, 5.0)
-        tS = self.lbl("SOUTH (−)", ax, 99.5, RED, 5.0)
+        Y = lambda m: 21.0 + ((55.0 - m) / 90.0) * 68.0
+        road = Line(self.P(ax, 18.5), self.P(ax, 91.5), color=INK, stroke_width=self.w(1.6))
+        tN = self.lbl("NORTH (+)", ax, 13.5, GREEN, 5.0)
+        tS = self.lbl("SOUTH (−)", ax, 96.0, RED, 5.0)
         ticks = VGroup()
         for m in [50, 35, 0, -30]:
             ticks.add(Line(self.P(ax - 2.5, Y(m)), self.P(ax + 2.5, Y(m)), color=INK, stroke_width=self.w(1.1)))
@@ -138,7 +138,7 @@ class Q17(PctFilm):
         X = lambda m: 12.0 + ((m + 500.0) / 1200.0) * 90.0
         yA = 56.0
         road = Line(self.P(8, yA), self.P(106, yA), color=INK, stroke_width=self.w(1.5))
-        head = self.lbl("WEST (−)  ←  School (0)  →  EAST (+)", 57.0, 12.0, INK, 4.9)
+        head = self.lbl("WEST (−)  ←  School (0)  →  EAST (+)", 57.0, 15.0, INK, 4.9)
         marks = VGroup()
         for m, nm, dy in [(-500, "T −500", 8.0), (-200, "Lib −200", 8.0), (0, "0", -7.5), (300, "J +300", 8.0), (700, "Cin +700", -7.5)]:
             marks.add(Line(self.P(X(m), yA - 2.5), self.P(X(m), yA + 2.5), color=INK, stroke_width=self.w(1.1)))

@@ -1,4 +1,4 @@
-import { BOOK, SOLUTION_BY_ID, hasGraphic, hasGuide } from "../book.js?v=s2v19";
+import { BOOK, SOLUTION_BY_ID, hasGraphic, hasGuide } from "../book.js?v=s2v21";
 import { guideButton } from "./guide.js?v=s2v19";
 
 const GAP = 7;

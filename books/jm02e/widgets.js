@@ -138,9 +138,9 @@ function q5() {
       T(svg, mx, ny - 39, `${diff >= 0 ? "+" : ""}${diff}`, { "text-anchor": "middle", "font-size": 12.5, "font-weight": 800, fill: ok ? "#065f46" : "#1d4ed8" });
     }
     S("circle", { cx: ox, cy: ny, r: 8, fill: "#2563eb", stroke: "#fff", "stroke-width": 2 }, svg);
-    T(svg, ox, ny + 36, `orig ${orig}`, { "text-anchor": "middle", "font-size": 11, "font-weight": 800, fill: "#1d4ed8" });
+    T(svg, ox, ny + 36, `Original ${orig}`, { "text-anchor": "middle", "font-size": 11, "font-weight": 800, fill: "#1d4ed8" });
     S("circle", { cx: rx, cy: ny, r: 8, fill: ok ? "#059669" : "#d97706", stroke: "#fff", "stroke-width": 2 }, svg);
-    T(svg, rx, ny - 14, `rev ${rNum}`, { "text-anchor": "middle", "font-size": 11, "font-weight": 800, fill: ok ? "#047857" : "#b45309" });
+    T(svg, rx, ny - 14, `Reversed ${rNum}`, { "text-anchor": "middle", "font-size": 11, "font-weight": 800, fill: ok ? "#047857" : "#b45309" });
 
     bannerSlot.replaceChildren(ok
       ? banner("done", "64 − 46 = +18! The original two-digit number is 46:", [

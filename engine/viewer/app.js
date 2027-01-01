@@ -1,4 +1,4 @@
-import { ASSET_Q, BOOK, BOOK_DIR, BOOK_ID, BOOK_NAME, STORAGE, SOLUTION_BY_ID, mountGraphic, pageImage } from "../book.js?v=s2v19";
+import { ASSET_Q, BOOK, BOOK_DIR, BOOK_ID, BOOK_NAME, STORAGE, SOLUTION_BY_ID, mountGraphic, pageImage } from "../book.js?v=s2v21";
 import { createInk } from "../ink/ink.js";
 import { exportAnnotations, exportPdf } from "../export/export.js";
 import {
@@ -6,7 +6,7 @@ import {
 } from "./answers.js?v=s2v20";
 import { renderLinks, clearLinks } from "./links.js?v=s2v19";
 import { addMedia, toggleMedia } from "./media.js?v=s2v19";
-import { openGuide } from "./guide.js?v=s2v19";
+import { openGuide } from "./guide.js?v=s2v21";
 import { addInfographics } from "../infographic/infographic.js?v=s2v19";
 import { END_PAGES, mountEndPage } from "./endpages.js?v=s2v19";
 import { FRONT_PAGES, mountFrontPage } from "./frontpages.js?v=s2v19";

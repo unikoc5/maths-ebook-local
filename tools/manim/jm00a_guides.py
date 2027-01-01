@@ -21,6 +21,8 @@ from manim import (
     Rectangle,
     ReplacementTransform,
     Rotate,
+    SurroundingRectangle,
+    Transform,
     VGroup,
     ValueTracker,
     always_redraw,
@@ -303,7 +305,6 @@ class Q25(Jm00Film):
                 "3", "2",
                 r"\dfrac{1}{1+\dfrac{1}{1+\tfrac{2}{3}}}",
                 r"1+\tfrac{1}{2}=\tfrac{3}{2}\;\Rightarrow\;1\div\tfrac{3}{2}=\tfrac{2}{3}",
-                (0.76, 0.24, 15.0, 9.5),
             ),
             (
                 r"\dfrac{1}{1+\dfrac{1}{1+\tfrac{2}{3}}}",
@@ -311,7 +312,6 @@ class Q25(Jm00Film):
                 "5", "3",
                 r"\dfrac{1}{1+\tfrac{3}{5}}",
                 r"1+\tfrac{2}{3}=\tfrac{5}{3}\;\Rightarrow\;1\div\tfrac{5}{3}=\tfrac{3}{5}",
-                (0.72, 0.28, 14.5, 9.5),
             ),
             (
                 r"\dfrac{1}{1+\tfrac{3}{5}}",
@@ -319,7 +319,6 @@ class Q25(Jm00Film):
                 "8", "5",
                 r"\dfrac{5}{8}",
                 r"1+\tfrac{3}{5}=\tfrac{8}{5}\;\Rightarrow\;1\div\tfrac{8}{5}=\tfrac{5}{8}",
-                (0.55, 0.28, 14.5, 9.5),
             ),
         ]
 
@@ -328,28 +327,35 @@ class Q25(Jm00Film):
         self.step_line("Collapse from the bottom UP:", INK, size=3.9, bold=True, dy=4.8)
         self.mark_stop(0.35)
 
-        for i, (_, sum_tex, num_s, den_s, next_tex, note_tex, (rx_f, ry_f, hw, hh)) in enumerate(rungs):
-            # Step A: Highlight active bottom rung using cur's actual bounding box + add (1 + fraction) cleanly upright
-            c_left = cur.get_left()[0]
-            c_right = cur.get_right()[0]
-            c_bot = cur.get_bottom()[1]
-            c_top = cur.get_top()[1]
-            box_center = np.array([
-                c_left + (c_right - c_left) * rx_f,
-                c_bot + (c_top - c_bot) * ry_f,
-                0.0,
-            ])
-            hl_box = Rectangle(
-                width=hw * self.k, height=hh * self.k,
-                fill_color="#fffbeb", fill_opacity=0.22, stroke_color=AMBER, stroke_width=2.2,
-            ).round_corners(0.09).move_to(box_center)
+        for i, (_, sum_tex, num_s, den_s, next_tex, note_tex) in enumerate(rungs):
+            # Step A: Highlight exact bottom sum submobjects (last 5 glyphs: 1 + a/b) via SurroundingRectangle — zero cut-through!
+            sub_add = VGroup(*cur[0][-5:])
+            hl_box = SurroundingRectangle(
+                sub_add,
+                color=AMBER,
+                fill_color="#fffbeb",
+                fill_opacity=0.28,
+                stroke_width=2.0,
+                corner_radius=0.06,
+                buff=0.048,
+            ).set_z_index(-1)
             add_lbl = self.tex_at(r"\text{1. Add bottom rung:}", 82, 18, AMBER, 3.4, max_w=46)
             card = make_badge(self, sum_tex, 82, 31, 46, 15, "#fffbeb", AMBER, AMBER, size=4.1, sw=1.8)
-            self.play(Create(hl_box), FadeIn(add_lbl), GrowFromCenter(card), run_time=0.45)
+            self.play(Create(hl_box), sub_add.animate.set_color(AMBER), FadeIn(add_lbl), GrowFromCenter(card), run_time=0.45)
 
-            # Step B: Upright reciprocal swap (numerator <-> denominator glide around separate curved arcs, NEVER colliding or upside-down!)
+            # Step B: Expand highlight box cleanly to exact reciprocal sub-fraction (last 7 glyphs: 1 / (1 + a/b))
             accent = BLUE if i < 2 else GREEN
             bg_col = "#eff6ff" if i < 2 else "#dff3e6"
+            sub_rec = VGroup(*cur[0][-7:])
+            hl_box_rec = SurroundingRectangle(
+                sub_rec,
+                color=accent,
+                fill_color=bg_col,
+                fill_opacity=0.22,
+                stroke_width=2.2,
+                corner_radius=0.08,
+                buff=0.10,
+            ).set_z_index(-1)
             rec_lbl = self.tex_at(r"\text{2. Reciprocal (swap top \& bottom):}", 82, 48, accent, 3.1, max_w=52)
             rec_box = Rectangle(
                 width=46 * self.k, height=22 * self.k,
@@ -366,7 +372,12 @@ class Q25(Jm00Film):
             top_m = self.tex_at(num_s, fx, fy - 4.6, AMBER, 4.4, max_w=10)
             bot_m = self.tex_at(den_s, fx, fy + 4.6, accent, 4.4, max_w=10)
 
-            self.play(FadeIn(rec_lbl, rec_box, lhs_div, arrow_m, bar, top_m, bot_m), run_time=0.4)
+            self.play(
+                Transform(hl_box, hl_box_rec),
+                sub_rec.animate.set_color(accent),
+                FadeIn(rec_lbl, rec_box, lhs_div, arrow_m, bar, top_m, bot_m),
+                run_time=0.45,
+            )
             p_top = top_m.get_center().copy()
             p_bot = bot_m.get_center().copy()
             # Same-sign path_arc=-PI sends top_m clockwise (right arc) and bot_m clockwise (left arc) — zero collision!

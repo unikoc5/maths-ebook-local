@@ -1,4 +1,4 @@
-import { BOOK, BOOK_DIR, BOOK_ID, STORAGE } from "../book.js?v=s2v19";
+import { BOOK, BOOK_DIR, BOOK_ID, STORAGE } from "../book.js?v=s2v21";
 
 /** Landscape slide at the notes' width (595 × 380 pt), so presentation mode shows the whole card. */
 export const DECK_H = 380;

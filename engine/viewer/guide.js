@@ -1,5 +1,5 @@
-import { ASSET_Q, BOOK_DIR, GUIDE_BY_ID, getS2Lesson } from "../book.js?v=s2v19";
-import { openS2Film } from "./s2-studio.js";
+import { ASSET_Q, BOOK_DIR, GUIDE_BY_ID, getS2Lesson } from "../book.js?v=s2v21";
+import { openS2Film } from "./s2-studio.js?v=s2v21";
 
 /**
  * Solution guides: the question's figure animated step by step, following the
