@@ -77,7 +77,7 @@
       return meta ? { ...meta, _tools: e.tools, _manim: e.manim, _label: e.label } : null;
     }))).filter(Boolean);
 
-    const href = (b) => "books/" + b.id + "/" + b.id.toUpperCase() + ".html";
+    const href = (b) => `reader.html?book=${encodeURIComponent(b.id)}`;
     let last = null;
     try { last = localStorage.getItem("library-last"); } catch {}
     const lastBook = books.find((b) => b.id === last);
