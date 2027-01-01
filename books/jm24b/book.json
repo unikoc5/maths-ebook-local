@@ -1,0 +1,88 @@
+{
+  "id": "jm24b",
+  "form": "S3",
+  "code": "JM24 (B)",
+  "title": "Scientific Notation",
+  "topic": "Laws of Indices",
+  "year": 2026,
+  "status": "ready",
+  "storage": "jm24b",
+  "answerScale": 0.88,
+  "source": {
+    "que": "source/S3 JM24 (B) Scientific Notation (QUE).pdf",
+    "ans": "source/S3 JM24 (B) Scientific Notation (ANS).pdf",
+    "ansPageOffset": -1
+  },
+  "sections": [
+    {
+      "id": "convert",
+      "label": "Scientific Notation"
+    },
+    {
+      "id": "ops",
+      "label": "Operations"
+    },
+    {
+      "id": "apps",
+      "label": "Applications"
+    },
+    {
+      "id": "challenge",
+      "label": "Challenge Zone"
+    }
+  ],
+  "continuation": {
+    "top": 72,
+    "x": 48,
+    "width": 500,
+    "bottom": 815
+  },
+  "widgets": true,
+  "media": [],
+  "guides": [
+    {
+      "q": "q22",
+      "scene": "jm24b_guides:Q22",
+      "src": "media/guide-q22.mp4",
+      "poster": "media/guide-q22.jpg",
+      "stops": [
+        5.3,
+        9.2,
+        12.43
+      ]
+    },
+    {
+      "q": "q26",
+      "scene": "jm24b_guides:Q26",
+      "src": "media/guide-q26.mp4",
+      "poster": "media/guide-q26.jpg",
+      "stops": [
+        3.23,
+        7.3,
+        12.7
+      ]
+    },
+    {
+      "q": "q36",
+      "scene": "jm24b_guides:Q36",
+      "src": "media/guide-q36.mp4",
+      "poster": "media/guide-q36.jpg",
+      "stops": [
+        3.9,
+        7.97,
+        11.87
+      ]
+    },
+    {
+      "q": "q49",
+      "scene": "jm24b_guides:Q49",
+      "src": "media/guide-q49.mp4",
+      "poster": "media/guide-q49.jpg",
+      "stops": [
+        6.13,
+        12.3,
+        15.53
+      ]
+    }
+  ]
+}

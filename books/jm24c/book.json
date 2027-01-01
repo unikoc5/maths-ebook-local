@@ -1,0 +1,98 @@
+{
+  "id": "jm24c",
+  "form": "S3",
+  "code": "JM24 (C)",
+  "title": "Number Systems (Denary & Binary)",
+  "topic": "Laws of Indices",
+  "year": 2026,
+  "status": "ready",
+  "storage": "jm24c",
+  "answerScale": 0.88,
+  "source": {
+    "que": "source/S3 JM24 (C) Number Systems (QUE).pdf",
+    "ans": "source/S3 JM24 (C) Number Systems (ANS).pdf",
+    "ansPageOffset": -1
+  },
+  "sections": [
+    {
+      "id": "place",
+      "label": "Place Value & Expanded"
+    },
+    {
+      "id": "convert",
+      "label": "Denary ↔ Binary"
+    },
+    {
+      "id": "expr",
+      "label": "Expressions → Binary"
+    },
+    {
+      "id": "mc",
+      "label": "MC & Challenge"
+    }
+  ],
+  "continuation": {
+    "top": 72,
+    "x": 48,
+    "width": 500,
+    "bottom": 815
+  },
+  "widgets": true,
+  "media": [],
+  "guides": [
+    {
+      "q": "q22",
+      "scene": "jm24c_guides:Q22",
+      "src": "media/guide-q22.mp4",
+      "poster": "media/guide-q22.jpg",
+      "stops": [
+        9.4,
+        14.3
+      ]
+    },
+    {
+      "q": "q43",
+      "scene": "jm24c_guides:Q43",
+      "src": "media/guide-q43.mp4",
+      "poster": "media/guide-q43.jpg",
+      "stops": [
+        5.5,
+        10.3,
+        13.53
+      ]
+    },
+    {
+      "q": "q51",
+      "scene": "jm24c_guides:Q51",
+      "src": "media/guide-q51.mp4",
+      "poster": "media/guide-q51.jpg",
+      "stops": [
+        4.57,
+        8.8,
+        12.03
+      ]
+    },
+    {
+      "q": "q53",
+      "scene": "jm24c_guides:Q53",
+      "src": "media/guide-q53.mp4",
+      "poster": "media/guide-q53.jpg",
+      "stops": [
+        5.27,
+        9.33,
+        12.57
+      ]
+    },
+    {
+      "q": "q54",
+      "scene": "jm24c_guides:Q54",
+      "src": "media/guide-q54.mp4",
+      "poster": "media/guide-q54.jpg",
+      "stops": [
+        4.47,
+        10.1,
+        13.4
+      ]
+    }
+  ]
+}

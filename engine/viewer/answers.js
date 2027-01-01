@@ -1,5 +1,5 @@
 import { BOOK, SOLUTION_BY_ID, hasGraphic, hasGuide } from "../book.js?v=s2v21";
-import { guideButton } from "./guide.js?v=s2v19";
+import { guideButton } from "./guide.js?v=s2v21";
 
 const GAP = 7;
 const CTL = 30;
@@ -1138,7 +1138,7 @@ function answerRight(q, qa, bar, wide) {
   const parked = Array.isArray(sol?.ctlAt);
   // The buttons are outside the region. The step uses the whole box, so a line
   // that fits is not shrunk and the "=" stays with its working.
-  if (parked && /^jm(05|10|15|16|17|19|20)/.test(String(BOOK.id || ""))) {
+  if (parked && /^jm(05|10|15|16|17|19|20|24)/.test(String(BOOK.id || ""))) {
     if (sol?.boxes?.some((b) => b.left != null)) {
       return Math.max(40, q.region[2] - x0 - bar);
     }

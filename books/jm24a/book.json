@@ -1,0 +1,100 @@
+{
+  "id": "jm24a",
+  "form": "S3",
+  "code": "JM24 (A)",
+  "title": "Laws of Indices (A)",
+  "topic": "Laws of Indices",
+  "year": 2026,
+  "status": "ready",
+  "storage": "jm24a",
+  "answerScale": 0.88,
+  "source": {
+    "que": "source/S3 JM24 (A) Laws of Indices (QUE).pdf",
+    "ans": "source/S3 JM24 (A) Laws of Indices (ANS).pdf",
+    "ansPageOffset": -1
+  },
+  "sections": [
+    {
+      "id": "positive",
+      "label": "Positive Indices"
+    },
+    {
+      "id": "negzero",
+      "label": "Negative & Zero"
+    },
+    {
+      "id": "bases",
+      "label": "Common Bases"
+    },
+    {
+      "id": "challenge",
+      "label": "Challenge Zone"
+    }
+  ],
+  "continuation": {
+    "top": 72,
+    "x": 48,
+    "width": 500,
+    "bottom": 815
+  },
+  "widgets": true,
+  "media": [],
+  "guides": [
+    {
+      "q": "q10",
+      "scene": "jm24a_guides:Q10",
+      "src": "media/guide-q10.mp4",
+      "poster": "media/guide-q10.jpg",
+      "stops": [
+        3.23,
+        7.63,
+        12.9,
+        16.13
+      ]
+    },
+    {
+      "q": "q41",
+      "scene": "jm24a_guides:Q41",
+      "src": "media/guide-q41.mp4",
+      "poster": "media/guide-q41.jpg",
+      "stops": [
+        3.13,
+        8.33,
+        14.07,
+        17.3
+      ]
+    },
+    {
+      "q": "q63",
+      "scene": "jm24a_guides:Q63",
+      "src": "media/guide-q63.mp4",
+      "poster": "media/guide-q63.jpg",
+      "stops": [
+        4.8,
+        9.63,
+        14.63
+      ]
+    },
+    {
+      "q": "q71",
+      "scene": "jm24a_guides:Q71",
+      "src": "media/guide-q71.mp4",
+      "poster": "media/guide-q71.jpg",
+      "stops": [
+        4.9,
+        8.8,
+        12.7
+      ]
+    },
+    {
+      "q": "q79",
+      "scene": "jm24a_guides:Q79",
+      "src": "media/guide-q79.mp4",
+      "poster": "media/guide-q79.jpg",
+      "stops": [
+        14.53,
+        17.77
+      ]
+    }
+  ]
+}
