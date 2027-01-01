@@ -1,0 +1,599 @@
+{
+  "q7": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the speed"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q8": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q9": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the number"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q10": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the speed"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q11": {
+    "links": [
+      {
+        "key": "ask",
+        "color": "amber",
+        "note": "answer the question asked",
+        "q": [
+          "what is the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q12": {
+    "links": [
+      {
+        "key": "expr",
+        "color": "amber",
+        "note": "express in required form",
+        "q": [
+          "express your answer"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q13": {
+    "links": [
+      {
+        "key": "expr",
+        "color": "amber",
+        "note": "express in required form",
+        "q": [
+          "express the following"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q14": {
+    "links": [
+      {
+        "key": "ask",
+        "color": "amber",
+        "note": "answer the question asked",
+        "q": [
+          "how many"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q15": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q16": {
+    "links": [
+      {
+        "key": "ask",
+        "color": "amber",
+        "note": "answer the question asked",
+        "q": [
+          "what is the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q17": {
+    "links": [
+      {
+        "key": "expr",
+        "color": "amber",
+        "note": "express in required form",
+        "q": [
+          "express your answer"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q18": {
+    "links": [
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "explain your answer"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q19": {
+    "links": [
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "do you agree"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q20": {
+    "links": [
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "explain your answer"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q21": {
+    "links": [
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "explain your answer"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q22": {
+    "links": [
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "explain your answer"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q23": {
+    "links": [
+      {
+        "key": "rate",
+        "color": "pink",
+        "note": "use rate $= \\frac{\\text{quantity}}{\\text{time}}$",
+        "q": [
+          "at a speed of"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the time"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q24": {
+    "links": [
+      {
+        "key": "rate",
+        "color": "pink",
+        "note": "use rate $= \\frac{\\text{quantity}}{\\text{time}}$",
+        "q": [
+          "average speed"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q25": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the price"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q26": {
+    "links": [
+      {
+        "key": "ask",
+        "color": "amber",
+        "note": "answer the question asked",
+        "q": [
+          "what is the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q27": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the price"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q28": {
+    "links": [
+      {
+        "key": "ask",
+        "color": "amber",
+        "note": "answer the question asked",
+        "q": [
+          "how many"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q29": {
+    "links": [
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "do you agree"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q30": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the time"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q31": {
+    "links": [
+      {
+        "key": "rate",
+        "color": "pink",
+        "note": "use rate $= \\frac{\\text{quantity}}{\\text{time}}$",
+        "q": [
+          "average speed"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "giv",
+        "color": "blue",
+        "note": "start from given condition",
+        "q": [
+          "it is given that"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "ask",
+        "color": "amber",
+        "note": "answer the question asked",
+        "q": [
+          "how long"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q32": {
+    "links": [
+      {
+        "key": "rate",
+        "color": "pink",
+        "note": "use rate $= \\frac{\\text{quantity}}{\\text{time}}$",
+        "q": [
+          "average speed"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "giv",
+        "color": "blue",
+        "note": "start from given condition",
+        "q": [
+          "it is given that"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "ask",
+        "color": "amber",
+        "note": "answer the question asked",
+        "q": [
+          "how long"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q33": {
+    "links": [
+      {
+        "key": "rate",
+        "color": "pink",
+        "note": "use rate $= \\frac{\\text{quantity}}{\\text{time}}$",
+        "q": [
+          "average speed"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "chg",
+        "color": "blue",
+        "note": "express percentage / difference",
+        "q": [
+          "less than"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "explain your answer"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q34": {
+    "links": [
+      {
+        "key": "rate",
+        "color": "pink",
+        "note": "use rate $= \\frac{\\text{quantity}}{\\text{time}}$",
+        "q": [
+          "average speed"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "giv",
+        "color": "blue",
+        "note": "start from given condition",
+        "q": [
+          "it is given that"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q35": {
+    "links": [
+      {
+        "key": "rate",
+        "color": "pink",
+        "note": "use rate $= \\frac{\\text{quantity}}{\\text{time}}$",
+        "q": [
+          "average speed"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "giv",
+        "color": "blue",
+        "note": "start from given condition",
+        "q": [
+          "it is given that"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q37": {
+    "links": [
+      {
+        "key": "ask",
+        "color": "amber",
+        "note": "answer the question asked",
+        "q": [
+          "how many"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q38": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the number"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  }
+}

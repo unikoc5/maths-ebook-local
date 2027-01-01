@@ -146,5 +146,6 @@
     "anchors": {},
     "fixedAnchors": {},
     "overrides": {}
-  }
+  },
+  "links": true
 }

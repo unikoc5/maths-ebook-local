@@ -1,0 +1,538 @@
+{
+  "q2": {
+    "links": [
+      {
+        "key": "quad",
+        "color": "blue",
+        "note": "quadrilateral property",
+        "q": [
+          "is a parallelogram"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "par",
+        "color": "pink",
+        "note": "parallel lines: corr. / alt. / int. $\\angle$s",
+        "q": [
+          "parallel lines and"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "wr",
+        "color": "amber",
+        "note": "state the answer directly",
+        "q": [
+          "write down"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q3": {
+    "links": [
+      {
+        "key": "quad",
+        "color": "blue",
+        "note": "quadrilateral property",
+        "q": [
+          "is a trapezium"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "par",
+        "color": "pink",
+        "note": "parallel lines: corr. / alt. / int. $\\angle$s",
+        "q": [
+          "parallel lines b"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "wr",
+        "color": "amber",
+        "note": "state the answer directly",
+        "q": [
+          "write down"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q4": {
+    "links": [
+      {
+        "key": "wr",
+        "color": "amber",
+        "note": "state the answer directly",
+        "q": [
+          "write down the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q5": {
+    "links": [
+      {
+        "key": "quad",
+        "color": "blue",
+        "note": "quadrilateral property",
+        "q": [
+          "square f the"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "chg",
+        "color": "pink",
+        "note": "express percentage / difference",
+        "q": [
+          "more than"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q6": {
+    "links": [
+      {
+        "key": "asc",
+        "color": "green",
+        "note": "order from smallest to largest",
+        "q": [
+          "ascending order"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q8": {
+    "links": [
+      {
+        "key": "ask",
+        "color": "amber",
+        "note": "answer the question asked",
+        "q": [
+          "how many"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q9": {
+    "links": [
+      {
+        "key": "expr",
+        "color": "amber",
+        "note": "express in required form",
+        "q": [
+          "express 8 of"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q12": {
+    "links": [
+      {
+        "key": "cond",
+        "color": "blue",
+        "note": "given condition",
+        "q": [
+          "if aoe and cod are supplementary"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q13": {
+    "links": [
+      {
+        "key": "wr",
+        "color": "amber",
+        "note": "state the answer directly",
+        "q": [
+          "write down the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q14": {
+    "links": [
+      {
+        "key": "iso",
+        "color": "blue",
+        "note": "isosceles $\\triangle$: equal sides & base $\\angle$s",
+        "q": [
+          "isosceles triangle"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "equi",
+        "color": "pink",
+        "note": "equilateral $\\triangle$: $60^\\circ$ & equal sides",
+        "q": [
+          "equilateral triangle"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q18": {
+    "links": [
+      {
+        "key": "poly",
+        "color": "blue",
+        "note": "regular polygon: equal sides & $\\angle$s",
+        "q": [
+          "regular polygon"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q19": {
+    "links": [
+      {
+        "key": "ask",
+        "color": "amber",
+        "note": "answer the question asked",
+        "q": [
+          "how many"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q21": {
+    "links": [
+      {
+        "key": "ask",
+        "color": "amber",
+        "note": "answer the question asked",
+        "q": [
+          "how many"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q22": {
+    "links": [
+      {
+        "key": "ask",
+        "color": "amber",
+        "note": "answer the question asked",
+        "q": [
+          "what is the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q23": {
+    "links": [
+      {
+        "key": "quad",
+        "color": "blue",
+        "note": "quadrilateral property",
+        "q": [
+          "is a square"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "rt",
+        "color": "pink",
+        "note": "right angle ($90^\\circ$) / Pythagoras",
+        "q": [
+          "right angled triangle"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q24": {
+    "links": [
+      {
+        "key": "quad",
+        "color": "blue",
+        "note": "quadrilateral property",
+        "q": [
+          "is a rhombus"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "iso",
+        "color": "pink",
+        "note": "isosceles $\\triangle$: equal sides & base $\\angle$s",
+        "q": [
+          "isosceles triangle"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q25": {
+    "links": [
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "explain your answer"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q26": {
+    "links": [
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "explain your answer"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q27": {
+    "links": [
+      {
+        "key": "poly",
+        "color": "blue",
+        "note": "regular polygon: equal sides & $\\angle$s",
+        "q": [
+          "regular polygon"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "int",
+        "color": "pink",
+        "note": "sum of int. $\\angle$s $= (n-2)\\times 180^\\circ$",
+        "q": [
+          "interior angle"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the perimeter"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q28": {
+    "links": [
+      {
+        "key": "quad",
+        "color": "blue",
+        "note": "quadrilateral property",
+        "q": [
+          "square cdfg it"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "poly",
+        "color": "pink",
+        "note": "regular polygon: equal sides & $\\angle$s",
+        "q": [
+          "regular pentagon"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the perimeter"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q29": {
+    "links": [
+      {
+        "key": "quad",
+        "color": "blue",
+        "note": "quadrilateral property",
+        "q": [
+          "square is 48"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the perimeter"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q30": {
+    "links": [
+      {
+        "key": "poly",
+        "color": "blue",
+        "note": "regular polygon: equal sides & $\\angle$s",
+        "q": [
+          "regular hexagon"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "giv",
+        "color": "pink",
+        "note": "start from given condition",
+        "q": [
+          "it is given that"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the perimeter"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q31": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q32": {
+    "links": [
+      {
+        "key": "rt",
+        "color": "blue",
+        "note": "right angle ($90^\\circ$) / Pythagoras",
+        "q": [
+          "right angle"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  }
+}

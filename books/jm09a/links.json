@@ -1,0 +1,398 @@
+{
+  "q1": {
+    "links": [
+      {
+        "key": "str",
+        "color": "blue",
+        "note": "adj. $\\angle$s on st. line $= 180^\\circ$",
+        "q": [
+          "straight line"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q2": {
+    "links": [
+      {
+        "key": "str",
+        "color": "blue",
+        "note": "adj. $\\angle$s on st. line $= 180^\\circ$",
+        "q": [
+          "straight line"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q3": {
+    "links": [
+      {
+        "key": "str",
+        "color": "blue",
+        "note": "adj. $\\angle$s on st. line $= 180^\\circ$",
+        "q": [
+          "straight line"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q4": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the unknowns"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q5": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the unknowns"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q6": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the unknowns"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q7": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the unknowns"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q9": {
+    "links": [
+      {
+        "key": "cond",
+        "color": "blue",
+        "note": "given condition",
+        "q": [
+          "if aod 4 boe find coe"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q10": {
+    "links": [
+      {
+        "key": "cond",
+        "color": "blue",
+        "note": "given condition",
+        "q": [
+          "if boc 5 aoe find doe"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q11": {
+    "links": [
+      {
+        "key": "rt",
+        "color": "blue",
+        "note": "right angle ($90^\\circ$) / Pythagoras",
+        "q": [
+          "right angle"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "explain your answer"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q13": {
+    "links": [
+      {
+        "key": "str",
+        "color": "blue",
+        "note": "adj. $\\angle$s on st. line $= 180^\\circ$",
+        "q": [
+          "straight line"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q14": {
+    "links": [
+      {
+        "key": "str",
+        "color": "blue",
+        "note": "adj. $\\angle$s on st. line $= 180^\\circ$",
+        "q": [
+          "straight line"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q15": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the unknowns"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q16": {
+    "links": [
+      {
+        "key": "perp",
+        "color": "blue",
+        "note": "perpendicular $\\implies 90^\\circ$",
+        "q": [
+          "perpendicular to cf"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "explain your answer"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q17": {
+    "links": [
+      {
+        "key": "str",
+        "color": "blue",
+        "note": "adj. $\\angle$s on st. line $= 180^\\circ$",
+        "q": [
+          "straight line"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q18": {
+    "links": [
+      {
+        "key": "cond",
+        "color": "blue",
+        "note": "given condition",
+        "q": [
+          "if aoc boe find aoc"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q19": {
+    "links": [
+      {
+        "key": "str",
+        "color": "blue",
+        "note": "adj. $\\angle$s on st. line $= 180^\\circ$",
+        "q": [
+          "straight line"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "explain your answer"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q20": {
+    "links": [
+      {
+        "key": "str",
+        "color": "blue",
+        "note": "adj. $\\angle$s on st. line $= 180^\\circ$",
+        "q": [
+          "straight line"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "explain your answer"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q21": {
+    "links": [
+      {
+        "key": "rt",
+        "color": "blue",
+        "note": "right angle ($90^\\circ$) / Pythagoras",
+        "q": [
+          "right angle"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "str",
+        "color": "pink",
+        "note": "adj. $\\angle$s on st. line $= 180^\\circ$",
+        "q": [
+          "straight line"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "explain your answer"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q23": {
+    "links": [
+      {
+        "key": "bis",
+        "color": "pink",
+        "note": "bisector splits into 2 equal parts",
+        "q": [
+          "bisects reflex aob"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q25": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find x and y"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q28": {
+    "links": [
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "explain your answer"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  }
+}

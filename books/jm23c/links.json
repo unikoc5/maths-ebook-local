@@ -1,0 +1,725 @@
+{
+  "q1": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q2": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the height"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q3": {
+    "links": [
+      {
+        "key": "giv",
+        "color": "blue",
+        "note": "start from given condition",
+        "q": [
+          "given that"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q4": {
+    "links": [
+      {
+        "key": "cond",
+        "color": "blue",
+        "note": "given condition",
+        "q": [
+          "if necessary base radius height volume"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q5": {
+    "links": [
+      {
+        "key": "ask",
+        "color": "amber",
+        "note": "answer the question asked",
+        "q": [
+          "what is the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q6": {
+    "links": [
+      {
+        "key": "rnd",
+        "color": "green",
+        "note": "round final answer carefully",
+        "q": [
+          "3 significant figures"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q7": {
+    "links": [
+      {
+        "key": "rnd",
+        "color": "green",
+        "note": "round final answer carefully",
+        "q": [
+          "3 significant figures"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q8": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q9": {
+    "links": [
+      {
+        "key": "rnd",
+        "color": "green",
+        "note": "round final answer carefully",
+        "q": [
+          "3 significant figures"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q10": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q11": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the height"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q12": {
+    "links": [
+      {
+        "key": "cond",
+        "color": "blue",
+        "note": "given condition",
+        "q": [
+          "if necessary curved surface area total"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q13": {
+    "links": [
+      {
+        "key": "rnd",
+        "color": "green",
+        "note": "round final answer carefully",
+        "q": [
+          "3 significant figures"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the area"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q14": {
+    "links": [
+      {
+        "key": "rnd",
+        "color": "green",
+        "note": "round final answer carefully",
+        "q": [
+          "3 significant figures"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q15": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the total"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q17": {
+    "links": [
+      {
+        "key": "cond",
+        "color": "blue",
+        "note": "given condition",
+        "q": [
+          "if the total surface area of"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q18": {
+    "links": [
+      {
+        "key": "rnd",
+        "color": "green",
+        "note": "round final answer carefully",
+        "q": [
+          "3 significant figures"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the volume"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q19": {
+    "links": [
+      {
+        "key": "rnd",
+        "color": "green",
+        "note": "round final answer carefully",
+        "q": [
+          "3 significant figures"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the total"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q20": {
+    "links": [
+      {
+        "key": "rnd",
+        "color": "green",
+        "note": "round final answer carefully",
+        "q": [
+          "3 significant figures"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q21": {
+    "links": [
+      {
+        "key": "rat",
+        "color": "blue",
+        "note": "set up ratio / $k$-method",
+        "q": [
+          "ratio of"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q22": {
+    "links": [
+      {
+        "key": "rnd",
+        "color": "green",
+        "note": "round final answer carefully",
+        "q": [
+          "3 significant figures"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q23": {
+    "links": [
+      {
+        "key": "giv",
+        "color": "blue",
+        "note": "start from given condition",
+        "q": [
+          "it is given that"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the height"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q24": {
+    "links": [
+      {
+        "key": "chg",
+        "color": "pink",
+        "note": "express percentage / difference",
+        "q": [
+          "increased by"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "rnd",
+        "color": "green",
+        "note": "round final answer carefully",
+        "q": [
+          "3 significant figures"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q25": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the least"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q26": {
+    "links": [
+      {
+        "key": "rnd",
+        "color": "green",
+        "note": "round final answer carefully",
+        "q": [
+          "3 significant figures"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q27": {
+    "links": [
+      {
+        "key": "rate",
+        "color": "pink",
+        "note": "use rate $= \\frac{\\text{quantity}}{\\text{time}}$",
+        "q": [
+          "at a speed of"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q29": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the volume"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q30": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the volume"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q31": {
+    "links": [
+      {
+        "key": "rnd",
+        "color": "green",
+        "note": "round final answer carefully",
+        "q": [
+          "3 significant figures"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the volume"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q32": {
+    "links": [
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "explain your answer"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q33": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the volume"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q34": {
+    "links": [
+      {
+        "key": "rat",
+        "color": "blue",
+        "note": "set up ratio / $k$-method",
+        "q": [
+          "ratio of"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the volume"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q35": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q36": {
+    "links": [
+      {
+        "key": "rnd",
+        "color": "green",
+        "note": "round final answer carefully",
+        "q": [
+          "3 significant figures"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q37": {
+    "links": [
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "do you agree"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  }
+}

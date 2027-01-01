@@ -1,0 +1,838 @@
+{
+  "q1": {
+    "links": [
+      {
+        "key": "rnd",
+        "color": "green",
+        "note": "round final answer carefully",
+        "q": [
+          "3 significant figures"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q2": {
+    "links": [
+      {
+        "key": "str",
+        "color": "blue",
+        "note": "adj. $\\angle$s on st. line $= 180^\\circ$",
+        "q": [
+          "straight line"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "rnd",
+        "color": "green",
+        "note": "round final answer carefully",
+        "q": [
+          "3 significant figures"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q3": {
+    "links": [
+      {
+        "key": "rnd",
+        "color": "green",
+        "note": "round final answer carefully",
+        "q": [
+          "3 significant figures"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q4": {
+    "links": [
+      {
+        "key": "str",
+        "color": "blue",
+        "note": "adj. $\\angle$s on st. line $= 180^\\circ$",
+        "q": [
+          "straight line"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "rnd",
+        "color": "green",
+        "note": "round final answer carefully",
+        "q": [
+          "3 significant figures"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q5": {
+    "links": [
+      {
+        "key": "str",
+        "color": "blue",
+        "note": "adj. $\\angle$s on st. line $= 180^\\circ$",
+        "q": [
+          "straight line"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "rnd",
+        "color": "green",
+        "note": "round final answer carefully",
+        "q": [
+          "3 significant figures"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q6": {
+    "links": [
+      {
+        "key": "str",
+        "color": "blue",
+        "note": "adj. $\\angle$s on st. line $= 180^\\circ$",
+        "q": [
+          "straight line"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "rnd",
+        "color": "green",
+        "note": "round final answer carefully",
+        "q": [
+          "3 significant figures"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q7": {
+    "links": [
+      {
+        "key": "quad",
+        "color": "blue",
+        "note": "quadrilateral property",
+        "q": [
+          "is a parallelogram"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "giv",
+        "color": "pink",
+        "note": "start from given condition",
+        "q": [
+          "it is given that"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the length"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q8": {
+    "links": [
+      {
+        "key": "quad",
+        "color": "blue",
+        "note": "quadrilateral property",
+        "q": [
+          "parallelogram pqrs ps"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the area"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q9": {
+    "links": [
+      {
+        "key": "rnd",
+        "color": "green",
+        "note": "round final answer carefully",
+        "q": [
+          "3 significant figures"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q10": {
+    "links": [
+      {
+        "key": "rnd",
+        "color": "green",
+        "note": "round final answer carefully",
+        "q": [
+          "3 significant figures"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q12": {
+    "links": [
+      {
+        "key": "cond",
+        "color": "blue",
+        "note": "given condition",
+        "q": [
+          "if ab l then dc lsin"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q15": {
+    "links": [
+      {
+        "key": "quad",
+        "color": "blue",
+        "note": "quadrilateral property",
+        "q": [
+          "is a square"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q18": {
+    "links": [
+      {
+        "key": "str",
+        "color": "blue",
+        "note": "adj. $\\angle$s on st. line $= 180^\\circ$",
+        "q": [
+          "straight line"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "giv",
+        "color": "pink",
+        "note": "start from given condition",
+        "q": [
+          "it is given that"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q19": {
+    "links": [
+      {
+        "key": "quad",
+        "color": "blue",
+        "note": "quadrilateral property",
+        "q": [
+          "is a trapezium"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q20": {
+    "links": [
+      {
+        "key": "quad",
+        "color": "blue",
+        "note": "quadrilateral property",
+        "q": [
+          "is a trapezium"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q21": {
+    "links": [
+      {
+        "key": "rnd",
+        "color": "green",
+        "note": "round final answer carefully",
+        "q": [
+          "decimal places"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the length"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q22": {
+    "links": [
+      {
+        "key": "iso",
+        "color": "blue",
+        "note": "isosceles $\\triangle$: equal sides & base $\\angle$s",
+        "q": [
+          "isosceles triangle"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "rt",
+        "color": "pink",
+        "note": "right angle ($90^\\circ$) / Pythagoras",
+        "q": [
+          "right angled triangle"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find x and y"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q23": {
+    "links": [
+      {
+        "key": "rnd",
+        "color": "green",
+        "note": "round final answer carefully",
+        "q": [
+          "3 significant figures"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the length"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q24": {
+    "links": [
+      {
+        "key": "rnd",
+        "color": "green",
+        "note": "round final answer carefully",
+        "q": [
+          "3 significant figures"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q25": {
+    "links": [
+      {
+        "key": "rnd",
+        "color": "green",
+        "note": "round final answer carefully",
+        "q": [
+          "3 significant figures"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the perimeter"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q26": {
+    "links": [
+      {
+        "key": "rnd",
+        "color": "green",
+        "note": "round final answer carefully",
+        "q": [
+          "3 significant figures"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the area"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q27": {
+    "links": [
+      {
+        "key": "quad",
+        "color": "blue",
+        "note": "quadrilateral property",
+        "q": [
+          "rectangle abcd given"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "mid",
+        "color": "pink",
+        "note": "mid-point splits segment equally",
+        "q": [
+          "midpoint of ab"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the area"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q28": {
+    "links": [
+      {
+        "key": "rt",
+        "color": "blue",
+        "note": "right angle ($90^\\circ$) / Pythagoras",
+        "q": [
+          "right angled triangle"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "rnd",
+        "color": "green",
+        "note": "round final answer carefully",
+        "q": [
+          "3 significant figures"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the area"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q29": {
+    "links": [
+      {
+        "key": "rnd",
+        "color": "green",
+        "note": "round final answer carefully",
+        "q": [
+          "3 significant figures"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q30": {
+    "links": [
+      {
+        "key": "quad",
+        "color": "blue",
+        "note": "quadrilateral property",
+        "q": [
+          "is a trapezium"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "rnd",
+        "color": "green",
+        "note": "round final answer carefully",
+        "q": [
+          "3 significant figures"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the area"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q31": {
+    "links": [
+      {
+        "key": "rnd",
+        "color": "green",
+        "note": "round final answer carefully",
+        "q": [
+          "3 significant figures"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the area"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q32": {
+    "links": [
+      {
+        "key": "rnd",
+        "color": "green",
+        "note": "round final answer carefully",
+        "q": [
+          "nearest cm"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the length"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q33": {
+    "links": [
+      {
+        "key": "rt",
+        "color": "blue",
+        "note": "right angle ($90^\\circ$) / Pythagoras",
+        "q": [
+          "right angled triangle"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "rat",
+        "color": "pink",
+        "note": "set up ratio / $k$-method",
+        "q": [
+          "ratio of"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q34": {
+    "links": [
+      {
+        "key": "quad",
+        "color": "blue",
+        "note": "quadrilateral property",
+        "q": [
+          "trapezium abde c"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "equi",
+        "color": "pink",
+        "note": "equilateral $\\triangle$: $60^\\circ$ & equal sides",
+        "q": [
+          "equilateral triangle"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the length"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q35": {
+    "links": [
+      {
+        "key": "rt",
+        "color": "blue",
+        "note": "right angle ($90^\\circ$) / Pythagoras",
+        "q": [
+          "right angled triangle"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "str",
+        "color": "pink",
+        "note": "adj. $\\angle$s on st. line $= 180^\\circ$",
+        "q": [
+          "straight line"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the area"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q36": {
+    "links": [
+      {
+        "key": "str",
+        "color": "blue",
+        "note": "adj. $\\angle$s on st. line $= 180^\\circ$",
+        "q": [
+          "straight line"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "prove",
+        "color": "amber",
+        "note": "complete proof with reasons",
+        "q": [
+          "prove that"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q37": {
+    "links": [
+      {
+        "key": "rnd",
+        "color": "green",
+        "note": "round final answer carefully",
+        "q": [
+          "3 significant figures"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q38": {
+    "links": [
+      {
+        "key": "quad",
+        "color": "blue",
+        "note": "quadrilateral property",
+        "q": [
+          "square is x"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "rnd",
+        "color": "green",
+        "note": "round final answer carefully",
+        "q": [
+          "3 significant figures"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "prove",
+        "color": "amber",
+        "note": "complete proof with reasons",
+        "q": [
+          "prove that"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,599 @@
+{
+  "q1": {
+    "links": [
+      {
+        "key": "rnd",
+        "color": "green",
+        "note": "round final answer carefully",
+        "q": [
+          "decimal places"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q2": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q4": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the unknown"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q5": {
+    "links": [
+      {
+        "key": "ask",
+        "color": "amber",
+        "note": "answer the question asked",
+        "q": [
+          "how many"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q6": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q7": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the percentage"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q9": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the area"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q10": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q11": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q12": {
+    "links": [
+      {
+        "key": "chg",
+        "color": "pink",
+        "note": "express percentage / difference",
+        "q": [
+          "less than"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the total"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q13": {
+    "links": [
+      {
+        "key": "chg",
+        "color": "pink",
+        "note": "express percentage / difference",
+        "q": [
+          "less than"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q14": {
+    "links": [
+      {
+        "key": "chg",
+        "color": "pink",
+        "note": "express percentage / difference",
+        "q": [
+          "more than"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "giv",
+        "color": "blue",
+        "note": "start from given condition",
+        "q": [
+          "it is given that"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the number"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q15": {
+    "links": [
+      {
+        "key": "chg",
+        "color": "pink",
+        "note": "express percentage / difference",
+        "q": [
+          "less than"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "explain your answer"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q16": {
+    "links": [
+      {
+        "key": "chg",
+        "color": "pink",
+        "note": "express percentage / difference",
+        "q": [
+          "less than"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "giv",
+        "color": "blue",
+        "note": "start from given condition",
+        "q": [
+          "it is given that"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the number"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q17": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q18": {
+    "links": [
+      {
+        "key": "chg",
+        "color": "pink",
+        "note": "express percentage / difference",
+        "q": [
+          "percentage increase"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q19": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q21": {
+    "links": [
+      {
+        "key": "ask",
+        "color": "amber",
+        "note": "answer the question asked",
+        "q": [
+          "what is the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q22": {
+    "links": [
+      {
+        "key": "chg",
+        "color": "pink",
+        "note": "express percentage / difference",
+        "q": [
+          "decreased by"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the cost"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q23": {
+    "links": [
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "do you agree"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q24": {
+    "links": [
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "explain your answer"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q25": {
+    "links": [
+      {
+        "key": "rate",
+        "color": "pink",
+        "note": "use rate $= \\frac{\\text{quantity}}{\\text{time}}$",
+        "q": [
+          "per hour"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "chg",
+        "color": "blue",
+        "note": "express percentage / difference",
+        "q": [
+          "percentage increase"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "explain your answer"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q26": {
+    "links": [
+      {
+        "key": "cond",
+        "color": "blue",
+        "note": "given condition",
+        "q": [
+          "if 25 of all employees are"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q27": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the percentage"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q28": {
+    "links": [
+      {
+        "key": "chg",
+        "color": "pink",
+        "note": "express percentage / difference",
+        "q": [
+          "less than"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q29": {
+    "links": [
+      {
+        "key": "quad",
+        "color": "blue",
+        "note": "quadrilateral property",
+        "q": [
+          "rectangle decreases by"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q30": {
+    "links": [
+      {
+        "key": "giv",
+        "color": "blue",
+        "note": "start from given condition",
+        "q": [
+          "it is given that"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the total"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q31": {
+    "links": [
+      {
+        "key": "chg",
+        "color": "pink",
+        "note": "express percentage / difference",
+        "q": [
+          "more than"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the number"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q32": {
+    "links": [
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "explain your answer"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q33": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q34": {
+    "links": [
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "explain your answer"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  }
+}

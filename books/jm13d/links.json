@@ -1,0 +1,342 @@
+{
+  "q1": {
+    "links": [
+      {
+        "key": "cond",
+        "color": "blue",
+        "note": "given condition",
+        "q": [
+          "if a 6 and b 3"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q2": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the value of"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q3": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the value of"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q4": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the value of"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q5": {
+    "links": [
+      {
+        "key": "giv",
+        "color": "blue",
+        "note": "start from given condition",
+        "q": [
+          "given that"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the value of"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q6": {
+    "links": [
+      {
+        "key": "giv",
+        "color": "blue",
+        "note": "start from given condition",
+        "q": [
+          "given that"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q7": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the value of"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q9": {
+    "links": [
+      {
+        "key": "cond",
+        "color": "blue",
+        "note": "given condition",
+        "q": [
+          "if a 2 14 b 3"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q10": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the value of"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q11": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the value of"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q12": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the value of"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q13": {
+    "links": [
+      {
+        "key": "cond",
+        "color": "blue",
+        "note": "given condition",
+        "q": [
+          "if n 2m 10 m find"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q14": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the value of"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q15": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the value of"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q17": {
+    "links": [
+      {
+        "key": "subj",
+        "color": "amber",
+        "note": "isolate target variable on LHS",
+        "q": [
+          "subject of the formula"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "find",
+        "color": "blue",
+        "note": "target quantity to find",
+        "q": [
+          "find the area"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q18": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q19": {
+    "links": [
+      {
+        "key": "rate",
+        "color": "pink",
+        "note": "use rate $= \\frac{\\text{quantity}}{\\text{time}}$",
+        "q": [
+          "per minute"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "subj",
+        "color": "amber",
+        "note": "isolate target variable on LHS",
+        "q": [
+          "subject of the formula"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "claim",
+        "color": "blue",
+        "note": "compare & state conclusion",
+        "q": [
+          "do you agree"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q21": {
+    "links": [
+      {
+        "key": "ask",
+        "color": "amber",
+        "note": "answer the question asked",
+        "q": [
+          "how many"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q22": {
+    "links": [
+      {
+        "key": "quad",
+        "color": "blue",
+        "note": "quadrilateral property",
+        "q": [
+          "square base of"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the volume"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  }
+}

@@ -31,17 +31,54 @@
   "widgets": true,
   "media": [],
   "guides": [
-    { "q": "q1", "s2": true },
-    { "q": "q2", "s2": true },
-    { "q": "q3", "s2": true },
-    { "q": "q4", "s2": true },
-    { "q": "q5", "s2": true },
-    { "q": "q6", "s2": true },
-    { "q": "q7", "s2": true },
-    { "q": "q8", "s2": true },
-    { "q": "q9", "s2": true },
-    { "q": "q10", "s2": true },
-    { "q": "q11", "s2": true },
-    { "q": "q12", "s2": true }
-  ]
+    {
+      "q": "q1",
+      "s2": true
+    },
+    {
+      "q": "q2",
+      "s2": true
+    },
+    {
+      "q": "q3",
+      "s2": true
+    },
+    {
+      "q": "q4",
+      "s2": true
+    },
+    {
+      "q": "q5",
+      "s2": true
+    },
+    {
+      "q": "q6",
+      "s2": true
+    },
+    {
+      "q": "q7",
+      "s2": true
+    },
+    {
+      "q": "q8",
+      "s2": true
+    },
+    {
+      "q": "q9",
+      "s2": true
+    },
+    {
+      "q": "q10",
+      "s2": true
+    },
+    {
+      "q": "q11",
+      "s2": true
+    },
+    {
+      "q": "q12",
+      "s2": true
+    }
+  ],
+  "links": true
 }

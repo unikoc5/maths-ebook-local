@@ -1,0 +1,452 @@
+{
+  "q1": {
+    "links": [
+      {
+        "key": "rt",
+        "color": "blue",
+        "note": "right angle ($90^\\circ$) / Pythagoras",
+        "q": [
+          "right angled triangle"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q2": {
+    "links": [
+      {
+        "key": "rt",
+        "color": "blue",
+        "note": "right angle ($90^\\circ$) / Pythagoras",
+        "q": [
+          "right angled triangle"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q4": {
+    "links": [
+      {
+        "key": "rt",
+        "color": "blue",
+        "note": "right angle ($90^\\circ$) / Pythagoras",
+        "q": [
+          "right angled triangle"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "prove",
+        "color": "amber",
+        "note": "complete proof with reasons",
+        "q": [
+          "prove that"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q5": {
+    "links": [
+      {
+        "key": "rt",
+        "color": "blue",
+        "note": "right angle ($90^\\circ$) / Pythagoras",
+        "q": [
+          "right angled triangle"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "prove",
+        "color": "amber",
+        "note": "complete proof with reasons",
+        "q": [
+          "prove that"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q6": {
+    "links": [
+      {
+        "key": "rt",
+        "color": "blue",
+        "note": "right angle ($90^\\circ$) / Pythagoras",
+        "q": [
+          "right angled triangle"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "prove",
+        "color": "amber",
+        "note": "complete proof with reasons",
+        "q": [
+          "prove that"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q7": {
+    "links": [
+      {
+        "key": "rt",
+        "color": "blue",
+        "note": "right angle ($90^\\circ$) / Pythagoras",
+        "q": [
+          "right angled triangle"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "prove",
+        "color": "amber",
+        "note": "complete proof with reasons",
+        "q": [
+          "prove that"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q8": {
+    "links": [
+      {
+        "key": "rt",
+        "color": "blue",
+        "note": "right angle ($90^\\circ$) / Pythagoras",
+        "q": [
+          "right angled triangle"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "str",
+        "color": "pink",
+        "note": "adj. $\\angle$s on st. line $= 180^\\circ$",
+        "q": [
+          "straight line"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "prove",
+        "color": "amber",
+        "note": "complete proof with reasons",
+        "q": [
+          "prove that"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q9": {
+    "links": [
+      {
+        "key": "rt",
+        "color": "blue",
+        "note": "right angle ($90^\\circ$) / Pythagoras",
+        "q": [
+          "right angled triangle"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "prove",
+        "color": "amber",
+        "note": "complete proof with reasons",
+        "q": [
+          "prove that"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q10": {
+    "links": [
+      {
+        "key": "str",
+        "color": "blue",
+        "note": "adj. $\\angle$s on st. line $= 180^\\circ$",
+        "q": [
+          "straight line"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "prove",
+        "color": "amber",
+        "note": "complete proof with reasons",
+        "q": [
+          "prove that"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q11": {
+    "links": [
+      {
+        "key": "prove",
+        "color": "amber",
+        "note": "complete proof with reasons",
+        "q": [
+          "prove that"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q12": {
+    "links": [
+      {
+        "key": "prove",
+        "color": "amber",
+        "note": "complete proof with reasons",
+        "q": [
+          "prove that"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q13": {
+    "links": [
+      {
+        "key": "rt",
+        "color": "blue",
+        "note": "right angle ($90^\\circ$) / Pythagoras",
+        "q": [
+          "right angled triangle"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "prove",
+        "color": "amber",
+        "note": "complete proof with reasons",
+        "q": [
+          "prove that"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q14": {
+    "links": [
+      {
+        "key": "quad",
+        "color": "blue",
+        "note": "quadrilateral property",
+        "q": [
+          "is a rectangle"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "rt",
+        "color": "pink",
+        "note": "right angle ($90^\\circ$) / Pythagoras",
+        "q": [
+          "right angled triangle"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "explain your answer"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q15": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the area"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q16": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the length"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q17": {
+    "links": [
+      {
+        "key": "rt",
+        "color": "blue",
+        "note": "right angle ($90^\\circ$) / Pythagoras",
+        "q": [
+          "right angled triangle"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "giv",
+        "color": "pink",
+        "note": "start from given condition",
+        "q": [
+          "it is given that"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "explain your answer"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q18": {
+    "links": [
+      {
+        "key": "prove",
+        "color": "amber",
+        "note": "complete proof with reasons",
+        "q": [
+          "prove that"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q19": {
+    "links": [
+      {
+        "key": "quad",
+        "color": "blue",
+        "note": "quadrilateral property",
+        "q": [
+          "is a trapezium"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "rt",
+        "color": "pink",
+        "note": "right angle ($90^\\circ$) / Pythagoras",
+        "q": [
+          "right angled triangle"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "prove",
+        "color": "amber",
+        "note": "complete proof with reasons",
+        "q": [
+          "prove that"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q20": {
+    "links": [
+      {
+        "key": "prove",
+        "color": "amber",
+        "note": "complete proof with reasons",
+        "q": [
+          "prove that"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,510 @@
+{
+  "q3": {
+    "links": [
+      {
+        "key": "wr",
+        "color": "amber",
+        "note": "state the answer directly",
+        "q": [
+          "write down"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q4": {
+    "links": [
+      {
+        "key": "wr",
+        "color": "amber",
+        "note": "state the answer directly",
+        "q": [
+          "write down"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q5": {
+    "links": [
+      {
+        "key": "simp",
+        "color": "amber",
+        "note": "reduce to simplest form",
+        "q": [
+          "simplify the following"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q6": {
+    "links": [
+      {
+        "key": "simp",
+        "color": "amber",
+        "note": "reduce to simplest form",
+        "q": [
+          "simplify the following"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q7": {
+    "links": [
+      {
+        "key": "simp",
+        "color": "amber",
+        "note": "reduce to simplest form",
+        "q": [
+          "simplify the following"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q8": {
+    "links": [
+      {
+        "key": "simp",
+        "color": "amber",
+        "note": "reduce to simplest form",
+        "q": [
+          "simplify the followings"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q9": {
+    "links": [
+      {
+        "key": "expd",
+        "color": "amber",
+        "note": "expand brackets & collect terms",
+        "q": [
+          "expand the followings"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q10": {
+    "links": [
+      {
+        "key": "wr",
+        "color": "amber",
+        "note": "state the answer directly",
+        "q": [
+          "write down"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q11": {
+    "links": [
+      {
+        "key": "ask",
+        "color": "amber",
+        "note": "answer the question asked",
+        "q": [
+          "how many"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q12": {
+    "links": [
+      {
+        "key": "ask",
+        "color": "amber",
+        "note": "answer the question asked",
+        "q": [
+          "how many"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q13": {
+    "links": [
+      {
+        "key": "wr",
+        "color": "amber",
+        "note": "state the answer directly",
+        "q": [
+          "write down"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q14": {
+    "links": [
+      {
+        "key": "pct",
+        "color": "blue",
+        "note": "use price & percentage relation",
+        "q": [
+          "selling price"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "ask",
+        "color": "amber",
+        "note": "answer the question asked",
+        "q": [
+          "how many"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q15": {
+    "links": [
+      {
+        "key": "quad",
+        "color": "blue",
+        "note": "quadrilateral property",
+        "q": [
+          "rectangle are 3x"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "chg",
+        "color": "pink",
+        "note": "express percentage / difference",
+        "q": [
+          "increased by"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "wr",
+        "color": "amber",
+        "note": "state the answer directly",
+        "q": [
+          "write down"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q17": {
+    "links": [
+      {
+        "key": "ask",
+        "color": "amber",
+        "note": "answer the question asked",
+        "q": [
+          "how many"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q18": {
+    "links": [
+      {
+        "key": "quad",
+        "color": "blue",
+        "note": "quadrilateral property",
+        "q": [
+          "rectangle efgh b"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q19": {
+    "links": [
+      {
+        "key": "ask",
+        "color": "amber",
+        "note": "answer the question asked",
+        "q": [
+          "how far"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q20": {
+    "links": [
+      {
+        "key": "expf",
+        "color": "green",
+        "note": "keep every $0\\times \\text{base}^k$ term",
+        "q": [
+          "expanded form"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "expr",
+        "color": "amber",
+        "note": "express in required form",
+        "q": [
+          "express the area"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q21": {
+    "links": [
+      {
+        "key": "simp",
+        "color": "amber",
+        "note": "reduce to simplest form",
+        "q": [
+          "simplify 1 2"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q22": {
+    "links": [
+      {
+        "key": "simp",
+        "color": "amber",
+        "note": "reduce to simplest form",
+        "q": [
+          "simplify 1 2"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q23": {
+    "links": [
+      {
+        "key": "simp",
+        "color": "amber",
+        "note": "reduce to simplest form",
+        "q": [
+          "simplify m3 3m2"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q24": {
+    "links": [
+      {
+        "key": "simp",
+        "color": "amber",
+        "note": "reduce to simplest form",
+        "q": [
+          "simplify x 4"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q25": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the values of"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q27": {
+    "links": [
+      {
+        "key": "simp",
+        "color": "amber",
+        "note": "reduce to simplest form",
+        "q": [
+          "simplify m and"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q28": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the area"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q29": {
+    "links": [
+      {
+        "key": "pct",
+        "color": "blue",
+        "note": "use price & percentage relation",
+        "q": [
+          "loss after selling"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "explain your answer"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q30": {
+    "links": [
+      {
+        "key": "quad",
+        "color": "blue",
+        "note": "quadrilateral property",
+        "q": [
+          "is a square"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "prove",
+        "color": "amber",
+        "note": "complete proof with reasons",
+        "q": [
+          "show that"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q31": {
+    "links": [
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "explain your answer"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q32": {
+    "links": [
+      {
+        "key": "chg",
+        "color": "pink",
+        "note": "express percentage / difference",
+        "q": [
+          "percentage increase"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "giv",
+        "color": "blue",
+        "note": "start from given condition",
+        "q": [
+          "it is given that"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "ask",
+        "color": "amber",
+        "note": "answer the question asked",
+        "q": [
+          "how many"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  }
+}

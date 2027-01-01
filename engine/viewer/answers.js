@@ -1,4 +1,4 @@
-import { BOOK, SOLUTION_BY_ID, hasGraphic, hasGuide } from "../book.js?v=s2v21";
+import { BOOK, SOLUTION_BY_ID, hasGraphic, hasGuide } from "../book.js?v=s2v24";
 import { guideButton } from "./guide.js?v=s2v21";
 
 const GAP = 7;
@@ -326,7 +326,9 @@ function stepHTML(step, id, i, wrap = false) {
   if (step.h) return `<div class="hd">${inline(step.h)}</div>`;
   let body = wrap ? null : cache.get(step);
   if (!body) {
-    const lk = step.lk ? ` lk lk-${esc(step.lk)}` : "";
+    const lk = step.lk
+      ? ` lk ${(Array.isArray(step.lk) ? step.lk : [step.lk]).map((k) => `lk-${esc(k)}`).join(" ")}`
+      : "";
     if (step.m != null) {
       const parts = wrap ? mathSegments(step.m) : [step.m];
       body = parts.length > 1

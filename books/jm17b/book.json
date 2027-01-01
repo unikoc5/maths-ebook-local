@@ -31,10 +31,26 @@
   "widgets": true,
   "media": [],
   "guides": [
-    { "q": "q2", "s2": true },
-    { "q": "q9", "s2": true },
-    { "q": "q10", "s2": true },
-    { "q": "q14", "s2": true },
-    { "q": "q20", "s2": true }
-  ]
+    {
+      "q": "q2",
+      "s2": true
+    },
+    {
+      "q": "q9",
+      "s2": true
+    },
+    {
+      "q": "q10",
+      "s2": true
+    },
+    {
+      "q": "q14",
+      "s2": true
+    },
+    {
+      "q": "q20",
+      "s2": true
+    }
+  ],
+  "links": true
 }

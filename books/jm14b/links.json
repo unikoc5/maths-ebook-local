@@ -1,0 +1,819 @@
+{
+  "q5": {
+    "links": [
+      {
+        "key": "str",
+        "color": "blue",
+        "note": "adj. $\\angle$s on st. line $= 180^\\circ$",
+        "q": [
+          "straight line"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q6": {
+    "links": [
+      {
+        "key": "str",
+        "color": "blue",
+        "note": "adj. $\\angle$s on st. line $= 180^\\circ$",
+        "q": [
+          "straight line"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q7": {
+    "links": [
+      {
+        "key": "str",
+        "color": "blue",
+        "note": "adj. $\\angle$s on st. line $= 180^\\circ$",
+        "q": [
+          "straight line"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q9": {
+    "links": [
+      {
+        "key": "str",
+        "color": "blue",
+        "note": "adj. $\\angle$s on st. line $= 180^\\circ$",
+        "q": [
+          "straight line"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q11": {
+    "links": [
+      {
+        "key": "equi",
+        "color": "blue",
+        "note": "equilateral $\\triangle$: $60^\\circ$ & equal sides",
+        "q": [
+          "equilateral triangle"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "str",
+        "color": "pink",
+        "note": "adj. $\\angle$s on st. line $= 180^\\circ$",
+        "q": [
+          "straight line"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q12": {
+    "links": [
+      {
+        "key": "equi",
+        "color": "blue",
+        "note": "equilateral $\\triangle$: $60^\\circ$ & equal sides",
+        "q": [
+          "equilateral triangle"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "str",
+        "color": "pink",
+        "note": "adj. $\\angle$s on st. line $= 180^\\circ$",
+        "q": [
+          "straight line"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q13": {
+    "links": [
+      {
+        "key": "equi",
+        "color": "blue",
+        "note": "equilateral $\\triangle$: $60^\\circ$ & equal sides",
+        "q": [
+          "equilateral triangle"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "str",
+        "color": "pink",
+        "note": "adj. $\\angle$s on st. line $= 180^\\circ$",
+        "q": [
+          "straight line"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the unknowns"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q14": {
+    "links": [
+      {
+        "key": "iso",
+        "color": "blue",
+        "note": "isosceles $\\triangle$: equal sides & base $\\angle$s",
+        "q": [
+          "isosceles triangle"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q15": {
+    "links": [
+      {
+        "key": "iso",
+        "color": "blue",
+        "note": "isosceles $\\triangle$: equal sides & base $\\angle$s",
+        "q": [
+          "isosceles triangle"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q16": {
+    "links": [
+      {
+        "key": "equi",
+        "color": "blue",
+        "note": "equilateral $\\triangle$: $60^\\circ$ & equal sides",
+        "q": [
+          "equilateral triangle"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "str",
+        "color": "pink",
+        "note": "adj. $\\angle$s on st. line $= 180^\\circ$",
+        "q": [
+          "straight line"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q17": {
+    "links": [
+      {
+        "key": "equi",
+        "color": "blue",
+        "note": "equilateral $\\triangle$: $60^\\circ$ & equal sides",
+        "q": [
+          "equilateral triangle"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "str",
+        "color": "pink",
+        "note": "adj. $\\angle$s on st. line $= 180^\\circ$",
+        "q": [
+          "straight line"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q19": {
+    "links": [
+      {
+        "key": "equi",
+        "color": "blue",
+        "note": "equilateral $\\triangle$: $60^\\circ$ & equal sides",
+        "q": [
+          "equilateral triangle"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q20": {
+    "links": [
+      {
+        "key": "iso",
+        "color": "blue",
+        "note": "isosceles $\\triangle$: equal sides & base $\\angle$s",
+        "q": [
+          "isosceles triangle"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "str",
+        "color": "pink",
+        "note": "adj. $\\angle$s on st. line $= 180^\\circ$",
+        "q": [
+          "straight line"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "explain your answer"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q21": {
+    "links": [
+      {
+        "key": "iso",
+        "color": "blue",
+        "note": "isosceles $\\triangle$: equal sides & base $\\angle$s",
+        "q": [
+          "isosceles triangle"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "str",
+        "color": "pink",
+        "note": "adj. $\\angle$s on st. line $= 180^\\circ$",
+        "q": [
+          "straight line"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "explain your answer"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q22": {
+    "links": [
+      {
+        "key": "iso",
+        "color": "blue",
+        "note": "isosceles $\\triangle$: equal sides & base $\\angle$s",
+        "q": [
+          "isosceles triangle"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "str",
+        "color": "pink",
+        "note": "adj. $\\angle$s on st. line $= 180^\\circ$",
+        "q": [
+          "straight line"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "explain your answer"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q23": {
+    "links": [
+      {
+        "key": "equi",
+        "color": "blue",
+        "note": "equilateral $\\triangle$: $60^\\circ$ & equal sides",
+        "q": [
+          "equilateral triangle"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "str",
+        "color": "pink",
+        "note": "adj. $\\angle$s on st. line $= 180^\\circ$",
+        "q": [
+          "straight line"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "explain your answer"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q24": {
+    "links": [
+      {
+        "key": "iso",
+        "color": "blue",
+        "note": "isosceles $\\triangle$: equal sides & base $\\angle$s",
+        "q": [
+          "isosceles triangle"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q25": {
+    "links": [
+      {
+        "key": "str",
+        "color": "blue",
+        "note": "adj. $\\angle$s on st. line $= 180^\\circ$",
+        "q": [
+          "straight line"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q26": {
+    "links": [
+      {
+        "key": "str",
+        "color": "blue",
+        "note": "adj. $\\angle$s on st. line $= 180^\\circ$",
+        "q": [
+          "straight line"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q27": {
+    "links": [
+      {
+        "key": "str",
+        "color": "blue",
+        "note": "adj. $\\angle$s on st. line $= 180^\\circ$",
+        "q": [
+          "straight line"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the unknowns"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q28": {
+    "links": [
+      {
+        "key": "str",
+        "color": "blue",
+        "note": "adj. $\\angle$s on st. line $= 180^\\circ$",
+        "q": [
+          "straight line"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the unknowns"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q29": {
+    "links": [
+      {
+        "key": "iso",
+        "color": "blue",
+        "note": "isosceles $\\triangle$: equal sides & base $\\angle$s",
+        "q": [
+          "isosceles triangle"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "giv",
+        "color": "pink",
+        "note": "start from given condition",
+        "q": [
+          "it is given that"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "explain your answer"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q30": {
+    "links": [
+      {
+        "key": "equi",
+        "color": "blue",
+        "note": "equilateral $\\triangle$: $60^\\circ$ & equal sides",
+        "q": [
+          "equilateral triangle"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "giv",
+        "color": "pink",
+        "note": "start from given condition",
+        "q": [
+          "it is given that"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q31": {
+    "links": [
+      {
+        "key": "equi",
+        "color": "blue",
+        "note": "equilateral $\\triangle$: $60^\\circ$ & equal sides",
+        "q": [
+          "equilateral triangle"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "explain your answer"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q32": {
+    "links": [
+      {
+        "key": "iso",
+        "color": "blue",
+        "note": "isosceles $\\triangle$: equal sides & base $\\angle$s",
+        "q": [
+          "isosceles triangle"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "explain your answer"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q33": {
+    "links": [
+      {
+        "key": "iso",
+        "color": "blue",
+        "note": "isosceles $\\triangle$: equal sides & base $\\angle$s",
+        "q": [
+          "isosceles triangle"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "giv",
+        "color": "pink",
+        "note": "start from given condition",
+        "q": [
+          "it is given that"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "explain your answer"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q34": {
+    "links": [
+      {
+        "key": "iso",
+        "color": "blue",
+        "note": "isosceles $\\triangle$: equal sides & base $\\angle$s",
+        "q": [
+          "isosceles triangle"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "equi",
+        "color": "pink",
+        "note": "equilateral $\\triangle$: $60^\\circ$ & equal sides",
+        "q": [
+          "equilateral triangle"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "explain your answer"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q35": {
+    "links": [
+      {
+        "key": "iso",
+        "color": "blue",
+        "note": "isosceles $\\triangle$: equal sides & base $\\angle$s",
+        "q": [
+          "isosceles triangle"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "str",
+        "color": "pink",
+        "note": "adj. $\\angle$s on st. line $= 180^\\circ$",
+        "q": [
+          "straight line"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "explain your answer"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q36": {
+    "links": [
+      {
+        "key": "par",
+        "color": "blue",
+        "note": "parallel lines: corr. / alt. / int. $\\angle$s",
+        "q": [
+          "parallel to ab"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "bis",
+        "color": "pink",
+        "note": "bisector splits into 2 equal parts",
+        "q": [
+          "bisects bdh then"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "do you agree"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q37": {
+    "links": [
+      {
+        "key": "equi",
+        "color": "blue",
+        "note": "equilateral $\\triangle$: $60^\\circ$ & equal sides",
+        "q": [
+          "equilateral triangle"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "bis",
+        "color": "pink",
+        "note": "bisector splits into 2 equal parts",
+        "q": [
+          "bisects bcd and"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "explain your answer"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q38": {
+    "links": [
+      {
+        "key": "iso",
+        "color": "blue",
+        "note": "isosceles $\\triangle$: equal sides & base $\\angle$s",
+        "q": [
+          "isosceles triangle"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "explain your answer"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  }
+}

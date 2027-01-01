@@ -1,0 +1,99 @@
+{
+  "q34": {
+    "links": [
+      {
+        "key": "nocalc",
+        "color": "green",
+        "note": "simplify exact powers mentally",
+        "q": [
+          "without using a calculator"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "prove",
+        "color": "amber",
+        "note": "complete proof with reasons",
+        "q": [
+          "prove that"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q35": {
+    "links": [
+      {
+        "key": "cond",
+        "color": "blue",
+        "note": "given condition",
+        "q": [
+          "if 3 x k 2 1"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q36": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the least"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q37": {
+    "links": [
+      {
+        "key": "giv",
+        "color": "blue",
+        "note": "start from given condition",
+        "q": [
+          "it is given that"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the values of"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q38": {
+    "links": [
+      {
+        "key": "cond",
+        "color": "blue",
+        "note": "given condition",
+        "q": [
+          "if p 5x 4y 2 q"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  }
+}

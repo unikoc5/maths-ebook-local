@@ -1,0 +1,210 @@
+{
+  "q73": {
+    "links": [
+      {
+        "key": "nocalc",
+        "color": "green",
+        "note": "simplify exact powers mentally",
+        "q": [
+          "do not use calculator"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "desc",
+        "color": "blue",
+        "note": "order from largest to smallest",
+        "q": [
+          "descending order"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q74": {
+    "links": [
+      {
+        "key": "nocalc",
+        "color": "green",
+        "note": "simplify exact powers mentally",
+        "q": [
+          "do not use calculator"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "asc",
+        "color": "blue",
+        "note": "order from smallest to largest",
+        "q": [
+          "ascending order"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q75": {
+    "links": [
+      {
+        "key": "nocalc",
+        "color": "green",
+        "note": "simplify exact powers mentally",
+        "q": [
+          "do not use calculator"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "asc",
+        "color": "blue",
+        "note": "order from smallest to largest",
+        "q": [
+          "ascending order"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q76": {
+    "links": [
+      {
+        "key": "nocalc",
+        "color": "green",
+        "note": "simplify exact powers mentally",
+        "q": [
+          "do not use calculator"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "desc",
+        "color": "blue",
+        "note": "order from largest to smallest",
+        "q": [
+          "descending order"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q77": {
+    "links": [
+      {
+        "key": "pos",
+        "color": "green",
+        "note": "flip negative powers to positive",
+        "q": [
+          "positive indices"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "nocalc",
+        "color": "blue",
+        "note": "simplify exact powers mentally",
+        "q": [
+          "without using a calculator"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "simp",
+        "color": "amber",
+        "note": "reduce to simplest form",
+        "q": [
+          "simplify express your"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q78": {
+    "links": [
+      {
+        "key": "giv",
+        "color": "blue",
+        "note": "start from given condition",
+        "q": [
+          "it is given that"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the value of"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q79": {
+    "links": [
+      {
+        "key": "pos",
+        "color": "green",
+        "note": "flip negative powers to positive",
+        "q": [
+          "positive indices"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "simp",
+        "color": "amber",
+        "note": "reduce to simplest form",
+        "q": [
+          "simplify the following"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q80": {
+    "links": [
+      {
+        "key": "simp",
+        "color": "amber",
+        "note": "reduce to simplest form",
+        "q": [
+          "simplify p q"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  }
+}

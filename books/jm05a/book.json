@@ -583,5 +583,6 @@
       "poster": "media/guide-q32.jpg"
     }
   ],
-  "widgets": true
+  "widgets": true,
+  "links": true
 }

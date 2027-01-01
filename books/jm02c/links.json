@@ -1,0 +1,92 @@
+{
+  "q35": {
+    "links": [
+      {
+        "key": "solve",
+        "color": "amber",
+        "note": "solve for the unknown",
+        "q": [
+          "solve the equation"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q36": {
+    "links": [
+      {
+        "key": "solve",
+        "color": "amber",
+        "note": "solve for the unknown",
+        "q": [
+          "solve the equation"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q37": {
+    "links": [
+      {
+        "key": "solve",
+        "color": "amber",
+        "note": "solve for the unknown",
+        "q": [
+          "solve the equation"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q38": {
+    "links": [
+      {
+        "key": "solve",
+        "color": "amber",
+        "note": "solve for the unknown",
+        "q": [
+          "solve the equation"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q39": {
+    "links": [
+      {
+        "key": "solve",
+        "color": "amber",
+        "note": "solve for the unknown",
+        "q": [
+          "solve the equation"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q41": {
+    "links": [
+      {
+        "key": "solve",
+        "color": "amber",
+        "note": "solve for the unknown",
+        "q": [
+          "solve the equation"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  }
+}

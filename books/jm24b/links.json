@@ -1,0 +1,317 @@
+{
+  "q32": {
+    "links": [
+      {
+        "key": "sci",
+        "color": "green",
+        "note": "write as $a\\times 10^n$ ($1\\le |a|<10$)",
+        "q": [
+          "scientific notation"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "expr",
+        "color": "amber",
+        "note": "express in required form",
+        "q": [
+          "express the distance"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q33": {
+    "links": [
+      {
+        "key": "sci",
+        "color": "green",
+        "note": "write as $a\\times 10^n$ ($1\\le |a|<10$)",
+        "q": [
+          "scientific notation"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "expr",
+        "color": "amber",
+        "note": "express in required form",
+        "q": [
+          "express the radius"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q44": {
+    "links": [
+      {
+        "key": "sci",
+        "color": "green",
+        "note": "write as $a\\times 10^n$ ($1\\le |a|<10$)",
+        "q": [
+          "scientific notation"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "asc",
+        "color": "blue",
+        "note": "order from smallest to largest",
+        "q": [
+          "ascending order"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "expr",
+        "color": "amber",
+        "note": "express in required form",
+        "q": [
+          "express the following"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q45": {
+    "links": [
+      {
+        "key": "sci",
+        "color": "green",
+        "note": "write as $a\\times 10^n$ ($1\\le |a|<10$)",
+        "q": [
+          "scientific notation"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "desc",
+        "color": "blue",
+        "note": "order from largest to smallest",
+        "q": [
+          "descending order"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "expr",
+        "color": "amber",
+        "note": "express in required form",
+        "q": [
+          "express the following"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q46": {
+    "links": [
+      {
+        "key": "chg",
+        "color": "pink",
+        "note": "express percentage / difference",
+        "q": [
+          "more than"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "do you agree"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q47": {
+    "links": [
+      {
+        "key": "sci",
+        "color": "green",
+        "note": "write as $a\\times 10^n$ ($1\\le |a|<10$)",
+        "q": [
+          "scientific notation"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "rnd",
+        "color": "blue",
+        "note": "round final answer carefully",
+        "q": [
+          "3 significant figures"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "do you agree"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q48": {
+    "links": [
+      {
+        "key": "sci",
+        "color": "green",
+        "note": "write as $a\\times 10^n$ ($1\\le |a|<10$)",
+        "q": [
+          "scientific notation"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "rnd",
+        "color": "blue",
+        "note": "round final answer carefully",
+        "q": [
+          "3 significant figures"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the distance"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q49": {
+    "links": [
+      {
+        "key": "ask",
+        "color": "amber",
+        "note": "answer the question asked",
+        "q": [
+          "how many"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q50": {
+    "links": [
+      {
+        "key": "rate",
+        "color": "pink",
+        "note": "use rate $= \\frac{\\text{quantity}}{\\text{time}}$",
+        "q": [
+          "per person"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "chg",
+        "color": "blue",
+        "note": "express percentage / difference",
+        "q": [
+          "more than"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "do you agree"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q51": {
+    "links": [
+      {
+        "key": "rate",
+        "color": "pink",
+        "note": "use rate $= \\frac{\\text{quantity}}{\\text{time}}$",
+        "q": [
+          "average speed"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "chg",
+        "color": "blue",
+        "note": "express percentage / difference",
+        "q": [
+          "more than"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "explain your answer"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,252 @@
+{
+  "q1": {
+    "links": [
+      {
+        "key": "wr",
+        "color": "amber",
+        "note": "state the answer directly",
+        "q": [
+          "write down the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q2": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the values of"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q3": {
+    "links": [
+      {
+        "key": "asc",
+        "color": "green",
+        "note": "order from smallest to largest",
+        "q": [
+          "smallest to the largest"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q4": {
+    "links": [
+      {
+        "key": "opp",
+        "color": "pink",
+        "note": "opposite numbers have sum $0$",
+        "q": [
+          "opposite numbers"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q5": {
+    "links": [
+      {
+        "key": "asc",
+        "color": "green",
+        "note": "order from smallest to largest",
+        "q": [
+          "ascending order"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "wr",
+        "color": "amber",
+        "note": "state the answer directly",
+        "q": [
+          "write down the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q7": {
+    "links": [
+      {
+        "key": "asc",
+        "color": "green",
+        "note": "order from smallest to largest",
+        "q": [
+          "smallest to the largest"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "desc",
+        "color": "blue",
+        "note": "order from largest to smallest",
+        "q": [
+          "largest to the smallest"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q8": {
+    "links": [
+      {
+        "key": "desc",
+        "color": "green",
+        "note": "order from largest to smallest",
+        "q": [
+          "descending order"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q10": {
+    "links": [
+      {
+        "key": "cond",
+        "color": "blue",
+        "note": "given condition",
+        "q": [
+          "if 180 c means a temperature"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q37": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q38": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q39": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q40": {
+    "links": [
+      {
+        "key": "str",
+        "color": "blue",
+        "note": "adj. $\\angle$s on st. line $= 180^\\circ$",
+        "q": [
+          "straight line"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "rate",
+        "color": "pink",
+        "note": "use rate $= \\frac{\\text{quantity}}{\\text{time}}$",
+        "q": [
+          "average speed"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the distance"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q41": {
+    "links": [
+      {
+        "key": "ask",
+        "color": "amber",
+        "note": "answer the question asked",
+        "q": [
+          "what is the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  }
+}

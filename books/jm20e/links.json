@@ -1,0 +1,99 @@
+{
+  "q86": {
+    "links": [
+      {
+        "key": "simp",
+        "color": "amber",
+        "note": "reduce to simplest form",
+        "q": [
+          "simplify and rationalize"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q87": {
+    "links": [
+      {
+        "key": "expr",
+        "color": "amber",
+        "note": "express in required form",
+        "q": [
+          "express the following"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q88": {
+    "links": [
+      {
+        "key": "giv",
+        "color": "blue",
+        "note": "start from given condition",
+        "q": [
+          "it is given that"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "nocalc",
+        "color": "green",
+        "note": "simplify exact powers mentally",
+        "q": [
+          "without using a calculator"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q89": {
+    "links": [
+      {
+        "key": "giv",
+        "color": "blue",
+        "note": "start from given condition",
+        "q": [
+          "it is given that"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "nocalc",
+        "color": "green",
+        "note": "simplify exact powers mentally",
+        "q": [
+          "without using a calculator"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q91": {
+    "links": [
+      {
+        "key": "simp",
+        "color": "amber",
+        "note": "reduce to simplest form",
+        "q": [
+          "simplify x 1"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  }
+}

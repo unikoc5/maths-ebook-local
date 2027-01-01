@@ -1,0 +1,577 @@
+{
+  "p1a": {
+    "links": [
+      {
+        "key": "expf",
+        "color": "green",
+        "note": "keep every $0\\times \\text{base}^k$ term",
+        "q": [
+          "expanded form"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "pv",
+        "color": "blue",
+        "note": "match digit to its base power",
+        "q": [
+          "place value"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "expr",
+        "color": "amber",
+        "note": "express in required form",
+        "q": [
+          "express 50 20010"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "p1b": {
+    "links": [
+      {
+        "key": "expf",
+        "color": "green",
+        "note": "keep every $0\\times \\text{base}^k$ term",
+        "q": [
+          "expanded form"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "pv",
+        "color": "blue",
+        "note": "match digit to its base power",
+        "q": [
+          "place value"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "expr",
+        "color": "amber",
+        "note": "express in required form",
+        "q": [
+          "express 111012 in"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q1": {
+    "links": [
+      {
+        "key": "expf",
+        "color": "green",
+        "note": "keep every $0\\times \\text{base}^k$ term",
+        "q": [
+          "expanded form"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "pv",
+        "color": "blue",
+        "note": "match digit to its base power",
+        "q": [
+          "place value"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "expr",
+        "color": "amber",
+        "note": "express in required form",
+        "q": [
+          "express 318710 in"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q2": {
+    "links": [
+      {
+        "key": "expf",
+        "color": "green",
+        "note": "keep every $0\\times \\text{base}^k$ term",
+        "q": [
+          "expanded form"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "pv",
+        "color": "blue",
+        "note": "match digit to its base power",
+        "q": [
+          "place value"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "expr",
+        "color": "amber",
+        "note": "express in required form",
+        "q": [
+          "express 36 01710"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q3": {
+    "links": [
+      {
+        "key": "expf",
+        "color": "green",
+        "note": "keep every $0\\times \\text{base}^k$ term",
+        "q": [
+          "expanded form"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "expr",
+        "color": "amber",
+        "note": "express in required form",
+        "q": [
+          "express each of"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q4": {
+    "links": [
+      {
+        "key": "expf",
+        "color": "green",
+        "note": "keep every $0\\times \\text{base}^k$ term",
+        "q": [
+          "expanded form"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "pv",
+        "color": "blue",
+        "note": "match digit to its base power",
+        "q": [
+          "place value"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "expr",
+        "color": "amber",
+        "note": "express in required form",
+        "q": [
+          "express 11102 in"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q5": {
+    "links": [
+      {
+        "key": "expf",
+        "color": "green",
+        "note": "keep every $0\\times \\text{base}^k$ term",
+        "q": [
+          "expanded form"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "pv",
+        "color": "blue",
+        "note": "match digit to its base power",
+        "q": [
+          "place value"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "expr",
+        "color": "amber",
+        "note": "express in required form",
+        "q": [
+          "express 101002 in"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q6": {
+    "links": [
+      {
+        "key": "expf",
+        "color": "green",
+        "note": "keep every $0\\times \\text{base}^k$ term",
+        "q": [
+          "expanded form"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "expr",
+        "color": "amber",
+        "note": "express in required form",
+        "q": [
+          "express each of"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "p2a": {
+    "links": [
+      {
+        "key": "den",
+        "color": "green",
+        "note": "base $10$ value",
+        "q": [
+          "denary number"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "conv",
+        "color": "amber",
+        "note": "convert to target form",
+        "q": [
+          "convert 110112 into"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "p2b": {
+    "links": [
+      {
+        "key": "bin",
+        "color": "green",
+        "note": "base $2$ (digits $0, 1$ only)",
+        "q": [
+          "binary number"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "conv",
+        "color": "amber",
+        "note": "convert to target form",
+        "q": [
+          "convert 4910 into"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q34": {
+    "links": [
+      {
+        "key": "den",
+        "color": "green",
+        "note": "base $10$ value",
+        "q": [
+          "denary number"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q36": {
+    "links": [
+      {
+        "key": "den",
+        "color": "green",
+        "note": "base $10$ value",
+        "q": [
+          "denary number"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q47": {
+    "links": [
+      {
+        "key": "nocalc",
+        "color": "green",
+        "note": "simplify exact powers mentally",
+        "q": [
+          "without using a calculator"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "asc",
+        "color": "blue",
+        "note": "order from smallest to largest",
+        "q": [
+          "ascending order"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q48": {
+    "links": [
+      {
+        "key": "nocalc",
+        "color": "green",
+        "note": "simplify exact powers mentally",
+        "q": [
+          "without using a calculator"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "desc",
+        "color": "blue",
+        "note": "order from largest to smallest",
+        "q": [
+          "descending order"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q49": {
+    "links": [
+      {
+        "key": "bin",
+        "color": "green",
+        "note": "base $2$ (digits $0, 1$ only)",
+        "q": [
+          "binary number"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "den",
+        "color": "blue",
+        "note": "base $10$ value",
+        "q": [
+          "denary number"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "ask",
+        "color": "amber",
+        "note": "answer the question asked",
+        "q": [
+          "what is the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q51": {
+    "links": [
+      {
+        "key": "bin",
+        "color": "green",
+        "note": "base $2$ (digits $0, 1$ only)",
+        "q": [
+          "binary number"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "den",
+        "color": "blue",
+        "note": "base $10$ value",
+        "q": [
+          "denary number"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q52": {
+    "links": [
+      {
+        "key": "bin",
+        "color": "green",
+        "note": "base $2$ (digits $0, 1$ only)",
+        "q": [
+          "binary number"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "den",
+        "color": "blue",
+        "note": "base $10$ value",
+        "q": [
+          "denary number"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q53": {
+    "links": [
+      {
+        "key": "bin",
+        "color": "green",
+        "note": "base $2$ (digits $0, 1$ only)",
+        "q": [
+          "binary number"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "den",
+        "color": "blue",
+        "note": "base $10$ value",
+        "q": [
+          "denary number"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q54": {
+    "links": [
+      {
+        "key": "bin",
+        "color": "green",
+        "note": "base $2$ (digits $0, 1$ only)",
+        "q": [
+          "binary number"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "conv",
+        "color": "amber",
+        "note": "convert to target form",
+        "q": [
+          "convert the following"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q55": {
+    "links": [
+      {
+        "key": "bin",
+        "color": "green",
+        "note": "base $2$ (digits $0, 1$ only)",
+        "q": [
+          "binary number"
+        ],
+        "steps": [
+          -1
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the least"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  }
+}

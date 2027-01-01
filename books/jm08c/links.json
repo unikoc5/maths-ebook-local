@@ -1,0 +1,623 @@
+{
+  "q2": {
+    "links": [
+      {
+        "key": "par",
+        "color": "blue",
+        "note": "parallel lines: corr. / alt. / int. $\\angle$s",
+        "q": [
+          "parallel to the"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q3": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the distance"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q4": {
+    "links": [
+      {
+        "key": "coord",
+        "color": "blue",
+        "note": "read $(x, y)$ coordinates",
+        "q": [
+          "coordinates of"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q5": {
+    "links": [
+      {
+        "key": "quad",
+        "color": "blue",
+        "note": "quadrilateral property",
+        "q": [
+          "square abcd is"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "coord",
+        "color": "pink",
+        "note": "read $(x, y)$ coordinates",
+        "q": [
+          "coordinates of"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q6": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the area"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q7": {
+    "links": [
+      {
+        "key": "quad",
+        "color": "blue",
+        "note": "quadrilateral property",
+        "q": [
+          "trapezium wxyz a"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the area"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q8": {
+    "links": [
+      {
+        "key": "quad",
+        "color": "blue",
+        "note": "quadrilateral property",
+        "q": [
+          "rectangle abcd is"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the value of"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q9": {
+    "links": [
+      {
+        "key": "tran",
+        "color": "blue",
+        "note": "apply coordinate transformation rule",
+        "q": [
+          "translated 3 units"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "coord",
+        "color": "pink",
+        "note": "read $(x, y)$ coordinates",
+        "q": [
+          "coordinates of"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q10": {
+    "links": [
+      {
+        "key": "ask",
+        "color": "amber",
+        "note": "answer the question asked",
+        "q": [
+          "what is the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q11": {
+    "links": [
+      {
+        "key": "tran",
+        "color": "blue",
+        "note": "apply coordinate transformation rule",
+        "q": [
+          "rotated anti clockwise"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "giv",
+        "color": "pink",
+        "note": "start from given condition",
+        "q": [
+          "given that"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the value of"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q12": {
+    "links": [
+      {
+        "key": "perp",
+        "color": "blue",
+        "note": "perpendicular $\\implies 90^\\circ$",
+        "q": [
+          "perpendicular to ab"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the value of"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q13": {
+    "links": [
+      {
+        "key": "quad",
+        "color": "blue",
+        "note": "quadrilateral property",
+        "q": [
+          "is a square"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "coord",
+        "color": "pink",
+        "note": "read $(x, y)$ coordinates",
+        "q": [
+          "coordinates of"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the length"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q14": {
+    "links": [
+      {
+        "key": "quad",
+        "color": "blue",
+        "note": "quadrilateral property",
+        "q": [
+          "trapezium are a"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "coord",
+        "color": "pink",
+        "note": "read $(x, y)$ coordinates",
+        "q": [
+          "coordinates of"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q15": {
+    "links": [
+      {
+        "key": "tran",
+        "color": "blue",
+        "note": "apply coordinate transformation rule",
+        "q": [
+          "reflected in the"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "coord",
+        "color": "pink",
+        "note": "read $(x, y)$ coordinates",
+        "q": [
+          "coordinates of"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "ask",
+        "color": "amber",
+        "note": "answer the question asked",
+        "q": [
+          "how many"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q16": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the area"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q17": {
+    "links": [
+      {
+        "key": "coord",
+        "color": "blue",
+        "note": "read $(x, y)$ coordinates",
+        "q": [
+          "coordinates of"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the area"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q18": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the value of"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q19": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the area"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q20": {
+    "links": [
+      {
+        "key": "coord",
+        "color": "blue",
+        "note": "read $(x, y)$ coordinates",
+        "q": [
+          "coordinates of"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the area"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q27": {
+    "links": [
+      {
+        "key": "tran",
+        "color": "blue",
+        "note": "apply coordinate transformation rule",
+        "q": [
+          "reflected about l"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "coord",
+        "color": "pink",
+        "note": "read $(x, y)$ coordinates",
+        "q": [
+          "coordinates of"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "wr",
+        "color": "amber",
+        "note": "state the answer directly",
+        "q": [
+          "write down the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q28": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q29": {
+    "links": [
+      {
+        "key": "quad",
+        "color": "blue",
+        "note": "quadrilateral property",
+        "q": [
+          "rectangle coordinate plane"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "tran",
+        "color": "pink",
+        "note": "apply coordinate transformation rule",
+        "q": [
+          "translated to the"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "claim",
+        "color": "amber",
+        "note": "compare & state conclusion",
+        "q": [
+          "explain your answer"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q30": {
+    "links": [
+      {
+        "key": "quad",
+        "color": "blue",
+        "note": "quadrilateral property",
+        "q": [
+          "square units find"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q31": {
+    "links": [
+      {
+        "key": "tran",
+        "color": "blue",
+        "note": "apply coordinate transformation rule",
+        "q": [
+          "reflected about l"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "coord",
+        "color": "pink",
+        "note": "read $(x, y)$ coordinates",
+        "q": [
+          "coordinates of"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q32": {
+    "links": [
+      {
+        "key": "coord",
+        "color": "blue",
+        "note": "read $(x, y)$ coordinates",
+        "q": [
+          "coordinates of"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q33": {
+    "links": [
+      {
+        "key": "quad",
+        "color": "blue",
+        "note": "quadrilateral property",
+        "q": [
+          "rectangle i find"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "coord",
+        "color": "pink",
+        "note": "read $(x, y)$ coordinates",
+        "q": [
+          "coordinates of"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the values of"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  }
+}

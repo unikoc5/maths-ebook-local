@@ -1,0 +1,617 @@
+{
+  "q2": {
+    "links": [
+      {
+        "key": "sub",
+        "color": "blue",
+        "note": "express one unknown & substitute",
+        "q": [
+          "method of substitution"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "simq",
+        "color": "pink",
+        "note": "solve both equations together",
+        "q": [
+          "simultaneous equations"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q3": {
+    "links": [
+      {
+        "key": "sub",
+        "color": "blue",
+        "note": "express one unknown & substitute",
+        "q": [
+          "method of substitution"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "simq",
+        "color": "pink",
+        "note": "solve both equations together",
+        "q": [
+          "simultaneous equations"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q4": {
+    "links": [
+      {
+        "key": "sub",
+        "color": "blue",
+        "note": "express one unknown & substitute",
+        "q": [
+          "method of substitution"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "simq",
+        "color": "pink",
+        "note": "solve both equations together",
+        "q": [
+          "simultaneous equations"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q5": {
+    "links": [
+      {
+        "key": "sub",
+        "color": "blue",
+        "note": "express one unknown & substitute",
+        "q": [
+          "method of substitution"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "simq",
+        "color": "pink",
+        "note": "solve both equations together",
+        "q": [
+          "simultaneous equations"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q6": {
+    "links": [
+      {
+        "key": "sub",
+        "color": "blue",
+        "note": "express one unknown & substitute",
+        "q": [
+          "method of substitution"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "simq",
+        "color": "pink",
+        "note": "solve both equations together",
+        "q": [
+          "simultaneous equations"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q7": {
+    "links": [
+      {
+        "key": "simq",
+        "color": "blue",
+        "note": "solve both equations together",
+        "q": [
+          "simultaneous equations"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q8": {
+    "links": [
+      {
+        "key": "elim",
+        "color": "blue",
+        "note": "align coefficients & eliminate",
+        "q": [
+          "method of elimination"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "simq",
+        "color": "pink",
+        "note": "solve both equations together",
+        "q": [
+          "simultaneous equations"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q9": {
+    "links": [
+      {
+        "key": "elim",
+        "color": "blue",
+        "note": "align coefficients & eliminate",
+        "q": [
+          "method of elimination"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "simq",
+        "color": "pink",
+        "note": "solve both equations together",
+        "q": [
+          "simultaneous equations"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q10": {
+    "links": [
+      {
+        "key": "elim",
+        "color": "blue",
+        "note": "align coefficients & eliminate",
+        "q": [
+          "method of elimination"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "simq",
+        "color": "pink",
+        "note": "solve both equations together",
+        "q": [
+          "simultaneous equations"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q11": {
+    "links": [
+      {
+        "key": "elim",
+        "color": "blue",
+        "note": "align coefficients & eliminate",
+        "q": [
+          "method of elimination"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "simq",
+        "color": "pink",
+        "note": "solve both equations together",
+        "q": [
+          "simultaneous equations"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q12": {
+    "links": [
+      {
+        "key": "elim",
+        "color": "blue",
+        "note": "align coefficients & eliminate",
+        "q": [
+          "method of elimination"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "simq",
+        "color": "pink",
+        "note": "solve both equations together",
+        "q": [
+          "simultaneous equations"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q13": {
+    "links": [
+      {
+        "key": "simq",
+        "color": "blue",
+        "note": "solve both equations together",
+        "q": [
+          "simultaneous equations"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q14": {
+    "links": [
+      {
+        "key": "simq",
+        "color": "blue",
+        "note": "solve both equations together",
+        "q": [
+          "simultaneous equations"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q15": {
+    "links": [
+      {
+        "key": "simq",
+        "color": "blue",
+        "note": "solve both equations together",
+        "q": [
+          "simultaneous equations"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q16": {
+    "links": [
+      {
+        "key": "sub",
+        "color": "blue",
+        "note": "express one unknown & substitute",
+        "q": [
+          "method of substitution"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "simq",
+        "color": "pink",
+        "note": "solve both equations together",
+        "q": [
+          "simultaneous equations"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q17": {
+    "links": [
+      {
+        "key": "elim",
+        "color": "blue",
+        "note": "align coefficients & eliminate",
+        "q": [
+          "method of elimination"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "simq",
+        "color": "pink",
+        "note": "solve both equations together",
+        "q": [
+          "simultaneous equations"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q18": {
+    "links": [
+      {
+        "key": "elim",
+        "color": "blue",
+        "note": "align coefficients & eliminate",
+        "q": [
+          "method of elimination"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "simq",
+        "color": "pink",
+        "note": "solve both equations together",
+        "q": [
+          "simultaneous equations"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q19": {
+    "links": [
+      {
+        "key": "simq",
+        "color": "blue",
+        "note": "solve both equations together",
+        "q": [
+          "simultaneous equations"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q20": {
+    "links": [
+      {
+        "key": "simq",
+        "color": "blue",
+        "note": "solve both equations together",
+        "q": [
+          "simultaneous equations"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q21": {
+    "links": [
+      {
+        "key": "simq",
+        "color": "blue",
+        "note": "solve both equations together",
+        "q": [
+          "simultaneous equations"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q22": {
+    "links": [
+      {
+        "key": "simq",
+        "color": "blue",
+        "note": "solve both equations together",
+        "q": [
+          "simultaneous equations"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q23": {
+    "links": [
+      {
+        "key": "simq",
+        "color": "blue",
+        "note": "solve both equations together",
+        "q": [
+          "simultaneous equations"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q24": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the values of"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q25": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the values of"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q26": {
+    "links": [
+      {
+        "key": "giv",
+        "color": "blue",
+        "note": "start from given condition",
+        "q": [
+          "it is given that"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the values of"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q27": {
+    "links": [
+      {
+        "key": "simq",
+        "color": "blue",
+        "note": "solve both equations together",
+        "q": [
+          "simultaneous equations"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q28": {
+    "links": [
+      {
+        "key": "simq",
+        "color": "blue",
+        "note": "solve both equations together",
+        "q": [
+          "simultaneous equations"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q29": {
+    "links": [
+      {
+        "key": "simq",
+        "color": "blue",
+        "note": "solve both equations together",
+        "q": [
+          "simultaneous equations"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q30": {
+    "links": [
+      {
+        "key": "giv",
+        "color": "blue",
+        "note": "start from given condition",
+        "q": [
+          "given that"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the value of"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q31": {
+    "links": [
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the values of"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  }
+}

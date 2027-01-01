@@ -1,0 +1,311 @@
+{
+  "q1": {
+    "links": [
+      {
+        "key": "simq",
+        "color": "blue",
+        "note": "solve both equations together",
+        "q": [
+          "simultaneous equations"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "wr",
+        "color": "amber",
+        "note": "state the answer directly",
+        "q": [
+          "write down the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q3": {
+    "links": [
+      {
+        "key": "simq",
+        "color": "blue",
+        "note": "solve both equations together",
+        "q": [
+          "simultaneous equations"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q5": {
+    "links": [
+      {
+        "key": "simq",
+        "color": "blue",
+        "note": "solve both equations together",
+        "q": [
+          "simultaneous equations"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q6": {
+    "links": [
+      {
+        "key": "simq",
+        "color": "blue",
+        "note": "solve both equations together",
+        "q": [
+          "simultaneous equations"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q7": {
+    "links": [
+      {
+        "key": "simq",
+        "color": "blue",
+        "note": "solve both equations together",
+        "q": [
+          "simultaneous equations"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "wr",
+        "color": "amber",
+        "note": "state the answer directly",
+        "q": [
+          "write down the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q8": {
+    "links": [
+      {
+        "key": "simq",
+        "color": "blue",
+        "note": "solve both equations together",
+        "q": [
+          "simultaneous equations"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "wr",
+        "color": "amber",
+        "note": "state the answer directly",
+        "q": [
+          "write down the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q9": {
+    "links": [
+      {
+        "key": "simq",
+        "color": "blue",
+        "note": "solve both equations together",
+        "q": [
+          "simultaneous equations"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "wr",
+        "color": "amber",
+        "note": "state the answer directly",
+        "q": [
+          "write down the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q10": {
+    "links": [
+      {
+        "key": "simq",
+        "color": "blue",
+        "note": "solve both equations together",
+        "q": [
+          "simultaneous equations"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "wr",
+        "color": "amber",
+        "note": "state the answer directly",
+        "q": [
+          "write down the"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q11": {
+    "links": [
+      {
+        "key": "simq",
+        "color": "blue",
+        "note": "solve both equations together",
+        "q": [
+          "simultaneous equations"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q12": {
+    "links": [
+      {
+        "key": "simq",
+        "color": "blue",
+        "note": "solve both equations together",
+        "q": [
+          "simultaneous equations"
+        ],
+        "steps": [
+          0
+        ]
+      }
+    ]
+  },
+  "q13": {
+    "links": [
+      {
+        "key": "giv",
+        "color": "blue",
+        "note": "start from given condition",
+        "q": [
+          "it is given that"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the value of"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q14": {
+    "links": [
+      {
+        "key": "simq",
+        "color": "blue",
+        "note": "solve both equations together",
+        "q": [
+          "simultaneous equations"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the area"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q15": {
+    "links": [
+      {
+        "key": "simq",
+        "color": "blue",
+        "note": "solve both equations together",
+        "q": [
+          "simultaneous equations"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the area"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  },
+  "q16": {
+    "links": [
+      {
+        "key": "coord",
+        "color": "blue",
+        "note": "read $(x, y)$ coordinates",
+        "q": [
+          "coordinates of"
+        ],
+        "steps": [
+          0
+        ]
+      },
+      {
+        "key": "find",
+        "color": "amber",
+        "note": "target quantity to find",
+        "q": [
+          "find the coordinates"
+        ],
+        "steps": [
+          -1
+        ]
+      }
+    ]
+  }
+}

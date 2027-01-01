@@ -1,4 +1,4 @@
-import { SOLUTION_BY_ID } from "../book.js?v=s2v21";
+import { SOLUTION_BY_ID } from "../book.js?v=s2v24";
 
 const COLORS = {
   pink: { stroke: "#e0609a", fill: "rgba(251, 224, 236, 0.34)" },
@@ -45,15 +45,49 @@ function rich(text) {
 export function questionRects(page, q, phrase) {
   const want = tokenize(phrase);
   if (!want.length || !page.text) return [];
-  const idx = page.questions.findIndex((item) => item.id === q.id);
-  const yLo = idx > 0 ? page.questions[idx - 1].region[3] - 1 : 0;
-  // A region grown up beside the parts of a question still leaves those parts linkable.
-  const next = page.questions[idx + 1];
-  const yHi = Math.max(q.region[1], next?.anchor ? next.anchor[0] - 1 : q.region[1]);
+  const qs = page.questions || [];
+  const idx = qs.findIndex((item) => item.id === q.id);
+  const qAnchorY = q.anchor ? q.anchor[0] : (q.qpos ? q.qpos[1] : q.region[1] - 30);
+  const qX0 = q.qpos ? Math.max(0, q.qpos[0] - 18) : Math.max(0, q.region[0] - 36);
+  // Detect multi-column siblings on the same horizontal band (within 24pt of qAnchorY)
+  const sameRow = qs.filter((item) => {
+    const ay = item.anchor ? item.anchor[0] : (item.qpos ? item.qpos[1] : item.region[1] - 30);
+    return Math.abs(ay - qAnchorY) < 24;
+  });
+  let xLo = 0;
+  let xHi = page.width || 600;
+  if (sameRow.length > 1) {
+    const sorted = [...sameRow].sort((a, b) => (a.qpos ? a.qpos[0] : a.region[0]) - (b.qpos ? b.qpos[0] : b.region[0]));
+    const ci = sorted.findIndex((item) => item.id === q.id);
+    if (ci >= 0) {
+      xLo = ci === 0 ? 0 : qX0;
+      const rightSib = sorted[ci + 1];
+      if (rightSib) xHi = (rightSib.qpos ? rightSib.qpos[0] : rightSib.region[0]) - 6;
+    }
+  }
+  // Find the nearest question strictly above this row (not a same-row sibling)
+  const above = qs.filter((item) => {
+    const ay = item.anchor ? item.anchor[0] : (item.qpos ? item.qpos[1] : item.region[1] - 30);
+    return ay < qAnchorY - 24;
+  });
+  let yLo = 0;
+  if (above.length) {
+    const prevSameCol = above.filter((item) => item.region[2] > xLo + 10 && item.region[0] < xHi - 10);
+    const pool = prevSameCol.length ? prevSameCol : above;
+    yLo = Math.max(...pool.map((item) => item.region[3])) - 1;
+  }
+  // Find the nearest question strictly below this row
+  const below = qs.filter((item) => {
+    const ay = item.anchor ? item.anchor[0] : (item.qpos ? item.qpos[1] : item.region[1] - 30);
+    return ay > qAnchorY + 24;
+  });
+  const nextBelow = below.length ? Math.min(...below.map((item) => (item.anchor ? item.anchor[0] : item.region[1]))) - 1 : q.region[3];
+  const yHi = Math.max(q.region[1], Math.min(q.region[3], nextBelow));
   const toks = [];
   for (const row of page.text) {
     if (row[0] < yLo || row[0] >= yHi) continue;
     for (const w of row[2]) {
+      if (w[1] < xLo || w[0] > xHi) continue;
       for (const tok of tokenize(w[2] || "")) {
         toks.push({ tok, x0: w[0], x1: w[1], y0: row[0], y1: row[1] });
       }
@@ -219,7 +253,9 @@ function inkRects(node) {
 }
 
 function answerNodes(qa, key) {
-  return [...qa.querySelectorAll(`.lk-${key}`)].filter((n) => !n.closest(".ln.hid"));
+  return [...qa.querySelectorAll(`.lk-${key}`)]
+    .filter((n) => !n.closest(".ln.hid"))
+    .map((n) => n.querySelector(".tbo.pin .tc > span") || n);
 }
 
 function overlaps(a, b) {

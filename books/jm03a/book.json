@@ -576,5 +576,6 @@
       ]
     }
   ],
-  "widgets": true
+  "widgets": true,
+  "links": true
 }

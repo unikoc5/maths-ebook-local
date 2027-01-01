@@ -1,10 +1,10 @@
-import { ASSET_Q, BOOK, BOOK_DIR, BOOK_ID, BOOK_NAME, STORAGE, SOLUTION_BY_ID, mountGraphic, pageImage } from "../book.js?v=s2v22";
+import { ASSET_Q, BOOK, BOOK_DIR, BOOK_ID, BOOK_NAME, STORAGE, SOLUTION_BY_ID, mountGraphic, pageImage } from "../book.js?v=s2v24";
 import { createInk } from "../ink/ink.js";
 import { exportAnnotations, exportPdf } from "../export/export.js";
 import {
   ANSWER_SIZES, answerScroller, answerSize, buildOverlay, keepInView, layoutAnswers, onAnswerScroll, onPageRows, paint, setAnswerSize, totalSteps,
-} from "./answers.js?v=s2v22";
-import { renderLinks, clearLinks } from "./links.js?v=s2v19";
+} from "./answers.js?v=s2v24";
+import { renderLinks, clearLinks } from "./links.js?v=s2v24";
 import { addMedia, toggleMedia } from "./media.js?v=s2v19";
 import { openGuide } from "./guide.js?v=s2v21";
 import { addInfographics } from "../infographic/infographic.js?v=s2v19";
@@ -141,7 +141,7 @@ function syncLinks(id) {
   if (!found || !sheet) return;
   const pos = renderLinks(sheet, id, found.page, found.q, openSet(id));
   const ctl = sheet.querySelector(`.qa[data-q="${id}"] .ctl`);
-  if (!pos || !ctl) return;
+  if (!pos || !ctl || ctl.classList.contains("printed") || Array.isArray(SOLUTION_BY_ID[id]?.ctlAt) || (parseFloat(ctl.dataset.home) || 0) < 0) return;
   const qaLeft = parseFloat(ctl.closest(".qa").style.left) || 0;
   const limit = sheet.offsetWidth - qaLeft - ctl.offsetWidth - 6;
   ctl.style.left = `${Math.max(parseFloat(ctl.dataset.home) || 0, Math.min(pos.ctlLeft, limit))}px`;
