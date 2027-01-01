@@ -298,35 +298,25 @@ function model(q,root){
   return valid?figure(v,goal,got)+'<div class="group">'+tex(expr(v)+(q.n===17?'\\,\\mathrm m^2':'='+money(got,u)))+'</div>':'Enter a valid '+([20,21].includes(q.n)?'whole ':'')+'number.';
  }
  function draw(){
-  const {prompt,goal,x,u,rule}=read(),finish=passed&&stage===1;
-  let h=head(title,stage+Number(passed),2)+prior(q.n===17&&stage?'1\\,\\mathrm{ft}=0.3048\\,\\mathrm m':eq,q.n===17&&!stage?'Printed rule only · unsuitable for real conversion':'');
-  h+='<p>'+prompt+'</p><div class="j13-surface"><div class="group"><span class="lab">Target</span>'+tex(rule||money(goal,u))+'</div><div class="inputs"><label>'+tex(x)+'<input aria-label="Value of '+x+'" inputmode="decimal" type="number" step="any" min="'+(q.n===6?'-99999':'0')+'" max="99999" '+(passed?'disabled':'')+'></label>'+button('test','Test model','cta',passed)+'</div><div class="preview">'+display()+'</div></div>';
-  h+=passed?'<div class="done">'+(finish?'Both challenges solved':'Target matched. Check your working before continuing.')+'</div>':feedback(tip||'Test a prediction. Your previous attempts stay below.',!!tip);
-  h+=actions(passed&&!finish?advance('Next challenge'):'',trials.length>0)+log(history);
-  root.innerHTML=h;
-  const field=root.querySelector('input');field.value=value;
-  field.oninput=()=>{value=field.value;root.querySelector('.preview').innerHTML=display();const el=root.querySelector('.msg');el.classList.remove('bad');el.textContent='Test this prediction to record it.';};
-  field.onkeydown=ev=>{ev.stopPropagation();if(ev.key==='Enter'){ev.preventDefault();go('test');}};
+  const {prompt,goal,x,u,rule}=read();
+  const bounds={6:[-10,10,1],19:[0,500,5],20:[0,80,1],21:[0,10,1],22:[0,32,1],23:[0,20,.5]};
+  const [lo,hi,delta]=bounds[q.n]||[0,1,1];
+  root.innerHTML='<div class="teach"><h2>'+title+'</h2><div class="t-row">'+rounds.map((r,i)=>'<button data-index="'+i+'" aria-pressed="'+(i===stage)+'">'+(q.n===17?['Printed rule','Actual conversion'][i]:'Model '+(i+1))+'</button>').join('')+'</div>'+
+   (q.n===17?'<p>Scale both lengths by the same conversion factor. The area changes twice.</p>':'<p>'+prompt.replace("Bonus. ","")+'</p>')+
+   '<div class="t-info">'+(q.n===17?(stage?'Actual conversion · 1 ft = 0.3048 m':'Printed rule only · unsuitable for real conversion'):tex(eq))+'</div>'+
+   '<label class="t-range">'+(q.n===17?'Room length in feet':tex(x))+'<input type="range" min="'+(q.n===17?1:lo)+'" max="'+(q.n===17?16:hi)+'" step="'+delta+'" value="'+(q.n===17?10:value)+'"><output></output></label><div class="preview"></div></div>';
+  const slider=root.querySelector('input');
+  slider.oninput=()=>{
+   value=+slider.value;root.querySelector("output").textContent=value;
+   const factor=stage?.3048:3.28;
+   root.querySelector('.preview').innerHTML=q.n===17?
+   '<div style="margin:20px auto;background:#e1edff;border:2px solid #324fbc;width:'+value*5+'%;aspect-ratio:'+value+'/8"></div>'+tex('('+value+'\\times '+factor+')(8\\times '+factor+')\\approx '+(value*8*factor*factor).toFixed(2)+'\\,\\mathrm{m}^2'):
+   display()+'<p>Reference · '+tex(rule||money(goal,u))+'</p>';
+  };
+  slider.oninput();
+  root.onclick=e=>{const i=e.target.closest('[data-index]')?.dataset.index;if(i!=null){stage=+i;value=rounds[stage][2];draw()}};
  }
- function go(act){
-  tip='';
-  if(act==='test'&&!passed){
-   const {valid,goal,got,v,expr,u,x}=read();
-   if(!valid)tip='Use a valid number for this measurement.';
-   else{
-    trials.push({stage,value:v});passed=Math.abs(goal-got)<1e-6;
-    let msg=passed?'Matched':got<goal?'Below target':'Above target';
-    const form=q.n===17?(passed?rounds[stage][7]+'\\approx '+money(got,u):expr(v)+'\\,\\mathrm m^2'):x+'='+v+'\\quad '+expr(v)+'='+money(got,u);
-    history.push('<small>Round '+(stage+1)+' · '+msg+'</small><div>'+tex(form)+'</div>');
-    if(!passed)tip=msg+'. '+(q.n===17?'Convert both sides, then multiply. Round only at the end.':q.n===6?'Increasing b makes the numerator smaller.':q.n===22?'Height and volume change in the same ratio.':'Use the gap between your result and the target to revise the input.');
-   }
-  }else if(act==='next'&&passed&&stage===0){stage=1;value=rounds[1][2];passed=false;}
-  else if(act==='restart'){stage=0;trials=[];history=[];value=rounds[0][2];passed=false;}
-  else if(act==='undo'&&trials.length){let last=trials.pop();stage=last.stage;value=last.value;history.pop();passed=false;}
-  draw();
- }
- root.onclick=e=>{let b=e.target.closest('[data-j]');if(b&&!b.disabled)go(b.dataset.j);};
- draw();
+ draw()
 }
 export function hasGraphic(id){return Object.hasOwn(cards,id);}
 export function mountGraphic(id,root){

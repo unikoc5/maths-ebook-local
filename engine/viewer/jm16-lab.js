@@ -464,15 +464,13 @@ export function mountGraphic16(root,m){
  if(reset){trials=[];root.scrollTop=0;values=complete?[...s.goal]:s.controls.map(c=>c.init);history=[]}
  wrap.innerHTML=`<div class="head"><span>JM16 ${m.id[2]} · Q${m.id.slice(3)}</span><span class="steps">${repeat(stages.length,i=>`<i class="${i<=at?'past':''}"></i>`)}</span><div class="stack">${button('↺ Restart','reset','link')}</div></div>
  <h2>${esc(title)}</h2><p class="story">${esc(story)}</p>
- <div class="task"><span class="stamp">${complete?'✓ Matched':'Task '+(at+1)+' of '+stages.length}</span>${esc(s.en)}</div>
+ <div class="task"><span class="stamp">Model ${at+1} of ${stages.length}</span>${esc(s.en)}</div>
  <div class="art"><svg role="img" viewBox="0 0 520 194"></svg></div>
  ${exp&&!complete?'<div class="row replay">'+button('▶ '+exp[2],'play')+'<input aria-label="Replay position" type="range" min="0" max="1000" value="1000" data-clock><span class="time"></span></div>':''}
  ${!complete&&cutPoint(m.id,at,0,0,values)?'<div class="touchhelp">'+({'16B18':'Drag the cut along the wire','16B30':'Drag the last ray around the centre','16B52':'Slide up or down inside the receiving cup','16A9':'Slide the bookmark across the book','16A18':'Tap the last pizza to bake','16C10':'Set the level in either of the last two jugs','16D1':'Drag the blue point up or down','16D8':'Drag the blue point up or down'}[m.id]||'Drag down to lay strips')+'</div>':''}
  ${complete?'':s.controls.map(tool).join('')}
  <p class="attempt"></p><p class="note" role="status" aria-live="polite"></p>
- ${complete?`<div class="win"><b>${finished?'✓ Solved':'✓ Checkpoint reached'}</b><div class="math">${tex(s.proof)}</div>${finished&&why[m.id]?'<p class="lesson">'+why[m.id]+'</p>':''}</div>`:''}
- <div class="actions">${at?button('‹ Back','back'):''}${complete?button('Try again','retry'):button('Hint','hint')+button('Show me','demo')}${complete?(!finished?button('Next →','next','go'):button('Replay','reset','go')):button('Check','check','go')}</div>
- ${at?`<div class="work"><div class="stamp">Your working</div>${stages.slice(0,at).map((t,i)=>`<div class="math"><b>${i+1}</b>${tex(t.proof)}</div>`).join('')}</div>`:''}`
+ <div class="actions">${at?button('‹ Back','back'):''}${button('Explain','hint')}${button('Demonstrate','demo','go')}${at+1<stages.length?button('Next model ›','next'):''}</div>`
  if(trials.length)$('.attempt').textContent='Earlier   ·   '+trials.join('   |   ')
  paint()
  }
@@ -498,12 +496,12 @@ export function mountGraphic16(root,m){
  if(!wrap.isConnected||root.closest('[aria-hidden=true]')){clear();return}
  const f=frames.shift()
  if(f){values[f[0]]=f[1];paint()}
- if(!frames.length){clear();mode=false;$('.actions [data-do=demo]').textContent='Show me';note('Now compare the diagram with the target. Press Check when ready.')}
+ if(!frames.length){clear();mode=false;$('.actions [data-do=demo]').textContent='Demonstrate';note('Change one quantity and compare the effect on the diagram.')}
  },Math.max(145,Math.min(650,3200/(frames.length||1))))
  }
  function interrupt(){
  clear();mode=false;note()
- if($('[data-do=demo]'))$('[data-do=demo]').textContent='Show me'
+ if($('[data-do=demo]'))$('[data-do=demo]').textContent='Demonstrate'
  }
  let drag=null
  function manipulate(e){
@@ -527,13 +525,13 @@ export function mountGraphic16(root,m){
  wrap.onclick=e=>{
  const btn=e.target.closest('button[data-do]');if(!btn)return
  const [op,a,b]=btn.dataset.do.split(':'),i=+a,s=step(),c=s.controls[i],playing=mode
- if(op==='play'){clearInterval(timer);mode=false;$('[data-do=demo]').textContent='Show me';play();return}
+ if(op==='play'){clearInterval(timer);mode=false;$('[data-do=demo]').textContent='Demonstrate';play();return}
  interrupt()
  if(live){live=false;progress=1;paint()}
  if(op==='reset'){at=done=0;return render()}
  if(op==='next'){at++;render();return}
  if(op==='retry'){done=at;return render()}
- if(op==='back'){at--;done=at+1;return render()}
+ if(op==='back'){at--;done=0;return render()}
  if(op==='demo'){if(!playing)demo();return}
  if(op==='hint')return note(s.hint)
  if(op==='check'){

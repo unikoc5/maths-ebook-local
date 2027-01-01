@@ -1,3 +1,4 @@
+import {algebra} from "../../engine/widgets/s2-algebra.js";
 /**
  * Interactive tools for S2 JM12 (B) Identities and Factorization.
  * 15 diamond questions: q4, q10, q12, q13, q18, q20, q23, q25, q27, q30, q32, q34, q35, q37, q38.
@@ -78,217 +79,31 @@ function balanceLab({ title, eqTex, lhsTex, rhsTex, evalFn, isIdentity, verdictT
       stat("R.H.S." + subTag, tex(String(rhs)), lhs === rhs ? "em" : "coral"),
     );
     stats.querySelectorAll(".k").forEach((el) => { el.style.textTransform = "none"; });
-    if (!answered) {
-      bannerSlot.replaceChildren(banner("wait", "Try at least 2 values, then decide: Is it an identity?", null, null));
-    }
+    bannerSlot.replaceChildren(banner("wait",lhs===rhs?"Equal at this input. A single match cannot prove an identity.":"Unequal at this input. One counterexample rules out an identity.",null,null));
   }
-
-  const bYes = H("button", { class: "x2-btn em" }, ["YES — It IS an identity"]);
-  const bNo = H("button", { class: "x2-btn coral" }, ["NO — NOT an identity"]);
-  function pick(yes) {
-    if (yes === isIdentity) {
-      answered = true;
-      (yes ? bYes : bNo).className = "x2-btn em";
-      (yes ? bNo : bYes).disabled = true;
-      bannerSlot.replaceChildren(banner("done",
-        isIdentity ? "Verified! Both sides simplify to the exact same expression!" : "Caught! A single mismatch proves it is NOT an identity!",
-        [tex(`\\text{L.H.S.} = ${lhsTex}`), tex(`\\text{R.H.S.} = ${rhsTex}`)],
-        tex(verdictTex)));
-    } else {
-      bannerSlot.replaceChildren(banner("err", "Slide x to another value and check the balance beam again!", null, null));
-    }
-  }
-  bYes.addEventListener("click", () => pick(true));
-  bNo.addEventListener("click", () => pick(false));
-  verdictRow.append(bYes, bNo);
-
+  const compare=H("button",{class:"x2-btn"},["Compare expanded sides"]);
+  const panel=H("div",{},[tex(lhsTex),H("div",{},["versus"]),tex(rhsTex)]);
+  panel.hidden=true;compare.onclick=()=>panel.hidden=!panel.hidden;
+  verdictRow.append(compare,panel);
   xSl.on(render); render();
   return root;
 }
 
 /* ── Engine 2: Expand & Compare Coefficient Matcher ── */
-function coeffMatcher({ title, eqTex, expandedSteps, pairs, finalTex }) {
-  const { root, stage } = shell(title, "vio", [
-    "Expand, then match the ", H("b", {}, ["same powers of x"]), " to unlock every unknown!",
-  ]);
-  const s1 = H("div", { style: cardStyle }, [
-    stepTag("Step 1 · Original Identity", "#6d28d9", "#f5f3ff"),
-    H("div", { style: "text-align:center;font-size:15px" }, [tex(eqTex)]),
-  ]);
-  const flow = H("div", { style: "display:flex;flex-direction:column;gap:8px" });
-  const bannerSlot = H("div");
-  stage.append(s1, flow, bannerSlot);
-
-  const s2 = H("div", { style: cardStyle }, [
-    stepTag("Step 2 · Expanded Both Sides", "#1d4ed8", "#eff6ff"),
-    ...expandedSteps.map((st) => H("div", { style: "text-align:center;font-size:14.5px" }, [tex(st)])),
-  ]);
-  flow.append(s2);
-
-  const s3 = H("div", { style: cardStyle }, [
-    stepTag("Step 3 · Match Like Coefficients", "#0f766e", "#f0fdfa"),
-  ]);
-  const solved = pairs.map(() => false);
-  const grid = H("div", { style: "display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px" });
-
-  pairs.forEach((p, idx) => {
-    const colBox = H("div", { style: `border:1.5px solid ${p.color}55;background:${p.bg};border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px;align-items:center` }, [
-      H("div", { style: `font-size:11px;font-weight:800;color:${p.color}` }, [tex(p.termLbl)]),
-      tex(p.eq),
-    ]);
-    const brow = H("div", { style: rowStyle });
-    const fb = H("div", { style: "font-size:12px;min-height:16px;text-align:center" }, []);
-    p.choices.forEach((c) => {
-      const b = H("button", { class: "x2-btn sm" }, [tex(c.label)]);
-      b.addEventListener("click", () => {
-        if (solved[idx]) return;
-        if (c.ok) {
-          solved[idx] = true;
-          b.className = "x2-btn em sm";
-          brow.querySelectorAll("button").forEach((el) => { if (el !== b) el.disabled = true; });
-          fb.style.color = "#047857";
-          fb.replaceChildren(tex(p.okTex));
-          update();
-        } else {
-          b.className = "x2-btn coral sm";
-          fb.style.color = "#be123c";
-          fb.textContent = c.hint || "Check the sign carefully!";
-        }
-      });
-      brow.append(b);
-    });
-    colBox.append(brow, fb);
-    grid.append(colBox);
-  });
-  s3.append(grid);
-  flow.append(s3);
-
-  function update() {
-    const cnt = solved.filter(Boolean).length;
-    if (cnt === pairs.length) {
-      const s4 = H("div", { style: cardStyle + ";border-color:#10b981;background:#ecfdf5" }, [
-        stepTag("Final Answer", "#047857", "#d1fae5"),
-        H("div", { style: "text-align:center;font-size:16px" }, [tex(finalTex)]),
-      ]);
-      flow.append(s4);
-      bannerSlot.replaceChildren(banner("done", "All coefficients matched!", [tex(eqTex)], tex(finalTex)));
-    } else {
-      bannerSlot.replaceChildren(banner("wait", `Solved ${cnt} / ${pairs.length} coefficient equations — keep going!`, null, null));
-    }
-  }
-  update();
-  return root;
+const coeffMatcher=algebra;
+function q32(){
+ const div=H('div',{class:'teach'},[]);
+ div.innerHTML='<h2>Clear the denominators</h2><p>Change the multiplier on both sides. Watch which denominators disappear.</p>';
+ const choices=H('div',{class:'t-row'}),surface=H('div',{class:'t-info'});
+ div.append(choices,surface);
+ function render(n){
+  const term=(s,d)=>n%d?'\\dfrac{'+n+'('+s+')}{'+d+'}':(n/d===1?'':n/d)+'('+s+')';
+  surface.replaceChildren(tex(term('m+2',6)+'-'+term('4m+1',9)+'\\overset{?}{=}'+term('5m-4',18)));
+  choices.childNodes.forEach(b=>b.setAttribute('aria-pressed',String(b.value==n)));
+ }
+ for(const n of [1,6,9,18,36]){const b=H('button',{},['× '+n]);b.value=n;b.onclick=()=>render(n);choices.append(b)}
+ render(1);return div
 }
-
-/* ── Q32: LCM=18 Fraction Denominator Canceller + Sign Trap ── */
-function q32() {
-  const { root, stage } = shell("LCM Fraction Lab", "cut", [
-    "Choose the ", H("b", {}, ["LCM"]), " of 6, 9, and 18, cancel the denominators, and catch the ", H("b", {}, ["minus sign trap"]), "!",
-  ]);
-  const s1 = H("div", { style: cardStyle }, [
-    stepTag("Step 1 · Pick Common Denominator (LCM)", "#1d4ed8", "#eff6ff"),
-    H("div", { style: "text-align:center;font-size:15.5px" }, [tex("\\dfrac{m+2}{6} - \\dfrac{4m+1}{9} \\;\\overset{?}{=}\\; \\dfrac{5m-4}{18}")]),
-  ]);
-  const flow = H("div", { style: "display:flex;flex-direction:column;gap:8px" });
-  const bannerSlot = H("div");
-  stage.append(s1, flow, bannerSlot);
-
-  const lcmRow = H("div", { style: rowStyle });
-  const hint1 = H("div", { style: "text-align:center;font-size:12px;color:#475569" }, []);
-  let lcmDone = false;
-
-  [6, 9, 18, 36].forEach((val) => {
-    const b = H("button", { class: "x2-btn" }, [tex(String(val))]);
-    b.addEventListener("click", () => {
-      if (lcmDone) return;
-      if (val === 18) {
-        lcmDone = true;
-        b.className = "x2-btn em";
-        lcmRow.querySelectorAll("button").forEach((el) => { if (el !== b) el.disabled = true; });
-        hint1.style.color = "#047857";
-        hint1.replaceChildren(tex("\\text{LCM}(6, 9, 18) = 18\\checkmark"));
-        showCancel();
-      } else {
-        b.className = "x2-btn coral";
-        hint1.style.color = "#be123c";
-        hint1.textContent = val === 36 ? "36 works, but 18 is the LEAST common multiple!" : `${val} is not divisible by both 6 and 9!`;
-      }
-    });
-    lcmRow.append(b);
-  });
-  s1.append(lcmRow, hint1);
-
-  function showCancel() {
-    const s2 = H("div", { style: cardStyle }, [
-      stepTag("Step 2 · Convert L.H.S. Over 18 (Tap Both Terms!)", "#0f766e", "#f0fdfa"),
-    ]);
-    const tDone = [false, false];
-    const items = [
-      { raw: "\\dfrac{m+2}{6}", res: "\\dfrac{3(m+2)}{18}", mult: "×3" },
-      { raw: "-\\dfrac{4m+1}{9}", res: "-\\dfrac{2(4m+1)}{18}", mult: "×2" },
-    ];
-    const row = H("div", { style: rowStyle });
-    items.forEach((it, i) => {
-      const b = H("button", { class: "x2-btn amb", style: "min-width:170px;display:flex;flex-direction:column;align-items:center;gap:3px" }, [
-        tex(it.raw), H("span", { style: "font-size:10.5px" }, [`Tap to multiply top & bottom (${it.mult})`]),
-      ]);
-      b.addEventListener("click", () => {
-        if (tDone[i]) return;
-        tDone[i] = true;
-        b.className = "x2-btn em";
-        b.replaceChildren(tex(`${it.raw} = ${it.res}`));
-        if (tDone.every(Boolean)) showTrap();
-      });
-      row.append(b);
-    });
-    s2.append(row);
-    flow.append(s2);
-    bannerSlot.replaceChildren(banner("wait", "Tap both L.H.S. fractions to put them over 18!", null, null));
-  }
-
-  function showTrap() {
-    const s3 = H("div", { style: cardStyle + ";border-color:#f59e0b;background:#fffbeb" }, [
-      stepTag("Step 3 · Catch the Sign Trap!", "#b45309", "#fef3c7"),
-      H("div", { style: "text-align:center;font-size:15px" }, [tex("3(m+2) - 2(4m+1) = 3m + 6 \\;\\;\\mathbf{?}")]),
-    ]);
-    const row = H("div", { style: rowStyle });
-    const fb = H("div", { style: "text-align:center;font-size:12px" }, []);
-    let done = false;
-    [
-      { label: "-8m + 2", ok: false, hint: "Careful! −2 × (+1) = −2, NOT +2!" },
-      { label: "-8m - 2", ok: true },
-      { label: "+8m - 2", ok: false, hint: "The minus sign applies to BOTH terms inside!" },
-    ].forEach((c) => {
-      const b = H("button", { class: "x2-btn" }, [tex(c.label)]);
-      b.addEventListener("click", () => {
-        if (done) return;
-        if (c.ok) {
-          done = true;
-          b.className = "x2-btn em";
-          row.querySelectorAll("button").forEach((el) => { if (el !== b) el.disabled = true; });
-          const s4 = H("div", { style: cardStyle + ";border-color:#10b981;background:#ecfdf5" }, [
-            stepTag("Step 4 · Compare L.H.S. vs R.H.S.", "#047857", "#d1fae5"),
-            H("div", { style: "text-align:center;font-size:15px" }, [tex("\\text{L.H.S.} = \\dfrac{-5m + 4}{18} \\;\\neq\\; \\dfrac{5m - 4}{18} = \\text{R.H.S.}")]),
-          ]);
-          flow.append(s4);
-          bannerSlot.replaceChildren(banner("done", "Opposite signs — definitely NOT an identity!", [tex("\\dfrac{-5m+4}{18} \\neq \\dfrac{5m-4}{18}")], "Not an identity"));
-        } else {
-          b.className = "x2-btn coral";
-          fb.style.color = "#be123c";
-          fb.textContent = c.hint;
-        }
-      });
-      row.append(b);
-    });
-    s3.append(row, fb);
-    flow.append(s3);
-    bannerSlot.replaceChildren(banner("wait", "Expand −2(4m + 1) carefully!", null, null));
-  }
-
-  bannerSlot.replaceChildren(banner("wait", "Start by picking the LCM of 6, 9, and 18!", null, null));
-  return root;
-}
-
 /* ── Q34: Identity Proof + Mental Calculation Slider (u = 150 -> 1359) ── */
 function q34() {
   const { root, stage } = shell("Mental Shortcut", "lab", [
@@ -338,66 +153,7 @@ function q34() {
 }
 
 /* ── Engine 3: Zero-Out Substitution Sniper Lab (Q37, Q38) ── */
-function zeroSniper({ title, eqTex, missions, finalTex }) {
-  const { root, stage } = shell(title, "cut", [
-    "Choose the ", H("b", {}, ["magic substitution"]), " that kills the unwanted bracket to zero!",
-  ]);
-  const s1 = H("div", { style: cardStyle }, [
-    stepTag("Identity", "#0f172a", "#f1f5f9"),
-    H("div", { style: "text-align:center;font-size:15px" }, [tex(eqTex)]),
-  ]);
-  const flow = H("div", { style: "display:flex;flex-direction:column;gap:8px" });
-  const bannerSlot = H("div");
-  stage.append(s1, flow, bannerSlot);
-
-  let step = 0;
-  function showMission(i) {
-    const ms = missions[i];
-    const card = H("div", { style: cardStyle }, [
-      stepTag(`Shot ${i + 1} · ${ms.goal}`, ms.color, ms.bg),
-      H("div", { style: "text-align:center;font-size:13.5px" }, [tex(ms.promptTex)]),
-    ]);
-    const row = H("div", { style: rowStyle });
-    const fb = H("div", { style: "text-align:center;font-size:12.5px;min-height:18px" }, []);
-    let solved = false;
-    ms.choices.forEach((c) => {
-      const b = H("button", { class: "x2-btn" }, [tex(c.label)]);
-      b.addEventListener("click", () => {
-        if (solved) return;
-        if (c.ok) {
-          solved = true;
-          b.className = "x2-btn em";
-          row.querySelectorAll("button").forEach((el) => { if (el !== b) el.disabled = true; });
-          fb.style.color = "#047857";
-          fb.replaceChildren(tex(ms.resultTex));
-          step++;
-          if (step < missions.length) {
-            showMission(step);
-            bannerSlot.replaceChildren(banner("wait", `Direct hit! Now load Shot ${step + 1}!`, null, null));
-          } else {
-            const sEnd = H("div", { style: cardStyle + ";border-color:#10b981;background:#ecfdf5" }, [
-              stepTag("All Unknowns Unlocked", "#047857", "#d1fae5"),
-              H("div", { style: "text-align:center;font-size:16px" }, [tex(finalTex)]),
-            ]);
-            flow.append(sEnd);
-            bannerSlot.replaceChildren(banner("done", "Every unknown isolated with zero messy expansion!", [tex(finalTex)], tex(finalTex)));
-          }
-        } else {
-          b.className = "x2-btn coral";
-          fb.style.color = "#be123c";
-          fb.textContent = c.hint || "That does not zero out the target bracket!";
-        }
-      });
-      row.append(b);
-    });
-    card.append(row, fb);
-    flow.append(card);
-  }
-  showMission(0);
-  bannerSlot.replaceChildren(banner("wait", "Pick the smart substitution for Shot 1!", null, null));
-  return root;
-}
-
+const zeroSniper=algebra;
 const q4 = () => balanceLab({
   title: "Identity Balance",
   eqTex: "-5(7 - x) + 3 \\;\\overset{?}{=}\\; 5x - 32",

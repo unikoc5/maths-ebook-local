@@ -1,3 +1,4 @@
+import {algebra} from "../../engine/widgets/s2-algebra.js";
 // JM13 • Question-specific algebra workshops. All math is typeset locally.
 const cards = {
  "q41": {
@@ -1015,102 +1016,12 @@ function workshop(q,id,root){
 // Modelling tasks use a measurable goal. Keep each tested model, including missed targets.
 const round=x=>Number(x.toFixed(4));
 const F=frac;
-const modelData={
-6:['Balance the formula','P='+F('3(8-b)','2(3)'),[
- ['Choose b to make the printed formula give 4.','b',3,4,v=>(8-v)/2,v=>F('3(8-('+v+'))','6'),''],
- ['Bonus. Keep a and c fixed. Which b would raise the result to 7?','b',1,7,v=>(8-v)/2,v=>F('3(8-('+v+'))','6'),'']]],
-17:['Measure the room','M=3.28F',[
- ['Use only the printed rule. Combine both converted sides. Enter the area to two decimal places.','A',80,860.67,v=>v,v=>'A='+v,'m^2','(3.28\\cdot10)(3.28\\cdot8)'],
- ['Reality check. Use the actual length of one foot. Enter the area in square metres to two decimal places.','A',80,7.43,v=>v,v=>'A='+v,'m^2','(0.3048\\cdot10)(0.3048\\cdot8)']]],
-19:['Phone plan','T='+F('2m+100','5'),[
- ['Can you make the bill exactly $20? Look for the minimum possible number of minutes.','m',50,20,v=>(2*v+100)/5,v=>F('2('+v+')+100','5'),'\\$'],
- ['Now spend exactly $200. Find the number of minutes.','m',50,200,v=>(2*v+100)/5,v=>F('2('+v+')+100','5'),'\\$']]],
-20:['Flag collection','S=350n',[
- ['Pack exactly 14,000 flags. Choose the number of volunteers.','n',50,14000,v=>350*v,v=>'350('+v+')','\\text{flags}'],
- ['Bonus. A larger event has 21,000 flags. How many volunteers do you need?','n',40,21000,v=>350*v,v=>'350('+v+')','\\text{flags}']]],
-21:['Quiz scoreboard','M=10x+20y',[
- ['Joyce earns 90 points with five level-one answers. Find her number of level-two answers.','y',1,90,v=>50+20*v,v=>'10(5)+20('+v+')','\\text{points}'],
- ['Mary earns 110 points with three level-one answers. How many level-two answers does she have?','y',2,110,v=>30+20*v,v=>'10(3)+20('+v+')','\\text{points}']]],
-22:['Pyramid foundry','V='+F('abh','3'),[
- ['Make one pyramid with a rectangular base of 3 cm by 4 cm. Use the given height to calibrate the mould.','h',3,24,v=>4*v,v=>F('3\\cdot4\\cdot '+v,'3'),'\\mathrm{cm}^3'],
- ['Melt all 40 pyramids into a square mould with side 12 cm. Find a height that preserves the total volume.','h',6,960,v=>48*v,v=>F('12^2\\cdot '+v,'3'),'\\mathrm{cm}^3','40\\times24']]],
-23:['Taxi meter','F=15+1.4n+0.5t',[
- ['The first ride covers 3 km at 45 km per hour. Set the trip time in minutes to match the fare.','t',1,21.2,v=>19.2+.5*v,v=>'15+1.4(3)+0.5('+v+')','\\$'],
- ['The journey from Kowloon Tong to Mong Kok takes 15 minutes. Enter the distance in kilometres to match the $26 fare.','n',1,26,v=>22.5+1.4*v,v=>'15+1.4('+v+')+0.5(15)','\\$']]]
-};
-function model(q,root){
- const [title,eq,rounds]=modelData[q.n];
- let stage=0,history=[],trials=[],passed=false,tip='',value=rounds[0][2];
- const money=(n,u)=>u==='\\$'?'\\$'+n.toFixed(2):n+'\\,'+u;
- function figure(v,goal,got){
-  const base='<svg viewBox="0 0 420 145" aria-hidden="true">';
-  let shape='';
-  if(q.n===22){
-   let h=94-Math.min(81,v*(stage?3.1:9)),w=stage?78:55;
-   shape=`<path d="M${210-w} 94 L210 112 L${210+w} 94 L210 ${h} Z" fill="#d9e7f5" stroke="#335983" stroke-width="2"/><path d="M210 ${h} L210 112 L${210+w} 94 Z" fill="#98cfc1" stroke="#12645d"/><path d="M210 ${h} L210 94" stroke="#9f4218" stroke-width="2" stroke-dasharray="4 3"/><text x="225" y="${Math.max(21,h-3)}">${v} cm</text><text x="54" y="80">${stage?'12 × 12':'3 × 4'} cm</text>`;
-  }else if(q.n===17){
-   shape=`<rect x="151" y="25" width="118" height="86" fill="#e5f1fa" stroke="#39608b" stroke-width="2"/><text x="193" y="18">10 ft</text><text x="278" y="72">8 ft</text><text x="210" y="73" text-anchor="middle">${v} m²</text>`;
-  }else if(q.n===6){
-   const diff=Math.min(17,Math.max(-17,(got-goal)*4));
-   shape=`<path d="M178 109L210 65L242 109Z" fill="#ccdbe9"/><g transform="rotate(${diff} 210 65)"><path d="M90 65H330" stroke="#163759" stroke-width="5"/><circle cx="210" cy="65" r="7" fill="#147563"/><circle cx="105" cy="48" r="16" fill="#aedbcf"/><circle cx="315" cy="48" r="16" fill="#b1cef3"/><text x="105" y="52" text-anchor="middle">${goal}</text><text x="315" y="52" text-anchor="middle">${got}</text></g>`;
-  }else if(q.n===20||q.n===21){
-   const total=q.n===20?Math.min(80,v):Math.min(40,v);
-   shape=Array.from({length:total},(_,i)=>`<rect x="${17+19*(i%20)}" y="${25+21*Math.floor(i/20)}" rx="3" width="15" height="16" fill="${got<=goal?'#0e7f71':'#bc602a'}"/>`).join('');
-   shape+=`<text x="210" y="16" text-anchor="middle">${q.n===20?'One tile per volunteer · up to 80 shown':'One tile per level-two answer · up to 40 shown'}</text>`;
-  }else{
-   const fixed=q.n===19?20:15,wide=Math.min(366,290*got/goal),left=290*fixed/goal;
-   shape=`<text x="25" y="32">Fixed charge</text><text x="395" y="32" text-anchor="end">Usage charge</text><rect x="25" y="43" width="${left}" height="31" rx="4" fill="#c0d4ee"/><rect x="${25+left}" y="43" width="${Math.max(0,wide-left)}" height="31" fill="#79c8b6"/><text x="25" y="100">$${fixed.toFixed(2)}</text><text x="395" y="100" text-anchor="end">$${(got-fixed).toFixed(2)}</text>`;
-  }
-  if(q.n!==17)shape+=`<rect x="18" y="126" width="384" height="9" rx="4" fill="#e1e9f1"/><rect x="18" y="126" width="${Math.max(0,Math.min(384,300*got/goal))}" height="9" rx="4" fill="${got>goal?'#bf6532':'#047968'}"/><path d="M318 119v22" stroke="#123454" stroke-width="3"/>`;
-  return base+shape+'</svg>';
- }
- function read(){
-  const [prompt,x,start,goal,fn,expr,u,rule]=rounds[stage];
-  const v=Number(value),got=round(fn(v));
-  const valid=String(value).trim()!==''&&Number.isFinite(v)&&Math.abs(v)<100000&&(q.n===6||v>=0)&&(![20,21].includes(q.n)||Number.isInteger(v));
-  return {prompt,x,goal,expr,u,rule,got,v,valid};
- }
- function display(){
-  const {v,goal,got,valid,x,u,expr}=read();
-  return valid?figure(v,goal,got)+'<div class="group">'+tex(expr(v)+(q.n===17?'\\,\\mathrm m^2':'='+money(got,u)))+'</div>':'Enter a valid '+([20,21].includes(q.n)?'whole ':'')+'number.';
- }
- function draw(){
-  const {prompt,goal,x,u,rule}=read(),finish=passed&&stage===1;
-  let h=head(title,stage+Number(passed),2)+prior(q.n===17&&stage?'1\\,\\mathrm{ft}=0.3048\\,\\mathrm m':eq,q.n===17&&!stage?'Printed rule only · unsuitable for real conversion':'');
-  h+='<p>'+prompt+'</p><div class="j13-surface"><div class="group"><span class="lab">Target</span>'+tex(rule||money(goal,u))+'</div><div class="inputs"><label>'+tex(x)+'<input aria-label="Value of '+x+'" inputmode="decimal" type="number" step="any" min="'+(q.n===6?'-99999':'0')+'" max="99999" '+(passed?'disabled':'')+'></label>'+button('test','Test model','cta',passed)+'</div><div class="preview">'+display()+'</div></div>';
-  h+=passed?'<div class="done">'+(finish?'Both challenges solved':'Target matched. Check your working before continuing.')+'</div>':feedback(tip||'Test a prediction. Your previous attempts stay below.',!!tip);
-  h+=actions(passed&&!finish?advance('Next challenge'):'',trials.length>0)+log(history);
-  root.innerHTML=h;
-  const field=root.querySelector('input');field.value=value;
-  field.oninput=()=>{value=field.value;root.querySelector('.preview').innerHTML=display();const el=root.querySelector('.msg');el.classList.remove('bad');el.textContent='Test this prediction to record it.';};
-  field.onkeydown=ev=>{ev.stopPropagation();if(ev.key==='Enter'){ev.preventDefault();go('test');}};
- }
- function go(act){
-  tip='';
-  if(act==='test'&&!passed){
-   const {valid,goal,got,v,expr,u,x}=read();
-   if(!valid)tip='Use a valid number for this measurement.';
-   else{
-    trials.push({stage,value:v});passed=Math.abs(goal-got)<1e-6;
-    let msg=passed?'Matched':got<goal?'Below target':'Above target';
-    const form=q.n===17?(passed?rounds[stage][7]+'\\approx '+money(got,u):expr(v)+'\\,\\mathrm m^2'):x+'='+v+'\\quad '+expr(v)+'='+money(got,u);
-    history.push('<small>Round '+(stage+1)+' · '+msg+'</small><div>'+tex(form)+'</div>');
-    if(!passed)tip=msg+'. '+(q.n===17?'Convert both sides, then multiply. Round only at the end.':q.n===6?'Increasing b makes the numerator smaller.':q.n===22?'Height and volume change in the same ratio.':'Use the gap between your result and the target to revise the input.');
-   }
-  }else if(act==='next'&&passed&&stage===0){stage=1;value=rounds[1][2];passed=false;}
-  else if(act==='restart'){stage=0;trials=[];history=[];value=rounds[0][2];passed=false;}
-  else if(act==='undo'&&trials.length){let last=trials.pop();stage=last.stage;value=last.value;history.pop();passed=false;}
-  draw();
- }
- root.onclick=e=>{let b=e.target.closest('[data-j]');if(b&&!b.disabled)go(b.dataset.j);};
- draw();
-}
 export function hasGraphic(id){return Object.hasOwn(cards,id);}
 export function mountGraphic(id,root){
  if(!hasGraphic(id))return;
  root.innerHTML='<style>'+css+'</style><section class="j13" aria-label="Algebra workshop"></section>';
  const stage=root.querySelector('.j13');
  stage.onkeydown=e=>{if(e.key!=='Escape')e.stopPropagation();};
- if(cards[id].mode==='model')model(cards[id],stage);
+ if(['lcd','chain'].includes(cards[id].mode))stage.replaceChildren(algebra(cards[id]));
  else workshop(cards[id],id,stage);
 }

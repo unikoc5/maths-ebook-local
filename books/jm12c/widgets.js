@@ -1,3 +1,4 @@
+import {algebra} from "../../engine/widgets/s2-algebra.js";
 /**
  * Interactive tools for S2 JM12 (C) Identities and Factorization.
  * 21 diamond questions: q2, q8, q14, q20, q22, q27, q32, q36, q40, q45, q48,
@@ -114,78 +115,7 @@ function psAreaBuilder({ title, exprTex, aTex, bTex, isMinus = false, a2Tex, mid
 }
 
 /* ── Engine 2: Perfect-Square Reverse Detector (factor a^2 ± 2ab + b^2) ── */
-function psFactorLab({ title, exprTex, aChoices, correctA, bChoices, correctB, isMinus = false, middleCheckTex, finalTex, rearrangedNote = null }) {
-  const { root, stage } = shell(title, "vio", [
-    "Identify ", tex("a"), " and ", tex("b"), " from the square terms, verify the middle term ",
-    tex(isMinus ? "-2ab" : "+2ab"), ", and lock the bracket!",
-  ]);
-  const s1 = H("div", { style: cardStyle }, [
-    stepTag("Step 1 · Spot the Two Perfect Squares", "#6d28d9", "#f5f3ff"),
-    H("div", { style: "text-align:center;font-size:16px" }, [tex(exprTex)]),
-  ]);
-  if (rearrangedNote) {
-    s1.append(H("div", { style: "text-align:center;font-size:12.5px;color:#b45309;font-weight:700" }, [tex(rearrangedNote)]));
-  }
-  const flow = H("div", { style: "display:flex;flex-direction:column;gap:8px" });
-  const bannerSlot = H("div");
-  stage.append(s1, flow, bannerSlot);
-
-  let aOk = false, bOk = false;
-  const pickGrid = H("div", { style: "display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px" });
-
-  const mkCol = (lbl, choices, cb, color, bg) => {
-    const col = H("div", { style: `border:1.5px solid ${color}55;background:${bg};border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px;align-items:center` }, [
-      H("div", { style: `font-size:11px;font-weight:800;color:${color}` }, [tex(lbl)]),
-    ]);
-    const row = H("div", { style: rowStyle });
-    const fb = H("div", { style: "font-size:11.5px;min-height:15px" }, []);
-    let done = false;
-    choices.forEach((c) => {
-      const b = H("button", { class: "x2-btn sm" }, [tex(c.label)]);
-      b.addEventListener("click", () => {
-        if (done) return;
-        if (c.ok) {
-          done = true;
-          b.className = "x2-btn em sm";
-          row.querySelectorAll("button").forEach((el) => { if (el !== b) el.disabled = true; });
-          fb.style.color = "#047857";
-          fb.textContent = "Matched!";
-          cb();
-        } else {
-          b.className = "x2-btn coral sm";
-          fb.style.color = "#be123c";
-          fb.textContent = c.hint || "Square that to check!";
-        }
-      });
-      row.append(b);
-    });
-    col.append(row, fb);
-    return col;
-  };
-
-  const checkBoth = () => {
-    if (!(aOk && bOk)) {
-      bannerSlot.replaceChildren(banner("wait", "Now find the other square root!", null, null));
-      return;
-    }
-    const s2 = H("div", { style: cardStyle + ";border-color:#10b981;background:#ecfdf5" }, [
-      stepTag("Step 2 · Verify Middle Term & Factorize", "#047857", "#d1fae5"),
-      H("div", { style: "text-align:center;font-size:15px" }, [tex(middleCheckTex)]),
-      H("div", { style: "text-align:center;font-size:16px;font-weight:800" }, [tex(`${exprTex} = ${finalTex}`)]),
-    ]);
-    flow.append(s2);
-    bannerSlot.replaceChildren(banner("done", "Perfect square identity confirmed!", [tex(middleCheckTex)], tex(finalTex)));
-  };
-
-  pickGrid.append(
-    mkCol("First base  a", aChoices, () => { aOk = true; checkBoth(); }, "#2563eb", "#eff6ff"),
-    mkCol("Second base  b", bChoices, () => { bOk = true; checkBoth(); }, "#d97706", "#fffbeb"),
-  );
-  s1.append(pickGrid);
-  bannerSlot.replaceChildren(banner("wait", "Pick the correct a and b whose squares appear in the polynomial!", null, null));
-  return root;
-}
-
+const psFactorLab=algebra;
 /* ── Engine 3: SVG Cut-and-Rearrange Lab for a^2 - b^2 ── */
 function diffSqLab({ title, exprTex, aTex, bTex, mode = "factor", finalTex, extraSteps = [], noteTex = null }) {
   const { root, stage } = shell(title, "cut", [
@@ -250,64 +180,7 @@ function diffSqLab({ title, exprTex, aTex, bTex, mode = "factor", finalTex, extr
 }
 
 /* ── Engine 4: Multi-Stage Chain / Sign-Flip Lab (q22, q59, q71, q76, q78, q81, q83) ── */
-function stageChain({ title, badge = "vio", mission, exprTex, stages, finalTex }) {
-  const { root, stage } = shell(title, badge, mission);
-  const s0 = H("div", { style: cardStyle }, [
-    stepTag("Starting Expression", "#0f172a", "#f1f5f9"),
-    H("div", { style: "text-align:center;font-size:15.5px" }, [tex(exprTex)]),
-  ]);
-  const flow = H("div", { style: "display:flex;flex-direction:column;gap:8px" });
-  const bannerSlot = H("div");
-  stage.append(s0, flow, bannerSlot);
-
-  let idx = 0;
-  function renderStage(i) {
-    const st = stages[i];
-    const card = H("div", { style: cardStyle }, [
-      stepTag(`Stage ${i + 1} · ${st.tag}`, st.color || "#1d4ed8", st.bg || "#eff6ff"),
-      H("div", { style: "text-align:center;font-size:14.5px" }, [tex(st.promptTex)]),
-    ]);
-    const row = H("div", { style: rowStyle });
-    const fb = H("div", { style: "text-align:center;font-size:12px;min-height:16px" }, []);
-    let done = false;
-    st.choices.forEach((c) => {
-      const b = H("button", { class: "x2-btn sm" }, [tex(c.label)]);
-      b.addEventListener("click", () => {
-        if (done) return;
-        if (c.ok) {
-          done = true;
-          b.className = "x2-btn em sm";
-          row.querySelectorAll("button").forEach((el) => { if (el !== b) el.disabled = true; });
-          fb.style.color = "#047857";
-          fb.replaceChildren(tex(st.okTex));
-          idx++;
-          if (idx < stages.length) {
-            renderStage(idx);
-            bannerSlot.replaceChildren(banner("wait", `Stage ${i + 1} cleared! Now complete Stage ${idx + 1}!`, null, null));
-          } else {
-            const end = H("div", { style: cardStyle + ";border-color:#10b981;background:#ecfdf5" }, [
-              stepTag("Final Answer", "#047857", "#d1fae5"),
-              H("div", { style: "text-align:center;font-size:16px" }, [tex(`${exprTex} = ${finalTex}`)]),
-            ]);
-            flow.append(end);
-            bannerSlot.replaceChildren(banner("done", "All stages cleared!", [tex(`${exprTex} = ${finalTex}`)], tex(finalTex)));
-          }
-        } else {
-          b.className = "x2-btn coral sm";
-          fb.style.color = "#be123c";
-          fb.textContent = c.hint || "Try again — check signs and powers carefully!";
-        }
-      });
-      row.append(b);
-    });
-    card.append(row, fb);
-    flow.append(card);
-  }
-  renderStage(0);
-  bannerSlot.replaceChildren(banner("wait", "Solve Stage 1 to unlock the next transformation!", null, null));
-  return root;
-}
-
+const stageChain=algebra;
 /* ── All 21 Diamonds ── */
 const q2 = () => psAreaBuilder({
   title: "(a+b)² Area Square", exprTex: "(x + 9)^2", aTex: "x", bTex: "9",

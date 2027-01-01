@@ -154,7 +154,7 @@ function axis(l,r,value,digits){
  }
  if(value!=null){
   const x=X(value);
-  t+='<path d="M'+(x-7)+' 53l14 14m0-14l-14 14" stroke-width="4" stroke="#b63d12" stroke-linecap="round"/><text x="'+Math.max(61,Math.min(439,x))+'" y="33" text-anchor="middle" font-size="18" font-weight="650" fill="#b63d12">'+value.toFixed(5)+'…</text>';
+  t+='<path d="M'+(x-7)+' 53l14 14m0-14l-14 14" stroke-width="4" stroke="#b63d12" stroke-linecap="round"/><text x="'+Math.max(61,Math.min(439,x))+'" y="33" text-anchor="middle" font-size="18" font-weight="650" fill="#b63d12">'+value.toFixed(5)+'</text>';
  }
  return t+'</svg>';
 }
@@ -235,9 +235,11 @@ export function mountGraphic(id,root){
   if(done){
    if(id==="q18"||id==="q14")given=math(doc.given+"="+fractionFocus(id,3));
    const next=part+1<parts.length;
-   art='<div class="answer">'+((id==='q18'||id==='q14')?math('\\displaystyle '+doc.answer):tex(doc.answer))+'</div>';
+   const last=state.trail.at(-1);
+   if(id==="q8")art=axis(-5,5,doc.steps[0].n,0)+axis(Math.floor(doc.steps[0].n),Math.floor(doc.steps[0].n)+1,doc.steps[0].n,1);
+   else art=last?work(tex(last[0])):"";
    prompt=doc.note;
-   opt("next",next?"#Try part (b)":"#Try again",()=>start(next?part+1:part),"primary");
+   opt("next",next?"#Next part":"#Reset model",()=>start(next?part+1:part),"primary");
   }else if(step.mode==="split"){
    const n=step.n,whole=square(n),fraction=id==="q18"||id==="q14";
    const place=fraction?(state.k===1?"Numerator":"Denominator"):"Square root";
@@ -251,7 +253,7 @@ export function mountGraphic(id,root){
      rows.map(([s,r],i)=>'<div style="--wait:'+(i*.48)+'s">'+math(s)+'<span class="reason">'+r+'</span></div>').join("")+'</div></div>';
     const next=doc.steps[state.k+1];
     const action=fraction?(state.k===1?"Use "+value+" in the numerator":"Finish the fraction"):
-     !next?"Show final answer":next.mode==="split"?"Next root":"Use this result";
+     !next?"Keep this form":next.mode==="split"?"Next root":"Use this result";
     opt("apply","#"+action,()=>move(()=>{
      record(rows[0][0],place+" • "+(l.direct?"Checked by squaring.":"Your factor pair."));
      for(const [line] of rows.slice(1,-1))record(line,"");
@@ -261,25 +263,15 @@ export function mountGraphic(id,root){
     if(fraction)note=state.k===1?"Next, find the square root in the denominator.":"Keep the numerator. Put this value below it.";
     else if(next?.mode==="split")note="Next, simplify the square root of "+next.n+".";
    }else{
-    const showPairs=l.pairs||!whole;
+    const showPairs=true;
     const instruction=showPairs?(whole?"Choose two equal factors or two perfect squares.":"Choose a factor pair. Look for a perfect square."):"Which positive number times itself makes "+n+"?";
     art='<div class="root-task">'+focus+'<p class="instruction">'+instruction+'</p>';
     if(showPairs){
      art+='<div class="method">'+divisors(n).map(a=>put("split"+a,math(a+"×"+n/a),()=>show(a))).join("")+'</div>';
-     if(whole)opt("direct","#Enter the root instead",()=>move(()=>{l.pairs=false}),"inline-action");
+     if(whole)opt("direct","#Use equal factors",()=>show(Math.sqrt(n),true),"inline-action");
      const [d]=takeSquare(n);
      hint=whole?"Find a pair with the same number on both sides.":"Try "+d*d+" as a factor. It is "+d+" squared.";
      note="Choose one pair to see how it simplifies. You can try another afterwards.";
-    }else{
-     art+='<form><input type="number" min="1" step="1" inputmode="numeric" aria-label="Positive square root" placeholder="?" required>'+math("\\times")+'<span class="echo">?</span>'+math("="+n)+
-      '<button class="primary" type="submit">Check</button></form>';
-     events.submit=()=>{
-      const x=get("input").valueAsNumber;
-      if(x>0&&x*x===n)show(x,true);
-      else wrong(x+" × "+x+" = "+x*x+". Try a "+(x*x<n?"larger":"smaller")+" number, or choose a factor pair.");
-     };
-     opt("pairs","#Choose a factor pair",()=>move(()=>{l.pairs=true}));
-     note="Enter a number above, or open the factor pairs for help.";
     }
     art+='</div>';
    }
@@ -307,38 +299,35 @@ export function mountGraphic(id,root){
    hint=whole?"Find the side whose square equals the tile count.":"The next larger square must need too many tiles.";
    if(side>1)opt("less","#− 1 row & column",()=>move(()=>l.side=side-1));
    if(side<Math.ceil(Math.sqrt(step.a))+1)opt("more","#+ 1 row & column",()=>move(()=>l.side=side+1));
-   opt("fit","#Test square",()=>side===Math.floor(Math.sqrt(step.a))?finish(whole?step.s+"="+side:side+"^2<"+step.a+"<"+next+"^2",whole?"All tiles fit.":"Between consecutive squares."):wrong(diff<0?"There are empty places. Reduce the side.":"You have enough tiles for another row and column."),"primary")
+   const fit=Math.floor(Math.sqrt(step.a));
+   prompt="Vary the side length. Compare the number of tiles with the area of the square.";
+   if(side!==fit)opt("fit","#Fit the largest square",()=>move(()=>l.side=fit),"primary");
+   else opt("keep","#Keep this square",()=>finish(whole?step.s+"="+side:side+"^2<"+step.a+"<"+next+"^2",whole?"All tiles fit.":"Between consecutive squares."),"primary");
   }else if(step.mode==="line"){
    const a=step.n,b=Math.floor(a),close=l.zoom;
-   art=axis(close?b:-5,close?b+1:5,close&&l.point?a:null,close?1:0);
-   prompt=l.point?"Check the cross against both neighbouring ticks.":close?"Choose the two tenths surrounding the number.":"Which two integers surround this number?";
-   hint="Your calculator gives "+a.toFixed(6)+" to six decimal places. Read from left to right.";
+   art=axis(close?b:-5,close?b+1:5,l.point?a:null,close?1:0);
+   prompt="Locate the value on the full line, then zoom in to see its position between tenths.";
+   hint="The calculator gives "+a.toFixed(6)+" to six decimal places.";
+   opt("zoom",close?"#Full scale":"#Zoom to "+b+" … "+(b+1),()=>move(()=>{l.zoom=!close}));
+   opt("mark",l.point?"#Hide the cross":"#Mark the value",()=>move(()=>l.point=!l.point));
    if(l.point)opt("place","#Keep this mark",()=>finish(step.label+"\\approx "+a.toFixed(5),"Placed on the scale."),"primary");
-   else{
-    const d=close?10:1,correct=Math.floor(a*d);
-    for(const j of (close?[correct-1,correct,correct+1].filter(v=>v>=b*10&&v<(b+1)*10):[-3,-2,-1,0,1,2])){
-     opt("interval"+j,"#"+(j/d).toFixed(close?1:0)+" to "+((j+1)/d).toFixed(close?1:0),()=>j===correct?move(()=>{if(close)l.point=true;else{l.zoom=true;record(b+"<"+step.label+"<"+(b+1),"Magnify this interval.")}}):wrong(j<correct?"Move to the right.":"Move to the left."))
-    }
-   }
-   note="Use the calculator value. The cross will snap to the exact position.";
+   note="The same point stays fixed when you change the scale.";
   }else if(step.mode==="pair"){
    const a=step.num,b=step.den,m=step.mult;
    prompt=l.top?"Keep the value unchanged. Choose the matching top factor.":"Choose a factor that clears the root below the bar.";
    hint=b.includes("+")?"Reverse the sign between the two terms so the cross products cancel.":"The same root twice gives a whole number.";
    art=work(math("@"+a+"/"+b+"@×")+tag("@\\square/"+(l.top||"\\square")+"@"));
    if(l.top)art+=work(math("("+b+")("+m+")"));
-   for(const [j,v] of step.options.entries())opt("factor"+j,v,()=>{
-    if(v!==m)return wrong(l.top?"Use exactly the same expression above and below.":hint);
-    move(()=>{if(!l.top)l.top=v;else{record("@"+v+"/"+v+"@=1","Multiply by one.");advance(step.after,"Simplify the denominator.")}})
-   });
+   prompt=l.top?"Multiply the numerator by the same factor to keep the value unchanged.":"Compare the denominator with the factor that removes its root.";
+   opt("pair",l.top?"#Multiply the numerator":"#Show the matching factor",()=>move(()=>{if(!l.top)l.top=m;else{record("@"+m+"/"+m+"@=1","Multiply by one.");advance(step.after,"Simplify the denominator.")}}));
   }else if(step.mode==="grid"){
    const cells=l.cells||[],p=cells.length;
    const heading='<span>×</span>'+step.b.map(tag).join("");
    art='<div class="map">'+heading+step.a.map((a,i)=>tag(a)+step.b.map((b,j)=>{const h=2*i+j;return h<p?tag(cells[h]):'<span class="'+(h===p?'fixed':'')+'">'+(h===p?"?":"·")+'</span>'}).join("")).join("")+'</div>';
    art+=work(math("("+step.a[Math.floor(p/2)]+")("+step.b[p%2]+")"));
-   prompt="Fill the highlighted product. Match its row and column.";
+   prompt="Follow the highlighted row and column into their product.";
    hint="Multiply outside numbers separately. Multiply the numbers inside the roots, keeping the sign.";
-   for(const [i,a]of [...new Set(step.answers)].sort().entries())opt("product"+i,a,()=>{
+   for(const [i,a]of [step.answers[p]].entries())opt("product"+i,"#Multiply this row and column",()=>{
     if(a!==step.answers[p])return wrong("Check the signs and both factors in the highlighted cell.");
     move(()=>{l.cells=cells.concat(a);if(p===3)advance(l.cells.map((x,i)=>(i&&x[0]!=="-"?"+":"")+x).join(""),"All four products.")})
    });
@@ -367,18 +356,15 @@ export function mountGraphic(id,root){
    if(id==="q4"&&part===1)art=bars(4,"π")+(step.mode==="choose"?"":art);
    if(id==="q14")art=blocks(49,10)+art;
    if(id==="q66")art='<div class="fifths">'+Array.from({length:15},(_,i)=>'<span class="'+(i===4?'cut':'')+'">'+math("@r5/5@")+'</span>').join("")+'</div>'+art;
-   if(step.mode==="choose"){
-    step.options.forEach((v,i)=>opt("c"+i,v,()=>i===step.ans?finish(step.after,"Checked."):wrong(hint)));
-   }else{
-    choices='<form><input aria-label="Your value" required type="number" step="any" inputmode="decimal"><span>'+step.unit+'</span><button class="primary" type="submit">Check</button></form>';
-    events.submit=()=>{const v=get('input').valueAsNumber;if(Math.abs(v-step.value)<1e-8)finish(step.after,id==="q18"?"Multiply both parts by 100.":"Checked.");else wrong(hint)};
-   }
+   prompt=step.hint||step.prompt;
+   hint="";
+   opt("apply","#"+(id==="q18"?"Scale both by 100":step.mode==="choose"?"Show the transformation":"Apply the rule"),()=>finish(step.after,prompt),"primary");
   }
-  const tail=state.trail.map(([r,label],i)=>'<div class="past"><i>'+(i+1)+'</i>'+tex(r)+'<small>'+label+'</small></div>').join("");
+  const tail=(done?state.trail.slice(0,-1):state.trail).map(([r,label],i)=>'<div class="past"><i>'+(i+1)+'</i>'+tex(r)+'<small>'+label+'</small></div>').join("");
   const body='<div class="head"><div><strong>Q'+id.slice(1)+' &nbsp; / &nbsp; '+(done?'Complete':'Task '+(state.k+1)+' of '+doc.steps.length)+'</strong><h2>'+doc.title+'</h2></div><div class="tools">'+(parts.length>1?parts.map((_,i)=>btn("tab"+i,"("+String.fromCharCode(97+i)+")",part===i?"on":"")).join(""):"")+btn("undo","Undo")+btn("reset","Reset")+'</div></div>'+
    '<div class="given">'+given+'</div><div class="canvas"><div class="enter" style="display:grid;justify-items:center;gap:12px;width:100%">'+art+'</div></div>'+
    (prompt?'<p class="prompt">'+prompt+'</p>':"")+'<div class="ch">'+choices+(hint&&!done?btn("hint","Hint"):"")+'</div><div class="status" aria-live="polite"></div>'+
-   (tail?'<span class="label">Your working</span><div class="trail">'+tail+'</div>':"");
+   (tail?'<span class="label">Transformations</span><div class="trail">'+tail+'</div>':"");
   const previous=[...host.querySelectorAll("[data-brick]")].map(e=>[+e.getAttribute("x"),+e.getAttribute("y")]);
   host.innerHTML=body;
   if(previous.length&&step?.mode==="square"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){

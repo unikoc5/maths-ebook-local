@@ -1,3 +1,6 @@
+import {BOOK_ID, pageImage} from "../book.js?v=s2v21";
+import {reading} from "../widgets/s2-reading.js";
+let follow, previousSlide=-1;
 import { ASSET_Q, BOOK_DIR, GUIDE_BY_ID, getS2Lesson } from "../book.js?v=s2v21";
 import { openS2Film } from "./s2-studio.js?v=s2v21";
 
@@ -50,6 +53,7 @@ function showTime() {
   $(".gd-time").textContent = `${clock(v.currentTime)} / ${clock(d)}`;
   if (stops.length) {
     const at = stops.filter((s) => s < v.currentTime - 0.05).length + 1;
+    if(previousSlide!==at){follow?.(at-1);previousSlide=at;}
     $(".gd-slide").textContent = `${workSheet ? "Step" : "Slide"} ${at} / ${stops.length + 1}`;
   }
 }
@@ -316,6 +320,8 @@ export function openGuide(id, label) {
   userPickedSpeed = false;
   modal.querySelectorAll(".gd-slides").forEach((el) => { el.hidden = !stops.length; });
   showDerivation(guide);
+  previousSlide=-1;
+  follow=reading($(".gd-card"),id,BOOK_ID,pageImage,guide,()=>$("video").pause());
   showStep();
   $("#gd-title").textContent = `${label}: solution guide`;
   const v = $("video");

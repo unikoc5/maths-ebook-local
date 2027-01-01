@@ -1,3 +1,5 @@
+import {wordScene} from "../widgets/s2-context.js";
+import {reading} from "../widgets/s2-reading.js";
 import { lesson16 } from "./jm16-scenes.js";
 import { lesson17 } from "./jm17-match.js";
 import { lesson20, lab20 } from "./jm20-studio.js";
@@ -410,7 +412,7 @@ function enterEquation(line, steps) {
 }
 
 export function openS2Film(qId, label, source, prime = false, section = 0) {
-  const scene = source.makeScene?.(section) || lesson16(source) || lesson17(source, section) || lesson20(source, prime, math);
+  const scene = source.makeScene?.(section) || wordScene(source) || lesson16(source) || lesson17(source, section) || lesson20(source, prime, math);
   const m = scene || source;
   if (!scene?.duration && filmSpeed > 1) filmSpeed = 1;
   ensureCss();
@@ -442,16 +444,17 @@ export function openS2Film(qId, label, source, prime = false, section = 0) {
   let frameIndex = -1;
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let rowMotion = null;
-  let auto = false;
+  let auto = localStorage.getItem("guide-step")==="off";
   let last = 0;
   let stop = 0;
 
   filmDialog.innerHTML = `<div class="s2s-panel">
     <header>
-      <strong>${esc(m.parts ? "Q"+qId.replace(/^q/,"")+" "+m.parts[section] : label)} &nbsp; / &nbsp; ${esc(m.title)}</strong>
-      <div class="s2s-gap"></div>
-      ${btn("full", "Full screen", "full")}
-      ${btn("close", "Close", "close")}
+      <strong>${esc(m.parts ? "Q"+qId.replace(/^q/,"")+" "+m.parts[section] : label)}: solution guide</strong>
+      ${btn("auto",auto?"Continuous":"Pause each slide","",'aria-pressed="'+!auto+'"')}
+      ${btn("full","Full screen")}
+      ${btn("restart","Replay ↻")}
+      ${btn("close","Close ×")}
     </header>
     <div class="s2s-studio">
       ${formulasOnly ? "" : `<div class="s2s-stage">
@@ -461,7 +464,7 @@ export function openS2Film(qId, label, source, prime = false, section = 0) {
         ${m.id==="20A4" ? btn("prime", prime ? "Back to the shortcut" : "Why does prime factorisation work?") : ""}
       </div>`}
       <div class="s2s-proof">
-        ${formulasOnly ? "" : `<div class="s2s-note"><b>KEY IDEA</b><p>${esc(m.note)}</p></div>`}
+        ${formulasOnly ? "" : `<div class="s2s-note"><b>${esc(m.title)}</b><p>${esc(m.note)}</p></div>`}
         <div class="s2s-steps"></div>
       </div>
     </div>
@@ -469,12 +472,9 @@ export function openS2Film(qId, label, source, prime = false, section = 0) {
       ${btn("before", "Previous step", "prev")}
       ${btn("run", "Play", "play")}
       ${btn("after", "Next step", "next")}
-      <b class="s2s-clock"></b>
       <input type="range" class="s2s-seek" min="0" max="${aim}" step=".001" value="0" aria-label="Lesson position">
-      ${btn("repeat", "Repeat step", "reset")}
       ${btn("speed", filmSpeed + "×")}
-      ${btn("auto", "Pause each step", "", 'class="s2s-live"')}
-      ${btn("try-lab", "Try interactive lab", "lab")}
+      <span class="s2s-clock"></span><time></time>
     </footer>
   </div>`;
 
@@ -494,11 +494,19 @@ export function openS2Film(qId, label, source, prime = false, section = 0) {
     }
   };
 
+  const book=new URLSearchParams(location.search).get("book");
+  const follow=reading($(".s2s-panel"),qId,book,n=>"books/"+book+"/pages/p"+String(n).padStart(2,"0")+".jpg",null,pause);
+  const times=[0];
+  for(let i=0;i<aim;i++)times.push(times[i]+(scene?.duration?scene.duration(i):plot?2800:3500+Math.min(2200,m.eq[i].length*31)));
+  const clock=ms=>Math.floor(ms/60000)+":"+String(Math.floor(ms/1000)%60).padStart(2,"0");
+  const plotHelp={rule:"Read the coefficients first. Isolate the vertical coordinate.",fill:"Use the x in this column. Substitute it before marking the height.",plot:"Trace across to x and then vertically to y.",extend:"The same equation holds between the crosses. Extend through them.",hit:"A common point must satisfy both equations.",point:"Use the printed coordinates to check whether the point is on the line."};
   const update = (jump = false) => {
     const cur = clamp(Math.ceil(now - 1e-6) - 1, 0, aim - 1);
     const f = clamp(now - cur);
     $(".s2s-seek").value = now;
-    $(".s2s-clock").textContent = `${cur + 1} / ${aim}`;
+    $(".s2s-clock").textContent = "Slide "+(cur+1)+" / "+aim;
+    $("time").textContent=clock(lerp(times[cur],times[cur+1],f))+" / "+clock(times[aim]);
+    if(frameIndex!==cur||jump)follow?.(cur,plot?plotHelp[plot.steps[cur].kind]||m.note:scene?.describe(cur)||m.note);
     if (plot) {
       frameIndex = cur;
       drawLesson($(".j19-film"), plot, cur, f, jump);
@@ -608,6 +616,7 @@ export function openS2Film(qId, label, source, prime = false, section = 0) {
       else filmDialog.requestFullscreen?.().catch(() => {});
       return;
     }
+    if (a === "restart") {pause();now=0;frameIndex=-1;update(true);return run();}
     if (a === "run") return run();
     if (a === "before") {
       pause();
@@ -627,7 +636,9 @@ export function openS2Film(qId, label, source, prime = false, section = 0) {
     }
     if (a === "auto") {
       auto = !auto;
-      el.textContent = auto ? "Continuous" : "Pause each step";
+      el.textContent = auto ? "Continuous" : "Pause each slide";
+      localStorage.setItem("guide-step",auto?"off":"on");
+      el.setAttribute("aria-pressed",String(!auto));
       el.classList.toggle("s2s-live", !auto);
       if (playing) stop = auto ? aim : Math.ceil(now + 0.0001);
       return;
@@ -644,6 +655,8 @@ export function openS2Film(qId, label, source, prime = false, section = 0) {
       window.removeEventListener("keydown", onKey, true);
       return;
     }
+    if(e.target.matches("input,select")||e.key===" "&&e.target.closest("button"))return;
+    if(e.key.toLowerCase()==="f"){e.preventDefault();$('[data-do="full"]').click();return;}
     if (e.key === " ") {
       e.preventDefault();
       run();
@@ -666,7 +679,7 @@ export function openS2Film(qId, label, source, prime = false, section = 0) {
     [{opacity:.4,transform:"translateY(8px)"},{opacity:1,transform:"translateY(0)"}],
     {duration:260,easing:"ease-out"}
   );
-  if (formulasOnly) {
+  if (!plot) {
     proofObserver = new ResizeObserver(() => fitFormulas(filmDialog));
     proofObserver.observe($(".s2s-steps"));
     document.fonts.ready.then(() => {
@@ -674,7 +687,7 @@ export function openS2Film(qId, label, source, prime = false, section = 0) {
     });
   }
   update(reduceMotion || Boolean(plot));
-  if (!reduceMotion) run();
+  if (!reduceMotion) run();else {now=1;update(true);}
 }
 
 /* ── INTERACTIVE LAB (mounted inside reader.html #graphic-body) ── */

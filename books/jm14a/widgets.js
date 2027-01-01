@@ -71,7 +71,7 @@ lesson('A15','Two triangles, one bridge','Can both triangles fill the same outsi
  s('Recover the corner at E','x='+ (68+t)+'°-36°='+x+'°','The leftover sector rotates back to E.','return ACE CED CDE','CED:'+x+'°')
  ],'',{pin:'A'}]
 });
-lesson('A19','Along the transversal','Can a turn at the upper parallel predict the exit angle below?','Top angle',32,44,66,1,t=>{
+lesson('A19','Along the transversal','Follow the transversal to transfer the angle between the parallel lines.','Top angle',32,44,66,1,t=>{
  const C=O,D=U,F=X(C,t,D,t+68),A=mid(D,F,1.82),B=mid(C,F,1.82),E=[1.32,0];
  return [{A,B,C,D,E,F},'AB AD BC CE','ABC:'+t+'° CFD:68°:1 BCD:x:0 FDE:y:2',[
  s('Follow the parallel edges','AB'+par+'CD','Slide the upper edge onto the lower line along BC.','slide AB CD BC'),

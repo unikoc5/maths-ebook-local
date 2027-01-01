@@ -1,0 +1,54 @@
+.s1-wide:not(.s1-zoom) .stem{flex:1;min-width:0}
+.s1-wide:not(.s1-zoom) .stem .s1-print{width:min(96%,var(--print-width),var(--wide-limit));margin:4px auto}
+.s1-class:has(.upper-model) .s1-fragment img{max-width:none!important}
+.s1-class .upper-model{width:96%;max-width:1100px;margin:12px auto;container-type:inline-size}
+.s1-class:has(.upper-model) .s1-sheet{scrollbar-width:thin}
+.upper-model .teach{font:500 clamp(16px,2.6cqw,20px)/1.4 system-ui;color:#142f50;text-align:center}
+.teach h2{font:700 clamp(20px,4cqw,27px)/1.2 system-ui;margin:8px 0}
+.teach p{margin:6px auto;max-width:65ch;font-size:.95em}
+.teach button,.teach select,.teach input[type=number]{padding:7px 12px;font:600 16px/1.3 system-ui;background:white;color:#173b66;border:1px solid #b9c8df;border-radius:9px;min-height:39px;cursor:pointer}
+.teach button:hover{border-color:#2547bb;background:#e6edff}
+.teach button[aria-pressed=true]{color:white;border-color:#2a48a3;background:#2a48a3}
+.t-row{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:6px auto}
+.t-row:empty,.t-info:empty{display:none}
+.t-range{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:.91em;margin:12px auto 8px}
+.t-range input{min-width:85px;flex:1;accent-color:#294cbd}
+.t-fig{display:flex;align-items:center;justify-content:space-evenly;gap:4px;padding:8px;background:white;border:1px solid #d6dfed;border-radius:14px;margin:8px auto}
+.t-fig>div{flex:1;min-width:0}
+.t-fig svg{width:100%;display:block;height:auto;max-height:49dvh;margin:auto}
+.s1-wide .t-fig svg{max-height:38dvh}
+.t-info{padding:10px 12px;border-radius:10px;background:#edf1ff;line-height:1.55}
+.t-info .katex{font-size:1.14em}
+.t-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;align-items:center}
+.t-grid>*{padding:10px 0;background:#edf3fd;border-radius:7px}
+.t-grid .cancel{background:#ffebdb;text-decoration:line-through 3px #bc4309}
+.t-grid b{font-size:15px}
+#graphic.s1-class:has(.j14studio)>header{display:flex}
+#graphic.s1-class:has(.j14studio) .s1-live{overflow:auto}
+.s1-class .upper-model:has(.j14studio){margin:0;width:100%;height:100%}
+.upper-model .j14studio .nav{display:none}
+.upper-model .j14studio .work{grid-template-columns:minmax(0,1fr) minmax(285px,38%);gap:9px;padding:10px}
+@container (max-width:810px){
+ .upper-model .j14studio .work{display:flex;flex-direction:column;gap:8px;overflow:auto}
+ .upper-model .j14studio .board{min-height:370px;height:52dvh;flex:none}
+ .upper-model .j14studio .notes,.upper-model .j14studio .pad{overflow:visible;min-height:0;flex:none}
+ .upper-model .t-grid{font-size:clamp(13px,3.4cqw,19px)}
+}
+@media(max-width:540px){
+ #graphic.s1-class:has(.upper-model)>header{padding:5px;gap:4px}
+ #graphic.s1-class:has(.upper-model)>header button{font-size:13px;padding:4px 8px}
+ .teach button{padding:7px 8px;font-size:14px}
+}
+
+
+.teach.al .al-head{font-size:1.15em;margin:18px auto}
+.teach.al .al-tile{display:grid;gap:12px;min-width:108px;padding:15px;margin-bottom:6px;font-size:18px;max-width:100%}
+.teach.al .al-tile small{font-size:15px}
+.teach.al .al-tile[aria-pressed=true]{background:#fff0d8;border-color:#ca621b;color:#933309}
+.teach .al-line{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:10px}
+.teach .al-line span:first-child{text-align:right}
+.teach .al-line>span:last-child{text-align:left}
+.al-line.now{background:white;border-radius:12px}
+.teach.al .katex{white-space:normal;overflow-wrap:anywhere}
+.teach.al .t-info{margin-top:12px}
+.teach .preview svg{max-width:100%}

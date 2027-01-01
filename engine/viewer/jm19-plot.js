@@ -6,10 +6,10 @@ const samples = {
   "19B8":[[1,4,6],[-7,-2,3],[-3,-1,1]], "19B9":[[-4,1,6],[-7,0,7]],
   "19B12":[[-2,0,2],[-2,0,2]], "19B13":[[-6,-3,0],[0,2,3]]
 };
-const inks = ["#00766e","#345ac0","#9145ab"];
+const inks = ["#bd4b0c","#345ac0","#9145ab"];
 const ease = t => { t = Math.min(1, Math.max(0,t)); return t*t*(3-2*t); };
 const clean = n => +n.toFixed(8);
-function num(n) {
+export function num(n) {
   if (Number.isInteger(clean(n))) return String(clean(n));
   for (let d=2; d<=100; d++) {
     if (Math.abs(Math.round(n*d)-n*d)<1e-7) return (n<0?"-":"")+"@"+Math.round(Math.abs(n)*d)+"/"+d+"@";
@@ -159,7 +159,7 @@ function pointNotes(p,j,stage) {
   return html+answer(math("C\\notin\\ell")+" &mdash; "+math("(2,0)")+" is not a solution.");
 }
 
-function graph(p,counts,drawn,marked,moving,progress,samplesShown=0,pointStep=0) {
+export function graph(p,counts,drawn,marked,moving,progress,samplesShown=0,pointStep=0) {
   const {left,right,top,bottom,X,Y,bg}=p.grid;
   let rays="",marks="",guides="";
   function locate([x,y],color,t) {
@@ -169,7 +169,7 @@ function graph(p,counts,drawn,marked,moving,progress,samplesShown=0,pointStep=0)
       <circle cx="${a}" cy="${b}" r="4" fill="${color}" opacity="${1-ease(t*4-2.6)}"/>`;
   }
   p.lines.forEach((l,i)=>{
-    const color=inks[i];
+    const color=inks[l.inkIndex??i];
     const preview=samplesShown>0&&samplesShown===p.warm.length&&["preview","fill","plot"].includes(moving);
     if(i<drawn||preview){
       const ends=(preview?p.warm:l.points).map(q=>q[0]),edge=y=>(l.c-l.b*y)/l.a;

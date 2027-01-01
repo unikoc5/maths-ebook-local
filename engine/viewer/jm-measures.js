@@ -221,7 +221,7 @@ function board22(id,title,coords,lines,givens={},opt={}){
   }
   if(cur.tri){
    if(visible>0)stroke(cur.nu.edge,cur.nu.color,quiz!=null||cur.stage>1?1:ease(f*2.4),cur.nu);
-   if(visible>1)stroke(cur.de.edge,cur.de.color,quiz!=null||cur.stage>1?1:ease((f-.31)*2.5),cur.de);
+   if(visible>1||visible===-1)stroke(cur.de.edge,cur.de.color,quiz!=null||cur.stage>1?1:ease((f-.31)*2.5),cur.de);
   }else (cur.bars||[]).forEach(([e,c],j)=>stroke(e,c,ease((f-j*.12)*2)));
   for(const s of corners.values()){
    if(opt.cornerAfter?.[s]>i&&quiz==null)continue;
@@ -1134,8 +1134,9 @@ function scenes(id,eq){
 }
 export function makeLesson(id,eq,j=0){
  const m=selectPart(scenes(id,eq),j);
- if(id.startsWith("22"))return screen22(m);
- return {id,title:m.title,note:m.note,parts:m.parts,eq:m.eq,describe:i=>m.cues[i]||m.cues.at(-1),duration:i=>i===0?1850:2300,
+ const diagram={...m,wrap:svg};
+ if(id.startsWith("22"))return {...screen22(m),diagram};
+ return {diagram,id,title:m.title,note:m.note,parts:m.parts,eq:m.eq,describe:i=>m.cues[i]||m.cues.at(-1),duration:i=>i===0?1850:2300,
  paint:(i,f)=>svg(group(m.draw(i,f),i?1:ease(f*4)))};
 }
 

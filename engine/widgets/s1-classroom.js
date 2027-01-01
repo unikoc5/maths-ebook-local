@@ -89,7 +89,7 @@ const css = `
 }
 `;
 
-function mountPaper(paper, rects, image, description) {
+export function mountPaper(paper, rects, image, description) {
   const width = Math.max(...rects.map(([,l,,r]) => r-l));
   const height = rects.reduce((a,[,,t,,b]) => a+b-t, 0) + (rects.length-1)*width*.014;
   paper.style.setProperty('--print-width', width*2.12+'px');
@@ -131,9 +131,9 @@ function mountPaper(paper, rects, image, description) {
 }
 
 const sessions=new WeakMap();
-export function mountClassroom(book,id,root,part,widgets,image) {
+export function mountClassroom(book,id,root,part,widgets,image,source=questions,heading="") {
   sessions.get(root)?.();
-  const rects=questions[book]?.[id], drawer=root.closest('#graphic');
+  const rects=source[book]?.[id], drawer=root.closest('#graphic');
   if (!rects?.length || !drawer) return false;
   drawer.classList.add('s1-class');
   const name=book.toUpperCase()+'  ·  '+id.toUpperCase();
@@ -143,6 +143,13 @@ export function mountClassroom(book,id,root,part,widgets,image) {
     '<div class="s1-print" title="Drag over any detail to highlight it"></div><p class="s1-details">Drag over the question to highlight a number or a diagram.</p></section>'+
     '<section class="s1-live" aria-label="Demonstration"><div class="s1-mount"></div></section>';
   const paper=root.querySelector('.s1-print'), zoom=root.querySelector('[data-zoom]'), live=root.querySelector('.s1-live');
+  if(heading){
+    const title=document.createElement('strong');title.textContent=heading;
+    title.style.cssText="display:block;text-align:center;margin:4px 0;font:600 16px/1.35 system-ui";
+    paper.before(title);
+    const wrap=document.createElement('div');wrap.className='stem';
+    title.before(wrap);wrap.append(title,paper);
+  }
   const resetButton=document.createElement('button');
   resetButton.type='button';resetButton.dataset.reset='';resetButton.textContent='Reset model';
   drawer.querySelector('header').insertBefore(resetButton,drawer.querySelector('#graphic-close'));
@@ -165,6 +172,7 @@ export function mountClassroom(book,id,root,part,widgets,image) {
     if(typeof cleanup==='function')cleanup();
     const model=document.createElement('div');
     model.className='s1-model'; model.dataset.lesson=book.slice(2)+id;
+    if(source!==questions)model.classList.add('upper-model');
     live.lastElementChild.replaceWith(model);
     cleanup=widgets.mountGraphic(id,model,part);
     live.scrollTop=0;
