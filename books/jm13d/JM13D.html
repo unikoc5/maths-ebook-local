@@ -272,7 +272,7 @@ i.baseline { display: inline-block; width: 0; height: 0; }
   font-family: var(--font-serif);
   font-size: calc(12.5px * var(--k));
   line-height: 1.32;
-  color: #111;
+  color: var(--red);
   cursor: pointer;
 }
 .abox .katex { font-size: 1.04em; }
@@ -377,12 +377,22 @@ body:not([data-mode="read"]) .abox.bare.stack-at .ln.table.pin-step.hid.next::af
 .tbo.pin .tc { place-items: center; }
 .tbo.pin.left .tc { place-items: center start; }
 .tbo.pin .tc > span {
-  border-radius: 2px;
-  padding: 0 4px;
+  border-radius: 0;
+  padding: 0 2px;
   line-height: 1.15;
-  background: rgba(255, 255, 255, 0.85);
-  outline: 1.5px solid var(--red);
+  background: transparent;
+  outline: none;
   border: none;
+}
+/* Global red-pen answers, zero revealed red frames (keep dashed tap box before reveal). */
+.qa .abox,
+.qa .tbo.pin .tc > span,
+.qa .tbo.pin:not(.left) .tc > span,
+.qa .tbo.pin.left .tc > span {
+  color: var(--red) !important;
+  outline: none !important;
+  border: none !important;
+  background: transparent !important;
 }
 /* The tap hatch and the revealed frame are the same pin rectangle. */
 body[data-book^="jm00"] .tbo.pin .tc > span,
