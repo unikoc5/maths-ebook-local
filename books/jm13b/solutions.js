@@ -2445,11 +2445,11 @@ export const SOLUTIONS = [
  {
   "id": "q36",
   "ctlAt": [
-   41.84,
+   19.16,
    713
   ],
-  "ctlRows": 6,
-  "ctlScale": 0.64,
+  "ctlRows": 3,
+  "ctlScale": 0.84,
   "boxes": [
    {
     "bare": true,
@@ -2557,11 +2557,11 @@ export const SOLUTIONS = [
  {
   "id": "q38",
   "ctlAt": [
-   405,
+   401.84,
    713
   ],
   "ctlRows": 5,
-  "ctlScale": 0.74,
+  "ctlScale": 0.84,
   "boxes": [
    {
     "bare": true,

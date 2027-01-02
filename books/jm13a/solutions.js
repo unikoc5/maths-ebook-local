@@ -929,11 +929,11 @@ export const SOLUTIONS = [
  {
   "id": "q15",
   "ctlAt": [
-   38.84,
+   16.16,
    229
   ],
-  "ctlRows": 5,
-  "ctlScale": 0.71,
+  "ctlRows": 3,
+  "ctlScale": 0.84,
   "boxes": [
    {
     "bare": true,
@@ -985,11 +985,11 @@ export const SOLUTIONS = [
  {
   "id": "q16",
   "ctlAt": [
-   208.84,
+   186.16,
    227
   ],
-  "ctlRows": 5,
-  "ctlScale": 0.72,
+  "ctlRows": 3,
+  "ctlScale": 0.84,
   "boxes": [
    {
     "bare": true,
@@ -1041,11 +1041,11 @@ export const SOLUTIONS = [
  {
   "id": "q17",
   "ctlAt": [
-   383.84,
+   361.16,
    230
   ],
-  "ctlRows": 6,
-  "ctlScale": 0.56,
+  "ctlRows": 3,
+  "ctlScale": 0.84,
   "boxes": [
    {
     "bare": true,
@@ -1098,10 +1098,10 @@ export const SOLUTIONS = [
   "id": "q18",
   "ctlAt": [
    38.84,
-   333
+   329.5
   ],
   "ctlRows": 5,
-  "ctlScale": 0.82,
+  "ctlScale": 0.84,
   "boxes": [
    {
     "bare": true,
@@ -1154,10 +1154,10 @@ export const SOLUTIONS = [
   "id": "q19",
   "ctlAt": [
    208.84,
-   333
+   329.5
   ],
   "ctlRows": 5,
-  "ctlScale": 0.82,
+  "ctlScale": 0.84,
   "boxes": [
    {
     "bare": true,
@@ -1209,11 +1209,11 @@ export const SOLUTIONS = [
  {
   "id": "q20",
   "ctlAt": [
-   384.84,
+   362.16,
    330
   ],
-  "ctlRows": 6,
-  "ctlScale": 0.7,
+  "ctlRows": 3,
+  "ctlScale": 0.84,
   "boxes": [
    {
     "bare": true,
@@ -1433,7 +1433,7 @@ export const SOLUTIONS = [
  {
   "id": "q24",
   "ctlAt": [
-   38.84,
+   30.84,
    596
   ],
   "ctlRows": 5,
@@ -1447,8 +1447,8 @@ export const SOLUTIONS = [
        "pin": "left",
        "at": {
         "xs": [
-         64,
-         191
+         56,
+         183
         ],
         "ys": [
          608,
@@ -1467,8 +1467,8 @@ export const SOLUTIONS = [
        "pin": "left",
        "at": {
         "xs": [
-         64,
-         123
+         56,
+         115
         ],
         "ys": [
          651,
@@ -1489,11 +1489,11 @@ export const SOLUTIONS = [
  {
   "id": "q25",
   "ctlAt": [
-   208.84,
+   186.16,
    595
   ],
-  "ctlRows": 6,
-  "ctlScale": 0.72,
+  "ctlRows": 3,
+  "ctlScale": 0.84,
   "boxes": [
    {
     "bare": true,
@@ -1545,11 +1545,11 @@ export const SOLUTIONS = [
  {
   "id": "q26",
   "ctlAt": [
-   383.84,
+   361.16,
    595
   ],
-  "ctlRows": 6,
-  "ctlScale": 0.73,
+  "ctlRows": 3,
+  "ctlScale": 0.84,
   "boxes": [
    {
     "bare": true,
@@ -1605,7 +1605,7 @@ export const SOLUTIONS = [
    716
   ],
   "ctlRows": 5,
-  "ctlScale": 0.75,
+  "ctlScale": 0.84,
   "boxes": [
    {
     "bare": true,
@@ -1657,11 +1657,11 @@ export const SOLUTIONS = [
  {
   "id": "q28",
   "ctlAt": [
-   209.84,
+   187.16,
    719
   ],
-  "ctlRows": 6,
-  "ctlScale": 0.6,
+  "ctlRows": 3,
+  "ctlScale": 0.84,
   "boxes": [
    {
     "bare": true,
@@ -1717,7 +1717,7 @@ export const SOLUTIONS = [
    721
   ],
   "ctlRows": 5,
-  "ctlScale": 0.71,
+  "ctlScale": 0.84,
   "boxes": [
    {
     "bare": true,
