@@ -5,11 +5,11 @@ import {
   ANSWER_SIZES, answerScroller, answerSize, buildOverlay, keepInView, layoutAnswers, onAnswerScroll, onPageRows, paint, setAnswerSize, totalSteps,
 } from "./answers.js?v=s2v24";
 import { renderLinks, clearLinks } from "./links.js?v=s2v24";
-import { addMedia, toggleMedia } from "./media.js?v=s2v19";
-import { openGuide } from "./guide.js?v=s2v21";
+import { addMedia, toggleMedia } from "./media.js?v=proof1";
+import { openGuide } from "./guide.js?v=proof1";
 import { addInfographics } from "../infographic/infographic.js?v=s2v19";
 import { END_PAGES, mountEndPage } from "./endpages.js?v=s2v19";
-import { FRONT_PAGES, mountFrontPage } from "./frontpages.js?v=s2v19";
+import { FRONT_PAGES, mountFrontPage } from "./frontpages.js?v=proof1";
 
 document.body.dataset.book = BOOK_ID;
 

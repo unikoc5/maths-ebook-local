@@ -1,8 +1,9 @@
-import {BOOK_ID, pageImage} from "../book.js?v=s2v21";
+import {makeProof} from "./proof-stories.js";
+import {BOOK_ID, pageImage, SOLUTION_BY_ID} from "../book.js?v=s2v21";
 import {reading} from "../widgets/s2-reading.js";
 let follow, previousSlide=-1;
 import { ASSET_Q, BOOK_DIR, GUIDE_BY_ID, getS2Lesson } from "../book.js?v=s2v21";
-import { openS2Film } from "./s2-studio.js?v=s2v21";
+import { openS2Film } from "./s2-studio.js?v=proof1";
 
 /**
  * Solution guides: the question's figure animated step by step, following the
@@ -313,6 +314,8 @@ export function openGuide(id, label) {
       return;
     }
   }
+  const proof=makeProof(BOOK_ID,id,guide,SOLUTION_BY_ID[id],BOOK_DIR+guide.src+ASSET_Q,s=>window.katex.renderToString(s,{throwOnError:false,strict:false}));
+  if(proof)return openS2Film(id,label,{makeScene:()=>proof});
   if (!modal) build();
   trigger = document.activeElement;
   stops = Array.isArray(guide.stops) ? guide.stops : [];

@@ -1,3 +1,4 @@
+import {teachPanel} from "./concept-proof.js";
 import { BOOK, BOOK_DIR } from "../book.js?v=s2v21";
 
 const PAGE_W = 595.32;
@@ -46,6 +47,8 @@ export function addMedia(pageNo, overlay) {
 }
 
 export function toggleMedia(button) {
+  const item=BOOK.media[Number(button.dataset.media)];
+  if(item&&teachPanel(item,BOOK_DIR))return;
   const video = button.closest(".media").querySelector("video");
   if (!video.paused && !video.ended) {
     video.pause();

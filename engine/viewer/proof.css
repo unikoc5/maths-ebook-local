@@ -1,0 +1,68 @@
+/* Scoped to the demonstration dialog. The lab and the printed book keep their own styles. */
+dialog.proof-film {width:min(1540px,97vw);max-width:none;height:96dvh;max-height:96dvh;padding:0;border:0;background:white}
+.proof-film .s2s-panel {height:100%}
+.proof-film .s2s-stage {padding:clamp(6px,1.3vw,20px);background:#fff;min-height:0}
+.proof-film .s2s-visual {min-height:0;container-type:size}
+.proof-film .s2s-stage[hidden],.proof-film [hidden] {display:none!important}
+.proof-film .s2s-caption {width:100%;max-width:none;box-sizing:border-box;flex:none;margin:6px 0 0;background:#f2f7fa;line-height:1.34;color:#23455f;font:500 clamp(14px,1.29vw,20px)/1.36 system-ui;display:flex;align-items:center;justify-content:center;min-height:0;height:4.85em;overflow:auto;text-align:center;border-radius:8px}
+.proof-film .s2s-proof {background:white;min-height:0;padding:clamp(7px,1.3vw,20px)}
+.proof-film .s2s-note {border-bottom:1px solid #dfebf2;padding-bottom:8px;margin-bottom:6px}
+.proof-film .s2s-note b {display:block;color:#086d66;font-size:clamp(14px,1.25vw,20px);letter-spacing:.02em;text-transform:none}
+.proof-film .s2s-note p {margin:.35em 0 0;line-height:1.3;max-height:3.95em;overflow:auto}
+.proof-film .s2s-note p:empty {display:none}
+.proof-film .s2s-steps {scrollbar-gutter:stable;min-height:0;position:relative}
+.proof-film button.s2s-equation {text-align:left;background:#fff!important;border:0!important;border-left:4px solid transparent!important;border-radius:4px!important;box-sizing:border-box;grid-template-columns:27px minmax(0,1fr);gap:10px!important;min-height:clamp(47px,7.9dvh,84px);padding:8px 12px!important;margin:0 0 4px;color:#1d3955;font-weight:400;transition:background-color .2s}
+.proof-film .s2s-equation>span {background:transparent;color:#72889b;font-size:14px;line-height:26px;width:26px;height:26px}
+.proof-film .s2s-equation.s2s-current {border-left-color:#128477!important;background:#f1faf8!important;color:#123651}
+.proof-film .s2s-equation.s2s-current>span {background:#007967;color:white}
+.proof-film .s2s-current::after {display:none}
+.proof-film .s2s-equation:hover {background:#edf5fc!important}
+.proof-film .s2s-formula {text-align:left;font-size:clamp(20px,min(2.15vw,3.4dvh),36px);font-weight:400;line-height:1.4}
+.proof-film.s2s-math-only .s2s-studio {display:flex;justify-content:center}
+.proof-film.s2s-math-only .s2s-proof {width:min(100%,1120px);box-sizing:border-box}
+.proof-film.s2s-math-only .s2s-note {min-height:4.55em}
+.proof-film.s2s-math-only .s2s-formula {font-size:clamp(22px,min(3vw,4.3dvh),40px)}
+.proof-film .proof-text {font:500 clamp(16px,min(1.6vw,2.7dvh),25px)/1.5 system-ui;white-space:normal;overflow-wrap:anywhere}
+.proof-film .proof-text .katex {font-size:1.1em;white-space:normal}
+.proof-film .proof-text .katex-html {white-space:normal}
+.proof-film .proof-part {display:block;font:600 .65em/1.3 system-ui;color:#426386;white-space:normal}
+.proof-film .proof-overlay {position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:8}
+.proof-film .proof-overlay>span {position:absolute;left:0;top:0;box-sizing:border-box;pointer-events:none}
+.proof-film .proof-copy {line-height:1;white-space:nowrap;border-radius:4px;background:white;box-shadow:0 2px 6px #12304b26;padding:2px 4px}
+.proof-film .proof-spot {border:2px solid currentColor;border-radius:5px;background:#f9d96039}
+.proof-film .proof-slot {border-bottom:2px dashed #77a699;background:#158b7112}
+.proof-film .proof-board {position:relative;flex:none;width:min(100cqw,125cqh);aspect-ratio:1.25;container-type:inline-size}
+.proof-board>svg {position:absolute;inset:0;display:block}
+.proof-tile {position:absolute;line-height:1.2;white-space:nowrap}
+.proof-tile .katex {font-size:1.08em}
+.proof-tile.tile-box {background:white;border:2px solid currentColor;padding:.07em .28em;border-radius:8px}
+.proof-film .art-crop {position:relative;overflow:hidden;max-width:100%;max-height:100%;background:#fff}
+.proof-film .art-crop video {position:absolute;top:0;max-width:none;height:100%;object-fit:fill;pointer-events:none}
+.proof-film .sample-space {width:98%;height:95%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;text-align:center;gap:10px;color:#23516e;font:600 clamp(14px,4cqw,24px)/1.35 system-ui}
+.proof-film .outcomes {display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-template-rows:repeat(var(--rows),minmax(0,1fr));gap:3px;font-size:clamp(11px,min(4.1cqw,6cqh),24px)}
+.outcomes>div {display:grid;place-items:center;border:1px solid #cbdce6;border-radius:5px;transition:background .23s}
+.outcomes .axis {color:#14487a;background:#e9f2fc}
+.outcomes .ruled {background:#fff1ee;color:#ac3727}
+.outcomes .hit {background:#d3f7e8;color:#00634f;border:2px solid #079c77}
+@media (max-width:820px) and (orientation:portrait){
+ .proof-film .s2s-studio {grid-template-columns:100%;grid-template-rows:minmax(0,46%) minmax(0,54%)}
+ .proof-film .s2s-caption {height:3.8em;font-size:13px;padding:3px 6px}
+ .proof-film .s2s-stage {padding:4px;border-bottom:1px solid #dde6ea}
+ .proof-film .s2s-formula {font-size:clamp(16px,3.9vw,22px)}
+ .proof-film .s2s-note p {display:none}
+ .proof-film.s2s-math-only .s2s-note p {display:block}
+ .proof-film .s2s-panel>header,.proof-film .s2s-panel>footer {flex-wrap:wrap;gap:4px;padding:5px}
+ .proof-film .s2s-panel>header button {padding:5px 7px;min-height:29px;font-size:13px}
+ .proof-film .s2s-panel>header strong {flex:1 1 100%}
+ .proof-film button.s2s-equation {padding:4px 6px!important;gap:4px!important}
+}
+@media (max-height:580px) and (orientation:landscape){
+ .proof-film .s2s-caption {height:3.8em;font-size:12px;padding:4px}
+ .proof-film .s2s-note p {display:none}
+ .proof-film .s2s-panel>header,.proof-film .s2s-panel>footer {padding:3px;gap:5px;flex-wrap:nowrap}
+ .proof-film .s2s-panel>header button {padding:4px 7px;min-height:28px;font-size:13px}
+}
+
+.proof-film .concept-art {position:relative;max-width:100%;max-height:100%;overflow:hidden;background:white}
+.proof-film .concept-art img {display:block;width:auto;height:auto;max-width:100cqw;max-height:100cqh}
+.proof-film .concept-art span {position:absolute;box-sizing:border-box;border:2px solid #057866;border-radius:5px;box-shadow:0 0 0 2200px rgba(248,251,255,.78)}

@@ -1,3 +1,4 @@
+import {mountCoins,decks} from "./coin-board.js";
 import { BOOK, BOOK_DIR } from "../book.js?v=s2v21";
 
 /** Landscape 16:9 film plus a control strip, at the notes' width. */
@@ -17,6 +18,7 @@ export const FRONT_PAGES = (BOOK.frontPages || []).map((item) => ({
 
 /** A concept deck: each Manim clip plays, then the next one starts. */
 export function mountFrontPage(item, overlay) {
+  if(decks[item.key]&&/^books\/jm(?:30b|3031)\//.test(BOOK_DIR))return mountCoins(item,overlay);
   const root = document.createElement("div");
   root.className = "concept";
   const video = document.createElement("video");

@@ -1,3 +1,4 @@
+import {paperFor,artTrack,writeLine,beatLength} from "./proof-motion.js";
 import {wordScene} from "../widgets/s2-context.js";
 import {reading} from "../widgets/s2-reading.js";
 import { lesson16 } from "./jm16-scenes.js";
@@ -17,6 +18,9 @@ function ensureCss() {
   link.rel = "stylesheet";
   link.href = new URL("./s2-studio.css?v=s2v18", import.meta.url).href;
   document.head.appendChild(link);
+  const skin=document.createElement("link");
+  skin.rel="stylesheet";skin.href=new URL("./proof.css",import.meta.url).href;
+  document.head.appendChild(skin);
 }
 
 const esc = (v) =>
@@ -357,6 +361,7 @@ function caption(m) {
 
 function fitFormulas(container) {
   container.querySelectorAll(".s2s-formula .katex").forEach((k) => {
+    if(k.closest(".proof-text"))return;
     k.style.fontSize = "";
     const w = k.parentElement?.clientWidth || 0;
     if (w && k.scrollWidth > w) {
@@ -369,56 +374,30 @@ function fitFormulas(container) {
 let filmDialog = null;
 let filmTimer = 0;
 let filmKeyHandler = null;
-let proofObserver;
+let proofObserver, art;
 let filmSpeed = 1;
 
 function closeFilm() {
   if (filmKeyHandler) window.removeEventListener("keydown", filmKeyHandler, true);
   filmKeyHandler = null;
   proofObserver?.disconnect();
+  art?.close();art=null;
   cancelAnimationFrame(filmTimer);
   if (filmDialog && filmDialog.open) filmDialog.close();
   if (filmDialog) filmDialog.replaceChildren();
 }
 
-// One playhead drives the whole expression, including pause and slow replay.
-// KaTeX bases keep fractions, radicals and text runs intact.
-function enterEquation(line, steps) {
-  const formula = line.querySelector(".s2s-formula");
-  const groups = [...formula.querySelectorAll(".katex-html > .base")];
-  if (!groups.length) groups.push(formula);
-  const start = steps.scrollTop;
-  const end = Math.max(0, steps.scrollHeight - steps.clientHeight);
-  const span = Math.min(.34, .115 * (groups.length - 1));
-  let done = false;
-  return (f) => {
-    if (done) return;
-    const alpha = ease(f/.19);
-    line.style.opacity = String(alpha);
-    line.style.transform = `translateY(${(1-alpha)*12}px)`;
-    if (end !== start && f < .32) steps.scrollTop = lerp(start,end,ease(f/.25));
-    groups.forEach((el,i) => {
-      const delay = .055 + span*i/Math.max(1,groups.length-1);
-      const a = ease((f-delay)/.21);
-      el.style.opacity = String(a);
-    });
-    if (f >= .61) {
-      done = true;
-      line.style.removeProperty("opacity");
-      line.style.removeProperty("transform");
-      groups.forEach(el=>el.style.removeProperty("opacity"));
-    }
-  };
+export function sceneFor(source,prime=false,section=0){
+  return source.makeScene?.(section) || wordScene(source) || lesson16(source) || lesson17(source, section) || lesson20(source, prime, math);
 }
-
 export function openS2Film(qId, label, source, prime = false, section = 0) {
-  const scene = source.makeScene?.(section) || wordScene(source) || lesson16(source) || lesson17(source, section) || lesson20(source, prime, math);
+  const scene = sceneFor(source,prime,section);
   const m = scene || source;
   if (!scene?.duration && filmSpeed > 1) filmSpeed = 1;
   ensureCss();
   if (!filmDialog) {
     filmDialog = document.createElement("dialog");
-    filmDialog.className = "s2s-dialog";
+    filmDialog.className = "s2s-dialog proof-film";
     filmDialog.addEventListener("cancel", (e) => {
       e.preventDefault();
       closeFilm();
@@ -434,7 +413,7 @@ export function openS2Film(qId, label, source, prime = false, section = 0) {
   closeFilm();
   filmDialog.style.setProperty("--s2-accent", accentFor(m));
 
-  const formulasOnly = !scene && /^16[A-D]\d+$/.test(m.id);
+  const formulasOnly=!!scene?.pure || (!scene && /^(?:16[A-D]|19C)\d+$/.test(m.id));
   filmDialog.classList.toggle("s2s-math-only", formulasOnly);
   const plot = /^19[AB]/.test(m.id) ? buildPlot(m, math) : null;
   filmDialog.classList.toggle("j20-film", Boolean(scene));
@@ -443,7 +422,8 @@ export function openS2Film(qId, label, source, prime = false, section = 0) {
   let playing = false;
   let frameIndex = -1;
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let rowMotion = null;
+  let rowMotion = null,modelFrame=-1;
+  const anyCues=scene?.describe&&m.eq.some((_,i)=>scene.describe(i));
   let auto = localStorage.getItem("guide-step")==="off";
   let last = 0;
   let stop = 0;
@@ -451,7 +431,7 @@ export function openS2Film(qId, label, source, prime = false, section = 0) {
   filmDialog.innerHTML = `<div class="s2s-panel">
     <header>
       <strong>${esc(m.parts ? "Q"+qId.replace(/^q/,"")+" "+m.parts[section] : label)}: solution guide</strong>
-      ${btn("auto",auto?"Continuous":"Pause each slide","",'aria-pressed="'+!auto+'"')}
+      ${btn("auto",auto?"Continuous":"Pause each step","",'aria-pressed="'+!auto+'"')}
       ${btn("full","Full screen")}
       ${btn("restart","Replay ↻")}
       ${btn("close","Close ×")}
@@ -464,7 +444,7 @@ export function openS2Film(qId, label, source, prime = false, section = 0) {
         ${m.id==="20A4" ? btn("prime", prime ? "Back to the shortcut" : "Why does prime factorisation work?") : ""}
       </div>`}
       <div class="s2s-proof">
-        ${formulasOnly ? "" : `<div class="s2s-note"><b>${esc(m.title)}</b><p>${esc(m.note)}</p></div>`}
+        ${formulasOnly && !scene?.label ? "" : `<div class="s2s-note"><b>${esc(m.title)}</b><p>${esc(scene?.label?"":m.note||"")}</p></div>`}
         <div class="s2s-steps"></div>
       </div>
     </div>
@@ -476,7 +456,7 @@ export function openS2Film(qId, label, source, prime = false, section = 0) {
       ${btn("speed", filmSpeed + "×")}
       <span class="s2s-clock"></span><time></time>
     </footer>
-  </div>`;
+  </div><div class="proof-overlay" aria-hidden="true"></div>`;
 
   const $ = (sel) => filmDialog.querySelector(sel);
   if (plot) {
@@ -486,6 +466,7 @@ export function openS2Film(qId, label, source, prime = false, section = 0) {
   }
   const pause = () => {
     playing = false;
+    art?.pause();
     cancelAnimationFrame(filmTimer);
     const runBtn = $('[data-do="run"]');
     if (runBtn) {
@@ -495,70 +476,85 @@ export function openS2Film(qId, label, source, prime = false, section = 0) {
   };
 
   const book=new URLSearchParams(location.search).get("book");
+  paperFor(book,qId);
   const follow=reading($(".s2s-panel"),qId,book,n=>"books/"+book+"/pages/p"+String(n).padStart(2,"0")+".jpg",null,pause);
   const times=[0];
-  for(let i=0;i<aim;i++)times.push(times[i]+(scene?.duration?scene.duration(i):plot?2800:3500+Math.min(2200,m.eq[i].length*31)));
+  for(let i=0;i<aim;i++)times.push(times[i]+beatLength(m,scene,plot,i));
+  const rows=[];
+  if(!plot){
+    const steps=$(".s2s-steps");
+    for(let i=0;i<aim;i++){
+      const row=document.createElement("button");
+      row.type="button";row.dataset.row=i;row.dataset.do="row:"+i;
+      row.className="s2s-equation";row.style.visibility="hidden";
+      row.innerHTML='<span>'+(i+1)+'</span><div class="s2s-formula">'+(scene?.pairRow?.(i,math)||math(m.eq[i]))+'</div>';
+      steps.append(row);rows.push(row);
+    }
+    if(scene?.footage)art=artTrack($(".s2s-visual"),scene.footage,aim);
+  }
   const clock=ms=>Math.floor(ms/60000)+":"+String(Math.floor(ms/1000)%60).padStart(2,"0");
   const plotHelp={rule:"Read the coefficients first. Isolate the vertical coordinate.",fill:"Use the x in this column. Substitute it before marking the height.",plot:"Trace across to x and then vertically to y.",extend:"The same equation holds between the crosses. Extend through them.",hit:"A common point must satisfy both equations.",point:"Use the printed coordinates to check whether the point is on the line."};
   const update = (jump = false) => {
     const cur = clamp(Math.ceil(now - 1e-6) - 1, 0, aim - 1);
     const f = clamp(now - cur);
     $(".s2s-seek").value = now;
-    $(".s2s-clock").textContent = "Slide "+(cur+1)+" / "+aim;
+    $(".s2s-clock").textContent = "Step "+(cur+1)+" / "+aim;
     $("time").textContent=clock(lerp(times[cur],times[cur+1],f))+" / "+clock(times[aim]);
     if(frameIndex!==cur||jump)follow?.(cur,plot?plotHelp[plot.steps[cur].kind]||m.note:scene?.describe(cur)||m.note);
     if (plot) {
       frameIndex = cur;
-      drawLesson($(".j19-film"), plot, cur, f, jump);
+      drawLesson($(".j19-film"), plot, cur, reduceMotion?1:clamp((f-.045)/.815), jump);
       return;
     }
+    const changed=cur!==frameIndex;
+    const beat=times[cur+1]-times[cur];
+    const split=art ? .62 : formulasOnly ? .115 : scene?.highlight ? .56 : .475;
+    const model=reduceMotion?1:clamp((f-.035)/split);
+    const write=reduceMotion?1:clamp((f-split-.02)/(.895-split));
     if (!formulasOnly) {
-      const visual = $(".s2s-visual");
-      if (scene) {
-        visual.innerHTML = scene.paint(cur, f);
-        if (cur !== frameIndex || jump) {
-          const cue = $(".s2s-caption");
-          cue.textContent = scene.describe(cur);
-          if (!jump && !reduceMotion) cue.animate([{opacity:0,transform:"translateY(5px)"},{opacity:1,transform:"translateY(0)"}],{duration:430,easing:"ease-out"});
-        }
-      } else visual.innerHTML = drawing(m, now / aim);
-      visual.style.opacity = reduceMotion ? "1" : String(ease(now / .22));
+      const visual=$(".s2s-visual");
+      if(art)art.sync(cur,model,playing&&!jump&&f>.035&&!reduceMotion,beat*split/1000,filmSpeed);
+      else if(changed||jump||model!==modelFrame){
+        visual.innerHTML=scene?scene.paint(cur,model):drawing(m,(cur+model)/aim);
+      }
+      if (scene && (changed||jump)) {
+        const cue=$(".s2s-caption");
+        cue.textContent=scene.describe(cur);
+        cue.hidden=!cue.textContent&&!anyCues;
+      }
     }
-    if (frameIndex !== cur || jump) {
+    modelFrame=model;
+    if(changed||jump){
+      if(scene?.label)$(".s2s-note b").textContent=scene.label(cur);
+      if(formulasOnly&&scene?.describe)$(".s2s-note p").textContent=scene.describe(cur);
       rowMotion?.(1);
-      if (scene?.highlight) for (const row of $(".s2s-steps").children) scene.highlight(row,1);
-      rowMotion = null;
-      const steps = $(".s2s-steps");
-      const next = cur === frameIndex + 1;
-      frameIndex = cur;
-      for (const el of [...steps.children]) if (+el.dataset.row > cur) el.remove();
-      for (let i = steps.children.length; i <= cur; i++) {
-        steps.insertAdjacentHTML(
-          "beforeend",
-          `<button type="button" data-row="${i}" data-do="row:${i}" class="s2s-equation"><span>${i + 1}</span><div class="s2s-formula">${scene?.pairRow?.(i,math) || math(m.eq[i])}</div></button>`
-        );
+      const steps=$(".s2s-steps");
+      for(const [i,row] of rows.entries()){
+        row.style.visibility=i>cur?"hidden":"visible";
+        row.disabled=i>cur;
+        row.classList.toggle("s2s-current",i===cur);
+        if(i<cur&&scene?.highlight)scene.highlight(row,1);
       }
-      for (const x of steps.children) x.classList.toggle("s2s-current", +x.dataset.row === cur);
-      fitFormulas(filmDialog);
-      if (!reduceMotion && (next || jump)) {
-        if (jump) steps.scrollTop = steps.scrollHeight;
-        rowMotion = enterEquation(steps.lastElementChild, steps);
-      } else {
-        steps.scrollTop = steps.scrollHeight;
+      frameIndex=cur;
+      const row=rows[cur];
+      const pane=steps.getBoundingClientRect(),r=row.getBoundingClientRect();
+      if(cur===0)steps.scrollTop=0;
+      else if(r.bottom>pane.bottom||r.top<pane.top||jump){
+        const y=Math.max(0,steps.scrollTop+r.bottom-pane.bottom+8);
+        if(jump||reduceMotion)steps.scrollTop=y;
+        else steps.scrollTo({top:y,behavior:"smooth"});
       }
+      rowMotion=writeLine(filmDialog,book+":"+qId,row,rows[cur-1],reduceMotion,scene);
     }
-    if (rowMotion) {
-      rowMotion(f);
-      if (f >= .61) rowMotion = null;
-    }
-    const lastChild = $(".s2s-steps").lastElementChild;
-    if (lastChild && scene?.highlight) scene.highlight(lastChild, reduceMotion ? 1 : f);
-    if (lastChild) lastChild.style.setProperty("--pct", ease(f * 1.3) * 100 + "%");
+    rowMotion?.(write);
   };
 
   function tick(time) {
     if (!playing || !filmDialog.open) return;
-    if (last) now = Math.min(stop, now + (clamp(time - last, 0, 90) * filmSpeed) / (scene?.duration ? scene.duration(frameIndex) : plot ? 2800 : 3500 + Math.min(2200, m.eq[frameIndex].length * 31)));
+    if(last){
+      const j=Math.min(aim-1,Math.floor(now));
+      now=Math.min(stop,now+clamp(time-last,0,90)*filmSpeed/(times[j+1]-times[j]));
+    }
     last = time;
     update();
     if (now >= stop) {
@@ -636,7 +632,7 @@ export function openS2Film(qId, label, source, prime = false, section = 0) {
     }
     if (a === "auto") {
       auto = !auto;
-      el.textContent = auto ? "Continuous" : "Pause each slide";
+      el.textContent = auto ? "Continuous" : "Pause each step";
       localStorage.setItem("guide-step",auto?"off":"on");
       el.setAttribute("aria-pressed",String(!auto));
       el.classList.toggle("s2s-live", !auto);
@@ -680,10 +676,11 @@ export function openS2Film(qId, label, source, prime = false, section = 0) {
     {duration:260,easing:"ease-out"}
   );
   if (!plot) {
+    fitFormulas(filmDialog);
     proofObserver = new ResizeObserver(() => fitFormulas(filmDialog));
     proofObserver.observe($(".s2s-steps"));
     document.fonts.ready.then(() => {
-      if (filmDialog.open && filmDialog.classList.contains("s2s-math-only")) fitFormulas(filmDialog);
+      if (filmDialog.open) fitFormulas(filmDialog);
     });
   }
   update(reduceMotion || Boolean(plot));
