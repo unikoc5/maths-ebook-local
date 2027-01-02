@@ -12,21 +12,32 @@ export function mount(root,model,q){
  const get=x=>root.querySelector(x);
  const state={part:0},history=[];
  const panel=get('.jpanel'),footer=get('.jfooter');
- let apply;
+ let apply,paint;
+ function refresh(){
+  paint(panel);
+  get('[data-j24="undo"]').disabled=!history.length;
+ }
  function draw(anim){
-  const {title,lead,parts=[],controls='',visual,change}=model(q,state);
+  // Fixed displays keep their DOM across moves, undo and rapid clicks.
+  if(paint)return refresh();
+  const view=model(q,state);
+  const {title,lead,parts=[],controls='',visual,change}=view;
   get('h2').textContent=title;get('p').innerHTML=lead;
   get('nav').innerHTML=row(...parts.map((p,i)=>btn('tab:'+i,p,state.part===i)),history.length?btn('undo','↶ Undo'):'');
   panel.innerHTML=visual;
   footer.innerHTML=controls;
   apply=change;
+  if(view.paint){
+   paint=view.paint;
+   return refresh();
+  }
   if(anim&&!matchMedia('(prefers-reduced-motion: reduce)').matches)panel.animate([{opacity:.56,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:260})
  }
  function restore(s){for(const k of Object.keys(state))delete state[k];Object.assign(state,s)}
  root.onclick=e=>{
   const b=e.target.closest('[data-j24]');if(!b)return;
   const [key,n]=b.dataset.j24.split(':');
-  if(key==='undo')restore(history.pop());
+  if(key==='undo'){if(!history.length)return;restore(history.pop())}
   else{history.push(structuredClone(state));if(key==='tab')restore({part:+n});else apply(key,+n)}
   draw(true);
   Array.from(root.querySelectorAll('[data-j24]')).find(x=>x.dataset.j24===b.dataset.j24)?.focus({preventScroll:true})

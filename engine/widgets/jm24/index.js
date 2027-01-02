@@ -2,10 +2,10 @@ import {print} from '../s2-print.js';
 import {signals,actions} from '../s2-signals.js';
 import {sheets} from './paper.js';
 import {indices} from './powers.js';
-import {science} from './decimal.js';
+import {science} from './decimal.js?v=point2';
 import {binary} from './binary.js';
 import {film,spots} from './films.js';
-import {mount} from './stage.js';
+import {mount} from './stage.js?v=point2';
 
 function heading(b,n){
  if(b==='a'){
@@ -39,7 +39,7 @@ export function workshop(book){
  }
  if(!document.getElementById('jm24-skin')){
   const style=document.createElement('link');
-  style.id='jm24-skin';style.rel='stylesheet';style.href=new URL('./style.css',import.meta.url);document.head.append(style);
+  style.id='jm24-skin';style.rel='stylesheet';style.href=new URL('./style.css?v=point2',import.meta.url);document.head.append(style);
  }
  return {
   hasGraphic:id=>Object.hasOwn(sheets[book],id),

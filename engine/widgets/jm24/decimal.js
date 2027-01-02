@@ -1,15 +1,63 @@
-import {M,row,btn,tile,times,note,bar,table} from './stage.js';
+import {M,row,btn,tile,times,note,bar,table} from './stage.js?v=point2';
 const fmt=n=>Number(n.toPrecision(12));
 const ten=e=>M('10^{'+e+'}');
-const convert={1:[6780000000,0],3:[-.000000123,0],5:[325,8],9:[.0246,-5],11:[9.8,3],14:[2.3,-3],17:[927483015,0],19:[-.000013829,-7]};
+// Keep the original digits at the same coordinates, even beyond the target.
+// Strings preserve every place (including the printed zeros) in both directions.
+const convert={1:['6780000000',0],3:['-0.000000123',0],5:['325',8],9:['0.0246',-5],11:['9.8',3],14:['2.3',-3],17:['927483015',0],19:['-0.000013829',-7]};
+const slots=18;
 function decimal(q,s){
- const [a,p]=convert[q],goal=[11,14].includes(q)?p:-Math.floor(Math.log10(Math.abs(a))),k=s.k||0;
- const v=fmt(a*10**k),e=p-k;
- const repr=x=>{const [d,exp]=Math.abs(x).toExponential().split('e'),n=Number(exp)+1,str=d.replace('.','');return n<=0?'0.'+'0'.repeat(-n)+str:n>=str.length?str.padEnd(n,'0')+'.':str.slice(0,n)+'.'+str.slice(n)};
- const unit=repr(v),neg=v<0?'−':'';
- return {title:'Move the point, keep the value',lead: [11,14].includes(q)?'Move the point until the power of ten is zero. Each move changes both parts.':'Move the point until the magnitude of the coefficient is at least 1 and less than 10.',
- visual:row(M((a<0?'-':'')+repr(a).replace(/\.$/,'')+(p?'\\times 10^{'+p+'}':'')))+row(neg,...[...unit].map(x=>x==='.'?'<b style="color:#bf420d;font-size:1.5em">.</b>':tile(x)),M('\\times'),tile(ten(e),1))+row(times(Math.abs(k),()=>tile(k>0?'→':'←',1)))+note(k===goal?q>16?'For 3 significant figures, look at digit four. It is '+unit.replace('.','')[3]+'.':e===0?'The remaining factor is one.':'The coefficient is now in range.':k?'Coefficient '+(k>0?'×':'÷')+' 10 each step. Exponent '+(k>0?'falls':'rises')+' by one.':'The orange exponent compensates for the movement of the point.'),
- controls:row(k>Math.min(goal,0)-1?btn('left','← Move left'):'',k<Math.max(goal,0)+1?btn('right','Move right →'):''),change:key=>s.k=k+(key==='left'?-1:1)}
+ const [original,p]=convert[q],negative=original.startsWith('-');
+ const [whole,fraction='']=original.replace('-','').split('.');
+ const digits=whole+fraction,offset=Math.floor((slots-digits.length)/2);
+ const start=offset+whole.length,first=offset+digits.search(/[1-9]/);
+ const last=offset+digits.replace(/0+$/,'').length-1;
+ const ordinary=q===11||q===14;
+ const strip=digits.padStart(offset+digits.length,'0').padEnd(slots,'0');
+ const visual='<div class="jdecimal">'+
+  '<div class="jd-track" aria-hidden="true">'+
+   (negative?'<span class="jd-minus">−</span>':'')+
+   times(slots,i=>'<span class="jd-cell">'+strip[i]+'</span>')+
+   '<span class="jd-origin"></span><span class="jd-point"></span><span class="jd-extra"></span>'+
+  '</div>'+
+  '<div class="jd-value" aria-live="polite" aria-atomic="true"><span class="jd-coef"></span><span>×</span><span class="jd-power"></span></div>'+
+  '<div class="jd-hint"></div></div>';
+ function paint(panel){
+  const k=s.k||0,point=start+k,e=p-k;
+  const pos=Math.max(1,Math.min(slots,point));
+  const extra=Math.abs(pos-point);
+  const rail=panel.querySelector('.jd-track');
+  rail.style.setProperty('--point',pos);
+  rail.style.setProperty('--origin',start);
+  // Only redundant leading/trailing zeros are dimmed. Keep a units digit.
+  const left=Math.min(first,pos-1),right=Math.max(last,pos-1);
+  rail.querySelectorAll('.jd-cell').forEach((cell,i)=>{
+   cell.classList.toggle('jd-pad',i<left||i>right);
+  });
+  const overflow=rail.querySelector('.jd-extra');
+  overflow.textContent=extra?'+'+extra+(extra===1?' zero':' zeros'):'';
+  overflow.style.textAlign=point<1?'left':'right';
+  const zeros=extra<=24?'0'.repeat(extra):'0\\ldots0';
+  const integer=strip.slice(left,pos)+(point>slots?zeros:'');
+  const decimals=(point<1?zeros:'')+strip.slice(pos,right+1);
+  const coefficient=(negative?'-':'')+integer+(decimals?'.'+decimals:'');
+  const coef=panel.querySelector('.jd-coef');
+  coef.innerHTML=M(coefficient);
+  coef.scrollLeft=point<1?coef.scrollWidth:0;
+  panel.querySelector('.jd-power').innerHTML=ten(e);
+  const reached=ordinary?e===0:point===first+1;
+  const hint=panel.querySelector('.jd-hint');
+  hint.classList.toggle('jd-match',reached);
+  hint.textContent=reached
+   ?ordinary?'The power is zero. Read the coefficient.':q>16?'For 3 significant figures, check the fourth digit: '+strip[first+3]+'.':'The coefficient is in range.'
+   :k===0?'Move one place at a time. The value stays the same.'
+   :Math.abs(k)+(Math.abs(k)===1?' place':' places')+(k<0?' left':' right')+' from the start. Exponent: '+p+' → '+e+'.';
+ }
+ return {title:'Move the point, keep the value',
+  lead:ordinary?'Move the point until the exponent is zero.':'Make the coefficient’s magnitude at least 1 and less than 10.',
+  visual,paint,
+  controls:row(btn('left','← Move left'),btn('undo','↶ Undo'),btn('right','Move right →')),
+  change:key=>{s.k=(s.k||0)+(key==='left'?-1:1)}
+ };
 }
 const ops={20:[[3,-3],[2.5,7]],22:[[4,4],[5.5,8]],24:[[8.7,-4],[3.4,-4]],26:[[4.23,-13],[1.62,-12]],30:[[8.46,-7],[5.24,-4]],31:[[3.8,-6],[4,-20]],34:[[6.4,4],[2,6],[3.2,8]],36:[[2,3],[1,3],[1.2,9],[8.8,9]],40:[[5.7,13],[3.29,11],[2.6,-15]],41:[[6.4,-24],[3.75,15],[8.5,14]],42:[[8.1,-3],[2.7,2]]};
 function operation(q,s){

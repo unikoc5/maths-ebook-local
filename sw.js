@@ -1,5 +1,5 @@
 // Bump on every release so iPads drop the old copy (docs/04-qa-and-release.md).
-const CACHE = "ebooks-v151-chapter-covers";
+const CACHE = "ebooks-v152-jm24b-decimal";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
