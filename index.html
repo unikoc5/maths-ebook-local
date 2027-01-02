@@ -45,6 +45,8 @@
     .card strong { display: block; font-size: 14px; }
     .card span { font-size: 12.5px; color: #5b6170; }
     .card em { font-style: normal; font-size: 11px; color: #b04a00; }
+    .grid.chapters { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-bottom: 16px; }
+    .grid.chapters .card img { aspect-ratio: 8 / 5; background: #fbf7ef; border-bottom: 1px solid #efe9dd; }
     .grid.wide { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
     .grid.wide .card img { aspect-ratio: 16 / 9; background: #000; }
     .empty { color: #5b6170; padding: 20px 0; }
@@ -68,6 +70,28 @@
     const group = (id) => id.match(/^(jm(?:3031|\d{2}))(?:[a-z](?:-.*)?)?$/)?.[1];
     const chapter = requested && catalog.some(id => group(id) === requested) ? requested : null;
     const ids = chapter ? catalog.filter(id => group(id) === chapter) : catalog;
+    const CHAPTER_HUBS = [
+      { id: "jm00", form: "S1", code: "JM00", title: "Basic Computation", books: "Books A & B" },
+      { id: "jm01", form: "S1", code: "JM01", title: "Directed Numbers", books: "Books A–C" },
+      { id: "jm02", form: "S1", code: "JM02", title: "Algebraic Expressions & Equations", books: "Books A–E" },
+      { id: "jm05", form: "S1", code: "JM05", title: "Intro. to Geometry", books: "Books A–C" },
+      { id: "jm07", form: "S1", code: "JM07", title: "Areas and Volumes I", books: "Books A–C" },
+      { id: "jm08", form: "S1", code: "JM08", title: "Intro. to Coordinates", books: "Books A–C" },
+      { id: "jm09", form: "S1", code: "JM09", title: "Angles and Parallel Lines", books: "Books A–C" },
+      { id: "jm10", form: "S1", code: "JM10", title: "Simple Polynomials", books: "Books A–C" },
+      { id: "jm12", form: "S2", code: "JM12", title: "Identities and Factorization", books: "Books A–D" },
+      { id: "jm13", form: "S2", code: "JM13", title: "Algebraic Fractions and Formulae", books: "Books A–D" },
+      { id: "jm14", form: "S2", code: "JM14", title: "Angles Related to Figures", books: "Books A–C" },
+      { id: "jm15", form: "S2", code: "JM15", title: "Congruence", books: "Books A–D" },
+      { id: "jm16", form: "S2", code: "JM16", title: "Rate, Ratio and Proportion", books: "Books A–D" },
+      { id: "jm17", form: "S2", code: "JM17", title: "Similarity", books: "Books A–D" },
+      { id: "jm19", form: "S2", code: "JM19", title: "Simultaneous Equations", books: "Books A–D" },
+      { id: "jm20", form: "S2", code: "JM20", title: "Pythagoras' Theorem", books: "Books A–E" },
+      { id: "jm22", form: "S2", code: "JM22", title: "Trigonometric Ratios", books: "Books A–C" },
+      { id: "jm23", form: "S2", code: "JM23", title: "Areas and Volumes II", books: "Books A–C" },
+      { id: "jm24", form: "S3", code: "JM24", title: "Laws of Indices", books: "Sets A–C" }
+    ];
+    const hubIds = new Set(CHAPTER_HUBS.map((c) => c.id));
     if (chapter) {
       document.title = document.querySelector("h1").textContent = chapter.toUpperCase() + " · Ebooks";
       filter.placeholder = "Find a book…";
@@ -105,7 +129,7 @@
       const title = document.createElement("strong");
       title.textContent = b.title;
       const meta = document.createElement("span");
-      meta.textContent = [b.code, b.year].filter(Boolean).join(" · ");
+      meta.textContent = [b.code, b.year || b.books].filter(Boolean).join(" · ");
       text.append(title, meta);
       if (b.status && b.status !== "live") {
         const tag = document.createElement("em");
@@ -119,26 +143,41 @@
     function render() {
       const words = filter.value.toLowerCase().split(/\s+/).filter(Boolean);
       const match = (b) => {
-        const hay = [b.form, b.code, b.title, b.topic, b.year].join(" ").toLowerCase();
+        const hay = [b.form, b.code, b.title, b.topic, b.year, b.books, b.id].join(" ").toLowerCase();
         return words.every((w) => hay.includes(w));
       };
-      const shown = books.filter(match);
+      const looseBooks = chapter ? books : books.filter((b) => !hubIds.has(group(b.id)));
+      const shownBooks = looseBooks.filter(match);
+      const shownHubs = chapter ? [] : CHAPTER_HUBS.filter(match);
       const decks = chapter ? [] : slides.filter(match);
       shelf.replaceChildren();
-      if (!shown.length && !decks.length) {
+      if (!shownBooks.length && !shownHubs.length && !decks.length) {
         shelf.innerHTML = '<p class="empty">No chapters match.</p>';
         return;
       }
-      const forms = [...new Set(shown.map((b) => b.form || "Other"))].sort();
+      const forms = [...new Set([...shownHubs.map((c) => c.form), ...shownBooks.map((b) => b.form || "Other")])].sort();
       for (const form of forms) {
+        const hubsInForm = shownHubs.filter((c) => c.form === form);
+        const booksInForm = shownBooks.filter((x) => (x.form || "Other") === form).sort((a, c) => name(a).localeCompare(name(c)));
         const h = document.createElement("h2");
         h.textContent = form;
-        const grid = document.createElement("div");
-        grid.className = "grid";
-        for (const b of shown.filter((x) => (x.form || "Other") === form).sort((a, c) => name(a).localeCompare(name(c)))) {
-          grid.append(card(b, href(b), `books/${b.id}/pages/p01.jpg`));
+        shelf.append(h);
+        if (hubsInForm.length) {
+          const hubGrid = document.createElement("div");
+          hubGrid.className = "grid chapters";
+          for (const c of hubsInForm) {
+            hubGrid.append(card(c, `${c.id}.html`, `assets/covers/${c.id}.svg`));
+          }
+          shelf.append(hubGrid);
         }
-        shelf.append(h, grid);
+        if (booksInForm.length) {
+          const grid = document.createElement("div");
+          grid.className = "grid";
+          for (const b of booksInForm) {
+            grid.append(card(b, href(b), `books/${b.id}/pages/p01.jpg`));
+          }
+          shelf.append(grid);
+        }
       }
       if (decks.length) {
         const h = document.createElement("h2");
