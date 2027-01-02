@@ -1,0 +1,104 @@
+{
+ "id": "jm25a",
+ "form": "S3",
+ "code": "JM25 (A)",
+ "title": "More about Factorization of Polynomials",
+ "topic": "Factorization",
+ "year": 2026,
+ "status": "live",
+ "storage": "jm25a",
+ "answerScale": 0.88,
+ "source": {
+  "ans": "source/S3 JM25 (A) - More about Factorization of Polynomials - 2026 (ANS).pdf",
+  "que": "source/S3 JM25 (A) - More about Factorization of Polynomials - 2026 (QUE).pdf",
+  "ansPageOffset": -1
+ },
+ "sections": [
+  {
+   "id": "a",
+   "label": "Common factors & identities"
+  },
+  {
+   "id": "b",
+   "label": "Cross method"
+  },
+  {
+   "id": "c",
+   "label": "Mixed practice"
+  },
+  {
+   "id": "d",
+   "label": "Challenge Zone"
+  }
+ ],
+ "widgets": true,
+ "media": [],
+ "guides": [
+  {
+   "q": "q3",
+   "scene": "jm25a_films:Q3",
+   "src": "media/guide-q3.mp4",
+   "poster": "media/guide-q3.jpg",
+   "stops": [
+    4.4,
+    8.9,
+    13.4
+   ]
+  },
+  {
+   "q": "q25",
+   "scene": "jm25a_films:Q25",
+   "src": "media/guide-q25.mp4",
+   "poster": "media/guide-q25.jpg",
+   "stops": [
+    4.4,
+    8.9,
+    13.4
+   ]
+  },
+  {
+   "q": "q36",
+   "scene": "jm25a_films:Q36",
+   "src": "media/guide-q36.mp4",
+   "poster": "media/guide-q36.jpg",
+   "stops": [
+    4.4,
+    8.9,
+    13.4
+   ]
+  },
+  {
+   "q": "q48",
+   "scene": "jm25a_films:Q48",
+   "src": "media/guide-q48.mp4",
+   "poster": "media/guide-q48.jpg",
+   "stops": [
+    4.4,
+    8.9,
+    13.4
+   ]
+  },
+  {
+   "q": "q71",
+   "scene": "jm25a_films:Q71",
+   "src": "media/guide-q71.mp4",
+   "poster": "media/guide-q71.jpg",
+   "stops": [
+    4.4,
+    8.9,
+    13.4
+   ]
+  },
+  {
+   "q": "q74",
+   "scene": "jm25a_films:Q74",
+   "src": "media/guide-q74.mp4",
+   "poster": "media/guide-q74.jpg",
+   "stops": [
+    4.4,
+    8.9,
+    13.4
+   ]
+  }
+ ]
+}
